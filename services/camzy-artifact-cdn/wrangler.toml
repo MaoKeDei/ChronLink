@@ -1,0 +1,15 @@
+name = "camzy-artifact-cdn"
+main = "src/index.ts"
+compatibility_date = "2026-08-01"
+
+# dl.camzy.tech -> R2 origin for update artifacts; must answer 206 with exact Content-Range.
+routes = [
+  { pattern = "dl.camzy.tech", custom_domain = true }
+]
+
+[[r2_buckets]]
+binding = "RELEASES"
+bucket_name = "camzy-releases"
+
+[vars]
+PUBLIC_HOST = "dl.camzy.tech"

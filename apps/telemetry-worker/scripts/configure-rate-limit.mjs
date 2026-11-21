@@ -6,7 +6,7 @@ export const telemetryRule = {
     description: 'Axolotl telemetry batch ingress limit',
     enabled: true,
     expression:
-        'http.host eq "telemetry.axlmc.org" and http.request.method eq "POST" and http.request.uri.path eq "/v1/batch"',
+        'http.host eq "telemetry.camzy.tech" and http.request.method eq "POST" and http.request.uri.path eq "/v1/batch"',
     ratelimit: {
         characteristics: ['cf.colo.id', 'ip.src'],
         period: 10,

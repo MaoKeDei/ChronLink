@@ -9,8 +9,8 @@ directory = ".output/public"
 binding = "ASSETS"
 
 [vars]
-NUXT_PUBLIC_ADMIN_ORIGIN = "https://telemetry-api.axlmc.org"
-NUXT_PUBLIC_WORKER_HEALTH_URL = "https://telemetry.axlmc.org/health"
+NUXT_PUBLIC_ADMIN_ORIGIN = "https://telemetry-api.camzy.tech"
+NUXT_PUBLIC_WORKER_HEALTH_URL = "https://telemetry.camzy.tech/health"
 
 [[d1_databases]]
 binding = "DB"

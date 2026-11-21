@@ -1,0 +1,14 @@
+name = "camzy-update-server"
+main = "src/index.ts"
+compatibility_date = "2026-08-01"
+
+# update.camzy.tech -> launcher update API (/latest, /api/versions, /api/public/announcements)
+routes = [
+  { pattern = "update.camzy.tech", custom_domain = true }
+]
+
+[vars]
+# Public JSON, served from GitHub raw (main branch of the release-catalog repo).
+CATALOG_URL = "https://raw.githubusercontent.com/camzy-tech/release-catalog/main/catalog.json"
+ANNOUNCEMENTS_URL = "https://raw.githubusercontent.com/camzy-tech/release-catalog/main/announcements.json"
+CATALOG_TTL_SECONDS = "60"

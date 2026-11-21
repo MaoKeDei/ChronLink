@@ -1,8 +1,8 @@
-name = "axolotl-telemetry"
+name = "camzy-telemetry"
 main = "src/index.ts"
 compatibility_date = "2025-08-13"
 workers_dev = false
-routes = [{ pattern = "telemetry.axlmc.org", custom_domain = true }]
+routes = [{ pattern = "telemetry.camzy.tech", custom_domain = true }]
 
 [vars]
 INGEST_ENABLED = "true"
@@ -12,7 +12,7 @@ MAX_RESERVED_WRITES_PER_DAY = "60000"
 
 [[d1_databases]]
 binding = "DB"
-database_name = "axolotl-telemetry"
+database_name = "camzy-telemetry"
 database_id = "8692e2b1-6156-4b0b-94f5-6e7204c05dff"
 migrations_dir = "migrations"
 

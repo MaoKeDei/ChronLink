@@ -63,7 +63,7 @@
           "url": "https://api.purpurmc.org/*"
         },
         {
-          "url": "https://update.axlmc.org/*"
+          "url": "https://update.camzy.tech/*"
         },
         {
           "url": "http://localhost:8000/*"
