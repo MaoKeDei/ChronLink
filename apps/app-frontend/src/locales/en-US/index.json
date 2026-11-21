@@ -549,10 +549,10 @@
     "message": "Hide to tray"
   },
   "app.appearance-settings.close-behavior.title": {
-    "message": "Choose how to close Axolotl Launcher"
+    "message": "Choose how to close 竹络 ChronLink"
   },
   "app.appearance-settings.color-theme.description": {
-    "message": "Select your preferred color theme for Axolotl Launcher."
+    "message": "Select your preferred color theme for 竹络 ChronLink."
   },
   "app.appearance-settings.color-theme.title": {
     "message": "Color theme"
@@ -1092,7 +1092,7 @@
     "message": "Remember my choice"
   },
   "app.close-launcher.title": {
-    "message": "Choose how to close Axolotl Launcher"
+    "message": "Choose how to close 竹络 ChronLink"
   },
   "app.close-launcher.tray": {
     "message": "Hide to tray"
@@ -2343,7 +2343,7 @@
     "message": "Debug information"
   },
   "app.error.directory-description": {
-    "message": "Axolotl Launcher cannot migrate to the selected directory. Contact support for help or cancel the directory change."
+    "message": "竹络 ChronLink cannot migrate to the selected directory. Contact support for help or cancel the directory change."
   },
   "app.error.directory-title": {
     "message": "Could not change app directory"
@@ -2361,7 +2361,7 @@
     "message": "The connection to Microsoft, Xbox, or Minecraft services was rejected. These services may be blocked by your hosts file. See our support article for steps to fix the issue."
   },
   "app.error.loader-description": {
-    "message": "Axolotl Launcher could not find a loader version for this instance."
+    "message": "竹络 ChronLink could not find a loader version for this instance."
   },
   "app.error.loader-fix": {
     "message": "Repair the instance using the button below."
@@ -2379,7 +2379,7 @@
     "message": "Sign in to Minecraft"
   },
   "app.error.network-description": {
-    "message": "Axolotl Launcher had trouble connecting to Microsoft services. This is often caused by a poor connection. Try again, and use our support article if the issue persists."
+    "message": "竹络 ChronLink had trouble connecting to Microsoft services. This is often caused by a poor connection. Try again, and use our support article if the issue persists."
   },
   "app.error.network-issues": {
     "message": "Network issues"
@@ -2400,7 +2400,7 @@
     "message": "Using PC Game Pass, coming from Bedrock, or just bought the game?"
   },
   "app.error.permissions-description": {
-    "message": "Axolotl Launcher cannot write to the selected directory. Adjust its permissions and try again, or cancel the directory change."
+    "message": "竹络 ChronLink cannot write to the selected directory. Adjust its permissions and try again, or cancel the directory change."
   },
   "app.error.permissions-title": {
     "message": "Change directory permissions"
@@ -2418,7 +2418,7 @@
     "message": "Not enough space"
   },
   "app.error.state-database-newer-description": {
-    "message": "The database was last opened by a newer version of Axolotl, which upgraded it to a format this version cannot read. Your instances and settings are still there."
+    "message": "The database was last opened by a newer version of 竹络, which upgraded it to a format this version cannot read. Your instances and settings are still there."
   },
   "app.error.state-database-newer-fix-downgrade": {
     "message": "If you are trying out a build rather than using the launcher normally, revert the database with scripts/axolotl/downgrade-app-db.mjs instead."
@@ -2427,10 +2427,10 @@
     "message": "To start the launcher again, either:"
   },
   "app.error.state-database-newer-fix-update": {
-    "message": "Reinstall the newer version of Axolotl - it opens this database as it is."
+    "message": "Reinstall the newer version of 竹络 - it opens this database as it is."
   },
   "app.error.state-description": {
-    "message": "Axolotl Launcher failed to load correctly. A file may be corrupted or an essential file may be missing."
+    "message": "竹络 ChronLink failed to load correctly. A file may be corrupted or an essential file may be missing."
   },
   "app.error.state-fix-internet": {
     "message": "Check your internet connection, then restart the app."
@@ -2442,7 +2442,7 @@
     "message": "Download and install the app again."
   },
   "app.error.state-title": {
-    "message": "Error initializing Axolotl Launcher"
+    "message": "Error initializing 竹络 ChronLink"
   },
   "app.error.support-article": {
     "message": "Support article"
@@ -4383,10 +4383,10 @@
     "message": "Edit groups"
   },
   "app.instances.game-directory.managed": {
-    "message": "Axolotl data directory"
+    "message": "竹络 data directory"
   },
   "app.instances.game-directory.managed-short": {
-    "message": "Axolotl"
+    "message": "竹络"
   },
   "app.instances.group-by": {
     "message": "Group by"
@@ -8352,7 +8352,7 @@
     "message": "Unbreaking"
   },
   "app.lab.command-generator.preset.entity-type.axolotl": {
-    "message": "Axolotl"
+    "message": "竹络"
   },
   "app.lab.command-generator.preset.entity-type.boat": {
     "message": "Boat"
@@ -9276,7 +9276,7 @@
     "message": "Redstone"
   },
   "app.lab.recipe-generator.copyright.disclaimer-body": {
-    "message": "Minecraft assets are Copyright Mojang Studios / Microsoft and are used only to identify compatible content. Axolotl Launcher is not affiliated with or endorsed by Mojang Studios or Microsoft."
+    "message": "Minecraft assets are Copyright Mojang Studios / Microsoft and are used only to identify compatible content. 竹络 ChronLink is not affiliated with or endorsed by Mojang Studios or Microsoft."
   },
   "app.lab.recipe-generator.copyright.disclaimer-heading": {
     "message": "Unofficial tool"
@@ -10626,13 +10626,13 @@
     "message": "Copy /tp"
   },
   "app.lab.seed-map.copyright.disclaimer-body": {
-    "message": "Minecraft is a trademark of Mojang Synergies AB. Axolotl Launcher is not affiliated with or endorsed by Mojang or MinecraftSearch."
+    "message": "Minecraft is a trademark of Mojang Synergies AB. 竹络 ChronLink is not affiliated with or endorsed by Mojang or MinecraftSearch."
   },
   "app.lab.seed-map.copyright.disclaimer-heading": {
     "message": "Unofficial tool"
   },
   "app.lab.seed-map.copyright.engine-body": {
-    "message": "Map predictions are computed locally with xpple/cubiomes, based on cubiomes by Cubitect (MIT License), together with the Axolotl native integration."
+    "message": "Map predictions are computed locally with xpple/cubiomes, based on cubiomes by Cubitect (MIT License), together with the 竹络 native integration."
   },
   "app.lab.seed-map.copyright.engine-heading": {
     "message": "Local map engine"
@@ -12768,7 +12768,7 @@
     "message": "Minecraft opened a different LAN port. Restart the tunnel before sharing it."
   },
   "app.multiplayer.hongshi.port-hint": {
-    "message": "Open a world to LAN. Axolotl will detect the port automatically; external games can use a manual port."
+    "message": "Open a world to LAN. 竹络 will detect the port automatically; external games can use a manual port."
   },
   "app.multiplayer.hongshi.public-address": {
     "message": "Public address"
@@ -13116,7 +13116,7 @@
     "message": "Choose the style you like."
   },
   "app.oobe.dialog-label": {
-    "message": "Set up Axolotl Launcher"
+    "message": "Set up 竹络 ChronLink"
   },
   "app.oobe.java.add.action": {
     "message": "Add"
@@ -13284,7 +13284,7 @@
     "message": "Shows your current launcher or game activity in Discord when Discord is running."
   },
   "app.privacy-consent.intro": {
-    "message": "Choose what Axolotl may send or display. Nothing is sent until you confirm these choices."
+    "message": "Choose what 竹络 may send or display. Nothing is sent until you confirm these choices."
   },
   "app.privacy-consent.privacy-policy": {
     "message": "Read the privacy policy"
@@ -14622,7 +14622,7 @@
     "message": "Preparing server..."
   },
   "app.servers.modpack.unsupported-loader-description": {
-    "message": "This modpack uses {loader}, but Axolotl can only start modpack servers with vanilla, Fabric, or Quilt. Support for {loader} is coming soon."
+    "message": "This modpack uses {loader}, but 竹络 can only start modpack servers with vanilla, Fabric, or Quilt. Support for {loader} is coming soon."
   },
   "app.servers.modpack.unsupported-loader-title": {
     "message": "{loader} servers are not supported yet"
@@ -15117,7 +15117,7 @@
     "message": "Help support continued development"
   },
   "app.settings.about.attribution": {
-    "message": "Axolotl Launcher is a modified version of the open-source Modrinth codebase."
+    "message": "竹络 ChronLink is a modified version of the open-source Modrinth codebase."
   },
   "app.settings.about.community-support": {
     "message": "Project & community"
@@ -15210,7 +15210,7 @@
     "message": "The tide is falling — keep your axolotls underwater!"
   },
   "app.settings.about.game.title": {
-    "message": "Axolotl merge"
+    "message": "竹络 merge"
   },
   "app.settings.about.join-discord": {
     "message": "Join Discord"
@@ -15219,7 +15219,7 @@
     "message": "License & attribution"
   },
   "app.settings.about.not-affiliated": {
-    "message": "Modrinth is a trademark of Rinth, Inc. Axolotl Launcher is not affiliated with or endorsed by Rinth, Inc."
+    "message": "Modrinth is a trademark of Rinth, Inc. 竹络 ChronLink is not affiliated with or endorsed by Rinth, Inc."
   },
   "app.settings.about.original-source": {
     "message": "Original Modrinth source"
@@ -15333,7 +15333,7 @@
     "message": "Press Space or click to start"
   },
   "app.settings.about.run.title": {
-    "message": "Axolotl run"
+    "message": "竹络 run"
   },
   "app.settings.about.run.tnt": {
     "message": "TNT"
@@ -17130,7 +17130,7 @@
     "message": "You are currently running in portable mode. The app directory is fixed and cannot be changed."
   },
   "app.settings.resources.axolotl-data-directory": {
-    "message": "Axolotl data directory"
+    "message": "竹络 data directory"
   },
   "app.settings.resources.chinese-names": {
     "message": "Add known Chinese names to downloads"
@@ -17262,7 +17262,7 @@
     "message": "Minecraft directories"
   },
   "app.settings.resources.minecraft-directories-description": {
-    "message": "Add one or more .minecraft folders for instances that use an external game directory. These folders are kept separate from Axolotl data."
+    "message": "Add one or more .minecraft folders for instances that use an external game directory. These folders are kept separate from 竹络 data."
   },
   "app.settings.resources.minecraft-directory-mode": {
     "message": "Game directory mode"
@@ -17580,7 +17580,7 @@
     "message": "External game directories"
   },
   "app.settings.storage.externalHelp": {
-    "message": "These directories are managed outside Axolotl and are excluded from the launcher total. Overlapping directories are listed once."
+    "message": "These directories are managed outside 竹络 and are excluded from the launcher total. Overlapping directories are listed once."
   },
   "app.settings.storage.externalMetadata": {
     "message": "Linked instances also use this folder. Files with uncertain usage are kept."
@@ -18165,7 +18165,7 @@
     "message": "New, less stable updates with the latest features. Updates arrive more often."
   },
   "app.settings.updates.channel.description": {
-    "message": "Choose which launcher versions Axolotl receives."
+    "message": "Choose which launcher versions 竹络 receives."
   },
   "app.settings.updates.channel.label": {
     "message": "Channel"
@@ -18177,7 +18177,7 @@
     "message": "Stable, tested features and fixes. Updates arrive less often."
   },
   "app.settings.updates.channel.restart-description": {
-    "message": "Restart Axolotl now to start using the new update channel, or restart manually later."
+    "message": "Restart 竹络 now to start using the new update channel, or restart manually later."
   },
   "app.settings.updates.channel.restart-development-description": {
     "message": "The new update channel will be used after you manually restart the development session."
@@ -18252,7 +18252,7 @@
     "message": "Updates are installed only when their cryptographic signature is valid."
   },
   "app.settings.updates.up-to-date": {
-    "message": "Axolotl is up to date."
+    "message": "竹络 is up to date."
   },
   "app.shortcut-settings.change-shortcut": {
     "message": "Change the shortcut for {action}"
@@ -18564,13 +18564,13 @@
     "message": "Tiny Takeover"
   },
   "app.skins.sign-in.axolotl-alt": {
-    "message": "Axolotl Launcher"
+    "message": "竹络 ChronLink"
   },
   "app.skins.sign-in.button": {
     "message": "Sign In"
   },
   "app.skins.sign-in.description": {
-    "message": "Please sign into your Minecraft account to use the skin management features of Axolotl Launcher."
+    "message": "Please sign into your Minecraft account to use the skin management features of 竹络 ChronLink."
   },
   "app.skins.sign-in.title": {
     "message": "Please sign in"
@@ -18657,7 +18657,7 @@
     "message": "Background"
   },
   "app.theme-suite.built-in-description": {
-    "message": "The default Axolotl colors, following the selected light, dark or OLED mode."
+    "message": "The default 竹络 colors, following the selected light, dark or OLED mode."
   },
   "app.theme-suite.built-in-name": {
     "message": "Built-in theme"
@@ -18705,7 +18705,7 @@
     "message": "Done"
   },
   "app.theme-suite.engine-label": {
-    "message": "Requires Axolotl {version}"
+    "message": "Requires 竹络 {version}"
   },
   "app.theme-suite.export-snapshot": {
     "message": "Export snapshot"
@@ -19125,19 +19125,19 @@
     "message": "This version does not have a bundled announcement yet. Visit the website for the full changelog."
   },
   "app.update-announcement.unknown-title": {
-    "message": "Axolotl Launcher was updated"
+    "message": "竹络 ChronLink was updated"
   },
   "app.update-announcement.version": {
     "message": "Version {version}"
   },
   "app.update-popup.body.download-complete": {
-    "message": "Axolotl Launcher v{version} has finished downloading. Reload to update now, or automatically when you close Axolotl Launcher."
+    "message": "竹络 ChronLink v{version} has finished downloading. Reload to update now, or automatically when you close 竹络 ChronLink."
   },
   "app.update-popup.body.manual": {
-    "message": "Axolotl Launcher v{version} is available. This copy can't update itself, so download the new version from the website or update it with your package manager."
+    "message": "竹络 ChronLink v{version} is available. This copy can't update itself, so download the new version from the website or update it with your package manager."
   },
   "app.update-popup.body.metered": {
-    "message": "Axolotl Launcher v{version} is available now! Since you're on a metered network, we didn't automatically download it."
+    "message": "竹络 ChronLink v{version} is available now! Since you're on a metered network, we didn't automatically download it."
   },
   "app.update-popup.changelog": {
     "message": "Changelog"
@@ -19176,7 +19176,7 @@
     "message": "Installing version {version}"
   },
   "app.warning.running-as-admin": {
-    "message": "Axolotl is running as administrator. Drag-and-drop file import is disabled in this mode; please restart the launcher without administrator privileges."
+    "message": "竹络 is running as administrator. Drag-and-drop file import is disabled in this mode; please restart the launcher without administrator privileges."
   },
   "app.window-controls.close": {
     "message": "Close"
@@ -19650,7 +19650,7 @@
     "message": "Shader Packs"
   },
   "drop.help.title": {
-    "message": "What can I drop into Axolotl?"
+    "message": "What can I drop into 竹络?"
   },
   "drop.help.worlds-desc": {
     "message": "Drag world save folders to import them into an instance."
@@ -20178,7 +20178,7 @@
     "message": "Version isolated (stored in versions/)"
   },
   "instance.settings.tabs.general.game-dir.managed-note": {
-    "message": "This instance uses the Axolotl-managed folder."
+    "message": "This instance uses the 竹络-managed folder."
   },
   "instance.settings.tabs.general.game-dir.move-note": {
     "message": "Switching isolation only updates the launcher path. Move the mods, saves, and config folders yourself to match."
@@ -20751,7 +20751,7 @@
     "message": "{count, plural, one {# exact choice} other {# exact choices}}"
   },
   "instance.upgrade.customize.custom.description": {
-    "message": "Fix exact versions for selected content and let Axolotl solve the remaining dependency graph."
+    "message": "Fix exact versions for selected content and let 竹络 solve the remaining dependency graph."
   },
   "instance.upgrade.customize.custom.discard-switch": {
     "message": "Discard and switch"
@@ -20805,7 +20805,7 @@
     "message": "Update dependency"
   },
   "instance.upgrade.customize.description": {
-    "message": "Choose how aggressively Axolotl should update content in this instance."
+    "message": "Choose how aggressively 竹络 should update content in this instance."
   },
   "instance.upgrade.customize.effective-changes": {
     "message": "Effective changes"
@@ -20856,7 +20856,7 @@
     "message": "Resolve custom conflicts before continuing."
   },
   "instance.upgrade.customize.search-limit.body": {
-    "message": "Axolotl couldn't find a solution within the search limit. Try relaxing one of your custom choices."
+    "message": "竹络 couldn't find a solution within the search limit. Try relaxing one of your custom choices."
   },
   "instance.upgrade.customize.search-limit.title": {
     "message": "Search limit reached"

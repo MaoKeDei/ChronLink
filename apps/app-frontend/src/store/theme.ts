@@ -283,7 +283,7 @@ export type ThemeStore = {
 
 export const DEFAULT_THEME_STORE: ThemeStore = {
     selectedTheme: 'dark',
-    selectedAccentColor: 'pink',
+    selectedAccentColor: 'green',
     systemAccentColor: null,
     systemAccentSupported: null,
     advancedRendering: true,
@@ -367,7 +367,7 @@ export const useTheming = defineStore('themeStore', {
             } else if (this.selectedAccentColor === 'system') {
                 html.style.removeProperty('--custom-accent-light')
                 html.style.removeProperty('--custom-accent-dark')
-                html.classList.add('accent-pink')
+                html.classList.add('accent-green')
             } else {
                 html.style.removeProperty('--custom-accent-light')
                 html.style.removeProperty('--custom-accent-dark')

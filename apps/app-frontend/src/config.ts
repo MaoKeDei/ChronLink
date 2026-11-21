@@ -1,18 +1,18 @@
 const trimTrailingSlash = (url: string) => url.replace(/\/$/, '')
 
 export const AxolotlBrandConfig = Object.freeze({
-    productName: 'Axolotl Launcher',
-    shortProductName: 'Axolotl',
+    productName: '竹络 ChronLink',
+    shortProductName: '竹络',
     website: 'https://chronlink.camzy.tech/',
-    repositoryUrl: 'https://github.com/Mystic-Stars/Axolotl',
-    supportUrl: 'https://github.com/Mystic-Stars/Axolotl/issues',
+    repositoryUrl: 'https://github.com/maoxinhe/ChronLink',
+    supportUrl: 'https://github.com/maoxinhe/ChronLink/issues',
     discordInviteUrl: 'https://discord.gg/jKRY6tgcgy',
     qqGroupNumber: '830619067',
     qqChannelUrl: 'https://pd.qq.com/s/9nfp5rlz0',
     sponsorUrl: 'https://afdian.com/a/Mystic-Stars',
     bundleIdentifier: 'red.ghs.axolotl',
     deepLinkScheme: 'axolotl',
-    userAgent: (version: string, os: string) => `Axolotl-Launcher/${version} (${os})`,
+    userAgent: (version: string, os: string) => `ChronLink/${version} (${os})`,
 })
 
 const siteUrl = trimTrailingSlash(import.meta.env.MODRINTH_URL || 'https://modrinth.com')

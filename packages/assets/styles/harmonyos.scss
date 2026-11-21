@@ -1,0 +1,29 @@
+/* 竹络 ChronLink — HarmonyOS Sans SC (subset: Latin + GB2312, woff2) */
+@font-face {
+    font-family: 'HarmonyOS Sans SC';
+    font-style: normal;
+    font-weight: 300;
+    font-display: swap;
+    src: url('../fonts/harmonyos-sans/HarmonyOS_Sans_SC_Light.woff2') format('woff2');
+}
+@font-face {
+    font-family: 'HarmonyOS Sans SC';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('../fonts/harmonyos-sans/HarmonyOS_Sans_SC_Regular.woff2') format('woff2');
+}
+@font-face {
+    font-family: 'HarmonyOS Sans SC';
+    font-style: normal;
+    font-weight: 500;
+    font-display: swap;
+    src: url('../fonts/harmonyos-sans/HarmonyOS_Sans_SC_Medium.woff2') format('woff2');
+}
+@font-face {
+    font-family: 'HarmonyOS Sans SC';
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url('../fonts/harmonyos-sans/HarmonyOS_Sans_SC_Bold.woff2') format('woff2');
+}

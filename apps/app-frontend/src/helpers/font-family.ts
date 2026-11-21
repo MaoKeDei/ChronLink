@@ -5,7 +5,7 @@
 
 /** Mirrors `--font-standard` in `packages/assets/styles/defaults.scss`. */
 export const DEFAULT_UI_FONT_STACK =
-    'Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Oxygen, Ubuntu, Roboto, Cantarell, Fira Sans, Droid Sans, Helvetica Neue, sans-serif'
+    "'HarmonyOS Sans SC', Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Oxygen, Ubuntu, Roboto, Cantarell, Fira Sans, Droid Sans, Helvetica Neue, sans-serif"
 
 /** Mirrors `--mono-font` in `packages/assets/styles/defaults.scss`. */
 export const DEFAULT_MONO_FONT_STACK =

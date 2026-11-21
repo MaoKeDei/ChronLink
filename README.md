@@ -1,35 +1,21 @@
 <div align="center">
-  <!-- <img src="./apps/app/icons/128x128.png" width="128" height="128" alt="Axolotl Launcher Logo" /> -->
-  <img src="./.github/assets/axolotl_cover.png" height="512" alt="Axolotl Launcher" />
-  <h1>Axolotl Launcher</h1>
-  <p><strong>次世代 Minecraft 桌面客户端，全能、美观、全平台覆盖。</strong></p>
+  <img src="./apps/app/icons/128x128@2x.png" width="128" height="128" alt="竹络 ChronLink" />
+  <h1>竹络 ChronLink</h1>
+  <p><strong>基于 Axolotl Launcher 的 Minecraft 桌面客户端，竹青配色、全平台覆盖。</strong></p>
 
   <p>
-    <a href="https://github.com/Axolotl-Launcher/Axolotl/actions">
-      <img src="https://img.shields.io/github/actions/workflow/status/Axolotl-Launcher/Axolotl/axolotl-ci.yml?style=for-the-badge&logo=github" alt="Desktop CI" />
+    <a href="https://github.com/maoxinhe/ChronLink/actions">
+      <img src="https://img.shields.io/github/actions/workflow/status/maoxinhe/ChronLink/axolotl-ci.yml?style=for-the-badge&logo=github" alt="Desktop CI" />
     </a>
-    <a href="https://github.com/Axolotl-Launcher/Axolotl/releases">
-      <img src="https://img.shields.io/github/downloads/Axolotl-Launcher/Axolotl/total?style=for-the-badge&logo=github" alt="Downloads" />
+    <a href="https://github.com/maoxinhe/ChronLink/releases">
+      <img src="https://img.shields.io/github/downloads/maoxinhe/ChronLink/total?style=for-the-badge&logo=github" alt="Downloads" />
     </a>
-    <a href="https://github.com/Axolotl-Launcher/Axolotl/stargazers">
-      <img src="https://img.shields.io/github/stars/Axolotl-Launcher/Axolotl?style=for-the-badge&logo=github&color=ffb800" alt="Stars" />
+    <a href="https://github.com/maoxinhe/ChronLink/stargazers">
+      <img src="https://img.shields.io/github/stars/maoxinhe/ChronLink?style=for-the-badge&logo=github&color=4c8b4f" alt="Stars" />
     </a>
     <a href="COPYING.md">
       <img src="https://img.shields.io/badge/License-CC_BY--NC--SA_4.0-lightgrey.svg?style=for-the-badge" alt="License" />
     </a>
-    <a href="https://www.gitlink.org.cn/xinvxueyuan/Axolotl">
-      <img src="https://img.shields.io/badge/GitLink-Mirror-2f81f7?style=for-the-badge&logo=git&logoColor=white" alt="GitLink Mirror" />
-    </a>
-    <a href="https://cnb.cool/axlmc/Axolotl">
-      <img src="https://img.shields.io/badge/CNB-Mirror-00c2ff?style=for-the-badge&logo=cloud&logoColor=white" alt="CNB Mirror" />
-    </a>
-  </p>
-
-  <p>
-    <a href="https://www.axlmc.org">官方网站</a> ｜
-    <a href="https://github.com/Axolotl-Launcher/Axolotl/releases/latest">下载最新版</a> ｜
-    <a href="CONTRIBUTING.md">参与贡献</a>
-    ｜ <a href="CODE_OF_CONDUCT.md">行为准则</a>
   </p>
 </div>
 

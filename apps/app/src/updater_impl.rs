@@ -101,7 +101,7 @@ impl PendingUpdate {
     pub fn install(self, restart: bool) -> std::result::Result<(), String> {
         match self {
             Self::Installer(_, _, UpdateMethod::Manual) => {
-                Err("This copy of Axolotl Launcher cannot update itself".into())
+                Err("This copy of 竹络 ChronLink cannot update itself".into())
             }
             Self::Installer(update, data, method) => {
                 if let Some(installer) = method.package_installer() {
@@ -844,7 +844,7 @@ pub async fn enqueue_update_for_installation<R: Runtime>(
     let checked = webview.resources_table().get::<CheckedUpdate>(rid)?;
     if checked.install_method == UpdateMethod::Manual {
         return Err(catalog_error(
-            "This copy of Axolotl Launcher cannot update itself. Download the new version from the website or update it with your package manager.".into(),
+            "This copy of 竹络 ChronLink cannot update itself. Download the new version from the website or update it with your package manager.".into(),
         ));
     }
     let update = &checked.update;
@@ -976,7 +976,7 @@ pub enum UpdateMethod {
 }
 
 /// Package name of the launcher in both the .deb and the .rpm: the Tauri
-/// bundler kebab-cases the product name ("Axolotl Launcher").
+/// bundler kebab-cases the product name ("竹络 ChronLink").
 const PACKAGE_NAME: &str = "axolotl-launcher";
 
 /// The package manager command that installs an update package.
@@ -1777,16 +1777,16 @@ mod tests {
         let list = "/.
 /usr
 /usr/bin
-/usr/bin/Axolotl Launcher
-                    /usr/share/applications/Axolotl Launcher.desktop
+/usr/bin/竹络 ChronLink
+                    /usr/share/applications/竹络 ChronLink.desktop
 ";
         assert!(dpkg_list_contains(
             list,
-            std::path::Path::new("/usr/bin/Axolotl Launcher")
+            std::path::Path::new("/usr/bin/竹络 ChronLink")
         ));
         assert!(!dpkg_list_contains(
             list,
-            std::path::Path::new("/home/me/Applications/Axolotl Launcher")
+            std::path::Path::new("/home/me/Applications/竹络 ChronLink")
         ));
         assert!(!dpkg_list_contains("", std::path::Path::new("/usr/bin/x")));
     }

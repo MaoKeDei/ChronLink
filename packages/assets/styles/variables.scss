@@ -118,6 +118,10 @@
     --color-contrast: var(--color-text-primary);
     --color-accent-contrast: #ffffff;
 
+    // 竹络 brand colour: a bamboo green used by the default accent.
+    --color-bamboo: #3e7a46;
+    --color-bamboo-soft: #7fae74;
+
     // The tint families are rungs of the opacity model rather than fixed alphas,
     // so a selected chip or card follows "Component opacity" the way its
     // unselected neighbours already do. Each family keeps its hue in an opaque
@@ -442,6 +446,10 @@ html {
     --color-contrast: var(--color-text-primary);
     --color-accent-contrast: #000000;
 
+    // 竹络 brand colour: brighter bamboo green for dark surfaces.
+    --color-bamboo: #63a96d;
+    --color-bamboo-soft: #3e7a46;
+
     // Same model as `.light-properties`: an opaque base per family plus the mix
     // that renders it at a 100% baseline. The dark tints are stronger than the
     // light ones -- 25% for every highlight and 20% for every `-bg`.
@@ -649,9 +657,9 @@ html {
 }
 
 .accent-green {
-    --color-brand: var(--color-green);
-    --color-brand-highlight-opaque: var(--color-green-highlight-opaque);
-    --color-brand-shadow: color-mix(in srgb, var(--color-green) 68%, transparent);
+    --color-brand: var(--color-bamboo);
+    --color-brand-highlight-opaque: var(--color-bamboo);
+    --color-brand-shadow: color-mix(in srgb, var(--color-bamboo) 68%, transparent);
 }
 
 .accent-blue {

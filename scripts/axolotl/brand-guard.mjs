@@ -58,13 +58,13 @@ const shellMain = await readFile('apps/app/src/main.rs', 'utf8')
 const shellBuild = await readFile('apps/app/build.rs', 'utf8')
 const pluginCapabilities = JSON.parse(await readFile('apps/app/capabilities/plugins.json', 'utf8'))
 const requiredInvariants = [
-    ['product name', tauriConfig.productName === 'Axolotl Launcher'],
+    ['product name', tauriConfig.productName === 'ChronLink'],
     ['bundle identifier', tauriConfig.identifier === 'red.ghs.axolotl'],
     [
         'deep-link scheme',
         tauriConfig.plugins?.['deep-link']?.desktop?.schemes?.includes('axolotl') === true,
     ],
-    ['User-Agent format', frontendConfig.includes('Axolotl-Launcher/${version} (${os})')],
+    ['User-Agent format', frontendConfig.includes('ChronLink/${version} (${os})')],
     [
         'private Modrinth login removed',
         !shellMain.includes('api::mr_auth::init') &&
@@ -85,8 +85,8 @@ for (const [label, valid] of requiredInvariants) {
 }
 
 if (failures.length > 0) {
-    console.error(`Axolotl brand guard failed:\n${failures.join('\n')}`)
+    console.error(`ChronLink brand guard failed:\n${failures.join('\n')}`)
     process.exit(1)
 }
 
-console.log('Axolotl brand guard passed.')
+console.log('ChronLink brand guard passed.')

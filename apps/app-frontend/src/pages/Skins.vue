@@ -186,7 +186,7 @@ const messages = defineMessages({
     },
     axolotlAlt: {
         id: 'app.skins.sign-in.axolotl-alt',
-        defaultMessage: 'Axolotl Launcher',
+        defaultMessage: '竹络 ChronLink',
     },
     signInTitle: {
         id: 'app.skins.sign-in.title',
@@ -195,7 +195,7 @@ const messages = defineMessages({
     signInDescription: {
         id: 'app.skins.sign-in.description',
         defaultMessage:
-            'Please sign into your Minecraft account to use the skin management features of Axolotl Launcher.',
+            'Please sign into your Minecraft account to use the skin management features of 竹络 ChronLink.',
     },
     signInButton: {
         id: 'app.skins.sign-in.button',

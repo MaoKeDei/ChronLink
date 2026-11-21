@@ -68,9 +68,9 @@
       }
     ]
   },
-  "productName": "Axolotl Launcher",
+  "productName": "ChronLink",
   "version": "../app-frontend/package.json",
-  "mainBinaryName": "Axolotl Launcher",
+  "mainBinaryName": "ChronLink",
   "identifier": "red.ghs.axolotl",
   "plugins": {
     "deep-link": {
@@ -90,7 +90,7 @@
         "fullscreen": false,
         "height": 800,
         "resizable": true,
-        "title": "Axolotl Launcher",
+        "title": "竹络 ChronLink",
         "label": "main",
         "width": 1280,
         "minHeight": 700,
