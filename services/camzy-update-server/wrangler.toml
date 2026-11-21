@@ -2,10 +2,9 @@ name = "camzy-update-server"
 main = "src/index.ts"
 compatibility_date = "2026-08-01"
 
-# update.camzy.tech -> launcher update API (/latest, /api/versions, /api/public/announcements)
-routes = [
-  { pattern = "update.camzy.tech", custom_domain = true }
-]
+# chronlink-update.camzy.uno is fronted by EdgeOne (CNAME -> chronlink-update.camzy.uno.eo.dnse0.com,
+# origin -> this worker's workers.dev host).
+workers_dev = true
 
 [vars]
 # Public JSON, served from GitHub raw (main branch of the release-catalog repo).

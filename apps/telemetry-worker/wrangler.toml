@@ -2,7 +2,7 @@ name = "camzy-telemetry"
 main = "src/index.ts"
 compatibility_date = "2025-08-13"
 workers_dev = false
-routes = [{ pattern = "telemetry.camzy.tech", custom_domain = true }]
+routes = [{ pattern = "chronlink-telemetry.camzy.uno", custom_domain = true }]
 
 [vars]
 INGEST_ENABLED = "true"

@@ -85,8 +85,6 @@ export default {
 
         const key = decodeURIComponent(url.pathname.replace(/^\/+/, ''))
         if (!key || key.includes('..')) return new Response('not found', { status: 404, headers: corsHeaders() })
-        if (env.PUBLIC_HOST && url.host !== env.PUBLIC_HOST)
-            return new Response('not found', { status: 404, headers: corsHeaders() })
 
         const head = await env.RELEASES.head(key)
         if (!head) return new Response('not found', { status: 404, headers: corsHeaders() })

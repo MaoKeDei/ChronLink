@@ -23,10 +23,10 @@ use theseus::{
 use tokio::time::Instant;
 use url::Url;
 
-const UPDATE_SERVER_LATEST_URL: &str = "https://update.camzy.tech/latest";
-const UPDATE_SERVER_API: &str = "https://update.camzy.tech/api/versions";
-const UPDATE_ARTIFACT_BASE: &str = "https://dl.camzy.tech/";
-const UPDATE_NODE_DNS: &str = "dl.camzy.tech";
+const UPDATE_SERVER_LATEST_URL: &str = "https://chronlink-update.camzy.uno/latest";
+const UPDATE_SERVER_API: &str = "https://chronlink-update.camzy.uno/api/versions";
+const UPDATE_ARTIFACT_BASE: &str = "https://chronlink-dl.camzy.uno/";
+const UPDATE_NODE_DNS: &str = "chronlink-dl.camzy.uno";
 const UPDATE_NODE_PROBE_TIMEOUT: Duration = Duration::from_secs(8);
 const UPDATE_NODE_PROBE_BYTES: u64 = 4 * 1024 * 1024;
 
@@ -1901,9 +1901,9 @@ mod tests {
     fn metadata_endpoints_stay_on_update_server() {
         assert_eq!(
             update_endpoint().unwrap().as_str(),
-            "https://update.camzy.tech/latest"
+            "https://chronlink-update.camzy.uno/latest"
         );
-        assert_eq!(UPDATE_SERVER_API, "https://update.camzy.tech/api/versions");
+        assert_eq!(UPDATE_SERVER_API, "https://chronlink-update.camzy.uno/api/versions");
     }
 
     #[test]
@@ -1913,7 +1913,7 @@ mod tests {
             "/dist/1.10.0/Axolotl_x64-setup.nsis.zip",
         ] {
             let url = update_artifact_url(path).unwrap();
-            assert_eq!(url.host_str(), Some("dl.camzy.tech"));
+            assert_eq!(url.host_str(), Some("chronlink-dl.camzy.uno"));
             assert_eq!(url.scheme(), "https");
             assert_eq!(
                 url.path().trim_start_matches('/'),
@@ -1925,12 +1925,12 @@ mod tests {
     #[test]
     fn manifest_paths_keep_their_encoding_on_distribution() {
         let manifest_url = url::Url::parse(
-            "https://update.camzy.tech/dist/1.10.0/Axolotl%20Launcher%25.zip",
+            "https://chronlink-update.camzy.uno/dist/1.10.0/Axolotl%20Launcher%25.zip",
         )
         .unwrap();
         assert_eq!(
             update_artifact_url(manifest_url.path()).unwrap().as_str(),
-            "https://dl.camzy.tech/dist/1.10.0/Axolotl%20Launcher%25.zip"
+            "https://chronlink-dl.camzy.uno/dist/1.10.0/Axolotl%20Launcher%25.zip"
         );
     }
 

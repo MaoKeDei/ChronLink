@@ -185,7 +185,7 @@ async function loadLatestChannelVersions() {
         (['release', 'beta'] as const).map(async (channel) => {
             try {
                 const response = await tauriFetch(
-                    `https://update.camzy.tech/latest?channel=${channel}`,
+                    `https://chronlink-update.camzy.uno/latest?channel=${channel}`,
                 )
                 if (!response.ok) return [channel, undefined] as const
                 const payload = (await response.json()) as { version?: string }

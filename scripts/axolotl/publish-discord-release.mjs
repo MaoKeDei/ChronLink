@@ -38,7 +38,7 @@ export async function loadAnnouncement(source, tag) {
 }
 
 export function updateServerDownloadUrl(tag, filename) {
-    return `https://dl.camzy.tech/dist/${encodeURIComponent(releaseVersion(tag))}/${encodeURIComponent(filename)}`
+    return `https://chronlink-dl.camzy.uno/dist/${encodeURIComponent(releaseVersion(tag))}/${encodeURIComponent(filename)}`
 }
 
 function isDiscordInstaller(asset) {
@@ -451,7 +451,7 @@ export async function waitForUpdateServer(
     for (let attempt = 0; attempt < attempts; attempt++) {
         try {
             const response = await fetchImpl(
-                `https://update.camzy.tech/api/versions/${encodeURIComponent(version)}`,
+                `https://chronlink-update.camzy.uno/api/versions/${encodeURIComponent(version)}`,
                 { signal: AbortSignal.timeout(15000) },
             )
             if (response.ok) {
