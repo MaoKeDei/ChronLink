@@ -146,7 +146,7 @@ backend.invoke.mockImplementation(async (command: string, args?: Record<string, 
     }
 })
 
-const evidence = import.meta.env.VITE_AXOLOTL_VISUAL_EVIDENCE as string | undefined
+const evidence = import.meta.env.VITE_CHRONLINK_VISUAL_EVIDENCE as string | undefined
 const mounted: ReturnType<typeof mount>[] = []
 
 afterEach(() => {

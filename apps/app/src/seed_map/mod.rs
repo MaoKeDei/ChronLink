@@ -1175,7 +1175,7 @@ mod tests {
     #[test]
     #[ignore = "writes preview tiles for manual shading inspection"]
     fn write_preview_tiles() {
-        let Some(dir) = std::env::var_os("AXOLOTL_SEED_MAP_PREVIEW_DIR") else {
+        let Some(dir) = std::env::var_os("CHRONLINK_SEED_MAP_PREVIEW_DIR") else {
             return;
         };
         let dir = std::path::PathBuf::from(dir);

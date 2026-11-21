@@ -881,12 +881,12 @@ mod tests {
 
     /// Verifies a real export without starting the bundled game or installer.
     #[tokio::test]
-    #[ignore = "requires AXOLOTL_TEST_MULTIMC_ARCHIVE and AXOLOTL_TEST_MULTIMC_FIXTURE"]
+    #[ignore = "requires CHRONLINK_TEST_MULTIMC_ARCHIVE and CHRONLINK_TEST_MULTIMC_FIXTURE"]
     async fn multimc_real_bta_jar_mod_archive() {
         let archive_path =
-            std::env::var_os("AXOLOTL_TEST_MULTIMC_ARCHIVE").unwrap();
+            std::env::var_os("CHRONLINK_TEST_MULTIMC_ARCHIVE").unwrap();
         let fixture = PathBuf::from(
-            std::env::var_os("AXOLOTL_TEST_MULTIMC_FIXTURE").unwrap(),
+            std::env::var_os("CHRONLINK_TEST_MULTIMC_FIXTURE").unwrap(),
         );
         let root = tempfile::tempdir().unwrap();
         let game = root.path().join("minecraft");

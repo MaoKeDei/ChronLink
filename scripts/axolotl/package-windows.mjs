@@ -33,10 +33,10 @@ const binary = requireFile(path.join(source, 'ChronLink.exe'))
 const host = output('rustc', ['-vV']).match(/^host: (.+)$/m)?.[1]
 const architecture = windowsPackageArchitecture(host)
 const initialHash = sha256(binary)
-process.env.AXOLOTL_INSTALLER_UI_PATH = requireFile(path.join(source, 'axolotl-installer-ui.exe'))
+process.env.CHRONLINK_INSTALLER_UI_PATH = requireFile(path.join(source, 'axolotl-installer-ui.exe'))
 for (const file of [
     binary,
-    process.env.AXOLOTL_INSTALLER_UI_PATH,
+    process.env.CHRONLINK_INSTALLER_UI_PATH,
     requireFile(path.join(app, 'resources/seed-map/axolotl-cubiomes.dll')),
 ]) {
     verifyWindowsBinaryArchitecture(fs.readFileSync(file), architecture, file)
@@ -106,7 +106,7 @@ const portable = path.join(
 )
 fs.mkdirSync(path.join(portable, '.Axolotl'), { recursive: true })
 fs.copyFileSync(binary, path.join(portable, 'ChronLink.exe'))
-fs.copyFileSync(process.env.AXOLOTL_INSTALLER_UI_PATH, path.join(portable, 'axolotl-updater.exe'))
+fs.copyFileSync(process.env.CHRONLINK_INSTALLER_UI_PATH, path.join(portable, 'axolotl-updater.exe'))
 requireFile(path.join(app, 'resources/seed-map/axolotl-cubiomes.dll'))
 fs.cpSync(path.join(app, 'resources/seed-map'), path.join(portable, 'resources/seed-map'), {
     recursive: true,
@@ -124,13 +124,13 @@ run(
         '-NoProfile',
         '-NonInteractive',
         '-Command',
-        'Compress-Archive -LiteralPath $env:AXOLOTL_PORTABLE_SOURCE -DestinationPath $env:AXOLOTL_PORTABLE_ZIP -Force',
+        'Compress-Archive -LiteralPath $env:CHRONLINK_PORTABLE_SOURCE -DestinationPath $env:CHRONLINK_PORTABLE_ZIP -Force',
     ],
     {
         env: {
             ...process.env,
-            AXOLOTL_PORTABLE_SOURCE: portable,
-            AXOLOTL_PORTABLE_ZIP: path.join(
+            CHRONLINK_PORTABLE_SOURCE: portable,
+            CHRONLINK_PORTABLE_ZIP: path.join(
                 destination,
                 `Axolotl_Launcher_${version()}_${architecture}_portable.zip`,
             ),

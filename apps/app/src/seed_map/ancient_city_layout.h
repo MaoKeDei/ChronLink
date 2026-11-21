@@ -1,5 +1,5 @@
-#ifndef AXOLOTL_ANCIENT_CITY_LAYOUT_H
-#define AXOLOTL_ANCIENT_CITY_LAYOUT_H
+#ifndef CHRONLINK_ANCIENT_CITY_LAYOUT_H
+#define CHRONLINK_ANCIENT_CITY_LAYOUT_H
 
 #include <stdint.h>
 #include <stddef.h>

@@ -130,9 +130,9 @@ archive. Keep persistent page state in `axolotlTheme.storage`.
 | Stylesheet | 4 MiB per file |
 | Served asset | 64 MiB per response |
 
-Override with `AXOLOTL_THEME_MAX_ARCHIVE_MB`,
-`AXOLOTL_THEME_MAX_UNCOMPRESSED_MB` (both in megabytes), and
-`AXOLOTL_THEME_MAX_ENTRIES`.
+Override with `CHRONLINK_THEME_MAX_ARCHIVE_MB`,
+`CHRONLINK_THEME_MAX_UNCOMPRESSED_MB` (both in megabytes), and
+`CHRONLINK_THEME_MAX_ENTRIES`.
 
 ## Installing and exporting
 

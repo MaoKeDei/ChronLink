@@ -18,7 +18,7 @@ async function openPage(browser, mode) {
     page.on('pageerror', (error) => errors.push(error.message))
     await page.addInitScript(
         (boot) => {
-            window.__AXOLOTL_INSTALLER__ = boot
+            window.__CHRONLINK_INSTALLER__ = boot
             window.testCommands = []
             window.ipc = { postMessage: (value) => window.testCommands.push(JSON.parse(value)) }
         },

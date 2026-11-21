@@ -297,7 +297,7 @@ it('hides LogAgent when local analysis is not configured and preserves crash act
 
 it('keeps crash analysis controls readable in the sidebar', async () => {
     await page.viewport(1200, 900)
-    calls.chinese = !!import.meta.env.VITE_AXOLOTL_VISUAL_EVIDENCE
+    calls.chinese = !!import.meta.env.VITE_CHRONLINK_VISUAL_EVIDENCE
     calls.logs.mockResolvedValue([{ filename: 'latest.log', log_type: 'InfoLog', age: 1000 }])
     const router = createRouter({
         history: createMemoryHistory(),
@@ -325,10 +325,10 @@ it('keeps crash analysis controls readable in the sidebar', async () => {
     const controls = wrapper.get('[data-testid="crash-analysis-controls"]')
     expect(controls.element.scrollWidth).toBeLessThanOrEqual(controls.element.clientWidth + 1)
     expect(controls.text()).toContain('codeflow / gpt-6-luna')
-    if (import.meta.env.VITE_AXOLOTL_VISUAL_EVIDENCE)
+    if (import.meta.env.VITE_CHRONLINK_VISUAL_EVIDENCE)
         await page.screenshot({
             element: wrapper.element,
-            path: `${import.meta.env.VITE_AXOLOTL_VISUAL_EVIDENCE}/logagent-crash-desktop.png`,
+            path: `${import.meta.env.VITE_CHRONLINK_VISUAL_EVIDENCE}/logagent-crash-desktop.png`,
         })
     expect(controls.findAll('[role="radio"]')).toHaveLength(0)
     expect(controls.text()).not.toContain('Cloud LogShare')
@@ -343,7 +343,7 @@ it('uses the local model when the saved default is cloud', async () => {
 })
 
 it('loads structured LogShare analysis for the selected file without a LogAgent entry', async () => {
-    calls.chinese = !!import.meta.env.VITE_AXOLOTL_VISUAL_EVIDENCE
+    calls.chinese = !!import.meta.env.VITE_CHRONLINK_VISUAL_EVIDENCE
     calls.enabled = false
     calls.source = 'logshare'
     calls.autoUpload = true
@@ -390,7 +390,7 @@ it('loads structured LogShare analysis for the selected file without a LogAgent 
     expect(link.get('svg').attributes('width')).toBe('120')
     expect(getComputedStyle(link.get('svg').element).width).toBe('120px')
     expect(getComputedStyle(link.get('svg').element).height).toBe('120px')
-    if (import.meta.env.VITE_AXOLOTL_VISUAL_EVIDENCE) {
+    if (import.meta.env.VITE_CHRONLINK_VISUAL_EVIDENCE) {
         document.documentElement.classList.add('dark-mode')
         for (const [width, name] of [
             [1200, 'desktop'],
@@ -406,7 +406,7 @@ it('loads structured LogShare analysis for the selected file without a LogAgent 
             expect(link.element.scrollWidth).toBeLessThanOrEqual(link.element.clientWidth + 1)
             await page.screenshot({
                 element: wrapper.element,
-                path: `${import.meta.env.VITE_AXOLOTL_VISUAL_EVIDENCE}/crash-upload-${name}.png`,
+                path: `${import.meta.env.VITE_CHRONLINK_VISUAL_EVIDENCE}/crash-upload-${name}.png`,
             })
         }
         calls.chinese = false

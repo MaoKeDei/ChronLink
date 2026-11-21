@@ -36,7 +36,7 @@ const manifests = targets.map((target) => {
         throw new Error(`Invalid ${target} build artifact`)
     return manifest
 })
-const resources = process.env.AXOLOTL_BUILD_RESOURCES
+const resources = process.env.CHRONLINK_BUILD_RESOURCES
 if (!resources) throw new Error('Prepared resources are required for packaging')
 run(process.execPath, [
     'scripts/axolotl/prepare-build-resources.mjs',

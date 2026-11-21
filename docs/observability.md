@@ -11,7 +11,7 @@ or consent with the existing anonymous heartbeat in
 Set the master switch and an OTLP/HTTP endpoint before starting the app:
 
 ```sh
-AXOLOTL_OBSERVABILITY=1
+CHRONLINK_OBSERVABILITY=1
 OTEL_EXPORTER_OTLP_ENDPOINT=http://127.0.0.1:4318
 ```
 
@@ -31,8 +31,8 @@ Logs are a separate opt-in because tracing messages can contain paths and user
 content:
 
 ```sh
-AXOLOTL_OBSERVABILITY_LOGS=1      # structured events use the OTLP logs signal
-AXOLOTL_OBSERVABILITY_RAW_LOGS=1  # also bridge WARN/ERROR tracing events
+CHRONLINK_OBSERVABILITY_LOGS=1      # structured events use the OTLP logs signal
+CHRONLINK_OBSERVABILITY_RAW_LOGS=1  # also bridge WARN/ERROR tracing events
 ```
 
 When the logs signal is off, structured events travel as short trace spans, so
@@ -78,7 +78,7 @@ OTLP export is one consumer of the contract; local diagnostics are another. When
 the developer setting **Observability MCP** is enabled, the launcher installs an
 in-process capture sink and starts a second MCP server on `127.0.0.1:5220/mcp`,
 next to the launcher tools MCP on 5219. It needs no collector and no
-`AXOLOTL_OBSERVABILITY` switch.
+`CHRONLINK_OBSERVABILITY` switch.
 
 - `packages/app-lib/src/observability/capture.rs` keeps the last 512 structured
   events (configurable down, hard ceiling 4096), a counter sum and a histogram

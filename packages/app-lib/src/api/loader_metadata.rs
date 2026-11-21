@@ -63,8 +63,8 @@ static NEOFORGE_LEGACY_METADATA: LazyLock<MetadataCache<MavenMetadata>> =
     LazyLock::new(MetadataCache::default);
 static LOADER_MANIFESTS: LazyLock<LoaderManifestCache> =
     LazyLock::new(LoaderManifestCache::default);
-const INSTALLER_URL_KEY: &str = "AXOLOTL_INSTALLER_URL";
-const INSTALLER_ENTRY_KEY_PREFIX: &str = "AXOLOTL_INSTALLER_ENTRY_";
+const INSTALLER_URL_KEY: &str = "CHRONLINK_INSTALLER_URL";
+const INSTALLER_ENTRY_KEY_PREFIX: &str = "CHRONLINK_INSTALLER_ENTRY_";
 
 #[derive(Deserialize)]
 struct MetaGameVersion {

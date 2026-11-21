@@ -18,7 +18,7 @@
 //! less shows the values the user chose without lowering the document to the
 //! shape it knows.
 //!
-//! `AXOLOTL_SETTINGS_CONFIG_DIR` names a directory the deployment provides —
+//! `CHRONLINK_SETTINGS_CONFIG_DIR` names a directory the deployment provides —
 //! a package manager such as Nix' home-manager, for instance — and which the
 //! launcher only ever reads. Its documents are read before the local ones and
 //! never written: only the local directory is. They sit directly in that
@@ -54,7 +54,7 @@ const HANDOVER_MARKER: &str = ".handed-over";
 
 /// The variable the deployment names the directory of documents it provides
 /// in.
-const CONFIG_DIR_ENV: &str = "AXOLOTL_SETTINGS_CONFIG_DIR";
+const CONFIG_DIR_ENV: &str = "CHRONLINK_SETTINGS_CONFIG_DIR";
 
 /// The name a deployment's documents are looked for under when the environment
 /// does not name a directory: the platform's configuration directory with this

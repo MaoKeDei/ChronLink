@@ -673,10 +673,10 @@ it('automatically paints visible layouts without a selection, shares requests wi
         () => expect(wrapper!.get('aside canvas').attributes('data-ready')).toBe('true'),
         { timeout: 10000 },
     )
-    if (import.meta.env.VITE_AXOLOTL_VISUAL_EVIDENCE)
+    if (import.meta.env.VITE_CHRONLINK_VISUAL_EVIDENCE)
         await page.screenshot({
             element: wrapper!.element,
-            path: `${import.meta.env.VITE_AXOLOTL_VISUAL_EVIDENCE}/seed-map-split-desktop.png`,
+            path: `${import.meta.env.VITE_CHRONLINK_VISUAL_EVIDENCE}/seed-map-split-desktop.png`,
         })
     ;(wrapper!.element as HTMLElement).style.width = '650px'
     await vi.waitFor(() => expect(wrapper!.find('[role="separator"]').exists()).toBe(false))
@@ -684,10 +684,10 @@ it('automatically paints visible layouts without a selection, shares requests wi
     expect(mapRegion.getBoundingClientRect().bottom).toBeLessThanOrEqual(
         wrapper!.get('aside').element.getBoundingClientRect().top + 1,
     )
-    if (import.meta.env.VITE_AXOLOTL_VISUAL_EVIDENCE)
+    if (import.meta.env.VITE_CHRONLINK_VISUAL_EVIDENCE)
         await page.screenshot({
             element: wrapper!.element,
-            path: `${import.meta.env.VITE_AXOLOTL_VISUAL_EVIDENCE}/seed-map-split-narrow.png`,
+            path: `${import.meta.env.VITE_CHRONLINK_VISUAL_EVIDENCE}/seed-map-split-narrow.png`,
         })
     await wrapper!.get('aside button[aria-label="Close structure details"]').trigger('click')
     expect(vm.selection).toBeNull()

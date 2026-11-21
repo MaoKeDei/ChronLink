@@ -500,8 +500,8 @@ mod tests {
 
     #[test]
     fn transferred_ownership_outlives_the_original_process() {
-        const ROLE: &str = "AXOLOTL_INSTALL_OWNERSHIP_TEST_ROLE";
-        const DIRECTORY: &str = "AXOLOTL_INSTALL_OWNERSHIP_TEST_DIRECTORY";
+        const ROLE: &str = "CHRONLINK_INSTALL_OWNERSHIP_TEST_ROLE";
+        const DIRECTORY: &str = "CHRONLINK_INSTALL_OWNERSHIP_TEST_DIRECTORY";
         if let Some(role) = std::env::var_os(ROLE) {
             let directory =
                 std::path::PathBuf::from(std::env::var_os(DIRECTORY).unwrap());

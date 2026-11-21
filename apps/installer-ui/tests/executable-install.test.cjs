@@ -9,7 +9,7 @@ const { setTimeout: delay } = require('node:timers/promises')
 
 const root = path.resolve(__dirname, '../../..')
 const windows = process.platform === 'win32'
-const configuredHelper = process.env.AXOLOTL_INSTALLER_UI_PATH
+const configuredHelper = process.env.CHRONLINK_INSTALLER_UI_PATH
 // makensis's File takes everything after the last backslash as the file name, so
 // CI's mixed-separator D:\a\Axolotl\Axolotl/target/ci/... path would match nothing.
 const helper = configuredHelper
@@ -164,7 +164,7 @@ test(
             source,
             Buffer.concat([
                 fs.readFileSync(helper),
-                Buffer.from('AXOLOTL_UNIQUE_EXTRACTION_FAULT'),
+                Buffer.from('CHRONLINK_UNIQUE_EXTRACTION_FAULT'),
             ]),
         )
         const installer = fixture('extraction-failure', { source, crc: 'off' })

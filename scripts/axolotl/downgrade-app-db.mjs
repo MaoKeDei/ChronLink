@@ -21,12 +21,12 @@
 //   --db <path>       target app.db, when it is not in the default location
 //   --channel <name>  release or beta; defaults to the launcher's active channel
 //   --suffix <name>   settings directory of a build made with
-//                     AXOLOTL_DATA_DIR_SUFFIX=<name>
+//                     CHRONLINK_DATA_DIR_SUFFIX=<name>
 //   --apply           perform the downgrade; without it nothing is written
 //   --allow-unmapped  continue although a migration has no known schema here
 //   --list            print the applied migrations and exit
 //
-// AXOLOTL_LAUNCHER_IMAGES=<name,...>  process names that count as the launcher
+// CHRONLINK_LAUNCHER_IMAGES=<name,...>  process names that count as the launcher
 //                     running; defaults to ChronLink.exe, theseus_gui.exe
 //
 // Resolving the default location needs Windows; pass --db anywhere else. The
@@ -594,18 +594,18 @@ function objectsPresent(db, objects) {
 
 // Names a running launcher can appear under. Installed builds use the configured
 // main binary name and a `tauri dev` binary keeps the crate name; a fork may
-// rename it again, so AXOLOTL_LAUNCHER_IMAGES replaces the list.
+// rename it again, so CHRONLINK_LAUNCHER_IMAGES replaces the list.
 const LAUNCHER_IMAGES = ['ChronLink.exe', 'theseus_gui.exe']
 
 function launcherImages() {
-    const configured = process.env.AXOLOTL_LAUNCHER_IMAGES
+    const configured = process.env.CHRONLINK_LAUNCHER_IMAGES
     if (configured === undefined) return LAUNCHER_IMAGES
 
     const images = configured
         .split(',')
         .map((image) => image.trim())
         .filter((image) => image !== '')
-    if (images.length === 0) fail('AXOLOTL_LAUNCHER_IMAGES names no process')
+    if (images.length === 0) fail('CHRONLINK_LAUNCHER_IMAGES names no process')
 
     return images
 }

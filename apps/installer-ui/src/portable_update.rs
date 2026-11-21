@@ -612,7 +612,7 @@ fn activate(root: &Path, stage: &Path, executable: &Path) -> Result<()> {
 #[inline]
 fn checkpoint(_name: &str) {
     #[cfg(test)]
-    if std::env::var("AXOLOTL_PORTABLE_TEST_STOP").as_deref() == Ok(_name) {
+    if std::env::var("CHRONLINK_PORTABLE_TEST_STOP").as_deref() == Ok(_name) {
         std::process::exit(91);
     }
 }
@@ -913,11 +913,11 @@ mod tests {
 
     #[test]
     fn interrupted_activation_recovers_the_executable_resource_family() {
-        const DIRECTORY: &str = "AXOLOTL_PORTABLE_TEST_ROOT";
+        const DIRECTORY: &str = "CHRONLINK_PORTABLE_TEST_ROOT";
         if let Some(directory) = std::env::var_os(DIRECTORY) {
             let root = PathBuf::from(directory);
             let stage = PathBuf::from(
-                std::env::var_os("AXOLOTL_PORTABLE_TEST_STAGE").unwrap(),
+                std::env::var_os("CHRONLINK_PORTABLE_TEST_STAGE").unwrap(),
             );
             let _lock = ownership(&root).unwrap();
             activate(&root, &stage, &root.join(MAIN)).unwrap();
@@ -937,8 +937,8 @@ mod tests {
             let prepared = prepare(&archive(&[]), target.clone()).unwrap();
             let status = Command::new(std::env::current_exe().unwrap())
                 .args(["--exact", "portable_update::tests::interrupted_activation_recovers_the_executable_resource_family", "--nocapture"])
-                .env(DIRECTORY, root.path()).env("AXOLOTL_PORTABLE_TEST_STAGE", prepared.stage.path())
-                .env("AXOLOTL_PORTABLE_TEST_STOP", point).stdout(Stdio::null()).status().unwrap();
+                .env(DIRECTORY, root.path()).env("CHRONLINK_PORTABLE_TEST_STAGE", prepared.stage.path())
+                .env("CHRONLINK_PORTABLE_TEST_STOP", point).stdout(Stdio::null()).status().unwrap();
             assert_eq!(status.code(), Some(91), "cut point {point}");
             recover(&target).unwrap();
             recover(&target).unwrap();
@@ -994,8 +994,8 @@ mod tests {
 
     #[test]
     fn worker_waits_for_actual_parent_and_quit_does_not_relaunch() {
-        const ROLE: &str = "AXOLOTL_PORTABLE_WORKER_TEST_ROLE";
-        const ROOT: &str = "AXOLOTL_PORTABLE_WORKER_TEST_ROOT";
+        const ROLE: &str = "CHRONLINK_PORTABLE_WORKER_TEST_ROLE";
+        const ROOT: &str = "CHRONLINK_PORTABLE_WORKER_TEST_ROOT";
         if let Some(role) = std::env::var_os(ROLE) {
             let root = PathBuf::from(std::env::var_os(ROOT).unwrap());
             if role == "parent" {
@@ -1003,12 +1003,12 @@ mod tests {
                 wait_for(&root.join("parent-release"));
             } else {
                 let parent: u32 =
-                    std::env::var("AXOLOTL_PORTABLE_WORKER_TEST_PARENT")
+                    std::env::var("CHRONLINK_PORTABLE_WORKER_TEST_PARENT")
                         .unwrap()
                         .parse()
                         .unwrap();
                 let stage = PathBuf::from(
-                    std::env::var_os("AXOLOTL_PORTABLE_WORKER_TEST_STAGE")
+                    std::env::var_os("CHRONLINK_PORTABLE_WORKER_TEST_STAGE")
                         .unwrap(),
                 );
                 worker(&stage, &root.join(MAIN), parent, false).unwrap();
@@ -1021,8 +1021,8 @@ mod tests {
         let spawn = |role: &str, parent: u32| {
             OwnedChild(Command::new(std::env::current_exe().unwrap())
                 .args(["--exact", "portable_update::tests::worker_waits_for_actual_parent_and_quit_does_not_relaunch", "--nocapture"])
-                .env(ROLE, role).env(ROOT, root.path()).env("AXOLOTL_PORTABLE_WORKER_TEST_PARENT", parent.to_string())
-                .env("AXOLOTL_PORTABLE_WORKER_TEST_STAGE", prepared.stage.path())
+                .env(ROLE, role).env(ROOT, root.path()).env("CHRONLINK_PORTABLE_WORKER_TEST_PARENT", parent.to_string())
+                .env("CHRONLINK_PORTABLE_WORKER_TEST_STAGE", prepared.stage.path())
                 .stdout(Stdio::null()).spawn().unwrap())
         };
         let mut parent = spawn("parent", 0);

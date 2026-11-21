@@ -421,7 +421,7 @@ jobs:
         if: runner.os == 'Windows'
         shell: pwsh
         env:
-          AXOLOTL_INSTALLER_UI_PATH: ${{ github.workspace }}/target/ci/axolotl-installer-ui.exe
+          CHRONLINK_INSTALLER_UI_PATH: ${{ github.workspace }}/target/ci/axolotl-installer-ui.exe
         run: node --test apps/installer-ui/tests/executable-install.test.cjs apps/installer-ui/tests/portable-update.test.cjs
       - name: Test actual Windows uninstallation
         if: runner.os == 'Windows'

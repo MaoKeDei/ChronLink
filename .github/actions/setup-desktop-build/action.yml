@@ -99,7 +99,7 @@ runs:
         'int axolotl_seed_map_compiler_check(void) { return 0; }' | & $compiler -x c -fsyntax-only -
         if ($LASTEXITCODE -ne 0) { throw "Seed map compiler could not compile C source: $compiler" }
         if ('${{ runner.arch }}' -ne 'ARM64') { $compilerDirectory >> $env:GITHUB_PATH }
-        "AXOLOTL_CUBIOMES_CC=$compiler" >> $env:GITHUB_ENV
+        "CHRONLINK_CUBIOMES_CC=$compiler" >> $env:GITHUB_ENV
     - name: Select ARM64 MSVC dependency compiler
       if: runner.os == 'Windows' && runner.arch == 'ARM64' && inputs.package-only != 'true'
       shell: pwsh
@@ -123,5 +123,5 @@ runs:
       shell: bash
       run: |
         resources="$(node -p 'require("node:path").resolve("target/build-resources")')"
-        echo "AXOLOTL_BUILD_RESOURCES=$resources" >> "$GITHUB_ENV"
+        echo "CHRONLINK_BUILD_RESOURCES=$resources" >> "$GITHUB_ENV"
         node scripts/axolotl/prepare-build-resources.mjs --consume --output "$resources"

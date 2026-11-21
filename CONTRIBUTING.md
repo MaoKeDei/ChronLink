@@ -72,7 +72,7 @@ CI 的 `coverage` 作业用 [`cargo-llvm-cov`](https://github.com/taiki-e/cargo-
 cargo install cargo-llvm-cov --version 0.9.1 --locked
 rustup component add llvm-tools-preview
 git submodule update --init --recursive
-$env:AXOLOTL_SKIP_BLOCKBENCH_BUILD = "1"
+$env:CHRONLINK_SKIP_BLOCKBENCH_BUILD = "1"
 ```
 
 运行方式：
@@ -153,7 +153,7 @@ Remove-Item -Recurse -Force target\debug
 
 ```powershell
 # 构建期：该构建写入 tech.camzy.chronlink-<后缀>，与正式版互不影响
-$env:AXOLOTL_DATA_DIR_SUFFIX = "pr538"
+$env:CHRONLINK_DATA_DIR_SUFFIX = "pr538"
 pnpm app:build
 
 # 运行时：把整个数据目录搬到指定路径（便携模式也用这个变量）

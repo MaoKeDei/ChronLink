@@ -11,7 +11,7 @@ const { setTimeout: delay } = require('node:timers/promises')
 const root = path.resolve(__dirname, '../../..')
 const windows = process.platform === 'win32'
 const helper =
-    process.env.AXOLOTL_INSTALLER_UI_PATH ||
+    process.env.CHRONLINK_INSTALLER_UI_PATH ||
     ['ci', 'debug', 'release']
         .map((profile) => path.join(root, 'target', profile, 'axolotl-installer-ui.exe'))
         .find((candidate) => fs.existsSync(candidate))

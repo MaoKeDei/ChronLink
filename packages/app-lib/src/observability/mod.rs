@@ -39,7 +39,7 @@ pub fn is_enabled() -> bool {
 ///
 /// The log filter uses this rather than [`is_enabled`]: widening the file log to
 /// INFO domain spans is a cost the operator opted into with
-/// `AXOLOTL_OBSERVABILITY`, not something a local diagnostics toggle should
+/// `CHRONLINK_OBSERVABILITY`, not something a local diagnostics toggle should
 /// change behind their back.
 pub fn otlp_enabled() -> bool {
     GUARD.get().is_some_and(Option::is_some)

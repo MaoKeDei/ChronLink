@@ -60,14 +60,14 @@ impl ThemePackLimits {
         };
         Self {
             max_archive_bytes: read_mb(
-                "AXOLOTL_THEME_MAX_ARCHIVE_MB",
+                "CHRONLINK_THEME_MAX_ARCHIVE_MB",
                 default.max_archive_bytes,
             ),
             max_uncompressed_bytes: read_mb(
-                "AXOLOTL_THEME_MAX_UNCOMPRESSED_MB",
+                "CHRONLINK_THEME_MAX_UNCOMPRESSED_MB",
                 default.max_uncompressed_bytes,
             ),
-            max_entries: std::env::var("AXOLOTL_THEME_MAX_ENTRIES")
+            max_entries: std::env::var("CHRONLINK_THEME_MAX_ENTRIES")
                 .ok()
                 .and_then(|value| value.parse::<usize>().ok())
                 .filter(|value| *value > 0)

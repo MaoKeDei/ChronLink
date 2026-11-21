@@ -2,16 +2,16 @@
 //!
 //! The launcher reads the standard OpenTelemetry exporter variables, but is
 //! deliberately stricter than the SDK defaults: export only starts when
-//! `AXOLOTL_OBSERVABILITY` opts in, only `http/protobuf` is accepted, and plain
+//! `CHRONLINK_OBSERVABILITY` opts in, only `http/protobuf` is accepted, and plain
 //! HTTP endpoints are limited to loopback hosts so credentials and telemetry
 //! never travel unencrypted to a remote collector.
 
 use std::fmt;
 use std::time::Duration;
 
-const ENABLE_VAR: &str = "AXOLOTL_OBSERVABILITY";
-const LOGS_VAR: &str = "AXOLOTL_OBSERVABILITY_LOGS";
-const RAW_LOGS_VAR: &str = "AXOLOTL_OBSERVABILITY_RAW_LOGS";
+const ENABLE_VAR: &str = "CHRONLINK_OBSERVABILITY";
+const LOGS_VAR: &str = "CHRONLINK_OBSERVABILITY_LOGS";
+const RAW_LOGS_VAR: &str = "CHRONLINK_OBSERVABILITY_RAW_LOGS";
 
 const GENERAL_ENDPOINT_VAR: &str = "OTEL_EXPORTER_OTLP_ENDPOINT";
 const GENERAL_HEADERS_VAR: &str = "OTEL_EXPORTER_OTLP_HEADERS";
@@ -340,7 +340,7 @@ fn validate_protocol(
 
 fn missing_endpoint_error(signal: Signal) -> ConfigError {
     ConfigError::new(format!(
-        "AXOLOTL_OBSERVABILITY is enabled but neither {GENERAL_ENDPOINT_VAR} nor {} is set",
+        "CHRONLINK_OBSERVABILITY is enabled but neither {GENERAL_ENDPOINT_VAR} nor {} is set",
         signal.endpoint_var()
     ))
 }

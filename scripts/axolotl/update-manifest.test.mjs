@@ -257,17 +257,17 @@ test('Windows ARM64 metadata is complete, signed and optional for historical rel
     historical.assets = historical.assets.filter((asset) => !asset.name.includes('_arm64'))
     const oldManifest = createUpdateManifest(historical, directory, tag)
     assert.equal(oldManifest.platforms['windows-aarch64'], undefined)
-    const previousRequirement = process.env.AXOLOTL_REQUIRE_WINDOWS_ARM64
+    const previousRequirement = process.env.CHRONLINK_REQUIRE_WINDOWS_ARM64
     try {
-        process.env.AXOLOTL_REQUIRE_WINDOWS_ARM64 = 'true'
+        process.env.CHRONLINK_REQUIRE_WINDOWS_ARM64 = 'true'
         assert.throws(
             () => createUpdateManifest(historical, directory, tag),
             /missing Windows ARM64/,
         )
         assert.doesNotThrow(() => createUpdateManifest(release, directory, tag))
     } finally {
-        if (previousRequirement === undefined) delete process.env.AXOLOTL_REQUIRE_WINDOWS_ARM64
-        else process.env.AXOLOTL_REQUIRE_WINDOWS_ARM64 = previousRequirement
+        if (previousRequirement === undefined) delete process.env.CHRONLINK_REQUIRE_WINDOWS_ARM64
+        else process.env.CHRONLINK_REQUIRE_WINDOWS_ARM64 = previousRequirement
     }
     assert.doesNotThrow(() => verifyUpdateManifest(oldManifest, tag, 'github', historical))
 })

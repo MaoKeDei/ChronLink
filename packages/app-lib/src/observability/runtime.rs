@@ -285,7 +285,7 @@ mod tests {
         // Building an exporter must not contact the network; with a loopback
         // endpoint the provider builds and flushes without a live collector.
         let env = std::collections::HashMap::from([
-            ("AXOLOTL_OBSERVABILITY".to_owned(), "1".to_owned()),
+            ("CHRONLINK_OBSERVABILITY".to_owned(), "1".to_owned()),
             (
                 "OTEL_EXPORTER_OTLP_ENDPOINT".to_owned(),
                 "http://127.0.0.1:4318".to_owned(),

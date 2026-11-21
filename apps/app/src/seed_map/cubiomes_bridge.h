@@ -1,5 +1,5 @@
-#ifndef AXOLOTL_CUBIOMES_BRIDGE_H
-#define AXOLOTL_CUBIOMES_BRIDGE_H
+#ifndef CHRONLINK_CUBIOMES_BRIDGE_H
+#define CHRONLINK_CUBIOMES_BRIDGE_H
 
 #include <stddef.h>
 #include <stdint.h>

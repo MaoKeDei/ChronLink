@@ -8,7 +8,7 @@ mod java_cache;
 /// Build-time opt-in to a private launcher data directory. Read by
 /// `theseus::brand::app_data_dir_identifier`, which appends it to the directory
 /// name.
-const DATA_DIR_SUFFIX_VAR: &str = "AXOLOTL_DATA_DIR_SUFFIX";
+const DATA_DIR_SUFFIX_VAR: &str = "CHRONLINK_DATA_DIR_SUFFIX";
 
 /// Public service defaults for downstream builds that have no `.env`.
 const MODRINTH_ENV_DEFAULTS: &[(&str, &str)] = &[
@@ -153,8 +153,8 @@ fn read_dotenv_literal(name: &str) -> Option<String> {
 }
 
 fn build_java_jars() {
-    println!("cargo::rerun-if-env-changed=AXOLOTL_BUILD_RESOURCES");
-    if let Some(resources) = env::var_os("AXOLOTL_BUILD_RESOURCES") {
+    println!("cargo::rerun-if-env-changed=CHRONLINK_BUILD_RESOURCES");
+    if let Some(resources) = env::var_os("CHRONLINK_BUILD_RESOURCES") {
         let resources = PathBuf::from(resources);
         let status = Command::new("node")
             .arg("scripts/axolotl/prepare-build-resources.mjs")

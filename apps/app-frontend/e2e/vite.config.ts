@@ -12,7 +12,7 @@ export default defineConfig((env: ConfigEnv) => {
     if (app.server) delete app.server.headers
     return mergeConfig(app, {
         cacheDir: fileURLToPath(new URL('../node_modules/.vite-desktop-e2e', import.meta.url)),
-        define: { __AXOLOTL_DEMO_VERSION__: JSON.stringify(appPackage.version) },
+        define: { __CHRONLINK_DEMO_VERSION__: JSON.stringify(appPackage.version) },
         server: { host: '127.0.0.1', port: 5203, strictPort: true },
         optimizeDeps: { include: ['@modrinth/ui > qrcode.vue'] },
         plugins: [

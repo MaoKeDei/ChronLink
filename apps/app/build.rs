@@ -19,8 +19,8 @@ fn copy_if_changed(source: &std::path::Path, destination: &std::path::Path) {
 }
 
 fn build_blockbench_skin_editor() {
-    println!("cargo:rerun-if-env-changed=AXOLOTL_BUILD_RESOURCES");
-    if let Some(resources) = std::env::var_os("AXOLOTL_BUILD_RESOURCES") {
+    println!("cargo:rerun-if-env-changed=CHRONLINK_BUILD_RESOURCES");
+    if let Some(resources) = std::env::var_os("CHRONLINK_BUILD_RESOURCES") {
         run_command(
             Command::new("node")
                 .arg("scripts/axolotl/prepare-build-resources.mjs")
@@ -39,12 +39,12 @@ fn build_blockbench_skin_editor() {
         return;
     }
 
-    println!("cargo:rerun-if-env-changed=AXOLOTL_SKIP_BLOCKBENCH_BUILD");
-    if std::env::var_os("AXOLOTL_SKIP_BLOCKBENCH_BUILD").is_some_and(|value| {
+    println!("cargo:rerun-if-env-changed=CHRONLINK_SKIP_BLOCKBENCH_BUILD");
+    if std::env::var_os("CHRONLINK_SKIP_BLOCKBENCH_BUILD").is_some_and(|value| {
         !value.is_empty() && value != "0" && value != "false"
     }) {
         println!(
-            "cargo:warning=AXOLOTL_SKIP_BLOCKBENCH_BUILD set; skipping Blockbench skin editor build"
+            "cargo:warning=CHRONLINK_SKIP_BLOCKBENCH_BUILD set; skipping Blockbench skin editor build"
         );
         return;
     }
@@ -129,8 +129,8 @@ fn build_seed_map_engine() {
     println!("cargo:rerun-if-changed=src/seed_map/cubiomes_bridge.h");
     println!("cargo:rerun-if-changed=vendor/cubiomes");
     if std::env::var("CARGO_CFG_TARGET_OS").as_deref() == Ok("windows") {
-        println!("cargo:rerun-if-env-changed=AXOLOTL_CUBIOMES_CC");
-        let compiler = std::env::var_os("AXOLOTL_CUBIOMES_CC")
+        println!("cargo:rerun-if-env-changed=CHRONLINK_CUBIOMES_CC");
+        let compiler = std::env::var_os("CHRONLINK_CUBIOMES_CC")
             .unwrap_or_else(|| "gcc".into());
         let out =
             std::path::PathBuf::from(std::env::var_os("OUT_DIR").unwrap());
@@ -188,7 +188,7 @@ fn build_seed_map_engine() {
             &resources.join("LICENSE.cubiomes.txt"),
         );
         println!(
-            "cargo:rustc-env=AXOLOTL_CUBIOMES_BUILD_DLL={}",
+            "cargo:rustc-env=CHRONLINK_CUBIOMES_BUILD_DLL={}",
             dll.display()
         );
     } else {

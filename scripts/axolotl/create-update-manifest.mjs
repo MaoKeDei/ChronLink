@@ -59,7 +59,7 @@ export function requiresArtifacts(tag) {
 export function createUpdateManifest(release, signaturesPath, tag) {
     verifyRelease(release, tag)
     const arm64 = hasWindowsArm64Assets(release)
-    if (process.env.AXOLOTL_REQUIRE_WINDOWS_ARM64 === 'true' && !arm64)
+    if (process.env.CHRONLINK_REQUIRE_WINDOWS_ARM64 === 'true' && !arm64)
         throw new Error('Release build is missing Windows ARM64 assets')
     const platforms = {}
     for (const target of updaterTargets) {

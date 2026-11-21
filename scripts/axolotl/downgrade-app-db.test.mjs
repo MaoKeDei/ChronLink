@@ -763,7 +763,7 @@ if (process.platform !== 'win32') {
 
     const running = run(['--to', String(CLOSE_BEHAVIOR), '--apply'], {
         configDir: held,
-        env: { AXOLOTL_LAUNCHER_IMAGES: `definitely-not-running.exe,${runningImage}` },
+        env: { CHRONLINK_LAUNCHER_IMAGES: `definitely-not-running.exe,${runningImage}` },
     })
     check('a launcher running under a later candidate is found', running.status === 1)
     check('and named in the refusal', running.output.includes(`${runningImage} is running`))
@@ -771,7 +771,7 @@ if (process.platform !== 'win32') {
 
     const absent = run(['--to', String(CLOSE_BEHAVIOR), '--apply'], {
         configDir: held,
-        env: { AXOLOTL_LAUNCHER_IMAGES: 'definitely-not-running.exe' },
+        env: { CHRONLINK_LAUNCHER_IMAGES: 'definitely-not-running.exe' },
     })
     check('no launcher running lets the downgrade through', absent.status === 0)
     check('and the record goes', !migrations(heldDb).includes(CLOSE_BEHAVIOR))
@@ -783,7 +783,7 @@ if (process.platform !== 'win32') {
 
     const nameless = run(['--to', String(CLOSE_BEHAVIOR), '--apply'], {
         configDir: namelessDir,
-        env: { AXOLOTL_LAUNCHER_IMAGES: ' , ' },
+        env: { CHRONLINK_LAUNCHER_IMAGES: ' , ' },
     })
     check('a list naming no process is rejected', nameless.status === 1)
     check('and says so', nameless.output.includes('names no process'))

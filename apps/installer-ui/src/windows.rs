@@ -236,7 +236,7 @@ pub fn run() -> Result<(), String> {
         WebViewBuilder::new_with_web_context(&mut webview_context)
             .with_html(HTML)
             .with_initialization_script(format!(
-                "window.__AXOLOTL_INSTALLER__ = {bootstrap};"
+                "window.__CHRONLINK_INSTALLER__ = {bootstrap};"
             ))
             .with_background_color((22, 24, 28, 255))
             .with_ipc_handler(handler)

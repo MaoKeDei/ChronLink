@@ -72,32 +72,32 @@ static int axolotl_map_approx_height(
 }
 
 enum {
-    AXOLOTL_FEATURE_VILLAGE = 1 << 0,
-    AXOLOTL_FEATURE_OUTPOST = 1 << 1,
-    AXOLOTL_FEATURE_SHIPWRECK = 1 << 2,
-    AXOLOTL_FEATURE_MONUMENT = 1 << 3,
-    AXOLOTL_FEATURE_MANSION = 1 << 4,
-    AXOLOTL_FEATURE_ANCIENT_CITY = 1 << 5,
-    AXOLOTL_FEATURE_TRAIL_RUINS = 1 << 6,
-    AXOLOTL_FEATURE_TRIAL_CHAMBERS = 1 << 7,
-    AXOLOTL_FEATURE_RUINED_PORTAL = 1 << 8,
-    AXOLOTL_FEATURE_STRONGHOLD = 1 << 9,
-    AXOLOTL_FEATURE_SLIME_CHUNK = 1 << 10,
-    AXOLOTL_FEATURE_DESERT_PYRAMID = 1 << 11,
-    AXOLOTL_FEATURE_JUNGLE_TEMPLE = 1 << 12,
-    AXOLOTL_FEATURE_SWAMP_HUT = 1 << 13,
-    AXOLOTL_FEATURE_IGLOO = 1 << 14,
-    AXOLOTL_FEATURE_OCEAN_RUIN = 1 << 15,
-    AXOLOTL_FEATURE_BURIED_TREASURE = 1 << 16,
-    AXOLOTL_FEATURE_MINESHAFT = 1 << 17,
-    AXOLOTL_FEATURE_DESERT_WELL = 1 << 18,
-    AXOLOTL_FEATURE_GEODE = 1 << 19,
-    AXOLOTL_FEATURE_FORTRESS = 1 << 20,
-    AXOLOTL_FEATURE_BASTION = 1 << 21,
-    AXOLOTL_FEATURE_END_CITY = 1 << 22,
-    AXOLOTL_FEATURE_END_GATEWAY = 1 << 23,
-    AXOLOTL_FEATURE_ABANDONED_CAMP = 1 << 24,
-    AXOLOTL_FEATURE_NETHER_FOSSIL = 1 << 25,
+    CHRONLINK_FEATURE_VILLAGE = 1 << 0,
+    CHRONLINK_FEATURE_OUTPOST = 1 << 1,
+    CHRONLINK_FEATURE_SHIPWRECK = 1 << 2,
+    CHRONLINK_FEATURE_MONUMENT = 1 << 3,
+    CHRONLINK_FEATURE_MANSION = 1 << 4,
+    CHRONLINK_FEATURE_ANCIENT_CITY = 1 << 5,
+    CHRONLINK_FEATURE_TRAIL_RUINS = 1 << 6,
+    CHRONLINK_FEATURE_TRIAL_CHAMBERS = 1 << 7,
+    CHRONLINK_FEATURE_RUINED_PORTAL = 1 << 8,
+    CHRONLINK_FEATURE_STRONGHOLD = 1 << 9,
+    CHRONLINK_FEATURE_SLIME_CHUNK = 1 << 10,
+    CHRONLINK_FEATURE_DESERT_PYRAMID = 1 << 11,
+    CHRONLINK_FEATURE_JUNGLE_TEMPLE = 1 << 12,
+    CHRONLINK_FEATURE_SWAMP_HUT = 1 << 13,
+    CHRONLINK_FEATURE_IGLOO = 1 << 14,
+    CHRONLINK_FEATURE_OCEAN_RUIN = 1 << 15,
+    CHRONLINK_FEATURE_BURIED_TREASURE = 1 << 16,
+    CHRONLINK_FEATURE_MINESHAFT = 1 << 17,
+    CHRONLINK_FEATURE_DESERT_WELL = 1 << 18,
+    CHRONLINK_FEATURE_GEODE = 1 << 19,
+    CHRONLINK_FEATURE_FORTRESS = 1 << 20,
+    CHRONLINK_FEATURE_BASTION = 1 << 21,
+    CHRONLINK_FEATURE_END_CITY = 1 << 22,
+    CHRONLINK_FEATURE_END_GATEWAY = 1 << 23,
+    CHRONLINK_FEATURE_ABANDONED_CAMP = 1 << 24,
+    CHRONLINK_FEATURE_NETHER_FOSSIL = 1 << 25,
 };
 
 typedef struct AxolotlStructureDefinition {
@@ -105,32 +105,32 @@ typedef struct AxolotlStructureDefinition {
     uint32_t flag;
 } AxolotlStructureDefinition;
 
-static const AxolotlStructureDefinition AXOLOTL_STRUCTURES[] = {
-    {Village, AXOLOTL_FEATURE_VILLAGE},
-    {Outpost, AXOLOTL_FEATURE_OUTPOST},
-    {Shipwreck, AXOLOTL_FEATURE_SHIPWRECK},
-    {Monument, AXOLOTL_FEATURE_MONUMENT},
-    {Mansion, AXOLOTL_FEATURE_MANSION},
-    {Ancient_City, AXOLOTL_FEATURE_ANCIENT_CITY},
-    {Trail_Ruins, AXOLOTL_FEATURE_TRAIL_RUINS},
-    {Trial_Chambers, AXOLOTL_FEATURE_TRIAL_CHAMBERS},
-    {Ruined_Portal, AXOLOTL_FEATURE_RUINED_PORTAL},
-    {Ruined_Portal_N, AXOLOTL_FEATURE_RUINED_PORTAL},
-    {Desert_Pyramid, AXOLOTL_FEATURE_DESERT_PYRAMID},
-    {Jungle_Temple, AXOLOTL_FEATURE_JUNGLE_TEMPLE},
-    {Swamp_Hut, AXOLOTL_FEATURE_SWAMP_HUT},
-    {Igloo, AXOLOTL_FEATURE_IGLOO},
-    {Ocean_Ruin, AXOLOTL_FEATURE_OCEAN_RUIN},
-    {Treasure, AXOLOTL_FEATURE_BURIED_TREASURE},
-    {Mineshaft, AXOLOTL_FEATURE_MINESHAFT},
-    {Desert_Well, AXOLOTL_FEATURE_DESERT_WELL},
-    {Geode, AXOLOTL_FEATURE_GEODE},
-    {Fortress, AXOLOTL_FEATURE_FORTRESS},
-    {Bastion, AXOLOTL_FEATURE_BASTION},
-    {End_City, AXOLOTL_FEATURE_END_CITY},
-    {End_Gateway, AXOLOTL_FEATURE_END_GATEWAY},
-    {Abandoned_Camp, AXOLOTL_FEATURE_ABANDONED_CAMP},
-    {Nether_Fossil, AXOLOTL_FEATURE_NETHER_FOSSIL},
+static const AxolotlStructureDefinition CHRONLINK_STRUCTURES[] = {
+    {Village, CHRONLINK_FEATURE_VILLAGE},
+    {Outpost, CHRONLINK_FEATURE_OUTPOST},
+    {Shipwreck, CHRONLINK_FEATURE_SHIPWRECK},
+    {Monument, CHRONLINK_FEATURE_MONUMENT},
+    {Mansion, CHRONLINK_FEATURE_MANSION},
+    {Ancient_City, CHRONLINK_FEATURE_ANCIENT_CITY},
+    {Trail_Ruins, CHRONLINK_FEATURE_TRAIL_RUINS},
+    {Trial_Chambers, CHRONLINK_FEATURE_TRIAL_CHAMBERS},
+    {Ruined_Portal, CHRONLINK_FEATURE_RUINED_PORTAL},
+    {Ruined_Portal_N, CHRONLINK_FEATURE_RUINED_PORTAL},
+    {Desert_Pyramid, CHRONLINK_FEATURE_DESERT_PYRAMID},
+    {Jungle_Temple, CHRONLINK_FEATURE_JUNGLE_TEMPLE},
+    {Swamp_Hut, CHRONLINK_FEATURE_SWAMP_HUT},
+    {Igloo, CHRONLINK_FEATURE_IGLOO},
+    {Ocean_Ruin, CHRONLINK_FEATURE_OCEAN_RUIN},
+    {Treasure, CHRONLINK_FEATURE_BURIED_TREASURE},
+    {Mineshaft, CHRONLINK_FEATURE_MINESHAFT},
+    {Desert_Well, CHRONLINK_FEATURE_DESERT_WELL},
+    {Geode, CHRONLINK_FEATURE_GEODE},
+    {Fortress, CHRONLINK_FEATURE_FORTRESS},
+    {Bastion, CHRONLINK_FEATURE_BASTION},
+    {End_City, CHRONLINK_FEATURE_END_CITY},
+    {End_Gateway, CHRONLINK_FEATURE_END_GATEWAY},
+    {Abandoned_Camp, CHRONLINK_FEATURE_ABANDONED_CAMP},
+    {Nether_Fossil, CHRONLINK_FEATURE_NETHER_FOSSIL},
 };
 
 uint32_t axolotl_seed_map_abi_version(void) { return 2; }
@@ -196,7 +196,7 @@ int32_t axolotl_seed_map_java_version(int32_t version) {
     }
 }
 
-static const unsigned char AXOLOTL_END_VOID[3] = {0x4B, 0x4B, 0xAB};
+static const unsigned char CHRONLINK_END_VOID[3] = {0x4B, 0x4B, 0xAB};
 
 static int axolotl_smooth_height_grid(
     float *grid,
@@ -283,7 +283,7 @@ static void axolotl_render_end(
             const size_t index = (size_t)row * (size_t)width + (size_t)column;
             uint8_t *pixel = rgb + index * 3;
             if (!land[index]) {
-                memcpy(pixel, AXOLOTL_END_VOID, 3);
+                memcpy(pixel, CHRONLINK_END_VOID, 3);
                 continue;
             }
             const int grid_row = row + padding;
@@ -599,12 +599,12 @@ size_t axolotl_seed_map_find_features(
     SurfaceNoise end_surface_noise;
     if (dimension == DIM_END) initSurfaceNoise(&end_surface_noise, DIM_END, seed);
     BlendedNoise nether_terrain;
-    if (dimension == DIM_NETHER && (feature_mask & AXOLOTL_FEATURE_NETHER_FOSSIL))
+    if (dimension == DIM_NETHER && (feature_mask & CHRONLINK_FEATURE_NETHER_FOSSIL))
         initBlendedNoise(&nether_terrain, seed, DIM_NETHER);
 
     size_t count = 0;
-    for (size_t index = 0; index < sizeof(AXOLOTL_STRUCTURES) / sizeof(AXOLOTL_STRUCTURES[0]); index++) {
-        const AxolotlStructureDefinition definition = AXOLOTL_STRUCTURES[index];
+    for (size_t index = 0; index < sizeof(CHRONLINK_STRUCTURES) / sizeof(CHRONLINK_STRUCTURES[0]); index++) {
+        const AxolotlStructureDefinition definition = CHRONLINK_STRUCTURES[index];
         if (!(feature_mask & definition.flag)) continue;
 
         StructureConfig config;
@@ -651,7 +651,7 @@ size_t axolotl_seed_map_find_features(
         }
     }
 
-    if (dimension == DIM_OVERWORLD && feature_mask & AXOLOTL_FEATURE_STRONGHOLD) {
+    if (dimension == DIM_OVERWORLD && feature_mask & CHRONLINK_FEATURE_STRONGHOLD) {
         StrongholdIter stronghold;
         initFirstStronghold(&stronghold, minecraft_version, seed);
         for (int index = 0; index < 32; index++) {
@@ -659,12 +659,12 @@ size_t axolotl_seed_map_find_features(
             if (stronghold.pos.x >= min_x && stronghold.pos.x <= max_x && stronghold.pos.z >= min_z && stronghold.pos.z <= max_z) {
                 if (!add_feature(
                         out, out_len, &count, stronghold.pos.x, stronghold.pos.z,
-                        AXOLOTL_FEATURE_STRONGHOLD, 0, -1)) return count;
+                        CHRONLINK_FEATURE_STRONGHOLD, 0, -1)) return count;
             }
         }
     }
 
-    if (dimension == DIM_OVERWORLD && feature_mask & AXOLOTL_FEATURE_SLIME_CHUNK) {
+    if (dimension == DIM_OVERWORLD && feature_mask & CHRONLINK_FEATURE_SLIME_CHUNK) {
         const int min_chunk_x = min_x >= 0 ? min_x / 16 : (min_x - 15) / 16;
         const int min_chunk_z = min_z >= 0 ? min_z / 16 : (min_z - 15) / 16;
         const int max_chunk_x = max_x >= 0 ? max_x / 16 : (max_x - 15) / 16;
@@ -674,7 +674,7 @@ size_t axolotl_seed_map_find_features(
                 if (!isSlimeChunk(seed, chunk_x, chunk_z)) continue;
                 if (!add_feature(
                         out, out_len, &count, chunk_x * 16 + 8, chunk_z * 16 + 8,
-                        AXOLOTL_FEATURE_SLIME_CHUNK, 0, -1)) return count;
+                        CHRONLINK_FEATURE_SLIME_CHUNK, 0, -1)) return count;
             }
         }
     }
@@ -831,11 +831,11 @@ int axolotl_seed_map_surface_heights(
 int32_t axolotl_seed_map_capability(int32_t mc, int32_t capability, int32_t value) {
     if (capability == 0) return biomeExists(mc, value);
     if (capability == 1) {
-        uint32_t mask = value == DIM_OVERWORLD ? AXOLOTL_FEATURE_SLIME_CHUNK : 0;
-        if (value == DIM_OVERWORLD && mc >= MC_B1_8) mask |= AXOLOTL_FEATURE_STRONGHOLD;
-        for (size_t i = 0; i < sizeof(AXOLOTL_STRUCTURES) / sizeof(AXOLOTL_STRUCTURES[0]); i++) {
+        uint32_t mask = value == DIM_OVERWORLD ? CHRONLINK_FEATURE_SLIME_CHUNK : 0;
+        if (value == DIM_OVERWORLD && mc >= MC_B1_8) mask |= CHRONLINK_FEATURE_STRONGHOLD;
+        for (size_t i = 0; i < sizeof(CHRONLINK_STRUCTURES) / sizeof(CHRONLINK_STRUCTURES[0]); i++) {
             StructureConfig config;
-            if (getStructureConfig(AXOLOTL_STRUCTURES[i].type, mc, &config) && config.dim == value) mask |= AXOLOTL_STRUCTURES[i].flag;
+            if (getStructureConfig(CHRONLINK_STRUCTURES[i].type, mc, &config) && config.dim == value) mask |= CHRONLINK_STRUCTURES[i].flag;
         }
         return (int32_t)mask;
     }

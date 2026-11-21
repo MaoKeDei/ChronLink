@@ -1340,7 +1340,7 @@ mod tests {
     #[test]
     #[ignore = "subprocess fixture for the bounded startup probe"]
     fn package_probe_stalled_child_fixture() {
-        let directory = std::env::var_os("AXOLOTL_TEST_RPM_PROBE_DIRECTORY")
+        let directory = std::env::var_os("CHRONLINK_TEST_RPM_PROBE_DIRECTORY")
             .expect("only the probe test starts this fixture");
         let directory = std::path::PathBuf::from(directory);
         std::fs::write(directory.join("started"), b"started").unwrap();
@@ -1360,7 +1360,7 @@ mod tests {
                 "--exact",
                 "updater_impl::tests::package_probe_stalled_child_fixture",
             ])
-            .env("AXOLOTL_TEST_RPM_PROBE_DIRECTORY", directory.path());
+            .env("CHRONLINK_TEST_RPM_PROBE_DIRECTORY", directory.path());
         let started = std::time::Instant::now();
         let owned = super::bounded_package_probe(
             command,

@@ -51,7 +51,7 @@ export default defineConfig((env: ConfigEnv) => {
             ],
         },
         // tauri.conf.json takes its version from this package.json, which each release tag sets.
-        define: { __AXOLOTL_DEMO_VERSION__: JSON.stringify(appPackage.version) },
+        define: { __CHRONLINK_DEMO_VERSION__: JSON.stringify(appPackage.version) },
         server: { port: 5202, strictPort: false },
         build: {
             outDir: resolve(projectRoot, 'demo/dist'),
