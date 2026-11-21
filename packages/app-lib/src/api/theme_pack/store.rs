@@ -280,7 +280,7 @@ pub async fn remove(
     Ok(true)
 }
 
-/// Resolves a file the pack is allowed to serve over `axolotl-theme`, and
+/// Resolves a file the pack is allowed to serve over `chronlink-theme`, and
 /// reports whether it is one of the pack's declared entry points.
 pub fn asset_path(
     storage: &ThemePackStorage,

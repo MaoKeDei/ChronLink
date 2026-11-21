@@ -1262,9 +1262,9 @@ pub fn theme_pack_port(pack_id: &str) -> u16 {
 pub fn theme_origin_for(pack_id: &str) -> String {
     let port = theme_pack_port(pack_id);
     if cfg!(windows) {
-        format!("http://axolotl-theme.localhost:{port}")
+        format!("http://chronlink-theme.localhost:{port}")
     } else {
-        format!("axolotl-theme://localhost:{port}")
+        format!("chronlink-theme://localhost:{port}")
     }
 }
 
@@ -1405,9 +1405,9 @@ const ALLOWED_THEME_ORIGINS: [&str; 7] = [
     "http://tauri.localhost",
     "https://tauri.localhost",
     "tauri://localhost",
-    "axolotl-theme://localhost",
-    "http://axolotl-theme.localhost",
-    "axolotl-skin://localhost",
+    "chronlink-theme://localhost",
+    "http://chronlink-theme.localhost",
+    "chronlink-skin://localhost",
 ];
 
 fn is_allowed_origin(origin: &str) -> bool {
@@ -1416,8 +1416,8 @@ fn is_allowed_origin(origin: &str) -> bool {
     })
 }
 
-/// Matches the per-pack origins (`http://axolotl-theme.localhost:<port>` on
-/// Windows, `axolotl-theme://localhost:<port>` elsewhere) without accepting a
+/// Matches the per-pack origins (`http://chronlink-theme.localhost:<port>` on
+/// Windows, `chronlink-theme://localhost:<port>` elsewhere) without accepting a
 /// path or arbitrary suffix.
 fn is_theme_origin(origin: &str) -> bool {
     fn valid_port_suffix(rest: &str) -> bool {
@@ -1428,17 +1428,17 @@ fn is_theme_origin(origin: &str) -> bool {
             })
     }
     origin
-        .strip_prefix("http://axolotl-theme.localhost")
+        .strip_prefix("http://chronlink-theme.localhost")
         .is_some_and(valid_port_suffix)
         || origin
-            .strip_prefix("axolotl-theme://localhost")
+            .strip_prefix("chronlink-theme://localhost")
             .is_some_and(valid_port_suffix)
 }
 
 fn is_allowed_theme_request(request: &tauri::http::Request<Vec<u8>>) -> bool {
     if !matches!(
         request.uri().host(),
-        Some("localhost" | "axolotl-theme.localhost")
+        Some("localhost" | "chronlink-theme.localhost")
     ) {
         return false;
     }
@@ -2016,7 +2016,7 @@ mod tests {
                 .as_str()
                 .expect("the CSP must declare frame-src");
             assert!(
-                !frame.contains("axolotl-theme"),
+                !frame.contains("chronlink-theme"),
                 "theme pages are hosted in a child webview, not framed: {frame}"
             );
         }

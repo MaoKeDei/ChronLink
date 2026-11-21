@@ -260,8 +260,8 @@ export function themePackPort(packId: string): number {
 export function themePackOrigin(packId: string): string {
     const port = themePackPort(packId)
     return navigator.userAgent.includes('Windows')
-        ? `http://axolotl-theme.localhost:${port}`
-        : `axolotl-theme://localhost:${port}`
+        ? `http://chronlink-theme.localhost:${port}`
+        : `chronlink-theme://localhost:${port}`
 }
 
 /**

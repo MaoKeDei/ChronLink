@@ -67,7 +67,7 @@ device names, and symlinks are rejected.
 - `network.allow` accepts exact hosts and `*.` subdomain wildcards. Bare `*`,
   non-HTTPS URLs, ports other than 443, and private/loopback addresses are
   rejected.
-- CSS may reference local pack files, `data:` URLs, and `axolotl-theme:`
+- CSS may reference local pack files, `data:` URLs, and `chronlink-theme:`
   assets. Remote URLs and `@import` are rejected.
 
 ## Permissions and the page bridge
@@ -110,8 +110,8 @@ same-origin exact entry document that was opened, without a query or
 fragment, so a page cannot navigate to another origin or to a page with a
 different `requires` list.
 
-Each pack gets its own deterministic origin: `http://axolotl-theme.localhost:<port>`
-on Windows and `axolotl-theme://localhost:<port>` elsewhere, where the port is
+Each pack gets its own deterministic origin: `http://chronlink-theme.localhost:<port>`
+on Windows and `chronlink-theme://localhost:<port>` elsewhere, where the port is
 derived from the pack id. The protocol rejects a request whose port does not
 belong to the pack in its path, and installing a pack whose id would derive an
 already-used port is refused. Browser storage (`localStorage`,

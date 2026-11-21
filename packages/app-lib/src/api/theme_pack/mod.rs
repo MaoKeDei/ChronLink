@@ -3,7 +3,7 @@
 //!
 //! This module owns the on-disk contract. It does not know about Tauri: the
 //! desktop layer resolves the directories, exposes commands and registers the
-//! `axolotl-theme` protocol, and every entry point here assumes the caller
+//! `chronlink-theme` protocol, and every entry point here assumes the caller
 //! handed it a path it can trust as a directory, never as user content.
 
 pub mod archive;

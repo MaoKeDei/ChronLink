@@ -167,7 +167,7 @@ fn is_allowed_blockbench_skin_request(
 ) -> bool {
     if !matches!(
         request.uri().host(),
-        Some("localhost" | "axolotl-skin.localhost")
+        Some("localhost" | "chronlink-skin.localhost")
     ) {
         return false;
     }
@@ -177,8 +177,8 @@ fn is_allowed_blockbench_skin_request(
         "http://tauri.localhost",
         "https://tauri.localhost",
         "tauri://localhost",
-        "axolotl-skin://localhost",
-        "http://axolotl-skin.localhost",
+        "chronlink-skin://localhost",
+        "http://chronlink-skin.localhost",
     ];
     let is_allowed_source = |value: &str| {
         ALLOWED_ORIGINS.iter().any(|origin| {
@@ -906,7 +906,7 @@ fn main() {
 
     let mut builder = tauri::Builder::default()
         .register_uri_scheme_protocol(
-            "axolotl-skin",
+            "chronlink-skin",
             move |context, request| {
                 if !is_allowed_blockbench_skin_request(&request) {
                     return Response::builder()
@@ -926,7 +926,7 @@ fn main() {
             },
         )
         .register_uri_scheme_protocol(
-            "axolotl-theme",
+            "chronlink-theme",
             move |context, request| {
                 api::theme_pack::protocol_response(
                     context.app_handle(),

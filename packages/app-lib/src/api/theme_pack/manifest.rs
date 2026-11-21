@@ -630,7 +630,7 @@ pub fn is_windows_device_name(component: &str) -> bool {
 }
 
 /// The loopback port that gives a pack its own browser origin. Every pack page
-/// is served from `axolotl-theme.localhost:<port>`, so two packs must never
+/// is served from `chronlink-theme.localhost:<port>`, so two packs must never
 /// share a port or they could read each other's styles and browser storage.
 pub fn origin_port(pack_id: &str) -> u16 {
     let mut hash = 2_166_136_261u32;
@@ -719,7 +719,7 @@ pub fn validate_css(name: &str, css: &str) -> crate::Result<()> {
             },
         );
         if argument.starts_with("//")
-            || matches!(scheme, Some(scheme) if scheme != "data" && scheme != "axolotl-theme")
+            || matches!(scheme, Some(scheme) if scheme != "data" && scheme != "chronlink-theme")
             || argument.starts_with("data:text/html")
         {
             return Err(invalid(format!(
@@ -1113,7 +1113,7 @@ mod tests {
         ]);
         std::fs::write(
             directory.path().join("styles/theme.css"),
-            ".x { background: url(axolotl-theme://localhost/assets/background.png); }",
+            ".x { background: url(chronlink-theme://localhost/assets/background.png); }",
         )
         .unwrap();
         assert!(manifest().validate(directory.path()).is_ok());

@@ -128,8 +128,8 @@ const editorUrl = computed(() => {
     if (!platformName.value) return ''
     const baseUrl =
         platformName.value === 'windows'
-            ? 'http://axolotl-skin.localhost'
-            : 'axolotl-skin://localhost'
+            ? 'http://chronlink-skin.localhost'
+            : 'chronlink-skin://localhost'
     return `${baseUrl}/index.html?embed=skin&lang=${encodeURIComponent(blockbenchLocale.value)}`
 })
 
