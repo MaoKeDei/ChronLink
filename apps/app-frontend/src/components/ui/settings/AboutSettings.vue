@@ -18,7 +18,6 @@ import {
     defineAsyncComponent,
     inject,
     nextTick,
-    onErrorCaptured,
     onMounted,
     onScopeDispose,
     ref,
@@ -26,32 +25,23 @@ import {
 } from 'vue'
 
 import AfdianIcon from '@/assets/external/afdian.png'
+import pandaMark from '@/assets/panda-mark.png'
 import QqIcon from '@/assets/external/qq.svg?component'
 import EasterEggContributorsModal from '@/components/ui/easteregg/EasterEggContributorsModal.vue'
 import EasterEggGameModal from '@/components/ui/easteregg/EasterEggGameModal.vue'
 import { AxolotlBrandConfig } from '@/config'
-import { contributors, type TeamMember, teamMembers } from '@/data/about'
+import {
+    contributors,
+    type TeamMember,
+    teamMembers,
+    upstreamTeamMembers,
+} from '@/data/about'
 
 import { type AboutMemberExperience, getAboutMemberExperience } from './about-member-experiences'
 import QqChannelIcon from './QqChannelIcon.vue'
 import SettingsSection from './SettingsSection.vue'
 import TeamMemberAvatar from './TeamMemberAvatar.vue'
 
-// Load the scene independently so the About content can render immediately.
-const AboutScene = defineAsyncComponent({
-    loader: () => import('../AboutScene.vue'),
-    suspensible: false,
-    onError(error, retry, fail) {
-        // one retry, then leave the scene slot empty instead of tearing down Settings
-        if ((error as { __aboutSceneRetried?: boolean }).__aboutSceneRetried) {
-            fail()
-            return
-        }
-        ;(error as { __aboutSceneRetried?: boolean }).__aboutSceneRetried = true
-        retry()
-    },
-})
-const aboutSceneFailed = ref(false)
 
 const { formatMessage } = useVIntl()
 const version = ref('')
@@ -80,11 +70,6 @@ onMounted(() => {
         })
 })
 
-// Keep a failing 3D scene from bubbling into Settings Suspense / the shell.
-onErrorCaptured(() => {
-    aboutSceneFailed.value = true
-    return false
-})
 
 async function copyQqGroupNumber() {
     await navigator.clipboard.writeText(AxolotlBrandConfig.qqGroupNumber)
@@ -223,6 +208,15 @@ const messages = defineMessages({
         id: 'app.settings.about.development-team',
         defaultMessage: 'Development team',
     },
+    upstreamTeam: {
+        id: 'app.settings.about.upstream-team',
+        defaultMessage: 'Upstream Axolotl team & credits',
+    },
+    upstreamNote: {
+        id: 'app.settings.about.upstream-note',
+        defaultMessage:
+            '竹络 ChronLink is developed on top of the open-source Axolotl launcher. The people below built the upstream project; their work is kept credited here.',
+    },
     communitySupport: {
         id: 'app.settings.about.community-support',
         defaultMessage: 'Project & community',
@@ -274,7 +268,7 @@ const messages = defineMessages({
     attribution: {
         id: 'app.settings.about.attribution',
         defaultMessage:
-            '竹络 ChronLink is a modified version of the open-source Modrinth codebase.',
+            '竹络 ChronLink is an independently maintained fork of the open-source Axolotl launcher, which itself builds on the Modrinth codebase. Upstream copyright and attribution are kept under GPL-3.0.',
     },
     notAffiliated: {
         id: 'app.settings.about.not-affiliated',
@@ -351,7 +345,11 @@ const projectLinks = [
                         -webkit-mask-image: linear-gradient(to bottom, black 97%, transparent 100%);
                     "
                 >
-                    <AboutScene v-if="!aboutSceneFailed" />
+                    <div class="about-hero">
+                        <span class="about-hero-blob about-hero-blob-a" />
+                        <span class="about-hero-blob about-hero-blob-b" />
+                        <img :src="pandaMark" alt="" class="about-hero-mark" />
+                    </div>
                     <component
                         :is="activeMemberExperience?.component"
                         v-if="activeMemberExperience"
@@ -387,8 +385,12 @@ const projectLinks = [
                 </h3>
             </template>
             <div class="p-4">
-                <ul class="m-0 grid list-none grid-cols-2 gap-3 p-0 sm:grid-cols-3">
-                    <li v-for="member in teamMembers" :key="member.name" class="min-w-0">
+                <ul class="m-0 flex list-none flex-wrap justify-center gap-3 p-0">
+                    <li
+                        v-for="member in teamMembers"
+                        :key="member.name"
+                        class="w-[11rem] min-w-0 max-w-full"
+                    >
                         <component
                             :is="member.url ? 'a' : 'div'"
                             :href="member.url"
@@ -425,6 +427,49 @@ const projectLinks = [
                 </ul>
             </div>
         </SettingsSection>
+
+        <details class="group about-settings-details pt-2">
+            <summary
+                class="flex cursor-pointer list-none items-center gap-2 text-base font-semibold text-[var(--color-text-primary)] [&::-webkit-details-marker]:hidden"
+            >
+                <UsersIcon class="size-5 text-[var(--color-text-tertiary)]" />
+                <span>{{ formatMessage(messages.upstreamTeam) }}</span>
+                <span
+                    class="rounded-full bg-surface-4 px-2 py-0.5 text-xs text-[var(--color-text-tertiary)]"
+                >
+                    {{ upstreamTeamMembers.length }}
+                </span>
+                <ChevronDownIcon
+                    class="ml-auto size-5 text-[var(--color-text-tertiary)] transition-transform group-open:rotate-180"
+                />
+            </summary>
+            <p class="m-0 mt-2 text-sm text-[var(--color-text-tertiary)]">
+                {{ formatMessage(messages.upstreamNote) }}
+            </p>
+            <ul class="m-0 mt-3 grid list-none grid-cols-2 gap-3 p-0 sm:grid-cols-4">
+                <li v-for="member in upstreamTeamMembers" :key="member.name" class="min-w-0">
+                    <component
+                        :is="member.url ? 'a' : 'div'"
+                        :href="member.url"
+                        :target="member.url ? '_blank' : undefined"
+                        :rel="member.url ? 'noopener noreferrer' : undefined"
+                        class="flex min-w-0 flex-col items-center gap-2 rounded-xl bg-surface-4 p-3"
+                        :class="member.url ? 'transition-colors hover:bg-surface-5' : 'cursor-default'"
+                    >
+                        <TeamMemberAvatar
+                            :name="member.name"
+                            :src="member.avatarUrl"
+                            :remote="member.avatarRemote"
+                            size="2.5rem"
+                        />
+                        <span
+                            class="block truncate text-center text-sm font-semibold text-[var(--color-text-primary)]"
+                            >{{ member.name }}</span
+                        >
+                    </component>
+                </li>
+            </ul>
+        </details>
 
         <SettingsSection>
             <template #header>
@@ -634,5 +679,64 @@ const projectLinks = [
     border: 1px solid var(--surface-4);
     border-radius: var(--radius-md);
     background: var(--surface-3);
+}
+.about-hero {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background:
+        radial-gradient(120% 90% at 18% 0%, #ffe3ec 0%, transparent 62%),
+        radial-gradient(110% 100% at 92% 100%, #fbe6ee 0%, transparent 60%),
+        linear-gradient(180deg, #fff2f6 0%, #fffafb 100%);
+}
+
+.about-hero-blob {
+    position: absolute;
+    border-radius: 999px;
+    filter: blur(26px);
+    opacity: 0.55;
+}
+
+.about-hero-blob-a {
+    width: 16rem;
+    height: 16rem;
+    left: 12%;
+    bottom: -5rem;
+    background: #f7c2d6;
+}
+
+.about-hero-blob-b {
+    width: 9rem;
+    height: 9rem;
+    right: 16%;
+    top: -4rem;
+    background: #dff0e2;
+    opacity: 0.32;
+}
+
+.about-hero-mark {
+    position: relative;
+    height: 12rem;
+    width: 12rem;
+    object-fit: contain;
+    animation: about-hero-float 6s ease-in-out infinite;
+}
+
+@keyframes about-hero-float {
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-6px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .about-hero-mark {
+        animation: none;
+    }
 }
 </style>

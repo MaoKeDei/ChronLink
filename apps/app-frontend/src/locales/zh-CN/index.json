@@ -15116,9 +15116,7 @@
   "app.settings.about.afdian-description": {
     "message": "支持项目持续开发"
   },
-  "app.settings.about.attribution": {
-    "message": "竹络 ChronLink 是开源项目 Modrinth 代码库的修改版本。"
-  },
+  "app.settings.about.attribution": "竹络 ChronLink 是开源项目 Axolotl 的独立维护分支，后者基于 Modrinth 代码库开发。上游版权与署名依据 GPL-3.0 予以保留。",
   "app.settings.about.community-support": {
     "message": "项目与社区"
   },
@@ -15143,9 +15141,7 @@
   "app.settings.about.developer-tools": {
     "message": "开发工具"
   },
-  "app.settings.about.development-team": {
-    "message": "开发组"
-  },
+  "app.settings.about.development-team": "开发与维护",
   "app.settings.about.easteregg.click-hint": {
     "message": "点击以打开彩蛋小游戏"
   },
@@ -21748,5 +21744,7 @@
   },
   "app.observability-mcp.retry": {
     "message": "重试"
-  }
+  },
+  "app.settings.about.upstream-team": "上游 Axolotl 项目团队",
+  "app.settings.about.upstream-note": "竹络 ChronLink 在开源项目 Axolotl 的基础上二次开发。下列成员来自上游项目，他们的工作在 GPL-3.0 许可下保留署名。"
 }

@@ -1,5 +1,6 @@
 import contributorsData from './contributors.json'
 import teamData from './team.json'
+import upstreamTeamData from './upstream-team.json'
 
 export interface TeamMember {
     name: string
@@ -26,5 +27,11 @@ export const teamMembers: (TeamMember & { avatarUrl: string })[] = teamData.map(
     ...member,
     avatarUrl: teamAvatarModules[`./avatars/${member.avatar}`],
 }))
+
+export const upstreamTeamMembers: (TeamMember & { avatarUrl: string })[] =
+    upstreamTeamData.map((member) => ({
+        ...member,
+        avatarUrl: teamAvatarModules[`./avatars/${member.avatar}`],
+    }))
 
 export const contributors = contributorsData as Contributor[]

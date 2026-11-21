@@ -15116,9 +15116,7 @@
   "app.settings.about.afdian-description": {
     "message": "Help support continued development"
   },
-  "app.settings.about.attribution": {
-    "message": "竹络 ChronLink is a modified version of the open-source Modrinth codebase."
-  },
+  "app.settings.about.attribution": "竹络 ChronLink is an independently maintained fork of the open-source Axolotl launcher, which itself builds on the Modrinth codebase. Upstream copyright and attribution are kept under GPL-3.0.",
   "app.settings.about.community-support": {
     "message": "Project & community"
   },
@@ -15143,9 +15141,7 @@
   "app.settings.about.developer-tools": {
     "message": "Developer tools"
   },
-  "app.settings.about.development-team": {
-    "message": "Development team"
-  },
+  "app.settings.about.development-team": "Development & maintenance",
   "app.settings.about.easteregg.click-hint": {
     "message": "Click to open a hidden Mini Game"
   },
@@ -21748,5 +21744,7 @@
   },
   "app.observability-mcp.retry": {
     "message": "Retry"
-  }
+  },
+  "app.settings.about.upstream-team": "Upstream Axolotl team & credits",
+  "app.settings.about.upstream-note": "竹络 ChronLink is developed on top of the open-source Axolotl launcher. The people below built the upstream project; their work is kept credited here under GPL-3.0."
 }
