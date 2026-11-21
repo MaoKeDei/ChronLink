@@ -576,7 +576,7 @@ pub struct CurseForgeFingerprintMatch {
     pub latest_files: Vec<CurseForgeFile>,
 }
 
-#[derive(Clone, Debug, Serialize, Deserialize)]
+#[derive(Clone, Debug, Default, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct CurseForgeFingerprintResult {
     pub is_cache_built: bool,

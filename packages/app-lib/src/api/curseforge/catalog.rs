@@ -395,6 +395,17 @@ pub async fn get_categories(
 pub async fn match_fingerprints(
     fingerprints: Vec<u64>,
 ) -> crate::Result<CurseForgeFingerprintResult> {
+    // The endpoint is a POST, and only the official API serves POSTs: the
+    // MCIM mirror is a GET-only cache. Without an API key there is nothing to
+    // ask, so report every fingerprint as unmatched instead of failing the
+    // whole import with a key error.
+    if api_key().is_none() {
+        return Ok(CurseForgeFingerprintResult {
+            unmatched_fingerprints: fingerprints,
+            ..CurseForgeFingerprintResult::default()
+        });
+    }
+
     let response: CurseForgeResponse<CurseForgeFingerprintResult> =
         request_json(
             Method::POST,
