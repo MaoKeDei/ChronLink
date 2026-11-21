@@ -1,5 +1,9 @@
 # Copying
 
+本包是 ChronLink（竹络）的组件，上游署名与 GPL 合规信息集中见仓库根 [COPYING.md](../../COPYING.md)「上游署名 / Upstream attribution」节。
+
+Copyright (c) 2026 猫星河 (maoxinhe) — 竹络 ChronLink
+
 The source code of Modrinth's UI library is licensed under the GNU General Public License, Version 3 only, which is provided in the file [LICENSE](./LICENSE). However, some files listed below are licensed under a different license.
 
 ## Modrinth logo

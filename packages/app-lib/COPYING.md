@@ -1,10 +1,12 @@
 # Copying
 
-Axolotl Launcher's backend is a modified version of Modrinth App's backend. It is licensed under the GNU General Public License, Version 3 only, provided in [LICENSE](./LICENSE).
+本包是 ChronLink（竹络）的组件，上游署名与 GPL 合规信息集中见仓库根 [COPYING.md](../../COPYING.md)「上游署名 / Upstream attribution」节。
 
-Copyright for the original work remains with Rinth, Inc. and the original contributors. Axolotl modifications are Copyright © 2026 Garbage Human Studio and were developed by Mystic Stars.
+Copyright (c) 2026 猫星河 (maoxinhe) — 竹络 ChronLink
 
-Axolotl Launcher is an independent, unofficial client. Modrinth is a trademark of Rinth, Inc. and is referenced only to identify API and file-format compatibility. Axolotl Launcher is not affiliated with or endorsed by Rinth, Inc.
+The backend code in this package is licensed under the GNU General Public License, Version 3 only, provided in [LICENSE](./LICENSE).
+
+Modrinth is a trademark of Rinth, Inc. and is referenced only to identify API and file-format compatibility. ChronLink is not affiliated with or endorsed by Rinth, Inc.
 
 ## AI integration attribution
 
