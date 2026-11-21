@@ -13,10 +13,12 @@
     <a href="https://github.com/maoxinhe/ChronLink/stargazers">
       <img src="https://img.shields.io/github/stars/maoxinhe/ChronLink?style=for-the-badge&logo=github&color=4c8b4f" alt="Stars" />
     </a>
-    <a href="COPYING.md">
-      <img src="https://img.shields.io/badge/License-CC_BY--NC--SA_4.0-lightgrey.svg?style=for-the-badge" alt="License" />
+    <a href="./apps/app/COPYING.md">
+      <img src="https://img.shields.io/badge/License-GPL--3.0-blue.svg?style=for-the-badge" alt="License: GPL-3.0" />
     </a>
   </p>
+
+  <p><small>代码遵循 GPL-3.0-only（见 <a href="./apps/app/COPYING.md">apps/app/COPYING.md</a>）；文档与美术素材遵循 CC BY-NC-SA 4.0（见 <a href="COPYING.md">COPYING.md</a>）。</small></p>
 </div>
 
 
