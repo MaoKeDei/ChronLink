@@ -1,6 +1,6 @@
 # 贡献指南 (Contributing)
 
-感谢你对 Axolotl Launcher 及其相关内容感兴趣！在提交代码前，请先阅读以下指南。
+感谢你对 竹络 ChronLink 及其相关内容感兴趣！在提交代码前，请先阅读以下指南。
 
 我们希望所有参与者都能在友善、包容的环境中协作。请先阅读[行为准则 (CODE_OF_CONDUCT.md)](CODE_OF_CONDUCT.md)，了解社区期望和问题报告方式。
 
@@ -210,7 +210,7 @@ Axolotl 的产品改动主要位于：
 打标签并推送到远端即可触发发布工作流：
 
 ```powershell
-git tag -a v1.2.3 -m "Axolotl Launcher 1.2.3"
+git tag -a v1.2.3 -m "竹络 ChronLink 1.2.3"
 git push origin v1.2.3
 ```
 

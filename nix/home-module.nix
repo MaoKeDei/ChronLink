@@ -30,7 +30,7 @@ let
 in
 {
   options.programs.axolotl-launcher = {
-    enable = mkEnableOption "Axolotl Launcher";
+    enable = mkEnableOption "ChronLink";
     launchEnv = mkOption {
       type = with lib.types; attrsOf anything;
       default = { };

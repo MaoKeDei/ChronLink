@@ -132,7 +132,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   installPhase = ''
     runHook preInstall
     mkdir -p "$out/bin"
-    cp "target/${stdenv.hostPlatform.rust.rustcTarget}/release/Axolotl Launcher" "$out/bin"
+    cp "target/${stdenv.hostPlatform.rust.rustcTarget}/release/ChronLink" "$out/bin"
     runHook postInstall
   '';
 })

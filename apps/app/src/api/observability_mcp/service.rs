@@ -58,7 +58,7 @@ impl Controller {
     ) -> Result<(), String> {
         let token = if self.preferences.require_auth {
             let credential = keyring::Entry::new(
-                "Axolotl Launcher Observability MCP",
+                "竹络 ChronLink Observability MCP",
                 &app.config().identifier,
             )
             .map_err(|error| error.to_string())?;

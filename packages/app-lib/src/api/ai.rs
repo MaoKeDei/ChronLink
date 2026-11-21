@@ -3087,7 +3087,7 @@ pub async fn test_provider(
         provider_id,
         model_id,
         system_prompt: "Reply with a short plain-text greeting.".to_string(),
-        user_prompt: "Hello from Axolotl Launcher".to_string(),
+        user_prompt: "Hello from 竹络 ChronLink".to_string(),
         mode: AiTextMode::Default,
         response_format: AiTextResponseFormat::Text,
     })

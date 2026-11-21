@@ -10,7 +10,7 @@ const guard = fileURLToPath(new URL('./brand-guard.mjs', import.meta.url))
 
 async function runGuard(
     permissions,
-    frontendConfig = 'Axolotl-Launcher/${version} (${os})\n',
+    frontendConfig = 'ChronLink/${version} (${os})\n',
 ) {
     const directory = await mkdtemp(path.join(tmpdir(), 'axolotl-brand-guard-'))
     try {
@@ -24,7 +24,7 @@ async function runGuard(
         }
         const files = {
             'apps/app/tauri.conf.json': JSON.stringify({
-                productName: 'Axolotl Launcher',
+                productName: 'ChronLink',
                 identifier: 'red.ghs.axolotl',
                 plugins: { 'deep-link': { desktop: { schemes: ['axolotl'] } } },
             }),
@@ -58,7 +58,7 @@ test('allows unrelated string and scoped object permissions', async () => {
         { identifier: 'http:default', allow: [{ url: 'https://api.modrinth.com/*' }] },
     ])
     assert.equal(result.status, 0, result.stderr)
-    assert.match(result.stdout, /Axolotl brand guard passed/)
+    assert.match(result.stdout, /ChronLink brand guard passed/)
 })
 
 test('rejects a configuration that turns GHS telemetry on', async () => {

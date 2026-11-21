@@ -260,7 +260,7 @@ fn push_compacted_log_run(
     if count >= LOG_COMPACTION_THRESHOLD {
         output.push_str(line);
         let _ =
-            write!(output, " (x{count} times - compacted by Axolotl Launcher)");
+            write!(output, " (x{count} times - compacted by 竹络 ChronLink)");
         output.push_str(line_ending);
         stats.compacted_runs += 1;
         stats.compacted_lines += count;
@@ -449,7 +449,7 @@ async fn maybe_emit_log_compaction_warning(
     }
 
     let _ = crate::event::emit::emit_warning(&format!(
-        "Axolotl Launcher has compacted {} repeated log lines in {} before displaying it for performance reasons.",
+        "竹络 ChronLink has compacted {} repeated log lines in {} before displaying it for performance reasons.",
         format_count(stats.compacted_lines),
         file_name,
     ))
@@ -465,7 +465,7 @@ async fn maybe_emit_log_display_truncation_warning(
     }
 
     let _ = crate::event::emit::emit_warning(&format!(
-        "Axolotl Launcher truncated {file_name} before displaying it to keep the console responsive. The original log file remains unchanged.",
+        "竹络 ChronLink truncated {file_name} before displaying it to keep the console responsive. The original log file remains unchanged.",
     ))
     .await;
 }

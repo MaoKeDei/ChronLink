@@ -29,7 +29,7 @@ if (process.platform !== 'win32') throw new Error('Windows packaging requires Wi
 const profile = values.profile
 requireProfile(profile)
 const source = path.join(root, 'target', profile)
-const binary = requireFile(path.join(source, 'Axolotl Launcher.exe'))
+const binary = requireFile(path.join(source, 'ChronLink.exe'))
 const host = output('rustc', ['-vV']).match(/^host: (.+)$/m)?.[1]
 const architecture = windowsPackageArchitecture(host)
 const initialHash = sha256(binary)
@@ -50,7 +50,7 @@ const bundleTarget = architecture === 'arm64' ? host : undefined
 const releaseDirectory = path.join(target, ...(bundleTarget ? [bundleTarget] : []), 'release')
 fs.mkdirSync(releaseDirectory, { recursive: true })
 if (profile !== 'release' || bundleTarget)
-    fs.copyFileSync(binary, path.join(releaseDirectory, 'Axolotl Launcher.exe'))
+    fs.copyFileSync(binary, path.join(releaseDirectory, 'ChronLink.exe'))
 const bundleDirectory = path.join(releaseDirectory, 'bundle/nsis')
 
 for (const variant of ['modern', 'native']) {
@@ -105,7 +105,7 @@ const portable = path.join(
     'Axolotl',
 )
 fs.mkdirSync(path.join(portable, '.Axolotl'), { recursive: true })
-fs.copyFileSync(binary, path.join(portable, 'Axolotl Launcher.exe'))
+fs.copyFileSync(binary, path.join(portable, 'ChronLink.exe'))
 fs.copyFileSync(process.env.AXOLOTL_INSTALLER_UI_PATH, path.join(portable, 'axolotl-updater.exe'))
 requireFile(path.join(app, 'resources/seed-map/axolotl-cubiomes.dll'))
 fs.cpSync(path.join(app, 'resources/seed-map'), path.join(portable, 'resources/seed-map'), {

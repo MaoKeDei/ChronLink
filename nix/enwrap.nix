@@ -60,6 +60,6 @@ buildFHSEnv {
     set +o allexport
   '';
   runScript = ''
-    "${axolotl}/bin/Axolotl Launcher"
+    "${axolotl}/bin/ChronLink"
   '';
 }

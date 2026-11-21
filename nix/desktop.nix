@@ -5,7 +5,7 @@
 }:
 makeDesktopItem {
   categories = [ "Game" ];
-  desktopName = "Axolotl Launcher";
+  desktopName = "ChronLink";
   exec = "axolotl-launcher %f";
   icon = "${../apps/app/icons/icon.png}";
   mimeTypes = [
@@ -13,8 +13,8 @@ makeDesktopItem {
     "application/x-axolotl-schematic"
     "x-scheme-handler/axolotl"
   ];
-  name = "Axolotl Launcher";
-  startupWMClass = "Axolotl Launcher";
+  name = "ChronLink";
+  startupWMClass = "ChronLink";
   terminal = false;
   type = "Application";
 }

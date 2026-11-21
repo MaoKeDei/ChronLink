@@ -14,7 +14,7 @@ test('generate stable tagged URLs from draft assets and verify the repository an
     const outputPath = path.join(directory, 'latest.json')
     const signature = `${'signed-update-'.repeat(8)}\n`
     const names = [
-        'Axolotl Launcher_universal.app.tar.gz',
+        'ChronLink_universal.app.tar.gz',
         'Axolotl.Launcher_aarch64.AppImage.tar.gz',
         'Axolotl.Launcher_amd64.AppImage.tar.gz',
         'Axolotl.Launcher_x64-setup.nsis.zip',

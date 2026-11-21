@@ -24,7 +24,7 @@ test('uses the Rust host rather than the Node process architecture', () => {
 
 test('rejects a mismatched application, installer UI or seed map DLL', () => {
     for (const label of [
-        'Axolotl Launcher.exe',
+        'ChronLink.exe',
         'axolotl-installer-ui.exe',
         'axolotl-cubiomes.dll',
     ]) {

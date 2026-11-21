@@ -1,4 +1,4 @@
-pub const PRODUCT_NAME: &str = "Axolotl Launcher";
+pub const PRODUCT_NAME: &str = "竹络 ChronLink";
 pub const SHORT_PRODUCT_NAME: &str = "Axolotl";
 pub const WEBSITE: &str = "https://github.com/maoxinhe/ChronLink";
 pub const BUNDLE_IDENTIFIER: &str = "red.ghs.axolotl";

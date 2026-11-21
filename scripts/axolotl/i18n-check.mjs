@@ -16,7 +16,7 @@ const allowedUntranslatedMessages = new Set([
     'Modrinth',
     '.minecraft',
     'Striding Hero',
-    'Axolotl Launcher',
+    'ChronLink',
     'Explore high-quality Minecraft content on Modrinth.',
     'example.modrinth.gg',
     '{title} - {count}',

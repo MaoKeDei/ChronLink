@@ -25,11 +25,11 @@ symlinkJoin {
     fileTypes
   ];
   meta = {
-    description = "Axolotl Launcher: Your last launcher.";
+    description = "竹络 ChronLink: Your last launcher.";
     longDescription = ''
-      Axolotl Launcher is a free, open-source, ad-free, cross-platform Minecraft Java Edition launcher for searching, installing, and updating mods, modpacks, resource packs, and shaders from Modrinth and CurseForge, with Axolotl Labs built in.
+      竹络 ChronLink is a free, open-source, ad-free, cross-platform Minecraft Java Edition launcher for searching, installing, and updating mods, modpacks, resource packs, and shaders from Modrinth and CurseForge, with Axolotl Labs built in.
     '';
-    homepage = "https://axlmc.org/";
+    homepage = "https://chronlink.camzy.tech";
     license = lib.licenses.gpl3Only;
     platforms = [
       "x86_64-linux"

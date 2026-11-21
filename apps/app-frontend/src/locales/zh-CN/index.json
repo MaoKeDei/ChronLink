@@ -13485,7 +13485,7 @@
     "message": "访问官网"
   },
   "app.remote-announcements.preview-content": {
-    "message": "## 公告预览\n\n这是**示例正文**，不是已发布公告。\n\n- 支持标题、列表和链接\n- 默认自带关闭按钮\n\n> 预览不会影响真实公告的已读状态。\n\n| 类型 | 展示方式 |\n| --- | --- |\n| 启动弹窗 | 完整 Markdown 正文 |\n| Popup 通知 | 先显示摘要，再查看全文 |\n\n[访问官网](https://axlmc.org)"
+    "message": "## 公告预览\n\n这是**示例正文**，不是已发布公告。\n\n- 支持标题、列表和链接\n- 默认自带关闭按钮\n\n> 预览不会影响真实公告的已读状态。\n\n| 类型 | 展示方式 |\n| --- | --- |\n| 启动弹窗 | 完整 Markdown 正文 |\n| Popup 通知 | 先显示摘要，再查看全文 |\n\n[访问官网](https://github.com/maoxinhe/ChronLink)"
   },
   "app.remote-announcements.preview-summary": {
     "message": "这是一条本地预览通知，点击“查看公告”可查看完整 Markdown 正文。"
@@ -21744,7 +21744,5 @@
   },
   "app.observability-mcp.retry": {
     "message": "重试"
-  },
-  "app.settings.about.upstream-team": "上游 Axolotl 项目团队",
-  "app.settings.about.upstream-note": "竹络 ChronLink 在开源项目 Axolotl 的基础上二次开发。下列成员来自上游项目，他们的工作在 GPL-3.0 许可下保留署名。"
+  }
 }

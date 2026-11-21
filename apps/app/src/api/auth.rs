@@ -179,7 +179,7 @@ pub async fn login<R: Runtime>(
             },
         )?),
     )
-    .title("Sign into Axolotl Launcher")
+    .title("Sign into 竹络 ChronLink")
     .always_on_top(true)
     .center()
     .initialization_script(help_bar_script)

@@ -1,4 +1,4 @@
-name: Axolotl desktop CI
+name: ChronLink desktop CI
 
 on:
   push:

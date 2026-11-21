@@ -62,7 +62,7 @@ export async function showLauncherLogsFolder() {
 
 export async function exportErrorLogs(
     errorMessage,
-    fileNamePrefix = 'Axolotl Launcher error logs',
+    fileNamePrefix = '竹络 ChronLink error logs',
 ) {
     const timestamp = new Date().toISOString().replace(/[:.]/g, '-')
     const outputPath = await save({
@@ -87,7 +87,7 @@ export async function exportLauncherLogs({
     includeInstanceLogs = false,
     includeCrashAnalysis = false,
     includeNetworkConnections = false,
-    fileNamePrefix = 'Axolotl Launcher logs',
+    fileNamePrefix = '竹络 ChronLink logs',
 } = {}) {
     const timestamp = new Date().toISOString().replace(/[:.]/g, '-')
     const outputPath = await save({

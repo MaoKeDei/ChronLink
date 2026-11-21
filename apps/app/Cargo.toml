@@ -3,7 +3,7 @@ name = "theseus_gui"
 # The actual version is set by the theseus-build workflow on tagging
 version = "1.11.2-beta.2"
 edition.workspace = true
-description = "Axolotl Launcher is a cross-platform Minecraft launcher"
+description = "竹络 ChronLink is a cross-platform Minecraft launcher"
 homepage = "https://www.ghs.red"
 license = "GPL-3.0-only"
 

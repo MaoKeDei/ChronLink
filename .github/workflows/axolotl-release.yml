@@ -1,4 +1,4 @@
-name: Axolotl release
+name: ChronLink release
 
 on:
   workflow_dispatch:
@@ -100,7 +100,7 @@ jobs:
           release_args=(
             --draft
             --notes-file "$release_notes"
-            --title "Axolotl Launcher ${RELEASE_TAG}"
+            --title "竹络 ChronLink ${RELEASE_TAG}"
           )
           if [[ "${RELEASE_TAG}" == *-* ]]; then
             release_args+=(--prerelease)
@@ -233,7 +233,7 @@ jobs:
           name: macos-${{ matrix.target }}
           overwrite: true
           path: |
-            target/${{ matrix.target }}/release/Axolotl Launcher
+            target/${{ matrix.target }}/release/ChronLink
             target/${{ matrix.target }}/release/axolotl-build.json
           retention-days: 7
           if-no-files-found: error
