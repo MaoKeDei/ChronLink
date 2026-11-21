@@ -110,9 +110,7 @@ jobs:
       - name: Prepare build resources
         env:
           AXOLOTL_GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          node scripts/axolotl/sync-contributors.mjs
-          node scripts/axolotl/prepare-build-resources.mjs
+        run: node scripts/axolotl/prepare-build-resources.mjs
       - name: Upload build resources
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:

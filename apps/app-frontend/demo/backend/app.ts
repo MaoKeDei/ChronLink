@@ -30,6 +30,13 @@ export const appHandlers: Handlers = {
         missing: 0,
         errors: [],
     }),
+    // The demo has no shared-logs storage, so the list is empty rather than null.
+    'plugin:logs|logs_list_shared_logs': () => [],
+    // Serialized camelCase, matching apps/app/src/main.rs UpdatePreferences.
+    get_update_preferences: () => ({
+        immediateUpdateFetch: false,
+        updatesPaused: false,
+    }),
     // app-lib's defaults (api/logs/logshare.rs, crash_analysis_ai_settings row 0).
     'plugin:logs|logs_get_log_share_settings': () => ({
         share_provider: 'logshare',
