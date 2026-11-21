@@ -3,7 +3,7 @@ const trimTrailingSlash = (url: string) => url.replace(/\/$/, '')
 export const AxolotlBrandConfig = Object.freeze({
     productName: 'Axolotl Launcher',
     shortProductName: 'Axolotl',
-    website: 'https://www.axlmc.org/',
+    website: 'https://chronlink.camzy.tech/',
     repositoryUrl: 'https://github.com/Mystic-Stars/Axolotl',
     supportUrl: 'https://github.com/Mystic-Stars/Axolotl/issues',
     discordInviteUrl: 'https://discord.gg/jKRY6tgcgy',
