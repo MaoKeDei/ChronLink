@@ -382,6 +382,48 @@ jobs:
     secrets:
       DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
 
+  publish-cloud-release:
+    name: Publish to Camzy Cloud (R2 + catalog)
+    needs: verify-and-publish
+    timeout-minutes: 60
+    if: ${{ !cancelled() && needs.verify-and-publish.result == 'success' && (github.event_name == 'push' || inputs.target == 'all' || inputs.target == 'update-server') }}
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+      - name: Setup Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+      - name: Download published release metadata
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: published-release-metadata
+          path: release-check
+      - name: Capture release notes
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release view "${RELEASE_TAG}" --json body --jq .body > release-check/cloud-notes.md
+      - name: Upload artifacts to R2 and rebuild catalog
+        env:
+          CLOUD_UPLOAD_TOKEN: ${{ secrets.CLOUD_UPLOAD_TOKEN }}
+          CLOUD_CDN_URL: https://dl.camzy.tech
+          CLOUD_NOTES_FILE: release-check/cloud-notes.md
+          REQUIRE_UPLOAD: '1'
+        run: node scripts/axolotl/publish-cloud-release.mjs release-check/update-server-catalog.json "${RELEASE_TAG}"
+      - name: Commit catalog
+        run: |
+          if git diff --quiet -- cloud/catalog.json; then
+            echo 'catalog unchanged'
+            exit 0
+          fi
+          git config user.name 'camzy-cloud'
+          git config user.email 'cloud@camzy.tech'
+          git commit -m "chore(cloud): publish ${RELEASE_TAG} catalog" -- cloud/catalog.json
+          git push origin HEAD:main
+
   notify-update-server:
     name: Notify Update Server
     needs: verify-and-publish
