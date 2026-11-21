@@ -2,14 +2,14 @@
  * Publish a release to the Camzy cloud (all free tiers).
  *
  *   GitHub Release assets (source of truth, sha256 from the API)
- *        → PUT https://chronlink-dl.camzy.uno/_upload   (Worker → R2, free egress)
+ *        → PUT https://dl.camzy.tech/_upload   (Worker → R2, free egress)
  *        → cloud/catalog.json                  (GitHub raw, read by update Worker)
  *
  * Usage:
  *   node scripts/axolotl/publish-cloud-release.mjs <update-server-catalog.json> <tag>
  *
  * Env:
- *   CLOUD_CDN_URL      default https://chronlink-dl.camzy.uno
+ *   CLOUD_CDN_URL      default https://dl.camzy.tech
  *   CLOUD_UPLOAD_TOKEN Worker secret (must match wrangler secret UPLOAD_TOKEN)
  *   REQUIRE_UPLOAD     set to "1" in CI; when unset the script only writes the catalog
  */
@@ -18,12 +18,10 @@ import path from 'node:path'
 
 const [catalogPath, tag] = process.argv.slice(2)
 if (!catalogPath || !tag) {
-    throw new Error(
-        'Usage: node publish-cloud-release.mjs <update-server-catalog.json> <tag>',
-    )
+    throw new Error('Usage: node publish-cloud-release.mjs <update-server-catalog.json> <tag>')
 }
 
-const cdn = (process.env.CLOUD_CDN_URL || 'https://chronlink-dl.camzy.uno').replace(/\/+$/, '')
+const cdn = (process.env.CLOUD_CDN_URL || 'https://dl.camzy.tech').replace(/\/+$/, '')
 const uploadToken = process.env.CLOUD_UPLOAD_TOKEN
 const requireUpload = process.env.REQUIRE_UPLOAD === '1'
 const outPath = process.env.CLOUD_CATALOG_PATH || 'cloud/catalog.json'
@@ -64,7 +62,8 @@ async function upload(filename) {
             duplex: 'half',
         },
     )
-    if (put.status !== 201) throw new Error(`upload ${filename} failed: ${put.status} ${await put.text()}`)
+    if (put.status !== 201)
+        throw new Error(`upload ${filename} failed: ${put.status} ${await put.text()}`)
     console.log(`uploaded dist/${version}/${filename} (${asset.size} bytes)`)
 }
 

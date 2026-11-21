@@ -123,7 +123,7 @@ test('one notification contains bilingual text and both direct links for every i
 test('mirror links follow the website route, omit v and encode filenames', () => {
     assert.equal(
         updateServerDownloadUrl(tag, 'Axolotl x64.deb'),
-        'https://chronlink-dl.camzy.uno/dist/2.3.4-beta.1/Axolotl%20x64.deb',
+        'https://dl.camzy.tech/dist/2.3.4-beta.1/Axolotl%20x64.deb',
     )
 })
 
@@ -346,8 +346,7 @@ test('large files use mirror and GitHub links in the same text message without d
     assert.equal(mock.sent[0].files.length, 0)
     assert.ok(
         mock.sent[0].payload.embeds[0].fields.every(
-            (field) =>
-                field.value.includes('chronlink-dl.camzy.uno') && field.value.includes('github.com'),
+            (field) => field.value.includes('dl.camzy.tech') && field.value.includes('github.com'),
         ),
     )
 })

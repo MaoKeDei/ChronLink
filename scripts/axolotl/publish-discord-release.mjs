@@ -38,7 +38,7 @@ export async function loadAnnouncement(source, tag) {
 }
 
 export function updateServerDownloadUrl(tag, filename) {
-    return `https://chronlink-dl.camzy.uno/dist/${encodeURIComponent(releaseVersion(tag))}/${encodeURIComponent(filename)}`
+    return `https://dl.camzy.tech/dist/${encodeURIComponent(releaseVersion(tag))}/${encodeURIComponent(filename)}`
 }
 
 function isDiscordInstaller(asset) {

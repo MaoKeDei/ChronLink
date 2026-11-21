@@ -2,7 +2,8 @@ name = "camzy-artifact-cdn"
 main = "src/index.ts"
 compatibility_date = "2026-08-01"
 
-# chronlink-dl.camzy.uno is fronted by EdgeOne (CNAME -> chronlink-dl.camzy.uno.eo.dnse0.com,
+# dl.camzy.tech is the launcher-facing download domain fronted by EdgeOne.
+# chronlink-dl.camzy.uno stays fronted as a legacy alias (CNAME -> chronlink-dl.camzy.uno.eo.dnse0.com,
 # origin -> this worker's workers.dev host). The worker must answer 206 with an
 # exact Content-Range because the launcher's node probe verifies both.
 workers_dev = true
