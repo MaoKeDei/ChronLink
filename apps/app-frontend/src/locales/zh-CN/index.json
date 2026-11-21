@@ -15142,15 +15142,6 @@
     "message": "开发工具"
   },
   "app.settings.about.development-team": "开发与维护",
-  "app.settings.about.easteregg.click-hint": {
-    "message": "点击以打开彩蛋小游戏"
-  },
-  "app.settings.about.easteregg.contributors-title": {
-    "message": "贡献者彩蛋"
-  },
-  "app.settings.about.easteregg.game-title": {
-    "message": "彩蛋小游戏"
-  },
   "app.settings.about.game.best": {
     "message": "最高分：{score}"
   },
@@ -17090,13 +17081,13 @@
     "message": "接受外部 Scheme URL"
   },
   "app.settings.privacy.external-scheme-description": {
-    "message": "响应来自浏览器及其他应用的 axolotl:// 链接。关闭后，外部的启动、安装与页面跳转将被阻止。"
+    "message": "响应来自浏览器及其他应用的 chronlink:// 链接。关闭后，外部的启动、安装与页面跳转将被阻止。"
   },
   "app.settings.privacy.privileged-scheme": {
     "message": "允许敏感scheme操作"
   },
   "app.settings.privacy.privileged-scheme-description": {
-    "message": "允许 axolotl:// 链接修改设置与停止游戏进程。开启时需阅读风险警告，每次执行仍需你确认。"
+    "message": "允许 chronlink:// 链接修改设置与停止游戏进程。开启时需阅读风险警告，每次执行仍需你确认。"
   },
   "app.settings.privacy.section-title": {
     "message": "隐私与数据分享"
@@ -21744,5 +21735,9 @@
   },
   "app.observability-mcp.retry": {
     "message": "重试"
-  }
+  },
+  "app.settings.about.easteregg.bamboo-title": "你找到竹子了",
+  "app.settings.about.easteregg.bamboo-tagline": "你开心，我就开心。",
+  "app.settings.about.easteregg.bamboo-hint": "由 {name} 搭建与维护。这个角落是我们自己的，不是继承来的。",
+  "app.settings.about.easteregg.bamboo-source": "项目源码"
 }

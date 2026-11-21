@@ -14,7 +14,7 @@
                 <string>Editor</string>
                 <key>LSItemContentTypes</key>
                 <array>
-                    <string>red.ghs.axolotl.mrpack</string>
+                    <string>tech.camzy.chronlink.mrpack</string>
                 </array>
             </dict>
             <dict>
@@ -26,7 +26,7 @@
                 <string>Editor</string>
                 <key>LSItemContentTypes</key>
                 <array>
-                    <string>red.ghs.axolotl.schematic</string>
+                    <string>tech.camzy.chronlink.schematic</string>
                 </array>
             </dict>
         </array>
@@ -34,7 +34,7 @@
         <array>
             <dict>
                 <key>UTTypeIdentifier</key>
-                <string>red.ghs.axolotl.mrpack</string>
+                <string>tech.camzy.chronlink.mrpack</string>
                 <key>UTTypeDescription</key>
                 <string>Modrinth modpack</string>
                 <key>UTTypeIconFile</key>
@@ -55,7 +55,7 @@
             </dict>
             <dict>
                 <key>UTTypeIdentifier</key>
-                <string>red.ghs.axolotl.schematic</string>
+                <string>tech.camzy.chronlink.schematic</string>
                 <key>UTTypeDescription</key>
                 <string>Minecraft schematic</string>
                 <key>UTTypeIconFile</key>
@@ -84,7 +84,7 @@
                 <string>AxolotlLauncher</string>
                 <key>CFBundleURLSchemes</key>
                 <array>
-                    <string>axolotl</string>
+                    <string>chronlink</string>
                 </array>
             </dict>
         </array>

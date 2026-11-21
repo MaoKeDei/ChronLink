@@ -71,11 +71,11 @@
   "productName": "ChronLink",
   "version": "../app-frontend/package.json",
   "mainBinaryName": "ChronLink",
-  "identifier": "red.ghs.axolotl",
+  "identifier": "tech.camzy.chronlink",
   "plugins": {
     "deep-link": {
       "desktop": {
-        "schemes": ["axolotl"]
+        "schemes": ["chronlink"]
       },
       "mobile": []
     }

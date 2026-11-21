@@ -15142,15 +15142,6 @@
     "message": "Developer tools"
   },
   "app.settings.about.development-team": "Development & maintenance",
-  "app.settings.about.easteregg.click-hint": {
-    "message": "Click to open a hidden Mini Game"
-  },
-  "app.settings.about.easteregg.contributors-title": {
-    "message": "Contributor Easter Egg"
-  },
-  "app.settings.about.easteregg.game-title": {
-    "message": "Mini Game"
-  },
   "app.settings.about.game.best": {
     "message": "Best: {score}"
   },
@@ -17090,13 +17081,13 @@
     "message": "Allow external links"
   },
   "app.settings.privacy.external-scheme-description": {
-    "message": "Respond to axolotl:// links from browsers and other apps. Turning this off blocks launches, installs and page jumps from outside."
+    "message": "Respond to chronlink:// links from browsers and other apps. Turning this off blocks launches, installs and page jumps from outside."
   },
   "app.settings.privacy.privileged-scheme": {
     "message": "Allow privileged link actions"
   },
   "app.settings.privacy.privileged-scheme-description": {
-    "message": "Let axolotl:// links change settings and stop game processes. Turning this on requires reading a risk warning; every action still asks for your confirmation."
+    "message": "Let chronlink:// links change settings and stop game processes. Turning this on requires reading a risk warning; every action still asks for your confirmation."
   },
   "app.settings.privacy.section-title": {
     "message": "Privacy & data sharing"
@@ -21744,5 +21735,9 @@
   },
   "app.observability-mcp.retry": {
     "message": "Retry"
-  }
+  },
+  "app.settings.about.easteregg.bamboo-title": "You found the bamboo",
+  "app.settings.about.easteregg.bamboo-tagline": "You happy, I happy.",
+  "app.settings.about.easteregg.bamboo-hint": "Built and maintained by {name}. This corner is ours, not inherited.",
+  "app.settings.about.easteregg.bamboo-source": "Project source"
 }

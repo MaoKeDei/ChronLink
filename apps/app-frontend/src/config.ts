@@ -6,8 +6,8 @@ export const AxolotlBrandConfig = Object.freeze({
     website: 'https://github.com/maoxinhe/ChronLink',
     repositoryUrl: 'https://github.com/maoxinhe/ChronLink',
     supportUrl: 'https://github.com/maoxinhe/ChronLink/issues',
-    bundleIdentifier: 'red.ghs.axolotl',
-    deepLinkScheme: 'axolotl',
+    bundleIdentifier: 'tech.camzy.chronlink',
+    deepLinkScheme: 'chronlink',
     userAgent: (version: string, os: string) => `ChronLink/${version} (${os})`,
 })
 

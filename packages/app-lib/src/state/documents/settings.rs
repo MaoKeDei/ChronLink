@@ -3441,7 +3441,7 @@ mod tests {
             &beta_handle,
             &beta,
             &crate::util::fetch::IoSemaphore(tokio::sync::Semaphore::new(1)),
-            "red.ghs.axolotl",
+            "tech.camzy.chronlink",
         )
         .await
         .expect("initializing Beta must not write a Release-only instance ID");
@@ -3584,7 +3584,7 @@ mod tests {
             &handle,
             &pool,
             &crate::util::fetch::IoSemaphore(tokio::sync::Semaphore::new(1)),
-            "red.ghs.axolotl",
+            "tech.camzy.chronlink",
         )
         .await
         .expect("directory initialization ignores unrelated snapshot fields");

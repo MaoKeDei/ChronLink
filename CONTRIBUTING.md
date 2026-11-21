@@ -109,7 +109,7 @@ Remove-Item -Recurse -Force target\debug
 
 ### 应用数据目录与数据库迁移
 
-启动器原始数据目录在 Windows 上是 `%APPDATA%\red.ghs.axolotl`。`data/` 保存持久数据，`cache/` 保存可重建数据；数据库直接放在各自目录里。Release 与 Beta 共用业务数据和资源缓存。自定义内容目录不会搬走这些数据库，托管实例仍留在选定的内容目录。实例备份仓库的 `backup.db` 仍保存在各自仓库中，以支持独立携带。
+启动器原始数据目录在 Windows 上是 `%APPDATA%\tech.camzy.chronlink`。`data/` 保存持久数据，`cache/` 保存可重建数据；数据库直接放在各自目录里。Release 与 Beta 共用业务数据和资源缓存。自定义内容目录不会搬走这些数据库，托管实例仍留在选定的内容目录。实例备份仓库的 `backup.db` 仍保存在各自仓库中，以支持独立携带。
 
 持久化按数据职责划分，新增数据应先选择权威来源，再决定是否需要数据库事务：
 
@@ -152,7 +152,7 @@ Remove-Item -Recurse -Force target\debug
 隔离数据目录有两种方式，推荐在开发时始终使用其中一种：
 
 ```powershell
-# 构建期：该构建写入 red.ghs.axolotl-<后缀>，与正式版互不影响
+# 构建期：该构建写入 tech.camzy.chronlink-<后缀>，与正式版互不影响
 $env:AXOLOTL_DATA_DIR_SUFFIX = "pr538"
 pnpm app:build
 

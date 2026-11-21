@@ -10,35 +10,20 @@ import {
 } from '@modrinth/assets'
 import { Button, defineMessages, useVIntl } from '@modrinth/ui'
 import { getVersion } from '@tauri-apps/api/app'
-import {
-    inject,
-    nextTick,
-    onMounted,
-    onScopeDispose,
-    ref,
-    shallowRef,
-} from 'vue'
+import { inject, onMounted, onScopeDispose, ref } from 'vue'
 
 import pandaMark from '@/assets/panda-mark.png'
-import EasterEggGameModal from '@/components/ui/easteregg/EasterEggGameModal.vue'
+import EasterEggBambooModal from '@/components/ui/easteregg/EasterEggBambooModal.vue'
 import { AxolotlBrandConfig } from '@/config'
-import { type TeamMember, teamMembers } from '@/data/about'
+import { teamMembers } from '@/data/about'
 
-import { type AboutMemberExperience, getAboutMemberExperience } from './about-member-experiences'
 import SettingsSection from './SettingsSection.vue'
 import TeamMemberAvatar from './TeamMemberAvatar.vue'
 
 
 const { formatMessage } = useVIntl()
 const version = ref('')
-const experienceHost = ref<HTMLElement>()
-const activeMemberExperience = shallowRef<AboutMemberExperience>()
-// A finished experience may be replaced by another one; a running one may not.
-const activeExperienceSettled = ref(false)
-const pressingMemberName = ref<string>()
-let longPressTimer: number | undefined
-let pressStart = { x: 0, y: 0 }
-let suppressNextMemberClick = false
+
 const replayOobe = inject<() => void>('replayOobe')
 
 const licenseUrl = `${AxolotlBrandConfig.repositoryUrl}/blob/main/LICENSE`
@@ -56,65 +41,10 @@ onMounted(() => {
 })
 
 
-function cancelMemberLongPress() {
-    if (longPressTimer) window.clearTimeout(longPressTimer)
-    longPressTimer = undefined
-    pressingMemberName.value = undefined
-}
-
-function startMemberLongPress(member: TeamMember, event: PointerEvent) {
-    const experience = getAboutMemberExperience(member.experience)
-    if (!experience || event.button !== 0) return
-    // Only one member experience owns the host at a time. A game that is still
-    // being played must not be replaced; one sitting on its result screen may be.
-    if (activeMemberExperience.value && !activeExperienceSettled.value) return
-
-    cancelMemberLongPress()
-    pressStart = { x: event.clientX, y: event.clientY }
-    pressingMemberName.value = member.name
-    longPressTimer = window.setTimeout(async () => {
-        activeExperienceSettled.value = false
-        // Re-picking the same game must still restart it, so unmount the finished
-        // instance first instead of assigning an identical component definition.
-        if (activeMemberExperience.value === experience) {
-            activeMemberExperience.value = undefined
-            await nextTick()
-        }
-        activeMemberExperience.value = experience
-        suppressNextMemberClick = true
-        cancelMemberLongPress()
-        await nextTick()
-        experienceHost.value?.scrollIntoView({ behavior: 'smooth', block: 'center' })
-    }, experience.longPressDuration)
-}
-
-function moveMemberLongPress(event: PointerEvent) {
-    if (!longPressTimer) return
-    if (Math.hypot(event.clientX - pressStart.x, event.clientY - pressStart.y) > 8) {
-        cancelMemberLongPress()
-    }
-}
-
-function handleMemberClick(event: MouseEvent) {
-    if (!suppressNextMemberClick) return
-    suppressNextMemberClick = false
-    event.preventDefault()
-    event.stopPropagation()
-}
-
-function handleMemberContextMenu(member: TeamMember, event: MouseEvent) {
-    if (getAboutMemberExperience(member.experience)) event.preventDefault()
-}
-
-function closeMemberExperience() {
-    activeMemberExperience.value = undefined
-    activeExperienceSettled.value = false
-}
-
-const gameModal = ref<InstanceType<typeof EasterEggGameModal> | null>(null)
+const bambooModal = ref<InstanceType<typeof EasterEggBambooModal> | null>(null)
 
 let typedBuffer = ''
-const secretCodes = ['cyf112233', 'cxkcxkckx']
+const secretCodes = ['zhuluo', 'bamboo']
 
 function handleEasterEggKeydown(event: KeyboardEvent) {
     typedBuffer = (typedBuffer + event.key).toLowerCase()
@@ -124,16 +54,44 @@ function handleEasterEggKeydown(event: KeyboardEvent) {
     }
     if (secretCodes.some((code) => typedBuffer.endsWith(code))) {
         typedBuffer = ''
-        gameModal.value?.show()
+        bambooModal.value?.show()
         return
     }
 }
 
 
-document.addEventListener('keydown', handleEasterEggKeydown)
-onScopeDispose(() => document.removeEventListener('keydown', handleEasterEggKeydown))
+const konamiSequence = [
+    'ArrowUp',
+    'ArrowUp',
+    'ArrowDown',
+    'ArrowDown',
+    'ArrowLeft',
+    'ArrowRight',
+    'ArrowLeft',
+    'ArrowRight',
+    'KeyB',
+    'KeyA',
+]
+let konamiIndex = 0
 
-onScopeDispose(cancelMemberLongPress)
+function handleKonami(event: KeyboardEvent) {
+    if (event.code === konamiSequence[konamiIndex]) {
+        konamiIndex++
+        if (konamiIndex === konamiSequence.length) {
+            konamiIndex = 0
+            bambooModal.value?.show()
+        }
+    } else {
+        konamiIndex = event.code === konamiSequence[0] ? 1 : 0
+    }
+}
+
+document.addEventListener('keydown', handleEasterEggKeydown)
+document.addEventListener('keydown', handleKonami)
+onScopeDispose(() => {
+    document.removeEventListener('keydown', handleEasterEggKeydown)
+    document.removeEventListener('keydown', handleKonami)
+})
 
 const messages = defineMessages({
     productTitle: {
@@ -231,7 +189,6 @@ const projectLinks = [
         <section id="settings-target-about-product" tabindex="-1" class="about-panel">
             <div class="flex flex-col items-center gap-4">
                 <div
-                    ref="experienceHost"
                     class="relative m-0 w-full overflow-hidden h-64 rounded-xl"
                     style="
                         mask-image: linear-gradient(to bottom, black 97%, transparent 100%);
@@ -243,12 +200,6 @@ const projectLinks = [
                         <span class="about-hero-blob about-hero-blob-b" />
                         <img :src="pandaMark" alt="" class="about-hero-mark" />
                     </div>
-                    <component
-                        :is="activeMemberExperience?.component"
-                        v-if="activeMemberExperience"
-                        @exit="closeMemberExperience"
-                        @settled="activeExperienceSettled = $event"
-                    />
                 </div>
                 <div class="min-w-0 text-center">
                     <h2 class="m-0 text-xl font-semibold text-[var(--color-text-primary)]">
@@ -290,21 +241,7 @@ const projectLinks = [
                             :target="member.url ? '_blank' : undefined"
                             :rel="member.url ? 'noopener noreferrer' : undefined"
                             class="flex min-w-0 select-none flex-col items-center gap-3 rounded-xl bg-surface-4 p-4"
-                            :class="[
-                                member.url
-                                    ? 'transition-colors hover:bg-surface-5'
-                                    : 'cursor-default',
-                                pressingMemberName === member.name
-                                    ? 'ring-4 ring-brand-shadow'
-                                    : '',
-                            ]"
-                            @pointerdown="startMemberLongPress(member, $event)"
-                            @pointermove="moveMemberLongPress"
-                            @pointerup="cancelMemberLongPress"
-                            @pointercancel="cancelMemberLongPress"
-                            @dragstart="cancelMemberLongPress"
-                            @click="handleMemberClick"
-                            @contextmenu="handleMemberContextMenu(member, $event)"
+                            :class="member.url ? 'transition-colors hover:bg-surface-5' : 'cursor-default'"
                         >
                             <TeamMemberAvatar
                                 :name="member.name"
@@ -423,7 +360,7 @@ const projectLinks = [
         </div>
     </div>
 
-    <EasterEggGameModal ref="gameModal" />
+    <EasterEggBambooModal ref="bambooModal" />
 </template>
 
 <style scoped>

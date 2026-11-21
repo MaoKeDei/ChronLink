@@ -59,10 +59,10 @@ const shellBuild = await readFile('apps/app/build.rs', 'utf8')
 const pluginCapabilities = JSON.parse(await readFile('apps/app/capabilities/plugins.json', 'utf8'))
 const requiredInvariants = [
     ['product name', tauriConfig.productName === 'ChronLink'],
-    ['bundle identifier', tauriConfig.identifier === 'red.ghs.axolotl'],
+    ['bundle identifier', tauriConfig.identifier === 'tech.camzy.chronlink'],
     [
         'deep-link scheme',
-        tauriConfig.plugins?.['deep-link']?.desktop?.schemes?.includes('axolotl') === true,
+        tauriConfig.plugins?.['deep-link']?.desktop?.schemes?.includes('chronlink') === true,
     ],
     ['User-Agent format', frontendConfig.includes('ChronLink/${version} (${os})')],
     [

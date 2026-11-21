@@ -1,14 +1,14 @@
 pub const PRODUCT_NAME: &str = "竹络 ChronLink";
-pub const SHORT_PRODUCT_NAME: &str = "Axolotl";
+pub const SHORT_PRODUCT_NAME: &str = "竹络";
 pub const WEBSITE: &str = "https://github.com/maoxinhe/ChronLink";
-pub const BUNDLE_IDENTIFIER: &str = "red.ghs.axolotl";
-pub const DEEP_LINK_SCHEME: &str = "axolotl";
+pub const BUNDLE_IDENTIFIER: &str = "tech.camzy.chronlink";
+pub const DEEP_LINK_SCHEME: &str = "chronlink";
 
 /// Longest accepted data directory suffix; enough to name a branch or a build.
 const MAX_DATA_DIR_SUFFIX_LEN: usize = 32;
 
 pub fn user_agent(version: &str, os: &str) -> String {
-    format!("Axolotl-Launcher/{version} ({os})")
+    format!("ChronLink/{version} ({os})")
 }
 
 /// Name of the directory the launcher keeps its settings, databases and logs in.
@@ -73,20 +73,20 @@ mod tests {
     #[test]
     fn data_dir_identifier_without_suffix_keeps_the_identifier() {
         assert_eq!(
-            data_dir_identifier("red.ghs.axolotl", None),
-            "red.ghs.axolotl"
+            data_dir_identifier("tech.camzy.chronlink", None),
+            "tech.camzy.chronlink"
         );
     }
 
     #[test]
     fn data_dir_identifier_appends_a_readable_suffix() {
         for (suffix, expected) in [
-            ("pr538", "red.ghs.axolotl-pr538"),
-            ("fix_issue_538", "red.ghs.axolotl-fix_issue_538"),
-            ("v1.2.3", "red.ghs.axolotl-v1.2.3"),
+            ("pr538", "tech.camzy.chronlink-pr538"),
+            ("fix_issue_538", "tech.camzy.chronlink-fix_issue_538"),
+            ("v1.2.3", "tech.camzy.chronlink-v1.2.3"),
         ] {
             assert_eq!(
-                data_dir_identifier("red.ghs.axolotl", Some(suffix)),
+                data_dir_identifier("tech.camzy.chronlink", Some(suffix)),
                 expected,
                 "unexpected identifier for suffix {suffix:?}"
             );
@@ -109,7 +109,7 @@ mod tests {
             "..-.-",
         ] {
             let identifier =
-                data_dir_identifier("red.ghs.axolotl", Some(suffix));
+                data_dir_identifier("tech.camzy.chronlink", Some(suffix));
 
             assert!(
                 !identifier.contains(['/', '\\', ':']),
@@ -121,7 +121,7 @@ mod tests {
             );
 
             let remainder = identifier
-                .strip_prefix("red.ghs.axolotl-")
+                .strip_prefix("tech.camzy.chronlink-")
                 .map_or(identifier.as_str(), |remainder| remainder);
             assert!(
                 !remainder.is_empty() && remainder != "." && remainder != "..",
@@ -136,8 +136,8 @@ mod tests {
         // one. The identifier always carries the prefix, so it never is.
         for suffix in ["CON", "NUL", "PRN", "AUX", "COM1", "LPT1"] {
             assert_eq!(
-                data_dir_identifier("red.ghs.axolotl", Some(suffix)),
-                format!("red.ghs.axolotl-{suffix}")
+                data_dir_identifier("tech.camzy.chronlink", Some(suffix)),
+                format!("tech.camzy.chronlink-{suffix}")
             );
         }
     }
@@ -145,18 +145,18 @@ mod tests {
     #[test]
     fn data_dir_identifier_drops_characters_that_are_unsafe_in_a_path() {
         for (suffix, expected) in [
-            ("a b", "red.ghs.axolotl-ab"),
-            ("a:b", "red.ghs.axolotl-ab"),
+            ("a b", "tech.camzy.chronlink-ab"),
+            ("a:b", "tech.camzy.chronlink-ab"),
             // Fullwidth solidus: not a separator the filesystem honours, but no
             // more welcome in a directory name than any other non-ASCII.
-            ("a\u{ff0f}b", "red.ghs.axolotl-ab"),
+            ("a\u{ff0f}b", "tech.camzy.chronlink-ab"),
             // Every non-ASCII character goes, so a suffix typed in another
             // script keeps only its ASCII part - which may be nothing at all.
-            ("版本v2", "red.ghs.axolotl-v2"),
-            ("版本", "red.ghs.axolotl"),
+            ("版本v2", "tech.camzy.chronlink-v2"),
+            ("版本", "tech.camzy.chronlink"),
         ] {
             assert_eq!(
-                data_dir_identifier("red.ghs.axolotl", Some(suffix)),
+                data_dir_identifier("tech.camzy.chronlink", Some(suffix)),
                 expected,
                 "unexpected identifier for suffix {suffix:?}"
             );
@@ -170,8 +170,8 @@ mod tests {
         let suffix = format!("{}abc", ".".repeat(40));
 
         assert_eq!(
-            data_dir_identifier("red.ghs.axolotl", Some(&suffix)),
-            "red.ghs.axolotl-abc"
+            data_dir_identifier("tech.camzy.chronlink", Some(&suffix)),
+            "tech.camzy.chronlink-abc"
         );
     }
 
@@ -179,8 +179,8 @@ mod tests {
     fn data_dir_identifier_ignores_unusable_suffixes() {
         for suffix in ["", "   ", "..", "--", "///", "..-.-"] {
             assert_eq!(
-                data_dir_identifier("red.ghs.axolotl", Some(suffix)),
-                "red.ghs.axolotl",
+                data_dir_identifier("tech.camzy.chronlink", Some(suffix)),
+                "tech.camzy.chronlink",
                 "suffix {suffix:?} should have been ignored"
             );
         }
@@ -189,11 +189,11 @@ mod tests {
     #[test]
     fn data_dir_identifier_bounds_the_suffix_length() {
         let identifier =
-            data_dir_identifier("red.ghs.axolotl", Some(&"a".repeat(200)));
+            data_dir_identifier("tech.camzy.chronlink", Some(&"a".repeat(200)));
 
         assert_eq!(
             identifier,
-            format!("red.ghs.axolotl-{}", "a".repeat(MAX_DATA_DIR_SUFFIX_LEN))
+            format!("tech.camzy.chronlink-{}", "a".repeat(MAX_DATA_DIR_SUFFIX_LEN))
         );
     }
 }

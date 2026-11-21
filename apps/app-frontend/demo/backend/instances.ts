@@ -9,7 +9,7 @@ const HOUR = 60 * MINUTE
 const DAY = 24 * HOUR
 
 /** Where app-lib keeps instances on macOS (packages/app-lib/src/state/dirs.rs). */
-const PROFILES_DIR = '/Users/steve/Library/Application Support/red.ghs.axolotl/profiles'
+const PROFILES_DIR = '/Users/steve/Library/Application Support/tech.camzy.chronlink/profiles'
 
 function ago(offsetMs: number) {
     return new Date(Date.now() - offsetMs)

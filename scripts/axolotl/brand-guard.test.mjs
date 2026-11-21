@@ -25,8 +25,8 @@ async function runGuard(
         const files = {
             'apps/app/tauri.conf.json': JSON.stringify({
                 productName: 'ChronLink',
-                identifier: 'red.ghs.axolotl',
-                plugins: { 'deep-link': { desktop: { schemes: ['axolotl'] } } },
+                identifier: 'tech.camzy.chronlink',
+                plugins: { 'deep-link': { desktop: { schemes: ['chronlink'] } } },
             }),
             'apps/app-frontend/src/config.ts': frontendConfig,
             'apps/app/src/main.rs': '',
