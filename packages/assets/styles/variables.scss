@@ -122,6 +122,10 @@
     --color-bamboo: #3e7a46;
     --color-bamboo-soft: #7fae74;
 
+    // 浅粉 brand colour used by the default accent.
+    --color-blush: #f2aac4;
+    --color-blush-soft: #f9c8d8;
+
     // The tint families are rungs of the opacity model rather than fixed alphas,
     // so a selected chip or card follows "Component opacity" the way its
     // unselected neighbours already do. Each family keeps its hue in an opaque
@@ -450,6 +454,9 @@ html {
     --color-bamboo: #63a96d;
     --color-bamboo-soft: #3e7a46;
 
+    --color-blush: #e79ab7;
+    --color-blush-soft: #c97b98;
+
     // Same model as `.light-properties`: an opaque base per family plus the mix
     // that renders it at a 100% baseline. The dark tints are stronger than the
     // light ones -- 25% for every highlight and 20% for every `-bg`.
@@ -645,9 +652,11 @@ html {
 // be resolved here -- only the mix has to resolve where a palette publishes its
 // baseline.
 .accent-pink {
-    --color-brand: var(--color-pink);
-    --color-brand-highlight-opaque: var(--color-pink-highlight-opaque);
-    --color-brand-shadow: color-mix(in srgb, var(--color-pink) 68%, transparent);
+    --color-brand: var(--color-blush);
+    --color-brand-highlight-opaque: var(--color-blush);
+    --color-brand-shadow: color-mix(in srgb, var(--color-blush) 55%, transparent);
+    // Pastel brand needs dark text on primary buttons.
+    --color-accent-contrast: #4a2430;
 }
 
 .accent-orange {

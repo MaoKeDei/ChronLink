@@ -394,7 +394,7 @@ impl Default for Settings {
             theme: Theme::Light,
             theme_source: ThemeSource::Builtin,
             custom_theme_colors: None,
-            accent_color: AccentColor::Green,
+            accent_color: AccentColor::Pink,
             locale: String::new(),
             default_page: DefaultPage::Home,
             collapsed_navigation: true,

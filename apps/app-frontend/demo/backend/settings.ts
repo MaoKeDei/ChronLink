@@ -34,7 +34,7 @@ const settings: AppSettings = {
     mojang_auth_source: 'auto',
 
     theme: requestedTheme ?? 'light',
-    accent_color: 'green',
+    accent_color: 'pink',
     locale: 'zh-CN',
     default_game_language: '',
     default_page: 'Home',
