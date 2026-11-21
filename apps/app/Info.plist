@@ -73,7 +73,7 @@
                         <string>schematic</string>
                     </array>
                     <key>public.mime-type</key>
-                    <string>application/x-axolotl-schematic</string>
+                    <string>application/x-chronlink-schematic</string>
                 </dict>
             </dict>
         </array>

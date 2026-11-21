@@ -181,7 +181,7 @@ fn manifest_commands<'a>(source: &'a str, plugin: &str) -> BTreeSet<&'a str> {
 fn resource_analysis_commands_are_registered_and_allowed_for_the_main_window() {
     let runtime = runtime_commands(include_str!("../src/api/resources.rs"));
     let manifest =
-        manifest_commands(include_str!("../build.rs"), "axolotl-resources");
+        manifest_commands(include_str!("../build.rs"), "chronlink-resources");
     for command in [
         "resource_analysis_open",
         "resource_analysis_update",
@@ -210,7 +210,7 @@ fn resource_analysis_commands_are_registered_and_allowed_for_the_main_window() {
             .as_array()
             .unwrap()
             .iter()
-            .any(|permission| permission == "axolotl-resources:default")
+            .any(|permission| permission == "chronlink-resources:default")
     );
 }
 
@@ -219,7 +219,7 @@ fn content_refresh_commands_match_callers_and_events_are_limited_to_the_main_win
  {
     let runtime = runtime_commands(include_str!("../src/api/resources.rs"));
     let manifest =
-        manifest_commands(include_str!("../build.rs"), "axolotl-resources");
+        manifest_commands(include_str!("../build.rs"), "chronlink-resources");
     let frontend =
         include_str!("../../app-frontend/src/helpers/content-refresh.ts");
     for command in [
@@ -229,7 +229,7 @@ fn content_refresh_commands_match_callers_and_events_are_limited_to_the_main_win
         assert!(runtime.contains(command));
         assert!(manifest.contains(command));
         assert!(
-            frontend.contains(&format!("plugin:axolotl-resources|{command}"))
+            frontend.contains(&format!("plugin:chronlink-resources|{command}"))
         );
     }
     let source = include_str!("../src/api/resources.rs");
@@ -249,7 +249,7 @@ fn content_refresh_commands_match_callers_and_events_are_limited_to_the_main_win
             .as_array()
             .unwrap()
             .iter()
-            .any(|permission| permission == "axolotl-resources:default")
+            .any(|permission| permission == "chronlink-resources:default")
     );
 }
 

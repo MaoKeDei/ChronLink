@@ -292,7 +292,7 @@ pub async fn preview_file(
 ) -> crate::Result<(tempfile::TempDir, std::path::PathBuf)> {
     let (name, bytes) = acquire(source, id, file_name).await?;
     let directory = tempfile::Builder::new()
-        .prefix("axolotl-schematic-")
+        .prefix("chronlink-schematic-")
         .tempdir()?;
     let path = directory
         .path()

@@ -17116,7 +17116,7 @@
   "app.settings.resources.app-directory-description-portable": {
     "message": "You are currently running in portable mode. The app directory is fixed and cannot be changed."
   },
-  "app.settings.resources.axolotl-data-directory": {
+  "app.settings.resources.chronlink-data-directory": {
     "message": "竹络 data directory"
   },
   "app.settings.resources.chinese-names": {
@@ -18550,7 +18550,7 @@
   "app.skins.section.tiny-takeover": {
     "message": "Tiny Takeover"
   },
-  "app.skins.sign-in.axolotl-alt": {
+  "app.skins.sign-in.chronlink-alt": {
     "message": "竹络 ChronLink"
   },
   "app.skins.sign-in.button": {

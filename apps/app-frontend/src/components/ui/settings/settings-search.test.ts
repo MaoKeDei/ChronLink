@@ -191,7 +191,7 @@ it('developer-only settings stay out of the normal search categories', () => {
     ).toBe(true)
 })
 
-it('settings navigation groups preserve the intended Axolotl information architecture', () => {
+it('settings navigation groups preserve the intended ChronLink information architecture', () => {
     const categoriesForGroup = (
         group: 'launcher' | 'game' | 'data-privacy' | 'support' | 'developer',
         developerMode = false,

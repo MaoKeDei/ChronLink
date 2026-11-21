@@ -348,16 +348,16 @@ impl ZipEntrySet {
         })
     }
 
-    /// Whether `axolotl_config.json` exists under `base`.
-    fn has_axolotl_config(&self, base: &str) -> bool {
-        self.has_file(base, "axolotl_config.json")
+    /// Whether `chronlink_config.json` exists under `base`.
+    fn has_chronlink_config(&self, base: &str) -> bool {
+        self.has_file(base, "chronlink_config.json")
     }
 
-    /// Whether a direct child folder under `base` has `axolotl_config.json`
+    /// Whether a direct child folder under `base` has `chronlink_config.json`
     /// (a container of Axolotl instances).
-    fn has_direct_axolotl_config(&self, base: &str) -> bool {
+    fn has_direct_chronlink_config(&self, base: &str) -> bool {
         self.child_folders(base).iter().any(|child| {
-            self.has_file(&format!("{base}{child}/"), "axolotl_config.json")
+            self.has_file(&format!("{base}{child}/"), "chronlink_config.json")
         })
     }
 
@@ -724,8 +724,8 @@ fn classify_zip_entries<R: std::io::Read + std::io::Seek>(
     // 2. Compressed instances / `.minecraft`. Checked before the content
     //    markers because instances embed resource packs, shader packs and
     //    worlds.
-    let launcher_type = if entries.has_axolotl_config(base)
-        || entries.has_direct_axolotl_config(base)
+    let launcher_type = if entries.has_chronlink_config(base)
+        || entries.has_direct_chronlink_config(base)
     {
         Some(ImportLauncherType::Axolotl)
     } else if entries.has_file(base, "multimc.cfg") {
@@ -2386,21 +2386,21 @@ fn has_direct_version_json(path: &Path) -> bool {
 /// Whether `path` is an Axolotl instance root or a container whose direct
 /// child folders are Axolotl instances.
 fn is_axolotl_folder(path: &Path) -> bool {
-    path.join("axolotl_config.json").is_file()
-        || has_direct_axolotl_config(path)
-        || has_direct_axolotl_config(
+    path.join("chronlink_config.json").is_file()
+        || has_direct_chronlink_config(path)
+        || has_direct_chronlink_config(
             &path.join(crate::state::INSTANCES_FOLDER_NAME),
         )
 }
 
-/// Whether a direct child folder of `path` has `axolotl_config.json`.
-fn has_direct_axolotl_config(path: &Path) -> bool {
+/// Whether a direct child folder of `path` has `chronlink_config.json`.
+fn has_direct_chronlink_config(path: &Path) -> bool {
     let Ok(entries) = std::fs::read_dir(path) else {
         return false;
     };
     entries.flatten().any(|entry| {
         let child = entry.path();
-        child.is_dir() && child.join("axolotl_config.json").is_file()
+        child.is_dir() && child.join("chronlink_config.json").is_file()
     })
 }
 

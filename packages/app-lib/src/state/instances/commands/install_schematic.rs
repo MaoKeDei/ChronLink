@@ -58,7 +58,7 @@ pub(crate) async fn install(
     })?;
     tokio::fs::create_dir_all(parent).await?;
     let temporary = tempfile::Builder::new()
-        .prefix(".axolotl-schematic-")
+        .prefix(".chronlink-schematic-")
         .tempfile_in(parent)?;
     tokio::fs::write(temporary.path(), bytes).await?;
     temporary.as_file().sync_all()?;

@@ -15,7 +15,7 @@ use crate::{
 
 use super::{ImportOverrides, finish_import, generic, recache_icon};
 
-const CONFIG_FILE_NAME: &str = "axolotl_config.json";
+const CONFIG_FILE_NAME: &str = "chronlink_config.json";
 const CONFIG_SCHEMA_VERSION: u32 = 1;
 
 #[derive(Deserialize, Clone, Debug)]
@@ -45,7 +45,7 @@ pub struct AxolotlContentSet {
     pub loader_version: Option<String>,
 }
 
-/// Imports an Axolotl instance by reading `axolotl_config.json` and applying
+/// Imports an Axolotl instance by reading `chronlink_config.json` and applying
 /// the migratable fields to the new profile. Invalid or unsupported configs
 /// fall back to the generic instance import so the game files still arrive.
 pub(crate) async fn import_axolotl(

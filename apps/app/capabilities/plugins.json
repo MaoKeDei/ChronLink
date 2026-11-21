@@ -149,7 +149,7 @@
     "process:default",
     "cache:default",
     "content-search:default",
-    "axolotl-resources:default",
+    "chronlink-resources:default",
     "curseforge:default",
     "mcarchive:default",
     "datapacks:default",

@@ -477,7 +477,7 @@ async fn schematic_publication_recovers_source_and_revision_after_restart() {
         let publication = Publication {
             content_set_id: "set".into(),
             relative_path: "schematics/example.nbt".into(),
-            staging_path: "schematics/.axolotl-schematic-test".into(),
+            staging_path: "schematics/.chronlink-schematic-test".into(),
             artifact: artifact.clone(),
         };
         std::fs::create_dir_all(root.join("schematics")).unwrap();
@@ -553,7 +553,7 @@ async fn unpublished_schematic_journal_cleans_staging_without_importing() {
         "schematic": {
             "content_set_id": "set",
             "relative_path": "schematics/not-published.nbt",
-            "staging_path": "schematics/.axolotl-schematic-test",
+            "staging_path": "schematics/.chronlink-schematic-test",
             "artifact": {
                 "reference": {"release": {"project": {"source": "reden", "projectId": "example"}, "releaseId": "release"}, "artifactId": "example.nbt"},
                 "fileName": "example.nbt", "role": "primary", "available": true,
@@ -563,14 +563,14 @@ async fn unpublished_schematic_journal_cleans_staging_without_importing() {
         }
     });
     std::fs::create_dir_all(root.join("schematics")).unwrap();
-    std::fs::write(root.join("schematics/.axolotl-schematic-test"), b"a")
+    std::fs::write(root.join("schematics/.chronlink-schematic-test"), b"a")
         .unwrap();
     journals::set(&state.data, "instance", &payload.to_string())
         .await
         .unwrap();
     recover_content_file_operations(&state).await.unwrap();
     assert!(!root.join("schematics/not-published.nbt").exists());
-    assert!(!root.join("schematics/.axolotl-schematic-test").exists());
+    assert!(!root.join("schematics/.chronlink-schematic-test").exists());
     assert_eq!(journal_count(&state).await, 0);
     state.pool.close().await;
 }

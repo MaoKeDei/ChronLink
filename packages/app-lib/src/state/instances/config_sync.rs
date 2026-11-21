@@ -10,8 +10,8 @@ use std::path::Path;
 use std::sync::{Arc, LazyLock};
 use std::time::Duration;
 
-pub(crate) const CONFIG_FILE_NAME: &str = "axolotl_config.json";
-pub(crate) const CONFIG_FILE_TEMP_NAME: &str = "axolotl_config.json.tmp";
+pub(crate) const CONFIG_FILE_NAME: &str = "chronlink_config.json";
+pub(crate) const CONFIG_FILE_TEMP_NAME: &str = "chronlink_config.json.tmp";
 
 const CONFIG_SCHEMA_VERSION: u32 = 1;
 const DIRTY_POLL_INTERVAL: Duration = Duration::from_secs(1);
@@ -292,7 +292,7 @@ async fn write_config_file(
 
     let rename_result = io::retry_windows_sharing_violation(
         config_path,
-        "renaming axolotl_config.json",
+        "renaming chronlink_config.json",
         || tokio::fs::rename(temp_path, config_path),
     )
     .await;

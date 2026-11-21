@@ -1612,7 +1612,7 @@
                 state.failed = false
                 state.launchFailed = false
                 if (boot.uninstall) {
-                    window.axolotlInstaller.receive({ type: 'installStarted' })
+                    window.chronlinkInstaller.receive({ type: 'installStarted' })
                     state.launchAfter = false
                     post({ command: 'uninstall', deleteAppData: $('#delete-app-data').checked })
                     return
@@ -1630,15 +1630,15 @@
 
                 // Developer Preview Mock
                 if (!window.__CHRONLINK_INSTALLER__) {
-                    window.axolotlInstaller.receive({ type: 'installStarted' })
+                    window.chronlinkInstaller.receive({ type: 'installStarted' })
                     let p = 4
                     const timer = setInterval(() => {
                         p += Math.floor(Math.random() * 15) + 5
                         if (p >= 100) {
                             clearInterval(timer)
-                            window.axolotlInstaller.receive({ type: 'installFinished' })
+                            window.chronlinkInstaller.receive({ type: 'installFinished' })
                         } else {
-                            window.axolotlInstaller.receive({ type: 'progress', value: p })
+                            window.chronlinkInstaller.receive({ type: 'progress', value: p })
                         }
                     }, 600)
                 }
@@ -1693,7 +1693,7 @@
                 boot.uninstall ? post({ command: 'close' }) : setScreen('welcome'),
             )
 
-            window.axolotlInstaller = {
+            window.chronlinkInstaller = {
                 receive(message) {
                     if (message.type === 'pathSelected') {
                         $(`#${message.target}-dir`).value = message.path

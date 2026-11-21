@@ -27,7 +27,7 @@
 }:
 
 let
-  pname = "axolotl";
+  pname = "chronlink";
   version = with builtins; (fromJSON (readFile ../apps/app-frontend/package.json)).version;
   src =
     with lib.fileset;
@@ -102,7 +102,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   dontUseGradleBuild = true;
   dontUseGradleCheck = true;
   dontCargoCheck = true;
-  # Axolotl
+  # ChronLink
   nativeBuildInputs = [
     cargo-tauri.hook
     gradle_9_j17

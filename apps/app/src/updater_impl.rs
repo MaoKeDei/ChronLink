@@ -315,7 +315,7 @@ fn select_portable_artifact(
         }
     };
     let expected =
-        format!("Axolotl_Launcher_{}_{suffix}_portable.zip", release.version);
+        format!("ChronLink_{}_{suffix}_portable.zip", release.version);
     let mut matches = release.artifacts.iter().filter(|entry| {
         entry.kind == "portable"
             && entry.variant.as_deref() == Some("portable")
@@ -481,9 +481,9 @@ async fn check_with_endpoints<R: Runtime>(
         .updater_builder()
         .endpoints(vec![update_endpoint()?])?
         .header("Accept", "application/json")?
-        .header("X-Axolotl-Channel", channel)?
-        .header("X-Axolotl-Platform", platform)?
-        .header("X-Axolotl-Version", current_version)?
+        .header("X-ChronLink-Channel", channel)?
+        .header("X-ChronLink-Platform", platform)?
+        .header("X-ChronLink-Version", current_version)?
         .on_before_exit(move || {
             close_database_before_installer();
             // The plugin's default hook clears Tauri's resource tables before
@@ -979,7 +979,7 @@ pub enum UpdateMethod {
 
 /// Package name of the launcher in both the .deb and the .rpm: the Tauri
 /// bundler kebab-cases the product name ("竹络 ChronLink").
-const PACKAGE_NAME: &str = "axolotl-launcher";
+const PACKAGE_NAME: &str = "chronlink";
 
 /// The package manager command that installs an update package.
 pub struct PackageInstaller {
@@ -1797,7 +1797,7 @@ mod tests {
     fn portable_selection_requires_its_own_exact_versioned_package() {
         let portable = serde_json::json!({
             "kind": "portable", "variant": "portable", "platform": "windows", "architecture": "x86_64",
-            "relative_path": "dist/1.11.0/Axolotl_Launcher_1.11.0_x64_portable.zip",
+            "relative_path": "dist/1.11.0/ChronLink_1.11.0_x64_portable.zip",
             "sha256": "a".repeat(64), "size": 123, "signature": "portable signature"
         });
         let release = |entry| {
@@ -1821,7 +1821,7 @@ mod tests {
         let mut arm64 = portable.clone();
         arm64["architecture"] = serde_json::json!("aarch64");
         arm64["relative_path"] = serde_json::json!(
-            "dist/1.11.0/Axolotl_Launcher_1.11.0_arm64_portable.zip"
+            "dist/1.11.0/ChronLink_1.11.0_arm64_portable.zip"
         );
         assert!(
             select_portable_artifact(&release(arm64.clone()), "aarch64")
@@ -1838,7 +1838,7 @@ mod tests {
             (
                 "relative_path",
                 serde_json::json!(
-                    "dist/1.10.0/Axolotl_Launcher_1.10.0_x64_portable.zip"
+                    "dist/1.10.0/ChronLink_1.10.0_x64_portable.zip"
                 ),
             ),
         ] {

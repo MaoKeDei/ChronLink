@@ -10,7 +10,7 @@ import type { TextureAtlas } from '@/lab/shared/minecraft/resources'
 
 import RecipeItemIcon from './RecipeItemIcon.vue'
 
-const RECIPE_SLOT_MIME_TYPE = 'application/x-axolotl-recipe-slot'
+const RECIPE_SLOT_MIME_TYPE = 'application/x-chronlink-recipe-slot'
 
 const props = withDefaults(
     defineProps<{

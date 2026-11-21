@@ -34,7 +34,10 @@ pub(crate) async fn copy_existing_documents(root: &Path) -> crate::Result<()> {
     for (legacy, target) in [
         ("instance_groups.json", layout::INSTANCE_GROUPS),
         ("favorite_groups.json", layout::FAVORITE_GROUPS),
-        ("axolotl_config.json", "data/user-state/axolotl_config.json"),
+        (
+            "chronlink_config.json",
+            "data/user-state/chronlink_config.json",
+        ),
     ] {
         copy_existing_document(&root.join(legacy), &root.join(target)).await?;
     }

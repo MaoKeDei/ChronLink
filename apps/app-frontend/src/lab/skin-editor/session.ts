@@ -1,4 +1,4 @@
-export const SKIN_EDITOR_PREFERENCES_KEY = 'axolotl-skin-editor-settings'
+export const SKIN_EDITOR_PREFERENCES_KEY = 'chronlink-skin-editor-settings'
 
 export const DEFAULT_SKIN_EDITOR_PREFERENCES: SkinEditorPreferences = {
     autoSaveEnabled: true,
@@ -41,7 +41,7 @@ export interface SkinEditorDialogLabels {
 
 export type SkinEditorParentMessage =
     | {
-          type: 'axolotl-skin-theme'
+          type: 'chronlink-skin-theme'
           theme: {
               dark: boolean
               colors: Record<string, string>
@@ -49,66 +49,66 @@ export type SkinEditorParentMessage =
           }
       }
     | {
-          type: 'axolotl-skin-config'
+          type: 'chronlink-skin-config'
           autoSaveEnabled: boolean
           autoSaveIntervalSeconds: number
           warnBeforeLeave: boolean
       }
-    | ({ type: 'axolotl-skin-labels' } & SkinEditorDialogLabels)
+    | ({ type: 'chronlink-skin-labels' } & SkinEditorDialogLabels)
     | {
-          type: 'axolotl-skin-prompt-unsaved'
+          type: 'chronlink-skin-prompt-unsaved'
           requestId: string
       }
     | {
-          type: 'axolotl-skin-command'
+          type: 'chronlink-skin-command'
           requestId: string
           command:
               'flush-draft' | 'discard-draft' | 'restore-draft' | 'start-new' | 'request-export'
           reason?: 'manual' | 'leave'
       }
     | {
-          type: 'axolotl-skin-export-result'
+          type: 'chronlink-skin-export-result'
           requestId: string
           saved: boolean
       }
     | {
-          type: 'axolotl-skin-export-accepted'
+          type: 'chronlink-skin-export-accepted'
           requestId: string
           accepted: boolean
       }
 
 export type SkinEditorEditorMessage =
     | {
-          type: 'axolotl-skin-theme-ready'
+          type: 'chronlink-skin-theme-ready'
           recovery?: SkinEditorRecovery
       }
     | {
-          type: 'axolotl-skin-state'
+          type: 'chronlink-skin-state'
           dirty: boolean
           autoSave: SkinEditorAutoSaveStatus
           lastSavedAt?: number
       }
     | {
-          type: 'axolotl-skin-export-request'
+          type: 'chronlink-skin-export-request'
           requestId: string
           name: string
           dataUrl: string
           reason: 'manual' | 'leave'
       }
     | {
-          type: 'axolotl-skin-command-result'
+          type: 'chronlink-skin-command-result'
           requestId: string
           ok: boolean
       }
-    | { type: 'axolotl-skin-new-skin-request' }
+    | { type: 'chronlink-skin-new-skin-request' }
     | {
-          type: 'axolotl-skin-settings-change'
+          type: 'chronlink-skin-settings-change'
           autoSaveEnabled: boolean
           autoSaveIntervalSeconds: number
           warnBeforeLeave: boolean
       }
     | {
-          type: 'axolotl-skin-prompt-result'
+          type: 'chronlink-skin-prompt-result'
           requestId: string
           choice: 'stay' | 'discard' | 'save'
       }
@@ -212,7 +212,7 @@ export function parseSkinEditorMessage(data: unknown): SkinEditorEditorMessage |
     if (!data || typeof data !== 'object') return null
     const message = data as Record<string, unknown>
 
-    if (message.type === 'axolotl-skin-theme-ready') {
+    if (message.type === 'chronlink-skin-theme-ready') {
         if (message.recovery === undefined) return { type: message.type }
         if (!message.recovery || typeof message.recovery !== 'object') return null
         const recovery = message.recovery as Record<string, unknown>
@@ -227,7 +227,7 @@ export function parseSkinEditorMessage(data: unknown): SkinEditorEditorMessage |
         }
     }
 
-    if (message.type === 'axolotl-skin-state') {
+    if (message.type === 'chronlink-skin-state') {
         if (
             typeof message.dirty !== 'boolean' ||
             !['idle', 'saving', 'saved', 'error'].includes(String(message.autoSave))
@@ -247,7 +247,7 @@ export function parseSkinEditorMessage(data: unknown): SkinEditorEditorMessage |
         }
     }
 
-    if (message.type === 'axolotl-skin-export-request') {
+    if (message.type === 'chronlink-skin-export-request') {
         const dataUrl = typeof message.dataUrl === 'string' ? message.dataUrl : ''
         if (
             typeof message.requestId !== 'string' ||
@@ -268,14 +268,14 @@ export function parseSkinEditorMessage(data: unknown): SkinEditorEditorMessage |
         }
     }
 
-    if (message.type === 'axolotl-skin-command-result') {
+    if (message.type === 'chronlink-skin-command-result') {
         if (typeof message.requestId !== 'string' || typeof message.ok !== 'boolean') return null
         return { type: message.type, requestId: message.requestId, ok: message.ok }
     }
 
-    if (message.type === 'axolotl-skin-new-skin-request') return { type: message.type }
+    if (message.type === 'chronlink-skin-new-skin-request') return { type: message.type }
 
-    if (message.type === 'axolotl-skin-settings-change') {
+    if (message.type === 'chronlink-skin-settings-change') {
         if (
             typeof message.autoSaveEnabled !== 'boolean' ||
             typeof message.autoSaveIntervalSeconds !== 'number' ||
@@ -291,7 +291,7 @@ export function parseSkinEditorMessage(data: unknown): SkinEditorEditorMessage |
         }
     }
 
-    if (message.type === 'axolotl-skin-prompt-result') {
+    if (message.type === 'chronlink-skin-prompt-result') {
         if (
             typeof message.requestId !== 'string' ||
             (message.choice !== 'stay' && message.choice !== 'discard' && message.choice !== 'save')

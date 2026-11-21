@@ -33,7 +33,7 @@ Handlebars.registerHelper('no-escape', (value) => new Handlebars.SafeString(valu
 Handlebars.registerHelper('or', (a, b) => a || b)
 Handlebars.registerHelper('association-description', (a, b) => a || b)
 const helper = path.resolve(
-    options['installer-helper'] || path.join(root, 'target/release/axolotl-installer-ui.exe'),
+    options['installer-helper'] || path.join(root, 'target/release/chronlink-installer-ui.exe'),
 )
 fs.copyFileSync(helper, path.join(out, 'fixture.exe'))
 fs.copyFileSync(helper, path.join(out, 'AxolotlUninstallFixture.exe'))

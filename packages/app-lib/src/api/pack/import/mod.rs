@@ -308,13 +308,13 @@ async fn get_hmcl_instances(
 }
 
 /// Collects Axolotl instances from a base path. A base path holding
-/// `axolotl_config.json` is itself an instance; otherwise direct child
+/// `chronlink_config.json` is itself an instance; otherwise direct child
 /// folders with their own config are treated as instances. An Axolotl data
 /// directory keeps those folders under `profiles`.
 async fn get_axolotl_instances(
     base_path: &Path,
 ) -> crate::Result<Vec<ImportableInstance>> {
-    if base_path.join("axolotl_config.json").is_file() {
+    if base_path.join("chronlink_config.json").is_file() {
         let name = base_path
             .file_name()
             .map(|n| n.to_string_lossy().to_string())
@@ -346,7 +346,7 @@ async fn scan_axolotl_instances(
     while let Some(entry) = dir.next_entry().await? {
         let path = entry.path();
         if path.is_dir()
-            && path.join("axolotl_config.json").is_file()
+            && path.join("chronlink_config.json").is_file()
             && let Some(name) = path.file_name()
         {
             instances.push(ImportableInstance {
@@ -1098,7 +1098,7 @@ pub async fn is_valid_importable_instance(
         }
         ImportLauncherType::ModrinthApp => instance_path.is_dir(),
         ImportLauncherType::Axolotl => {
-            instance_path.join("axolotl_config.json").is_file()
+            instance_path.join("chronlink_config.json").is_file()
         }
         ImportLauncherType::PCL2
         | ImportLauncherType::PCL2CE
@@ -2047,7 +2047,7 @@ mod generic_instance_scan_tests {
         let profiles = root.path().join(crate::state::INSTANCES_FOLDER_NAME);
         let instance = profiles.join("old-instance");
         std::fs::create_dir_all(&instance).unwrap();
-        std::fs::write(instance.join("axolotl_config.json"), "{}").unwrap();
+        std::fs::write(instance.join("chronlink_config.json"), "{}").unwrap();
         let metadata = root.path().join("meta").join("versions").join("1.21.1");
         std::fs::create_dir_all(&metadata).unwrap();
         std::fs::write(metadata.join("1.21.1.json"), "{}").unwrap();
@@ -2101,7 +2101,7 @@ mod generic_instance_scan_tests {
         let version_dir = mc.join("versions").join("1.12.2-Cleanroom");
         std::fs::create_dir_all(&version_dir).unwrap();
         std::fs::write(
-            mc.join("axolotl_config.json"),
+            mc.join("chronlink_config.json"),
             r#"{"lastVersion":"net.minecraftforge:forge:1.12.2-14.23.5.2864"}"#,
         )
         .unwrap();

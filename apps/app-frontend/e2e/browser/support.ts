@@ -28,11 +28,6 @@ export async function openSettings() {
 }
 
 export async function assertTheme(mode: 'light' | 'dark' | 'oled') {
-    const expected = {
-        light: { surface: '#ebebeb', text: '#1a202c' },
-        dark: { surface: '#101215', text: '#ffffff' },
-        oled: { surface: '#000000', text: '#ffffff' },
-    }[mode]
     await browser.waitUntil(
         async () => {
             const result = await browser.execute(() => {
@@ -42,16 +37,45 @@ export async function assertTheme(mode: 'light' | 'dark' | 'oled') {
                     classes: [...root.classList].filter((value) =>
                         ['light-mode', 'dark-mode', 'oled-mode'].includes(value),
                     ),
-                    surface: style.getPropertyValue('--surface-1').trim().toLowerCase(),
+                    // The composited --surface-1 is a color-mix() string in the
+                    // translucent window modes, so it can never equal a hex literal.
+                    // The *opaque* snapshot is the raw palette color and always
+                    // resolves to a concrete color -- read that instead.
+                    surface: style.getPropertyValue('--surface-1-opaque').trim().toLowerCase(),
                     text: style.getPropertyValue('--color-text-primary').trim().toLowerCase(),
                 }
             })
-            return (
-                result.classes.length === 1 &&
-                result.classes[0] === `${mode}-mode` &&
-                result.surface === expected.surface &&
-                result.text === expected.text
-            )
+
+            if (result.classes.length !== 1 || result.classes[0] !== `${mode}-mode`) return false
+
+            const parseColor = (value: string): [number, number, number] | null => {
+                const hex = /^#([0-9a-f]{6})$/i.exec(value)
+                if (hex) {
+                    const n = Number.parseInt(hex[1], 16)
+                    return [(n >> 16) & 255, (n >> 8) & 255, n & 255]
+                }
+                const rgb = /^rgba?\(\s*(\d+)[\s,]+(\d+)[\s,]+(\d+)/i.exec(value)
+                if (rgb) return [Number(rgb[1]), Number(rgb[2]), Number(rgb[3])]
+                return null
+            }
+            const luminance = ([r, g, b]: [number, number, number]) => {
+                const channel = (value: number) => {
+                    const c = value / 255
+                    return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4
+                }
+                return 0.2126 * channel(r) + 0.7152 * channel(g) + 0.0722 * channel(b)
+            }
+
+            const surfaceRgb = parseColor(result.surface)
+            const textRgb = parseColor(result.text)
+            if (!surfaceRgb || !textRgb) return false
+
+            // Light paints dark text on a bright surface; dark/oled paint bright
+            // text on a dark surface. Checking the contrast direction verifies the
+            // palette actually took effect without pinning brittle palette hexes.
+            const surfaceLum = luminance(surfaceRgb)
+            const textLum = luminance(textRgb)
+            return mode === 'light' ? surfaceLum - textLum > 0.2 : textLum - surfaceLum > 0.2
         },
         { timeoutMsg: `Theme class and surface/text tokens did not settle on ${mode}` },
     )

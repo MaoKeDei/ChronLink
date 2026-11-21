@@ -464,7 +464,7 @@ const messages = defineMessages({
     },
     statsCacheTooltip: {
         id: 'drop.symlink_method.stats_cache_tooltip',
-        defaultMessage: 'Axolotl cache',
+        defaultMessage: 'ChronLink cache',
     },
     statsLocal: {
         id: 'drop.symlink_method.stats_local',

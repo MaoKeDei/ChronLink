@@ -1072,9 +1072,9 @@ Function StopForInstallerWebView2
   ${IfNot} ${Silent}
   ${AndIf} $PassiveMode <> 1
     InitPluginsDir
-    File "/oname=$PLUGINSDIR\AxolotlInstallerUI.exe" "${AXL_INSTALLER_UI_PATH}"
+    File "/oname=$PLUGINSDIR\ChronLinkInstallerUI.exe" "${AXL_INSTALLER_UI_PATH}"
     StrCpy $0 2
-    ExecWait '"$PLUGINSDIR\AxolotlInstallerUI.exe" --webview2-required --$WebView2Status --language "$LANGUAGE"' $0
+    ExecWait '"$PLUGINSDIR\ChronLinkInstallerUI.exe" --webview2-required --$WebView2Status --language "$LANGUAGE"' $0
     ${If} $0 = 10
       ExecShell "open" "https://go.microsoft.com/fwlink/p/?LinkId=2124703"
     ${EndIf}
@@ -1231,10 +1231,10 @@ Function .onInit
     ${EndIf}
     InitPluginsDir
     SetOutPath "$PLUGINSDIR"
-    File "/oname=$PLUGINSDIR\AxolotlInstallerUI.exe" "${AXL_INSTALLER_UI_PATH}"
+    File "/oname=$PLUGINSDIR\ChronLinkInstallerUI.exe" "${AXL_INSTALLER_UI_PATH}"
     StrCpy $0 2
     ClearErrors
-    ExecWait '"$PLUGINSDIR\AxolotlInstallerUI.exe" --installer "$EXEPATH" --version "${VERSION}" --install-dir "$INSTDIR" --resource-dir "$ResourceDir" --fresh-install "$FreshInstall" --language "$LANGUAGE" --file-association "$FileAssociationState" --schematic-file-association "$SchematicAssociationState"' $0
+    ExecWait '"$PLUGINSDIR\ChronLinkInstallerUI.exe" --installer "$EXEPATH" --version "${VERSION}" --install-dir "$INSTDIR" --resource-dir "$ResourceDir" --fresh-install "$FreshInstall" --language "$LANGUAGE" --file-association "$FileAssociationState" --schematic-file-association "$SchematicAssociationState"' $0
     ${If} $0 <> 2
       Quit
     ${EndIf}
@@ -1612,8 +1612,8 @@ Function un.onInit
   ${AndIfNot} ${Silent}
     InitPluginsDir
     SetOutPath "$PLUGINSDIR"
-    File "/oname=$PLUGINSDIR\AxolotlInstallerUI.exe" "${AXL_INSTALLER_UI_PATH}"
-    ExecWait '"$PLUGINSDIR\AxolotlInstallerUI.exe" --uninstaller "$EXEPATH" --install-dir "$INSTDIR" --version "${VERSION}" --language "$LANGUAGE"' $0
+    File "/oname=$PLUGINSDIR\ChronLinkInstallerUI.exe" "${AXL_INSTALLER_UI_PATH}"
+    ExecWait '"$PLUGINSDIR\ChronLinkInstallerUI.exe" --uninstaller "$EXEPATH" --install-dir "$INSTDIR" --version "${VERSION}" --language "$LANGUAGE"' $0
     SetErrorLevel $0
     Quit
   ${EndIf}

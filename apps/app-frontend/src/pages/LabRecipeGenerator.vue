@@ -509,7 +509,7 @@ const autoPlaceSlots = computed<RecipeSlot[]>(() => {
     }
 })
 
-const RECIPE_SLOT_MIME_TYPE = 'application/x-axolotl-recipe-slot'
+const RECIPE_SLOT_MIME_TYPE = 'application/x-chronlink-recipe-slot'
 const TWO_BY_TWO_DISABLED_SLOTS = new Set<RecipeSlot>([
     'crafting.3',
     'crafting.6',

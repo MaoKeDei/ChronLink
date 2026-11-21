@@ -8,16 +8,16 @@
   ...
 }:
 let
-  axolotl = callPackage ./axolotl.nix { inherit inputs; };
+  chronlink = callPackage ./chronlink.nix { inherit inputs; };
 in
 buildFHSEnv {
-  name = "axolotl-launcher";
+  name = "chronlink-launcher";
   targetPkgs =
     pkgs:
     builtins.concatLists [
-      [ axolotl ]
+      [ chronlink ]
       (with pkgs; [
-        # For Axolotl
+        # For ChronLink
         libnotify
         gtk3
         webkitgtk_4_1
@@ -60,6 +60,6 @@ buildFHSEnv {
     set +o allexport
   '';
   runScript = ''
-    "${axolotl}/bin/ChronLink"
+    "${chronlink}/bin/ChronLink"
   '';
 }

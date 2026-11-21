@@ -1182,9 +1182,11 @@ mod config_file_name_tests {
 
     #[test]
     fn recognizes_sync_config_files_but_not_other_instance_events() {
-        assert!(is_config_sync_file_name(OsStr::new("axolotl_config.json")));
         assert!(is_config_sync_file_name(OsStr::new(
-            "axolotl_config.json.tmp"
+            "chronlink_config.json"
+        )));
+        assert!(is_config_sync_file_name(OsStr::new(
+            "chronlink_config.json.tmp"
         )));
         assert!(!is_config_sync_file_name(OsStr::new("mods")));
         assert!(!is_config_sync_file_name(OsStr::new("servers.dat")));

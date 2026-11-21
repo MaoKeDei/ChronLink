@@ -3,7 +3,7 @@
  *
  * Serves:
  *   GET /health
- *   GET /latest            Tauri v2 updater manifest (channel via X-Axolotl-Channel or ?channel)
+ *   GET /latest            Tauri v2 updater manifest (channel via X-ChronLink-Channel or ?channel)
  *   GET /api/versions      full version catalog for the launcher
  *   GET /api/versions/:v   single version record (publish script reconciliation)
  *
@@ -54,7 +54,7 @@ interface Catalog {
 const JSON_CORS: Record<string, string> = {
     'Access-Control-Allow-Origin': '*',
     'Access-Control-Allow-Methods': 'GET,HEAD,OPTIONS',
-    'Access-Control-Allow-Headers': 'Accept,X-Axolotl-Channel,X-Axolotl-Platform,X-Axolotl-Version',
+    'Access-Control-Allow-Headers': 'Accept,X-ChronLink-Channel,X-ChronLink-Platform,X-ChronLink-Version',
 }
 
 function json(body: unknown, status = 200, extra: Record<string, string> = {}) {
@@ -110,7 +110,7 @@ async function loadCatalog(env: Env): Promise<Catalog> {
 
 function channelOf(request: Request, url: URL): 'release' | 'beta' {
     const raw = (
-        request.headers.get('x-axolotl-channel') ??
+        request.headers.get('x-chronlink-channel') ??
         url.searchParams.get('channel') ??
         'release'
     ).toLowerCase()
@@ -214,7 +214,7 @@ export default {
 
         if (path === '/latest') {
             const channel = channelOf(request, url)
-            const platform = normalizePlatform(request.headers.get('x-axolotl-platform'))
+            const platform = normalizePlatform(request.headers.get('x-chronlink-platform'))
             const entry = pickLatest(catalog, channel, platform)
             if (!entry) return new Response(null, { status: 204, headers: JSON_CORS })
             const platforms: Record<string, PlatformEntry> = {}

@@ -1,5 +1,5 @@
 {
-  description = "Axolotl Launcher: Your last launcher.";
+  description = "ChronLink: Your last launcher.";
 
   nixConfig = {
     extra-substituters = [
@@ -33,8 +33,8 @@
           default = pkgs.callPackage ./nix/devShell.nix { inherit inputs; };
         }) legacyPackages;
         packages = builtins.mapAttrs (system: pkgs: rec {
-          default = axolotl-launcher;
-          axolotl-launcher = pkgs.callPackage ./nix/package.nix { inherit inputs; };
+          default = chronlink-launcher;
+          chronlink-launcher = pkgs.callPackage ./nix/package.nix { inherit inputs; };
         }) legacyPackages;
         homeModules = import ./nix/home-module.nix { inherit inputs legacyPackages; };
       }

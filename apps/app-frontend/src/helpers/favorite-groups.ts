@@ -22,31 +22,31 @@ export type FavoriteGroupMembershipChange = {
 }
 
 export async function list_favorite_groups(): Promise<FavoriteGroupsSnapshot> {
-    return await invoke('plugin:axolotl-resources|resource_favorite_groups')
+    return await invoke('plugin:chronlink-resources|resource_favorite_groups')
 }
 
 export async function create_favorite_group(name: string): Promise<FavoriteGroupDefinition> {
-    return await invoke('plugin:axolotl-resources|resource_favorite_group_create', { name })
+    return await invoke('plugin:chronlink-resources|resource_favorite_group_create', { name })
 }
 
 export async function rename_favorite_group(
     id: string,
     newName: string,
 ): Promise<FavoriteGroupDefinition> {
-    return await invoke('plugin:axolotl-resources|resource_favorite_group_rename', {
+    return await invoke('plugin:chronlink-resources|resource_favorite_group_rename', {
         id,
         newName,
     })
 }
 
 export async function delete_favorite_group(id: string): Promise<void> {
-    return await invoke('plugin:axolotl-resources|resource_favorite_group_delete', { id })
+    return await invoke('plugin:chronlink-resources|resource_favorite_group_delete', { id })
 }
 
 export async function update_favorite_group_memberships(
     updates: FavoriteGroupMembershipChange[],
 ): Promise<void> {
-    return await invoke('plugin:axolotl-resources|resource_favorite_group_update_memberships', {
+    return await invoke('plugin:chronlink-resources|resource_favorite_group_update_memberships', {
         updates,
     })
 }

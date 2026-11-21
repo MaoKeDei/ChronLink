@@ -3,7 +3,7 @@
   !if /FileExists "$%CHRONLINK_INSTALLER_UI_PATH%"
     !define AXL_INSTALLER_UI_PATH "$%CHRONLINK_INSTALLER_UI_PATH%"
   !else
-    !define AXL_INSTALLER_UI_PATH "${__FILEDIR__}\..\..\..\target\release\axolotl-installer-ui.exe"
+    !define AXL_INSTALLER_UI_PATH "${__FILEDIR__}\..\..\..\target\release\chronlink-installer-ui.exe"
   !endif
 !endif
 

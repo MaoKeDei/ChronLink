@@ -60,10 +60,10 @@
       },
       {
         "ext": ["litematic", "schem", "schematic"],
-        "name": "AxolotlSchematic",
+        "name": "ChronLinkSchematic",
         "description": "Minecraft schematic",
         "role": "Editor",
-        "mimeType": "application/x-axolotl-schematic"
+        "mimeType": "application/x-chronlink-schematic"
       }
     ]
   },

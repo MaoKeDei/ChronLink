@@ -33,11 +33,11 @@ const binary = requireFile(path.join(source, 'ChronLink.exe'))
 const host = output('rustc', ['-vV']).match(/^host: (.+)$/m)?.[1]
 const architecture = windowsPackageArchitecture(host)
 const initialHash = sha256(binary)
-process.env.CHRONLINK_INSTALLER_UI_PATH = requireFile(path.join(source, 'axolotl-installer-ui.exe'))
+process.env.CHRONLINK_INSTALLER_UI_PATH = requireFile(path.join(source, 'chronlink-installer-ui.exe'))
 for (const file of [
     binary,
     process.env.CHRONLINK_INSTALLER_UI_PATH,
-    requireFile(path.join(app, 'resources/seed-map/axolotl-cubiomes.dll')),
+    requireFile(path.join(app, 'resources/seed-map/chronlink-cubiomes.dll')),
 ]) {
     verifyWindowsBinaryArchitecture(fs.readFileSync(file), architecture, file)
 }
@@ -80,7 +80,7 @@ for (const variant of ['modern', 'native']) {
     if (installers.length !== 1) throw new Error(`Expected one ${variant} installer`)
     verifyWindowsBundleArchitecture(installers[0], architecture)
     const installer = path.join(bundleDirectory, installers[0])
-    const name = `Axolotl_Launcher_${version()}_${architecture}_${variant === 'modern' ? 'modern' : 'nsis'}-setup.exe`
+    const name = `ChronLink_${version()}_${architecture}_${variant === 'modern' ? 'modern' : 'nsis'}-setup.exe`
     fs.copyFileSync(installer, path.join(destination, name))
     if (variant === 'native' && fs.existsSync(`${installer}.sig`)) {
         fs.copyFileSync(`${installer}.sig`, path.join(destination, `${name}.sig`))
@@ -102,12 +102,12 @@ for (const variant of ['modern', 'native']) {
 if (sha256(binary) !== initialHash) throw new Error('Packaging changed the compiled application')
 const portable = path.join(
     fs.mkdtempSync(path.join(root, 'target', `portable-${profile}-`)),
-    'Axolotl',
+    'ChronLink',
 )
-fs.mkdirSync(path.join(portable, '.Axolotl'), { recursive: true })
+fs.mkdirSync(path.join(portable, '.ChronLink'), { recursive: true })
 fs.copyFileSync(binary, path.join(portable, 'ChronLink.exe'))
-fs.copyFileSync(process.env.CHRONLINK_INSTALLER_UI_PATH, path.join(portable, 'axolotl-updater.exe'))
-requireFile(path.join(app, 'resources/seed-map/axolotl-cubiomes.dll'))
+fs.copyFileSync(process.env.CHRONLINK_INSTALLER_UI_PATH, path.join(portable, 'chronlink-updater.exe'))
+requireFile(path.join(app, 'resources/seed-map/chronlink-cubiomes.dll'))
 fs.cpSync(path.join(app, 'resources/seed-map'), path.join(portable, 'resources/seed-map'), {
     recursive: true,
 })
@@ -132,7 +132,7 @@ run(
             CHRONLINK_PORTABLE_SOURCE: portable,
             CHRONLINK_PORTABLE_ZIP: path.join(
                 destination,
-                `Axolotl_Launcher_${version()}_${architecture}_portable.zip`,
+                `ChronLink_${version()}_${architecture}_portable.zip`,
             ),
         },
     },
@@ -140,7 +140,7 @@ run(
 if (profile === 'release') {
     const archive = path.join(
         destination,
-        `Axolotl_Launcher_${version()}_${architecture}_portable.zip`,
+        `ChronLink_${version()}_${architecture}_portable.zip`,
     )
     run('pnpm', ['tauri', 'signer', 'sign', archive], { cwd: app })
     requireFile(`${archive}.sig`)

@@ -52,7 +52,7 @@ export type ContentRefreshEvent =
       }
 
 export function resourceStartContentRefresh(instanceId: string, mode: ContentRefreshMode) {
-    return invoke<ContentRefreshTask>('plugin:axolotl-resources|resource_start_content_refresh', {
+    return invoke<ContentRefreshTask>('plugin:chronlink-resources|resource_start_content_refresh', {
         instanceId,
         mode,
     })
@@ -60,7 +60,7 @@ export function resourceStartContentRefresh(instanceId: string, mode: ContentRef
 
 export function resourceGetContentRefreshState(instanceId: string) {
     return invoke<ContentRefreshState>(
-        'plugin:axolotl-resources|resource_get_content_refresh_state',
+        'plugin:chronlink-resources|resource_get_content_refresh_state',
         {
             instanceId,
         },

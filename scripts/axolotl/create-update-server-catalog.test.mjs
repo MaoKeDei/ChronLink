@@ -34,18 +34,18 @@ const files = [
     'Axolotl.Launcher_1.9.5-beta.1_x64-setup.nsis.zip.sig',
     'Axolotl.Launcher_universal.app.tar.gz',
     'Axolotl.Launcher_universal.app.tar.gz.sig',
-    'Axolotl_Launcher_1.9.5-beta.1_x64_modern-setup.exe',
-    'Axolotl_Launcher_1.9.5-beta.1_x64_modern-setup.exe.sig',
-    'Axolotl_Launcher_1.9.5-beta.1_x64_nsis-setup.exe',
-    'Axolotl_Launcher_1.9.5-beta.1_x64_nsis-setup.exe.sig',
-    'Axolotl_Launcher_1.9.5-beta.1_x64_portable.zip',
-    'Axolotl_Launcher_1.9.5-beta.1_x64_portable.zip.sig',
+    'ChronLink_1.9.5-beta.1_x64_modern-setup.exe',
+    'ChronLink_1.9.5-beta.1_x64_modern-setup.exe.sig',
+    'ChronLink_1.9.5-beta.1_x64_nsis-setup.exe',
+    'ChronLink_1.9.5-beta.1_x64_nsis-setup.exe.sig',
+    'ChronLink_1.9.5-beta.1_x64_portable.zip',
+    'ChronLink_1.9.5-beta.1_x64_portable.zip.sig',
 ]
 files.push(
     ...files.filter((name) => name.includes('_x64')).map((name) => name.replace('_x64', '_arm64')),
 )
 // Attached for the website, not installed by the Update Server.
-const webDemo = 'Axolotl_Launcher_1.9.5-beta.1_web_demo.zip'
+const webDemo = 'ChronLink_1.9.5-beta.1_web_demo.zip'
 
 try {
     fs.writeFileSync(
@@ -93,7 +93,7 @@ try {
     assert.equal(
         catalog.artifacts.find((artifact) => artifact.filename.endsWith('_x64_portable.zip'))
             .signatureFilename,
-        'Axolotl_Launcher_1.9.5-beta.1_x64_portable.zip.sig',
+        'ChronLink_1.9.5-beta.1_x64_portable.zip.sig',
     )
     assert.deepEqual(
         catalog.artifacts.find((artifact) => artifact.filename.endsWith('_universal.app.tar.gz'))

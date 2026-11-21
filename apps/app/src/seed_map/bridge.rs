@@ -15,7 +15,7 @@ pub(super) fn ensure_available() -> std::io::Result<()> {
             std::io::Error::other("Cannot locate the seed map engine")
         })?;
         let mut paths =
-            vec![parent.join("resources/seed-map/axolotl-cubiomes.dll")];
+            vec![parent.join("resources/seed-map/chronlink-cubiomes.dll")];
         #[cfg(debug_assertions)]
         paths.push(std::path::PathBuf::from(env!(
             "CHRONLINK_CUBIOMES_BUILD_DLL"

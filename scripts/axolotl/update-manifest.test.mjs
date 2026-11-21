@@ -18,7 +18,7 @@ test('generate stable tagged URLs from draft assets and verify the repository an
         'Axolotl.Launcher_aarch64.AppImage.tar.gz',
         'Axolotl.Launcher_amd64.AppImage.tar.gz',
         'Axolotl.Launcher_x64-setup.nsis.zip',
-        'Axolotl_Launcher_1.11.0-beta.1_x64_portable.zip',
+        'ChronLink_1.11.0-beta.1_x64_portable.zip',
     ]
     const platformNames = {
         'darwin-aarch64': names[0],
@@ -155,7 +155,7 @@ test('generate stable tagged URLs from draft assets and verify the repository an
         const staleZip = structuredClone(release)
         staleZip.assets = staleZip.assets.map((asset) =>
             asset.name === names[4]
-                ? { ...asset, name: 'Axolotl_Launcher_1.10.0-beta.5_x64_portable.zip' }
+                ? { ...asset, name: 'ChronLink_1.10.0-beta.5_x64_portable.zip' }
                 : asset,
         )
         fs.writeFileSync(releasePath, JSON.stringify(staleZip))
@@ -231,7 +231,7 @@ test('Windows ARM64 metadata is complete, signed and optional for historical rel
     assert(manifest.platforms['windows-aarch64'])
     assert.equal(
         manifest.artifacts['portable-arm64'].name,
-        'Axolotl_Launcher_1.11.0-beta.1_arm64_portable.zip',
+        'ChronLink_1.11.0-beta.1_arm64_portable.zip',
     )
     assert.doesNotThrow(() => verifyUpdateManifest(manifest, tag, 'github', release))
     for (const damage of [

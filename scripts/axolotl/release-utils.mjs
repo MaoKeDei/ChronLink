@@ -27,7 +27,7 @@ export function releaseVersion(tag) {
 
 /** The static web demo of the launcher (apps/app-frontend/demo) that a release attaches. */
 export function webDemoAssetName(tag) {
-    return `Axolotl_Launcher_${releaseVersion(tag)}_web_demo.zip`
+    return `ChronLink_${releaseVersion(tag)}_web_demo.zip`
 }
 
 export function githubRepository() {

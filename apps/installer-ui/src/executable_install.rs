@@ -29,7 +29,7 @@ use windows::{
 
 type Result<T> = std::result::Result<T, String>;
 
-const BACKUP_PREFIX: &str = ".axolotl-previous-";
+const BACKUP_PREFIX: &str = ".chronlink-previous-";
 const BACKUP_SUFFIX: &str = ".exe";
 const BACKUP_RANDOM_LENGTH: usize = 6;
 
@@ -169,7 +169,7 @@ fn inherit_ownership(
         .ok_or("Executable has no parent directory")?;
     let expected = fs::canonicalize(parent)
         .map_err(|error| error.to_string())?
-        .join(".axolotl-install.lock");
+        .join(".chronlink-install.lock");
     if !ownership
         .metadata()
         .map_err(|error| error.to_string())?
@@ -513,7 +513,7 @@ mod tests {
                     .create(true)
                     .truncate(false)
                     .share_mode(0)
-                    .open(directory.join(".axolotl-install.lock"))
+                    .open(directory.join(".chronlink-install.lock"))
                     .unwrap();
                 let descriptor =
                     (std::process::id(), ownership.as_raw_handle() as isize);
@@ -557,7 +557,7 @@ mod tests {
                 .read(true)
                 .write(true)
                 .share_mode(0)
-                .open(directory.path().join(".axolotl-install.lock"))
+                .open(directory.path().join(".chronlink-install.lock"))
         };
         assert!(
             try_lock().is_err(),
@@ -644,7 +644,7 @@ mod tests {
                     .file_name()
                     .unwrap()
                     .to_string_lossy()
-                    .starts_with(".axolotl-previous-")
+                    .starts_with(".chronlink-previous-")
             })
             .unwrap();
         assert_eq!(fs::read(backup).unwrap(), original);

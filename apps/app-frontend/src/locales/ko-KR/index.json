@@ -365,7 +365,7 @@
   "app.skins.sign-in.description": {
     "message": "竹络 ChronLink의 스킨 관리 기능을 사용하려면 Minecraft 계정에 로그인하세요."
   },
-  "app.skins.sign-in.axolotl-alt": {
+  "app.skins.sign-in.chronlink-alt": {
     "message": "竹络 ChronLink"
   },
   "app.skins.sign-in.title": {

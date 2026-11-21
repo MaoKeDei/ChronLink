@@ -406,7 +406,7 @@ jobs:
       - name: Test Windows installer UI and core
         if: runner.os == 'Windows'
         run: |
-          cargo test --package axolotl-installer-ui
+          cargo test --package chronlink-installer-ui
           pnpm --filter @modrinth/app-frontend exec playwright install chromium
           node --test apps/installer-ui/tests/installer-ui.test.cjs
       - name: Compile Windows application and installer UI without release optimization
@@ -421,7 +421,7 @@ jobs:
         if: runner.os == 'Windows'
         shell: pwsh
         env:
-          CHRONLINK_INSTALLER_UI_PATH: ${{ github.workspace }}/target/ci/axolotl-installer-ui.exe
+          CHRONLINK_INSTALLER_UI_PATH: ${{ github.workspace }}/target/ci/chronlink-installer-ui.exe
         run: node --test apps/installer-ui/tests/executable-install.test.cjs apps/installer-ui/tests/portable-update.test.cjs
       - name: Test actual Windows uninstallation
         if: runner.os == 'Windows'
@@ -429,7 +429,7 @@ jobs:
         run: |
           npm install --prefix target/uninstall-verification --no-save --no-audit --no-fund handlebars@4.7.8
           if ($LASTEXITCODE -ne 0) { throw "Failed to prepare NSIS fixture dependencies" }
-          node apps/installer-ui/tests/compile-fixture.cjs --tauri-nsis target/ci-bundle/release/nsis/x64 --installer-helper target/ci/axolotl-installer-ui.exe
+          node apps/installer-ui/tests/compile-fixture.cjs --tauri-nsis target/ci-bundle/release/nsis/x64 --installer-helper target/ci/chronlink-installer-ui.exe
           if ($LASTEXITCODE -ne 0) { throw "Failed to compile NSIS uninstall fixture" }
           & apps/installer-ui/tests/uninstall-smoke.ps1
 

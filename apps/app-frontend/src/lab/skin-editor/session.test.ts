@@ -89,16 +89,16 @@ describe('skin editor messages', () => {
     it('accepts recovery metadata and rejects malformed timestamps', () => {
         expect(
             parseSkinEditorMessage({
-                type: 'axolotl-skin-theme-ready',
+                type: 'chronlink-skin-theme-ready',
                 recovery: { updatedAt: 42, name: 'Axolotl.png' },
             }),
         ).toEqual({
-            type: 'axolotl-skin-theme-ready',
+            type: 'chronlink-skin-theme-ready',
             recovery: { updatedAt: 42, name: 'Axolotl.png' },
         })
         expect(
             parseSkinEditorMessage({
-                type: 'axolotl-skin-theme-ready',
+                type: 'chronlink-skin-theme-ready',
                 recovery: { updatedAt: '42' },
             }),
         ).toBeNull()
@@ -107,36 +107,36 @@ describe('skin editor messages', () => {
     it('validates export requests and editor state', () => {
         expect(
             parseSkinEditorMessage({
-                type: 'axolotl-skin-export-request',
+                type: 'chronlink-skin-export-request',
                 requestId: 'request',
                 name: 'skin.png',
                 dataUrl: 'data:image/png;base64,iVBORw0KGgo=',
                 reason: 'manual',
             }),
-        ).toMatchObject({ type: 'axolotl-skin-export-request', requestId: 'request' })
+        ).toMatchObject({ type: 'chronlink-skin-export-request', requestId: 'request' })
         expect(
             parseSkinEditorMessage({
-                type: 'axolotl-skin-state',
+                type: 'chronlink-skin-state',
                 dirty: true,
                 autoSave: 'saved',
                 lastSavedAt: 42,
             }),
         ).toEqual({
-            type: 'axolotl-skin-state',
+            type: 'chronlink-skin-state',
             dirty: true,
             autoSave: 'saved',
             lastSavedAt: 42,
         })
         expect(
             parseSkinEditorMessage({
-                type: 'axolotl-skin-state',
+                type: 'chronlink-skin-state',
                 dirty: true,
                 autoSave: 'unknown',
             }),
         ).toBeNull()
         expect(
             parseSkinEditorMessage({
-                type: 'axolotl-skin-export-request',
+                type: 'chronlink-skin-export-request',
                 requestId: 'request',
                 name: 'skin.png',
                 dataUrl: 'https://example.com/skin.png',
@@ -145,7 +145,7 @@ describe('skin editor messages', () => {
         ).toBeNull()
         expect(
             parseSkinEditorMessage({
-                type: 'axolotl-skin-export-request',
+                type: 'chronlink-skin-export-request',
                 requestId: 'request',
                 name: 'skin.png',
                 dataUrl: 'data:image/png;base64,AA==',
@@ -157,20 +157,20 @@ describe('skin editor messages', () => {
     it('accepts settings changes and unsaved prompt results from the embedded editor', () => {
         expect(
             parseSkinEditorMessage({
-                type: 'axolotl-skin-settings-change',
+                type: 'chronlink-skin-settings-change',
                 autoSaveEnabled: false,
                 autoSaveIntervalSeconds: 45,
                 warnBeforeLeave: true,
             }),
         ).toEqual({
-            type: 'axolotl-skin-settings-change',
+            type: 'chronlink-skin-settings-change',
             autoSaveEnabled: false,
             autoSaveIntervalSeconds: 45,
             warnBeforeLeave: true,
         })
         expect(
             parseSkinEditorMessage({
-                type: 'axolotl-skin-settings-change',
+                type: 'chronlink-skin-settings-change',
                 autoSaveEnabled: false,
                 autoSaveIntervalSeconds: '45',
                 warnBeforeLeave: true,
@@ -178,18 +178,18 @@ describe('skin editor messages', () => {
         ).toBeNull()
         expect(
             parseSkinEditorMessage({
-                type: 'axolotl-skin-prompt-result',
+                type: 'chronlink-skin-prompt-result',
                 requestId: 'request',
                 choice: 'discard',
             }),
         ).toEqual({
-            type: 'axolotl-skin-prompt-result',
+            type: 'chronlink-skin-prompt-result',
             requestId: 'request',
             choice: 'discard',
         })
         expect(
             parseSkinEditorMessage({
-                type: 'axolotl-skin-prompt-result',
+                type: 'chronlink-skin-prompt-result',
                 requestId: 'request',
                 choice: 'maybe',
             }),

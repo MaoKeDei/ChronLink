@@ -25,8 +25,8 @@ test('uses the Rust host rather than the Node process architecture', () => {
 test('rejects a mismatched application, installer UI or seed map DLL', () => {
     for (const label of [
         'ChronLink.exe',
-        'axolotl-installer-ui.exe',
-        'axolotl-cubiomes.dll',
+        'chronlink-installer-ui.exe',
+        'chronlink-cubiomes.dll',
     ]) {
         for (const [architecture, machine, other] of [
             ['x64', 0x8664, 0xaa64],

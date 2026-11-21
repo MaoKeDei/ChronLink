@@ -40,7 +40,7 @@ FunctionEnd
 !macro AxlAcquireInstallOwnership
   ; OPEN_ALWAYS never truncates the lock. The kernel releases the exclusive
   ; sharing handle after this installer and any replacement helper exit.
-  System::Call 'kernel32::CreateFileW(w "$INSTDIR\.axolotl-install.lock", i 0xC0000000, i 0, p 0, i 4, i 0x80, p 0) p.r0'
+  System::Call 'kernel32::CreateFileW(w "$INSTDIR\.chronlink-install.lock", i 0xC0000000, i 0, p 0, i 4, i 0x80, p 0) p.r0'
   ${If} $0 == -1
     !insertmacro AxlExecutableFailure "Another installer is using this directory, or it is not writable."
   ${EndIf}

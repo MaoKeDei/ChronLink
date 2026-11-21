@@ -30,6 +30,28 @@ export const ANNOUNCEMENT_CHANGE_TYPES: readonly AnnouncementChangeType[] = [
 
 export const launcherAnnouncements: readonly LauncherAnnouncement[] = [
     {
+        id: 'launcher-1.11.2-beta.4',
+        version: '1.11.2-beta.4',
+        publishedAt: '2026-11-21',
+        title: {
+            'en-US': '竹络 ChronLink 1.11.2-beta.4',
+            'zh-CN': '竹络 ChronLink 1.11.2-beta.4',
+        },
+        changes: {
+            fixed: [
+                {
+                    'en-US': 'Fixed low-contrast text in the Easter egg modal.',
+                    'zh-CN': '修复彩蛋弹窗中文本对比度异常、难以阅读的问题。',
+                },
+                {
+                    'en-US':
+                        'Fixed the light theme restoring incorrect surface and text colors after a reload.',
+                    'zh-CN': '修复重载后浅色主题恢复时界面与文本颜色不正确的问题。',
+                },
+            ],
+        },
+    },
+    {
         id: 'launcher-1.11.2-beta.2',
         version: '1.11.2-beta.2',
         publishedAt: '2026-11-20',

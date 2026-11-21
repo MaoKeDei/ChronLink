@@ -134,7 +134,7 @@ fn build_seed_map_engine() {
             .unwrap_or_else(|| "gcc".into());
         let out =
             std::path::PathBuf::from(std::env::var_os("OUT_DIR").unwrap());
-        let dll = out.join("axolotl-cubiomes.dll");
+        let dll = out.join("chronlink-cubiomes.dll");
         let architecture = std::env::var("CARGO_CFG_TARGET_ARCH").unwrap();
         let target = Command::new(&compiler)
             .arg("-dumpmachine")
@@ -182,7 +182,7 @@ fn build_seed_map_engine() {
         );
         let resources = std::path::Path::new("resources/seed-map");
         std::fs::create_dir_all(resources).expect("Create seed map resources");
-        copy_if_changed(&dll, &resources.join("axolotl-cubiomes.dll"));
+        copy_if_changed(&dll, &resources.join("chronlink-cubiomes.dll"));
         copy_if_changed(
             &source.join("LICENSE"),
             &resources.join("LICENSE.cubiomes.txt"),
@@ -201,7 +201,7 @@ fn build_seed_map_engine() {
             .flag_if_supported("-fwrapv")
             .flag_if_supported("-std=gnu11")
             .warnings(false)
-            .compile("axolotl-cubiomes");
+            .compile("chronlink-cubiomes");
         println!("cargo:rustc-link-lib=m");
     }
 }
@@ -429,7 +429,7 @@ fn main() {
                     ),
             )
             .plugin(
-                "axolotl-resources",
+                "chronlink-resources",
                 InlinedPlugin::new()
                     .commands(&[
                         "resource_sources",

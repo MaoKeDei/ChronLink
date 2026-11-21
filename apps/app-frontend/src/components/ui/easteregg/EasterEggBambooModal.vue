@@ -52,7 +52,7 @@ defineExpose({ show })
                 <p class="m-0 text-lg font-semibold text-[var(--color-text-primary)]">
                     {{ AxolotlBrandConfig.productName }}
                 </p>
-                <p class="m-0 mt-1 text-sm text-[var(--color-text-secondary)]">
+                <p class="m-0 mt-1 text-sm text-[var(--color-text-tertiary)]">
                     {{ formatMessage(messages.tagline) }}
                 </p>
             </div>

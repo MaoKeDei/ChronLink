@@ -14,7 +14,7 @@ const names = [
     'Axolotl_aarch64.AppImage.tar.gz',
     'Axolotl_amd64.AppImage.tar.gz',
     'Axolotl_x64-setup.nsis.zip',
-    'Axolotl_Launcher_1.11.0-beta.1_x64_portable.zip',
+    'ChronLink_1.11.0-beta.1_x64_portable.zip',
 ]
 
 function fixture(t, releaseTag = tag) {

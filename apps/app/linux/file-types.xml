@@ -5,7 +5,7 @@
         <sub-class-of type="application/zip"/>
         <glob pattern="*.mrpack"/>
     </mime-type>
-    <mime-type type="application/x-axolotl-schematic">
+    <mime-type type="application/x-chronlink-schematic">
         <comment>Minecraft schematic</comment>
         <glob pattern="*.litematic"/>
         <glob pattern="*.schem"/>

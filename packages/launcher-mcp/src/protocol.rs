@@ -48,7 +48,7 @@ impl ServerHandler for Handler {
     fn get_info(&self) -> ServerConfig {
         let mut info = ServerConfig::default();
         info.server_info = Implementation::new(
-            "axolotl-launcher",
+            "chronlink-launcher",
             self.shared.info.version.clone(),
         );
         info.capabilities =

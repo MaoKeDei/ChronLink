@@ -47,7 +47,7 @@ export function hasWindowsArm64Assets(release) {
 }
 
 export function portableArtifactName(tag, target = portableTargets[0]) {
-    return `Axolotl_Launcher_${releaseVersion(tag)}${target.assetSuffix}`
+    return `ChronLink_${releaseVersion(tag)}${target.assetSuffix}`
 }
 
 export function requiresArtifacts(tag) {

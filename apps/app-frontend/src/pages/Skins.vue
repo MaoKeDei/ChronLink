@@ -184,8 +184,8 @@ const messages = defineMessages({
         id: 'app.skins.preview.edit-button',
         defaultMessage: 'Edit skin',
     },
-    axolotlAlt: {
-        id: 'app.skins.sign-in.axolotl-alt',
+    chronlinkAlt: {
+        id: 'app.skins.sign-in.chronlink-alt',
         defaultMessage: '竹络 ChronLink',
     },
     signInTitle: {
@@ -1368,8 +1368,8 @@ watch(offline, () => {
             class="relative mx-auto flex w-full max-w-xl flex-col gap-5 rounded-lg bg-surface-3 p-7 shadow-lg"
         >
             <img
-                src="@/assets/axolotl.png"
-                :alt="formatMessage(messages.axolotlAlt)"
+                src="@/assets/chronlink.png"
+                :alt="formatMessage(messages.chronlinkAlt)"
                 class="absolute -top-32 right-8 h-36 w-36 object-contain md:right-20"
             />
             <div

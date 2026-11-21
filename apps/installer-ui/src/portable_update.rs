@@ -26,10 +26,10 @@ use windows::Win32::{
 };
 
 type Result<T> = std::result::Result<T, String>;
-const MAIN: &str = "Axolotl Launcher.exe";
-const HELPER: &str = "axolotl-updater.exe";
-const MARKER: &str = ".axolotl-portable-update.json";
-const PREFIX: &str = ".axolotl-update-";
+const MAIN: &str = "ChronLink.exe";
+const HELPER: &str = "chronlink-updater.exe";
+const MARKER: &str = ".chronlink-portable-update.json";
+const PREFIX: &str = ".chronlink-update-";
 const MAX_FILES: usize = 20_000;
 const MAX_BYTES: u64 = 2 * 1024 * 1024 * 1024;
 
@@ -230,13 +230,13 @@ pub(crate) fn prepare(
                 "Portable archive contains a link or special file".into()
             );
         }
-        if trimmed == "Axolotl" && entry.is_dir() {
+        if trimmed == "ChronLink" && entry.is_dir() {
             continue;
         }
         let relative = trimmed
-            .strip_prefix("Axolotl/")
+            .strip_prefix("ChronLink/")
             .ok_or("Unexpected portable archive root")?;
-        if relative == ".Axolotl" && entry.is_dir() && entry.size() == 0 {
+        if relative == ".ChronLink" && entry.is_dir() && entry.size() == 0 {
             continue;
         }
         if entry.is_dir() {
@@ -285,7 +285,7 @@ pub(crate) fn prepare(
         || !files
             .iter()
             .any(|name| name.starts_with("resources/blockbench-skin/"))
-        || !files.contains("resources/seed-map/axolotl-cubiomes.dll")
+        || !files.contains("resources/seed-map/chronlink-cubiomes.dll")
     {
         return Err("Portable archive is missing required program files".into());
     }
@@ -333,7 +333,7 @@ fn read_json<T: serde::de::DeserializeOwned>(path: &Path) -> Result<T> {
 
 fn ownership(root: &Path) -> Result<File> {
     OpenOptions::new().read(true).write(true).create(true).truncate(false).share_mode(0)
-        .open(root.join(".axolotl-install.lock"))
+        .open(root.join(".chronlink-install.lock"))
         .map_err(|error| format!("Another installation or portable update is in progress: {error}"))
 }
 
@@ -400,10 +400,9 @@ fn validate_journal(root: &Path, journal: &Journal) -> Result<PathBuf> {
     }
     let stage = root.join(&journal.stage);
     if !journal.items.iter().any(|item| item.path == HELPER)
-        || !journal
-            .items
-            .iter()
-            .any(|item| item.path == "resources/seed-map/axolotl-cubiomes.dll")
+        || !journal.items.iter().any(|item| {
+            item.path == "resources/seed-map/chronlink-cubiomes.dll"
+        })
         || !journal
             .items
             .iter()
@@ -497,7 +496,7 @@ pub(crate) fn recover(executable: &Path) -> Result<()> {
     let root = executable
         .parent()
         .ok_or("Portable executable has no directory")?;
-    if !root.join(".Axolotl").is_dir() && !root.join(MARKER).exists() {
+    if !root.join(".ChronLink").is_dir() && !root.join(MARKER).exists() {
         return Ok(());
     }
     let _ownership = ownership(root)?;
@@ -573,7 +572,7 @@ fn activate(root: &Path, stage: &Path, executable: &Path) -> Result<()> {
             checkpoint("resource");
         }
         let mut staged_main = tempfile::Builder::new()
-            .prefix(".axolotl-next-")
+            .prefix(".chronlink-next-")
             .suffix(".exe")
             .tempfile_in(root)
             .map_err(|error| error.to_string())?;
@@ -713,14 +712,14 @@ mod tests {
         let mut zip = zip::ZipWriter::new(Cursor::new(Vec::new()));
         let executable = pe(2);
         for (name, bytes) in [
-            ("Axolotl/Axolotl Launcher.exe", executable.as_slice()),
-            ("Axolotl/axolotl-updater.exe", executable.as_slice()),
+            ("ChronLink/ChronLink.exe", executable.as_slice()),
+            ("ChronLink/chronlink-updater.exe", executable.as_slice()),
             (
-                "Axolotl/resources/blockbench-skin/index.html",
+                "ChronLink/resources/blockbench-skin/index.html",
                 b"new resources".as_slice(),
             ),
             (
-                "Axolotl/resources/seed-map/axolotl-cubiomes.dll",
+                "ChronLink/resources/seed-map/chronlink-cubiomes.dll",
                 b"new native".as_slice(),
             ),
         ]
@@ -735,12 +734,12 @@ mod tests {
 
     fn installation() -> tempfile::TempDir {
         let root = tempfile::Builder::new()
-            .prefix("Axolotl portable 中文 ")
+            .prefix("ChronLink portable 中文 ")
             .tempdir()
             .unwrap();
         fs::write(root.path().join(MAIN), pe(1)).unwrap();
         fs::write(root.path().join(HELPER), pe(1)).unwrap();
-        fs::create_dir(root.path().join(".Axolotl")).unwrap();
+        fs::create_dir(root.path().join(".ChronLink")).unwrap();
         fs::write(root.path().join(".Axolotl/app.db"), b"user database")
             .unwrap();
         fs::write(root.path().join("user-file.txt"), b"unrelated").unwrap();
@@ -761,7 +760,7 @@ mod tests {
 
     fn assert_user_data(root: &Path) {
         assert_eq!(
-            fs::read(root.join(".Axolotl/app.db")).unwrap(),
+            fs::read(root.join(".ChronLink/app.db")).unwrap(),
             b"user database"
         );
         assert_eq!(fs::read(root.join("user-file.txt")).unwrap(), b"unrelated");
@@ -776,16 +775,16 @@ mod tests {
         let root = installation();
         let executable = root.path().join(MAIN);
         for name in [
-            "Axolotl/.Axolotl/app.db",
-            "Axolotl/../outside",
-            "Axolotl/resources/seed-map/../file",
-            "Axolotl/resources/seed-map/CON.txt",
-            "Axolotl/resources/seed-map/file.",
-            "Axolotl/resources/seed-map/file:stream",
-            "Axolotl\\resources\\evil",
-            "/Axolotl/evil",
+            "ChronLink/.ChronLink/app.db",
+            "ChronLink/../outside",
+            "ChronLink/resources/seed-map/../file",
+            "ChronLink/resources/seed-map/CON.txt",
+            "ChronLink/resources/seed-map/file.",
+            "ChronLink/resources/seed-map/file:stream",
+            "ChronLink\\resources\\evil",
+            "/ChronLink/evil",
             "Other/file",
-            "Axolotl/resources/seed-map/AXOLOTL-CUBIOMES.DLL",
+            "ChronLink/resources/seed-map/AXOLOTL-CUBIOMES.DLL",
         ] {
             assert!(
                 prepare(&archive(&[(name, b"malicious")]), executable.clone())
@@ -796,8 +795,8 @@ mod tests {
         assert!(
             prepare(
                 &archive(&[
-                    ("Axolotl/resources/seed-map/Extra/file", b"one"),
-                    ("Axolotl/resources/seed-map/extra/other", b"two"),
+                    ("ChronLink/resources/seed-map/Extra/file", b"one"),
+                    ("ChronLink/resources/seed-map/extra/other", b"two"),
                 ]),
                 executable.clone()
             )
@@ -812,19 +811,16 @@ mod tests {
         let root = installation();
         let mut zip = zip::ZipWriter::new(Cursor::new(Vec::new()));
         zip.add_symlink(
-            "Axolotl/resources/seed-map/link",
-            "../../../.Axolotl",
+            "ChronLink/resources/seed-map/link",
+            "../../../.ChronLink",
             SimpleFileOptions::default(),
         )
         .unwrap();
         let bytes = zip.finish().unwrap().into_inner();
         assert!(prepare(&bytes, root.path().join(MAIN)).is_err());
         let mut zip = zip::ZipWriter::new(Cursor::new(Vec::new()));
-        zip.start_file(
-            "Axolotl/Axolotl Launcher.exe",
-            SimpleFileOptions::default(),
-        )
-        .unwrap();
+        zip.start_file("ChronLink/ChronLink.exe", SimpleFileOptions::default())
+            .unwrap();
         zip.write_all(&pe(2)).unwrap();
         assert!(
             prepare(
@@ -839,7 +835,7 @@ mod tests {
     fn activation_preserves_user_files_and_keeps_previous_program_bytes() {
         let root = installation();
         let target = root.path().join(MAIN);
-        let older_backup = root.path().join(".axolotl-previous-Old001.exe");
+        let older_backup = root.path().join(".chronlink-previous-Old001.exe");
         fs::write(&older_backup, pe(3)).unwrap();
         let prepared = prepare(&archive(&[]), target.clone()).unwrap();
         let _lock = ownership(root.path()).unwrap();
@@ -853,7 +849,7 @@ mod tests {
                 entry
                     .file_name()
                     .to_string_lossy()
-                    .starts_with(".axolotl-previous-")
+                    .starts_with(".chronlink-previous-")
             })
             .collect::<Vec<_>>();
         assert_eq!(backups.len(), 1);
@@ -932,7 +928,8 @@ mod tests {
         ] {
             let root = installation();
             let target = root.path().join(MAIN);
-            let older_backup = root.path().join(".axolotl-previous-Old001.exe");
+            let older_backup =
+                root.path().join(".chronlink-previous-Old001.exe");
             fs::write(&older_backup, pe(3)).unwrap();
             let prepared = prepare(&archive(&[]), target.clone()).unwrap();
             let status = Command::new(std::env::current_exe().unwrap())
@@ -962,7 +959,7 @@ mod tests {
             );
             assert_eq!(
                 root.path()
-                    .join("resources/seed-map/axolotl-cubiomes.dll")
+                    .join("resources/seed-map/chronlink-cubiomes.dll")
                     .exists(),
                 committed
             );

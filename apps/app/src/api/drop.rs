@@ -453,7 +453,7 @@ pub async fn drop_classify_extract<R: tauri::Runtime>(
 /// are extracted for scanning and importing. Entries are removed with
 /// `drop_remove_temp_dir` once the frontend flow ends.
 fn launcher_import_temp_base() -> std::path::PathBuf {
-    std::env::temp_dir().join("axolotl-launcher-import")
+    std::env::temp_dir().join("chronlink-launcher-import")
 }
 
 /// Remove `drop-*` directories under `base` whose contents are older than

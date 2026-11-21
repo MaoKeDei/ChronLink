@@ -44,7 +44,7 @@ use wry::{
 
 const HTML: &str = include_str!("installer.html");
 const LOGO: &[u8] = include_bytes!("../../app/icons/128x128.png");
-const MAIN_BINARY_NAME: &str = "Axolotl Launcher.exe";
+const MAIN_BINARY_NAME: &str = "ChronLink.exe";
 const WEBVIEW_SHUTDOWN_TIMEOUT: Duration = Duration::from_secs(5);
 
 #[derive(Clone, Debug, Serialize)]
@@ -1031,7 +1031,7 @@ fn send_to_webview(webview: Option<&WebView>, payload: serde_json::Value) {
     };
     if let Ok(payload) = serde_json::to_string(&payload) {
         let _ = webview.evaluate_script(&format!(
-            "window.axolotlInstaller && window.axolotlInstaller.receive({payload});"
+            "window.chronlinkInstaller && window.chronlinkInstaller.receive({payload});"
         ));
     }
 }
@@ -1069,7 +1069,7 @@ mod tests {
             .expect("system time should be after Unix epoch")
             .as_nanos();
         let missing = existing
-            .join(format!("axolotl-installer-ui-{unique}"))
+            .join(format!("chronlink-installer-ui-{unique}"))
             .join("nested");
         assert!(!missing.exists());
 
@@ -1264,7 +1264,7 @@ mod tests {
     #[test]
     fn writable_install_directory_does_not_require_elevation() {
         let directory = std::env::temp_dir().join(format!(
-            "axolotl-installer-ui-elevation-{}",
+            "chronlink-installer-ui-elevation-{}",
             std::process::id()
         ));
         fs::create_dir_all(&directory)
@@ -1293,7 +1293,7 @@ mod tests {
     #[test]
     fn launching_from_missing_install_directory_reports_error() {
         let missing = std::env::temp_dir().join(format!(
-            "axolotl-installer-ui-missing-{}",
+            "chronlink-installer-ui-missing-{}",
             std::process::id()
         ));
         assert!(!missing.exists());

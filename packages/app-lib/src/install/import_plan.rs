@@ -421,7 +421,7 @@ fn detect_import_plan_info(
             "Detected imported loader adjuncts"
         );
     }
-    let config_info = read_axolotl_config(source);
+    let config_info = read_chronlink_config(source);
     DetectedInstanceInfo {
         vanilla_name: config_info
             .as_ref()
@@ -464,8 +464,8 @@ fn detect_import_plan_info(
     }
 }
 
-fn read_axolotl_config(source: &Path) -> Option<AxolotlConfigMetadata> {
-    let path = source.join("axolotl_config.json");
+fn read_chronlink_config(source: &Path) -> Option<AxolotlConfigMetadata> {
+    let path = source.join("chronlink_config.json");
     if !path.is_file() {
         return None;
     }

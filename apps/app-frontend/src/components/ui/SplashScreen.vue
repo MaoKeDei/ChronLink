@@ -5,7 +5,7 @@
                 class="absolute z-[9998] flex h-screen w-full flex-col items-center justify-center gap-4"
                 data-tauri-drag-region
             >
-                <img class="app-logo" src="@/assets/axolotl.png" alt="竹络 ChronLink" />
+                <img class="app-logo" src="@/assets/chronlink.png" alt="竹络 ChronLink" />
                 <ProgressBar
                     class="max-w-xs"
                     :progress="Math.min(loadingProgress, 100)"

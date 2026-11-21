@@ -15,7 +15,7 @@ const configuredHelper = process.env.CHRONLINK_INSTALLER_UI_PATH
 const helper = configuredHelper
     ? path.resolve(configuredHelper)
     : ['ci', 'debug', 'release']
-          .map((profile) => path.join(root, 'target', profile, 'axolotl-installer-ui.exe'))
+          .map((profile) => path.join(root, 'target', profile, 'chronlink-installer-ui.exe'))
           .find((candidate) => fs.existsSync(candidate))
 const compiler = path.join(process.env.LOCALAPPDATA || '', 'tauri/NSIS/makensis.exe')
 const directory = windows
@@ -31,7 +31,7 @@ after(() => {
 function fixture(label, { source = helper, metadata = '', pause = false, crc = 'force' } = {}) {
     assert.ok(
         helper && fs.existsSync(helper),
-        'Build axolotl-installer-ui before running native tests',
+        'Build chronlink-installer-ui before running native tests',
     )
     assert.ok(fs.existsSync(compiler), 'Install Tauri NSIS before running native tests')
     const installer = path.join(directory, `${label}.exe`)
@@ -106,15 +106,15 @@ test('both package variants use protected executable publication', () => {
 test('valid extraction retains only the latest executable backup', { skip: !windows }, async () => {
     const installer = fixture('complete')
     const target = installDirectory('complete')
-    const older = path.join(target, '.axolotl-previous-Old001.exe')
-    const oldest = path.join(target, '.axolotl-previous-Old002.exe')
-    const unrelated = path.join(target, '.axolotl-previous-manual-backup.exe')
-    const subdirectory = path.join(target, '.axolotl-previous-Sub001.exe')
+    const older = path.join(target, '.chronlink-previous-Old001.exe')
+    const oldest = path.join(target, '.chronlink-previous-Old002.exe')
+    const unrelated = path.join(target, '.chronlink-previous-manual-backup.exe')
+    const subdirectory = path.join(target, '.chronlink-previous-Sub001.exe')
     fs.writeFileSync(older, 'older executable')
     fs.writeFileSync(oldest, 'oldest executable')
     fs.writeFileSync(unrelated, 'unrelated file')
     fs.mkdirSync(subdirectory)
-    fs.writeFileSync(path.join(subdirectory, '.axolotl-previous-Old003.exe'), 'nested file')
+    fs.writeFileSync(path.join(subdirectory, '.chronlink-previous-Old003.exe'), 'nested file')
     const old = fs.readFileSync(path.join(target, 'launcher.exe'))
     assert.equal(await completion(launch(installer, target)), 0)
     assert.deepEqual(fs.readFileSync(path.join(target, 'launcher.exe')), fs.readFileSync(helper))
@@ -122,13 +122,13 @@ test('valid extraction retains only the latest executable backup', { skip: !wind
         .readdirSync(target, { withFileTypes: true })
         .filter(
             (entry) =>
-                entry.isFile() && /^\.axolotl-previous-[0-9A-Za-z]{6}\.exe$/.test(entry.name),
+                entry.isFile() && /^\.chronlink-previous-[0-9A-Za-z]{6}\.exe$/.test(entry.name),
         )
     assert.equal(backups.length, 1)
     assert.deepEqual(fs.readFileSync(path.join(target, backups[0].name)), old)
     assert.equal(fs.readFileSync(unrelated, 'utf8'), 'unrelated file')
     assert.equal(
-        fs.readFileSync(path.join(subdirectory, '.axolotl-previous-Old003.exe'), 'utf8'),
+        fs.readFileSync(path.join(subdirectory, '.chronlink-previous-Old003.exe'), 'utf8'),
         'nested file',
     )
 })
@@ -145,7 +145,7 @@ test(
         })
         const target = installDirectory('bad-hash')
         const original = fs.readFileSync(path.join(target, 'launcher.exe'))
-        const previous = path.join(target, '.axolotl-previous-Old001.exe')
+        const previous = path.join(target, '.chronlink-previous-Old001.exe')
         fs.writeFileSync(previous, 'older executable')
         assert.notEqual(await completion(launch(installer, target)), 0)
         assert.deepEqual(fs.readFileSync(path.join(target, 'launcher.exe')), original)

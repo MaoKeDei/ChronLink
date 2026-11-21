@@ -39,5 +39,5 @@ fn main() {
 
 #[cfg(not(windows))]
 fn main() {
-    eprintln!("axolotl-installer-ui is only available on Windows");
+    eprintln!("chronlink-installer-ui is only available on Windows");
 }

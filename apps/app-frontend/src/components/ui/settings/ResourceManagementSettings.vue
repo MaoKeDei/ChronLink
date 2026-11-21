@@ -302,9 +302,9 @@ const messages = defineMessages({
         defaultMessage: 'Select a new app directory',
     },
     appDirectory: { id: 'app.settings.resources.app-directory', defaultMessage: 'App directory' },
-    axolotlDataDirectory: {
-        id: 'app.settings.resources.axolotl-data-directory',
-        defaultMessage: 'Axolotl data directory',
+    chronlinkDataDirectory: {
+        id: 'app.settings.resources.chronlink-data-directory',
+        defaultMessage: 'ChronLink data directory',
     },
     appDirectoryDescription: {
         id: 'app.settings.resources.app-directory-description',
@@ -323,7 +323,7 @@ const messages = defineMessages({
     minecraftDirectoriesDescription: {
         id: 'app.settings.resources.minecraft-directories-description',
         defaultMessage:
-            'Add one or more .minecraft folders for instances that use an external game directory. These folders are kept separate from Axolotl data.',
+            'Add one or more .minecraft folders for instances that use an external game directory. These folders are kept separate from ChronLink data.',
     },
     addMinecraftDirectory: {
         id: 'app.settings.resources.add-minecraft-directory',
@@ -985,7 +985,7 @@ function validateMinecraftDirectory(_value) {
             <SettingsRow stacked>
                 <template #label>
                     <span id="settings-target-storage-app-directory" tabindex="-1">
-                        {{ formatMessage(messages.axolotlDataDirectory) }}
+                        {{ formatMessage(messages.chronlinkDataDirectory) }}
                     </span>
                 </template>
                 <template #description>{{ appDirectoryDescriptionText }}</template>

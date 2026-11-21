@@ -91,7 +91,7 @@ async fn service() -> Result<Arc<ResourceService>> {
 }
 
 pub fn init<R: tauri::Runtime>() -> tauri::plugin::TauriPlugin<R> {
-    tauri::plugin::Builder::new("axolotl-resources")
+    tauri::plugin::Builder::new("chronlink-resources")
         .invoke_handler(tauri::generate_handler![
             resource_sources,
             resource_search,

@@ -7307,7 +7307,7 @@
   "app.settings.resources.app-directory-description-portable": {
     "message": "正在以便攜模式運行，所有數據已固定在程序目錄下，無法修改。"
   },
-  "app.settings.resources.axolotl-data-directory": {
+  "app.settings.resources.chronlink-data-directory": {
     "message": "竹络 資料目錄"
   },
   "app.settings.resources.concurrency.manual": {
@@ -7967,7 +7967,7 @@
   "app.skins.section.tiny-takeover": {
     "message": "小鬼當家"
   },
-  "app.skins.sign-in.axolotl-alt": {
+  "app.skins.sign-in.chronlink-alt": {
     "message": "竹络 ChronLink"
   },
   "app.skins.sign-in.button": {
