@@ -17163,7 +17163,7 @@
     "message": "No key is set here, so the launcher key is used."
   },
   "app.settings.resources.curseforge-api-key-status-missing": {
-    "message": "No key is available. CurseForge content cannot be searched or installed until one is set here."
+    "message": "No key is available. Browse, search and install fall back to the MCIM mirror; a few endpoints such as local fingerprint matching still need a key."
   },
   "app.settings.resources.curseforge-api-key-status-override": {
     "message": "Using the key entered here. The launcher key is not used."

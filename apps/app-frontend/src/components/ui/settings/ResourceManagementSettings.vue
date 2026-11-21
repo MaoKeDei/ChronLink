@@ -453,7 +453,7 @@ const messages = defineMessages({
     curseforgeApiKeyStatusMissing: {
         id: 'app.settings.resources.curseforge-api-key-status-missing',
         defaultMessage:
-            'No key is available. CurseForge content cannot be searched or installed until one is set here.',
+            'No key is available. Browse, search and install fall back to the MCIM mirror; a few endpoints such as local fingerprint matching still need a key.',
     },
     curseforgeApiKeyStatusUnauthorized: {
         id: 'app.settings.resources.curseforge-api-key-status-unauthorized',

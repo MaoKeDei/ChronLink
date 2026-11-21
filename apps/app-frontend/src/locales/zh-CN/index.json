@@ -17163,7 +17163,7 @@
     "message": "此处未填写密钥，正在使用启动器提供的密钥。"
   },
   "app.settings.resources.curseforge-api-key-status-missing": {
-    "message": "当前没有可用密钥。在填写之前无法搜索或安装 CurseForge 内容。"
+    "message": "当前没有密钥：浏览、搜索和安装会自动改走 MCIM 镜像，本地文件指纹匹配等少数接口仍需密钥。"
   },
   "app.settings.resources.curseforge-api-key-status-override": {
     "message": "正在使用此处填写的密钥，不使用启动器提供的密钥。"
