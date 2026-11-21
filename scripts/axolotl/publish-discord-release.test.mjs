@@ -123,7 +123,7 @@ test('one notification contains bilingual text and both direct links for every i
 test('mirror links follow the website route, omit v and encode filenames', () => {
     assert.equal(
         updateServerDownloadUrl(tag, 'Axolotl x64.deb'),
-        'https://update.axlmc.org/dist/2.3.4-beta.1/Axolotl%20x64.deb',
+        'https://chronlink-dl.camzy.uno/dist/2.3.4-beta.1/Axolotl%20x64.deb',
     )
 })
 
@@ -296,7 +296,7 @@ test('loads exact TypeScript versions and rejects missing versions', async () =>
         new URL('../../apps/app-frontend/src/announcements/catalog.ts', import.meta.url),
         'utf8',
     )
-    assert.equal((await loadAnnouncement(real, 'v1.4.0')).version, '1.4.0')
+    assert.equal((await loadAnnouncement(real, 'v1.11.2-beta.2')).version, '1.11.2-beta.2')
 })
 
 test('rejects unpublished, mismatched, incomplete and foreign release metadata before sending', () => {
@@ -347,7 +347,7 @@ test('large files use mirror and GitHub links in the same text message without d
     assert.ok(
         mock.sent[0].payload.embeds[0].fields.every(
             (field) =>
-                field.value.includes('update.axlmc.org') && field.value.includes('github.com'),
+                field.value.includes('chronlink-dl.camzy.uno') && field.value.includes('github.com'),
         ),
     )
 })
@@ -514,7 +514,7 @@ test('waits for matching published mirror artifacts and bounds incomplete-public
         attempts: 3,
         sleep: async (delay) => delays.push(delay),
         fetchImpl: async (url) => {
-            assert.equal(url, 'https://update.axlmc.org/api/versions/2.3.4-beta.1')
+            assert.equal(url, 'https://chronlink-update.camzy.uno/api/versions/2.3.4-beta.1')
             calls++
             if (calls === 1) return new Response('', { status: 404 })
             if (calls === 2) return Response.json({ status: 'pending', artifacts: [] })
