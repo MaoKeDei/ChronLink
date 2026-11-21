@@ -15,7 +15,7 @@
       <img src="https://img.shields.io/github/stars/Axolotl-Launcher/Axolotl?style=for-the-badge&logo=github&color=ffb800" alt="Stars" />
     </a>
     <a href="COPYING.md">
-      <img src="https://img.shields.io/badge/License-GPL_3.0-blue.svg?style=for-the-badge" alt="License" />
+      <img src="https://img.shields.io/badge/License-CC_BY--NC--SA_4.0-lightgrey.svg?style=for-the-badge" alt="License" />
     </a>
     <a href="https://www.gitlink.org.cn/xinvxueyuan/Axolotl">
       <img src="https://img.shields.io/badge/GitLink-Mirror-2f81f7?style=for-the-badge&logo=git&logoColor=white" alt="GitLink Mirror" />
