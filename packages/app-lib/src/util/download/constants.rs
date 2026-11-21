@@ -494,7 +494,8 @@ pub(crate) const DOWNLOAD_DNS_SYSTEM_CANDIDATE_DNS_LOOKUP_TIMED_OUT: &str =
     "System candidate DNS lookup timed out";
 pub const DOWNLOAD_META_HEADER: &str = "modrinth-download-meta";
 pub(crate) const ENDPOINT_CATALOG_ENV: &str = "CHRONLINK_MODRINTH_CATALOG";
-pub(crate) const ENDPOINT_SELECTION_ENV: &str = "CHRONLINK_MODRINTH_IP_SELECTION";
+pub(crate) const ENDPOINT_SELECTION_ENV: &str =
+    "CHRONLINK_MODRINTH_IP_SELECTION";
 pub(crate) const ENDPOINT_STORE_FILE_NAME: &str =
     "modrinth-endpoint-hints.json";
 pub(crate) const FASTLY_KNOWN_CNAME: &str = "72b69f.atlas.fastly.net";

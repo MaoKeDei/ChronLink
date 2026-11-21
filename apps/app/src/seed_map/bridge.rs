@@ -17,8 +17,9 @@ pub(super) fn ensure_available() -> std::io::Result<()> {
         let mut paths =
             vec![parent.join("resources/seed-map/axolotl-cubiomes.dll")];
         #[cfg(debug_assertions)]
-        paths
-            .push(std::path::PathBuf::from(env!("CHRONLINK_CUBIOMES_BUILD_DLL")));
+        paths.push(std::path::PathBuf::from(env!(
+            "CHRONLINK_CUBIOMES_BUILD_DLL"
+        )));
         let mut failures = Vec::new();
         for path in paths {
             let result = unsafe { libloading::Library::new(&path) }.and_then(

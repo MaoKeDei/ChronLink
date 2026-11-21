@@ -40,9 +40,9 @@ fn build_blockbench_skin_editor() {
     }
 
     println!("cargo:rerun-if-env-changed=CHRONLINK_SKIP_BLOCKBENCH_BUILD");
-    if std::env::var_os("CHRONLINK_SKIP_BLOCKBENCH_BUILD").is_some_and(|value| {
-        !value.is_empty() && value != "0" && value != "false"
-    }) {
+    if std::env::var_os("CHRONLINK_SKIP_BLOCKBENCH_BUILD").is_some_and(
+        |value| !value.is_empty() && value != "0" && value != "false",
+    ) {
         println!(
             "cargo:warning=CHRONLINK_SKIP_BLOCKBENCH_BUILD set; skipping Blockbench skin editor build"
         );

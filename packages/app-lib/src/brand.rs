@@ -20,7 +20,10 @@ pub fn user_agent(version: &str, os: &str) -> String {
 /// by an older one. Releases leave the variable unset, so they resolve to the
 /// plain identifier.
 pub fn app_data_dir_identifier(app_identifier: &str) -> String {
-    data_dir_identifier(app_identifier, option_env!("CHRONLINK_DATA_DIR_SUFFIX"))
+    data_dir_identifier(
+        app_identifier,
+        option_env!("CHRONLINK_DATA_DIR_SUFFIX"),
+    )
 }
 
 /// Appends a sanitized suffix to the identifier.
@@ -193,7 +196,10 @@ mod tests {
 
         assert_eq!(
             identifier,
-            format!("tech.camzy.chronlink-{}", "a".repeat(MAX_DATA_DIR_SUFFIX_LEN))
+            format!(
+                "tech.camzy.chronlink-{}",
+                "a".repeat(MAX_DATA_DIR_SUFFIX_LEN)
+            )
         );
     }
 }

@@ -223,8 +223,8 @@ fn instance_launch_url(
     server: Option<String>,
     singleplayer_world: Option<String>,
 ) -> Url {
-    let mut launch_url =
-        Url::parse("chronlink://launch").expect("static launch URL should parse");
+    let mut launch_url = Url::parse("chronlink://launch")
+        .expect("static launch URL should parse");
 
     launch_url
         .query_pairs_mut()

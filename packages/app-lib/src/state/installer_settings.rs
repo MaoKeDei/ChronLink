@@ -182,7 +182,9 @@ mod windows {
         fn clears_a_default_installer_directory() {
             assert_eq!(
                 decide_pending_directory(
-                    Some(r"C:\Users\Test\AppData\Roaming\tech.camzy.chronlink\"),
+                    Some(
+                        r"C:\Users\Test\AppData\Roaming\tech.camzy.chronlink\"
+                    ),
                     &default_directory(),
                     false,
                     false,
