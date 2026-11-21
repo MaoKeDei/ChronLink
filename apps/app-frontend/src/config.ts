@@ -3,7 +3,7 @@ const trimTrailingSlash = (url: string) => url.replace(/\/$/, '')
 export const AxolotlBrandConfig = Object.freeze({
     productName: '竹络 ChronLink',
     shortProductName: '竹络',
-    website: 'https://chronlink.camzy.tech/',
+    website: 'https://github.com/maoxinhe/ChronLink',
     repositoryUrl: 'https://github.com/maoxinhe/ChronLink',
     supportUrl: 'https://github.com/maoxinhe/ChronLink/issues',
     discordInviteUrl: 'https://discord.gg/jKRY6tgcgy',
