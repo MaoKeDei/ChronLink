@@ -254,7 +254,10 @@ export const discoverHandlers: Handlers = {
         const project = await recordedProject(String(id))
         return project ? teamMembers(project) : []
     },
-    'plugin:chronlink-resources|resource_get': async ({ reference, locator }): Promise<Resource> => {
+    'plugin:chronlink-resources|resource_get': async ({
+        reference,
+        locator,
+    }): Promise<Resource> => {
         const metadata = projectMetadata(await referencedProject(reference, locator))
         return {
             id: null,

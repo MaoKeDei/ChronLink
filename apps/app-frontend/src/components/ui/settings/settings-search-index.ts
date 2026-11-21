@@ -913,7 +913,10 @@ export const settingsSearchEntries: SettingsSearchEntry[] = [
         id: 'storage-app-directory',
         categoryId: 'storage-backups',
         targetId: 'settings-target-storage-app-directory',
-        label: message('app.settings.resources.chronlink-data-directory', 'ChronLink data directory'),
+        label: message(
+            'app.settings.resources.chronlink-data-directory',
+            'ChronLink data directory',
+        ),
     },
     {
         id: 'storage-minecraft-directories',
