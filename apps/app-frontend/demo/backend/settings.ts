@@ -33,7 +33,7 @@ const settings: AppSettings = {
     ignore_ssl_errors: false,
     mojang_auth_source: 'auto',
 
-    theme: requestedTheme ?? 'dark',
+    theme: requestedTheme ?? 'light',
     accent_color: 'green',
     locale: 'zh-CN',
     default_game_language: '',

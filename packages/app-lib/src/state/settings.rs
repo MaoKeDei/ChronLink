@@ -391,7 +391,7 @@ impl Default for Settings {
             legacy_use_minecraft_mirror: None,
             legacy_use_modrinth_mirror: None,
             legacy_use_curseforge_mirror: None,
-            theme: Theme::Dark,
+            theme: Theme::Light,
             theme_source: ThemeSource::Builtin,
             custom_theme_colors: None,
             accent_color: AccentColor::Green,

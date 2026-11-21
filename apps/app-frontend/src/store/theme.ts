@@ -282,7 +282,7 @@ export type ThemeStore = {
 }
 
 export const DEFAULT_THEME_STORE: ThemeStore = {
-    selectedTheme: 'dark',
+    selectedTheme: 'light',
     selectedAccentColor: 'green',
     systemAccentColor: null,
     systemAccentSupported: null,
