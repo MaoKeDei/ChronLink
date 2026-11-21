@@ -28,6 +28,36 @@ Copyright (c) 2026 ChronLink (https://github.com/maoxinhe/ChronLink)
 2. 随仓库附带的第三方组件、依赖与资源遵循其自带的许可，具体见 `third-party/` 与各子包目录下的 `COPYING.md`、`LICENSE`；与该目录下的文件不一致时，以该目录下的文件为准。
 3. 本文件与英文法律文本存在冲突时，以英文法律文本为准。
 
+## 上游署名 / Upstream attribution
+
+本仓库是 **Axolotl Launcher** 的衍生作品（fork），其代码谱系可追溯至 **Modrinth App**。为履行 GPL-3.0 及各上游组件的署名义务，上游作者与来源在此集中列明；源码文件中原先散落的上游版权头已统一替换为本仓库署名，上游信息以本节为准，且不因源码头改写而失效。
+
+### 1. Axolotl Launcher
+
+- 项目：Axolotl Launcher（<https://github.com/Axolotl-Launcher/Axolotl>）
+- 上游修改版权：Copyright © 2026 Garbage Human Studio，由 Mystic Stars 开发
+- 关系说明：ChronLink 的桌面端（`apps/app`）、前端（`apps/app-frontend`）与后端（`packages/app-lib`）均以其为直接上游，沿用其工程结构、构建流程与部分品牌资产改造。
+
+### 2. Modrinth App / Theseus
+
+- 项目：Modrinth App（<https://github.com/modrinth/code>，原 theseus）
+- 版权：Copyright Rinth, Inc. 及原始贡献者
+- 许可：GNU General Public License v3.0 only，全文见 `apps/app/LICENSE`、`apps/app-frontend/LICENSE`、`packages/app-lib/LICENSE`
+- 关系说明：Minecraft 启动、实例管理、资源下载与 Modrinth API 兼容层源自该代码库。
+
+### 3. 其它被改编或引用的上游组件
+
+- **LogShare / LogAgent**：Copyright Aternos GmbH & ZeinkLab（2018–2024），LogAgent 相关诊断流程经授权改编并在本地实现，不含 RAG 与外部检索。
+- **LogShare-Web-UI**：Copyright (c) 2024 LogShare.CN Team，MIT 许可（全文见 `third-party/licenses/MIT.txt`），日志高亮与虚拟化日志视口界面改编自此。
+- **cubiomes**：Copyright (c) 2020 Cubitect，MIT 许可；本项目使用 `xpple/cubiomes` 分支的绑定实现种子地图预测。
+- **UnoVue**：Copyright (c) 2023 UnoVue，MIT 许可（`packages/ui/src/providers/create-context.ts` 保留其原始许可证头）。
+- **Minecraft 资源与数据**：Copyright Mojang Studios / Microsoft；命名空间标识与原版资源名仅在标识兼容游戏内容时保留。
+- 其余第三方依赖与素材遵循其自带许可，清单见 `third-party/licenses/` 与各子包目录下的 `LICENSE`、`COPYING.md`。
+
+### 4. 商标与隶属声明
+
+Modrinth 是 Rinth, Inc. 的商标；Minecraft 是 Mojang Synergies AB 的商标。ChronLink 与上述公司、Axolotl Launcher 上游团队均无隶属或背书关系，相关名称仅用于说明 API、文件格式与游戏内容兼容性。
+
 ## 法律文本 / Legal Code
 
 以下为 CC BY-NC-SA 4.0 的官方英文法律文本（Creative Commons 官方发布，原文照录）。
