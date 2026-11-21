@@ -1,8 +1,7 @@
 name = "camzy-telemetry"
 main = "src/index.ts"
 compatibility_date = "2025-08-13"
-workers_dev = false
-routes = [{ pattern = "chronlink-telemetry.camzy.uno", custom_domain = true }]
+workers_dev = true
 
 [vars]
 INGEST_ENABLED = "true"
@@ -13,7 +12,7 @@ MAX_RESERVED_WRITES_PER_DAY = "60000"
 [[d1_databases]]
 binding = "DB"
 database_name = "camzy-telemetry"
-database_id = "8692e2b1-6156-4b0b-94f5-6e7204c05dff"
+database_id = "05ddaf56-92ea-4b5c-9fc3-6206501d975a"
 migrations_dir = "migrations"
 
 [triggers]

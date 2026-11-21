@@ -216,7 +216,7 @@ export default {
             const channel = channelOf(request, url)
             const platform = normalizePlatform(request.headers.get('x-axolotl-platform'))
             const entry = pickLatest(catalog, channel, platform)
-            if (!entry) return error('no_release', 204)
+            if (!entry) return new Response(null, { status: 204, headers: JSON_CORS })
             const platforms: Record<string, PlatformEntry> = {}
             if (platform) {
                 platforms[platform] = entry.platforms![platform]
