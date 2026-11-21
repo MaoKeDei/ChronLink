@@ -20,7 +20,6 @@ import { teamMembers } from '@/data/about'
 import SettingsSection from './SettingsSection.vue'
 import TeamMemberAvatar from './TeamMemberAvatar.vue'
 
-
 const { formatMessage } = useVIntl()
 const version = ref('')
 
@@ -40,7 +39,6 @@ onMounted(() => {
         })
 })
 
-
 const bambooModal = ref<InstanceType<typeof EasterEggBambooModal> | null>(null)
 
 let typedBuffer = ''
@@ -58,7 +56,6 @@ function handleEasterEggKeydown(event: KeyboardEvent) {
         return
     }
 }
-
 
 const konamiSequence = [
     'ArrowUp',
@@ -241,7 +238,11 @@ const projectLinks = [
                             :target="member.url ? '_blank' : undefined"
                             :rel="member.url ? 'noopener noreferrer' : undefined"
                             class="flex min-w-0 select-none flex-col items-center gap-3 rounded-xl bg-surface-4 p-4"
-                            :class="member.url ? 'transition-colors hover:bg-surface-5' : 'cursor-default'"
+                            :class="
+                                member.url
+                                    ? 'transition-colors hover:bg-surface-5'
+                                    : 'cursor-default'
+                            "
                         >
                             <TeamMemberAvatar
                                 :name="member.name"
@@ -257,8 +258,6 @@ const projectLinks = [
                 </ul>
             </div>
         </SettingsSection>
-
-        
 
         <SettingsSection>
             <template #header>
@@ -288,10 +287,6 @@ const projectLinks = [
                     </span>
                     <ExternalIcon class="size-5 shrink-0 text-[var(--color-text-tertiary)]" />
                 </a>
-
-
-
-
             </div>
         </SettingsSection>
 
@@ -351,7 +346,6 @@ const projectLinks = [
                 </div>
             </div>
         </SettingsSection>
-
 
         <div id="settings-target-about-replay-oobe" tabindex="-1" class="flex flex-wrap gap-2">
             <Button type="base" @click="replayOobe?.()">
