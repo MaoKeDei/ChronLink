@@ -2,6 +2,7 @@ import fs from 'node:fs'
 
 import {
     firstTagWithArtifacts,
+    hasTargetAssets,
     hasWindowsArm64Assets,
     portableArtifactName,
     portableTargets,
@@ -27,7 +28,16 @@ export function verifyUpdateManifest(manifest, tag, source = 'github', release) 
         Object.hasOwn(manifest.platforms ?? {}, 'windows-aarch64') ||
         Object.hasOwn(manifest.artifacts ?? {}, 'portable-arm64')
     for (const target of updaterTargets) {
-        if (target.arm64 && !arm64) continue
+        if (release) {
+            // With release metadata we know exactly which platforms were built.
+            if (!hasTargetAssets(release, target)) continue
+        } else if (
+            target.platforms.every((platform) => !Object.hasOwn(manifest.platforms ?? {}, platform))
+        ) {
+            // Standalone verification has no asset list; a platform absent from the manifest
+            // is treated as not built, while any declared platform is still fully checked.
+            continue
+        }
         for (const platform of target.platforms) {
             const update = manifest.platforms?.[platform]
             if (

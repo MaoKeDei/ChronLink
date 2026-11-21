@@ -271,3 +271,51 @@ test('Windows ARM64 metadata is complete, signed and optional for historical rel
     }
     assert.doesNotThrow(() => verifyUpdateManifest(oldManifest, tag, 'github', historical))
 })
+test('a Windows-only release needs only the platforms it actually built', async (t) => {
+    const { createUpdateManifest, portableArtifactName, portableTargets } =
+        await import('./create-update-manifest.mjs')
+    const { verifyUpdateManifest } = await import('./verify-update-manifest.mjs')
+    const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'axolotl-windows-only-'))
+    t.after(() => fs.rmSync(directory, { recursive: true, force: true }))
+    const tag = 'v1.11.2-beta.4'
+    const signature = 'windows-signature'.repeat(6)
+    // Only Windows updater bundles + portable zips; no macOS universal or Linux AppImage.
+    const names = [
+        `ChronLink_1.11.2-beta.4_x64-setup.nsis.zip`,
+        `ChronLink_1.11.2-beta.4_arm64-setup.nsis.zip`,
+        ...portableTargets.map((target) => portableArtifactName(tag, target)),
+    ]
+    for (const name of names) fs.writeFileSync(path.join(directory, `${name}.sig`), signature)
+    const release = {
+        tag_name: tag,
+        draft: true,
+        body: 'Windows-only release',
+        assets: names
+            .flatMap((name) => [name, `${name}.sig`])
+            .map((name) => ({
+                name,
+                size: 123,
+                digest: `sha256:${'a'.repeat(64)}`,
+                browser_download_url: `https://github.com/Axolotl-Launcher/Axolotl/releases/download/untagged-example/${name}`,
+            })),
+    }
+
+    const manifest = createUpdateManifest(release, directory, tag)
+    assert.deepEqual(Object.keys(manifest.platforms).sort(), ['windows-aarch64', 'windows-x86_64'])
+    assert.deepEqual(Object.keys(manifest.artifacts).sort(), ['portable', 'portable-arm64'])
+    assert.doesNotThrow(() => verifyUpdateManifest(manifest, tag, 'github', release))
+    // Standalone verification without release metadata must not demand missing platforms.
+    assert.doesNotThrow(() => verifyUpdateManifest(manifest, tag))
+
+    // A platform that WAS built must still be complete: dropping the x64 signature is fatal.
+    const missingSig = structuredClone(release)
+    missingSig.assets = missingSig.assets.filter((asset) => asset.name !== `${names[0]}.sig`)
+    assert.throws(() => createUpdateManifest(missingSig, directory, tag), /signature attachment/)
+    // Dropping the arm64 setup while other arm64 assets remain must also fail, not silently skip.
+    const partialArm64 = structuredClone(release)
+    partialArm64.assets = partialArm64.assets.filter((asset) => asset.name !== names[1])
+    assert.throws(
+        () => createUpdateManifest(partialArm64, directory, tag),
+        /Expected one release asset/,
+    )
+})

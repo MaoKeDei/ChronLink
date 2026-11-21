@@ -46,6 +46,15 @@ export function hasWindowsArm64Assets(release) {
     )
 }
 
+// A release only has to describe platforms it actually built. Whether a platform was built is
+// inferred from the presence of its updater bundle in the release assets. Windows ARM64 keeps
+// its broad signal (any arm64-named asset), so a partially uploaded arm64 release still reaches
+// the strict checks below instead of being silently skipped.
+export function hasTargetAssets(release, target) {
+    if (target.arm64) return hasWindowsArm64Assets(release)
+    return (release?.assets ?? []).some((asset) => asset.name.endsWith(target.assetSuffix))
+}
+
 export function portableArtifactName(tag, target = portableTargets[0]) {
     return `ChronLink_${releaseVersion(tag)}${target.assetSuffix}`
 }
@@ -63,7 +72,7 @@ export function createUpdateManifest(release, signaturesPath, tag) {
         throw new Error('Release build is missing Windows ARM64 assets')
     const platforms = {}
     for (const target of updaterTargets) {
-        if (target.arm64 && !arm64) continue
+        if (!hasTargetAssets(release, target)) continue
         const matches = release.assets.filter((asset) => asset.name.endsWith(target.assetSuffix))
         if (matches.length !== 1) {
             throw new Error(
