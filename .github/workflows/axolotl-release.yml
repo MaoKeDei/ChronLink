@@ -1,1 +1,505 @@
-bmFtZTogQ2hyb25MaW5rIHJlbGVhc2UKCm9uOgogIHdvcmtmbG93X2Rpc3BhdGNoOgogICAgaW5wdXRzOgogICAgICB0YWc6CiAgICAgICAgZGVzY3JpcHRpb246ICdFeGlzdGluZyByZWxlYXNlIHRhZyB0byByZXN1bWUgKG5vIGNvbXBpbGF0aW9uKScKICAgICAgICByZXF1aXJlZDogdHJ1ZQogICAgICAgIHR5cGU6IHN0cmluZwogICAgICB0YXJnZXQ6CiAgICAgICAgZGVzY3JpcHRpb246ICdQdWJsaWNhdGlvbiB0YXNrcyB0byBydW4gdXNpbmcgZXhpc3RpbmcgcmVsZWFzZSBhc3NldHMnCiAgICAgICAgcmVxdWlyZWQ6IHRydWUKICAgICAgICBkZWZhdWx0OiBhbGwKICAgICAgICB0eXBlOiBjaG9pY2UKICAgICAgICBvcHRpb25zOgogICAgICAgICAgLSBhbGwKICAgICAgICAgIC0gZ2l0aHViCiAgICAgICAgICAtIHVwZGF0ZS1zZXJ2ZXIKICAgICAgICAgIC0gd2Vic2l0ZQogICAgICAgICAgLSBjbmIKICAgICAgICAgIC0gZ2l0bGluawogICAgICAgICAgLSBhbGl5dW5vc3MKICAgICAgICAgIC0gZGlzY29yZAogIHB1c2g6CiAgICB0YWdzOgogICAgICAtICd2KicKICAgICAgLSAnIXYxLjkuOScKCnBlcm1pc3Npb25zOgogIGNvbnRlbnRzOiB3cml0ZQoKY29uY3VycmVuY3k6CiAgZ3JvdXA6IGF4b2xvdGwtcmVsZWFzZS0ke3sgaW5wdXRzLnRhZyB8fCBnaXRodWIucmVmX25hbWUgfX0KICBjYW5jZWwtaW4tcHJvZ3Jlc3M6IGZhbHNlCgplbnY6CiAgUkVMRUFTRV9UQUc6ICR7eyBpbnB1dHMudGFnIHx8IGdpdGh1Yi5yZWZfbmFtZSB9fQoKam9iczoKICBwcmVmbGlnaHQ6CiAgICBuYW1lOiBSZWxlYXNlIHByZWZsaWdodAogICAgaWY6IGdpdGh1Yi5ldmVudF9uYW1lID09ICdwdXNoJwogICAgcnVucy1vbjogdWJ1bnR1LTI0LjA0CiAgICBlbnY6CiAgICAgIFNRTFhfT0ZGTElORTogdHJ1ZQogICAgc3RlcHM6CiAgICAgIC0gbmFtZTogQ2hlY2tvdXQgY29kZQogICAgICAgIHVzZXM6IGFjdGlvbnMvY2hlY2tvdXRAM2QzYzQyZTVhYWM1YmE4MDU4MjVkYTc2NDEwYzE4MTI3M2JhOTBiMSAjIHY3LjAuMQogICAgICAgIHdpdGg6CiAgICAgICAgICBmZXRjaC1kZXB0aDogMAogICAgICAgICAgc3VibW9kdWxlczogcmVjdXJzaXZlCgogICAgICAtIG5hbWU6IFNldHVwIHBucG0KICAgICAgICB1c2VzOiBwbnBtL2FjdGlvbi1zZXR1cEA3M2U0Njk5MmUwNWIxOWFiZDMxZjJmM2MyMGUwZTczNzBkNzYyMTE1ICMgdjYuMS4xCgogICAgICAtIG5hbWU6IFNldHVwIE5vZGUuanMKICAgICAgICB1c2VzOiBhY3Rpb25zL3NldHVwLW5vZGVAOTQ5ZmViMjQxM2Q2NDU4Nzk0ZGNkMjQ5MWM0YmFiYmJjZTBjMTVjMSAjIHY3LjEuMAogICAgICAgIHdpdGg6CiAgICAgICAgICBub2RlLXZlcnNpb24tZmlsZTogLm52bXJjCiAgICAgICAgICBjYWNoZTogcG5wbQoKICAgICAgLSBuYW1lOiBTZXR1cCBSdXN0Zm10CiAgICAgICAgcnVuOiBydXN0dXAgY29tcG9uZW50IGFkZCBydXN0Zm10CgogICAgICAtIG5hbWU6IEluc3RhbGwgZGVwZW5kZW5jaWVzCiAgICAgICAgcnVuOiBwbnBtIGluc3RhbGwgLS1mcm96ZW4tbG9ja2ZpbGUKCiAgICAgIC0gbmFtZTogUnVuIHJlbGVhc2UgZ3VhcmRyYWlscwogICAgICAgIGVudjoKICAgICAgICAgIEdIX1RPS0VOOiAke3sgc2VjcmV0cy5HSVRIVUJfVE9LRU4gfX0KICAgICAgICBydW46IHwKICAgICAgICAgIG5vZGUgLS10ZXN0IHNjcmlwdHMvYXhvbG90bC9yZWxlYXNlLXBvbGljeS50ZXN0Lm1qcyBzY3JpcHRzL2F4b2xvdGwvd2luZG93cy1wYWNrYWdlLWFyY2hpdGVjdHVyZS50ZXN0Lm1qcwogICAgICAgICAgbm9kZSAtLXRlc3Qgc2NyaXB0cy9heG9sb3RsL2FsaXl1bm9zcy1yZWxlYXNlLnRlc3QubWpzCiAgICAgICAgICBub2RlIC0tdGVzdCBzY3JpcHRzL2F4b2xvdGwvc2V0LXZlcnNpb24udGVzdC5tanMKICAgICAgICAgIG5vZGUgLS10ZXN0IHNjcmlwdHMvYXhvbG90bC91cGRhdGUtbWFuaWZlc3QudGVzdC5tanMgc2NyaXB0cy9heG9sb3RsL2ZpbmFsaXplLWdpdGh1Yi1yZWxlYXNlLnRlc3QubWpzIHNjcmlwdHMvYXhvbG90bC9wdWJsaXNoLXVwZGF0ZS1zZXJ2ZXIudGVzdC5tanMgc2NyaXB0cy9heG9sb3RsL2NuYi1yZWxlYXNlLnRlc3QubWpzIHNjcmlwdHMvYXhvbG90bC9naXRsaW5rLXJlbGVhc2UudGVzdC5tanMgc2NyaXB0cy9heG9sb3RsL2NyZWF0ZS13ZWJzaXRlLXJlbGVhc2UtbWV0YWRhdGEudGVzdC5tanMKICAgICAgICAgIG5vZGUgc2NyaXB0cy9heG9sb3RsL2NyZWF0ZS11cGRhdGUtc2VydmVyLWNhdGFsb2cudGVzdC5tanMKICAgICAgICAgIG5vZGUgc2NyaXB0cy9heG9sb3RsL2NoZWNrLW1pZ3JhdGlvbnMubWpzIC0tcmVsZWFzZQogICAgICAgICAgbm9kZSBzY3JpcHRzL2F4b2xvdGwvYnJhbmQtZ3VhcmQubWpzCiAgICAgICAgICBub2RlIHNjcmlwdHMvYXhvbG90bC9pMThuLWNoZWNrLm1qcwogICAgICAgICAgbm9kZSAtLXRlc3Qgc2NyaXB0cy9heG9sb3RsL2NyZWF0ZS1yZWxlYXNlLW5vdGVzLnRlc3QubWpzCiAgICAgICAgICBub2RlIC0tdGVzdCBzY3JpcHRzL2F4b2xvdGwvcHVibGlzaC1kaXNjb3JkLXJlbGVhc2UudGVzdC5tanMKICAgICAgICAgIGNhcmdvIGZtdCAtLWFsbCAtLWNoZWNrCgogICAgICAtIG5hbWU6IFByZXBhcmUgZHJhZnQgcmVsZWFzZQogICAgICAgIGVudjoKICAgICAgICAgIEdIX1RPS0VOOiAke3sgc2VjcmV0cy5HSVRIVUJfVE9LRU4gfX0KICAgICAgICBydW46IHwKICAgICAgICAgIG5vZGUgLS1pbnB1dC10eXBlPW1vZHVsZSAtZSAnaW1wb3J0IHsgcmVsZWFzZVZlcnNpb24gfSBmcm9tICIuL3NjcmlwdHMvYXhvbG90bC9yZWxlYXNlLXV0aWxzLm1qcyI7IHJlbGVhc2VWZXJzaW9uKHByb2Nlc3MuZW52LlJFTEVBU0VfVEFHKScKICAgICAgICAgIHJlbGVhc2Vfbm90ZXM9IiR7UlVOTkVSX1RFTVB9L2F4b2xvdGwtcmVsZWFzZS1ub3Rlcy5tZCIKICAgICAgICAgIG5vZGUgc2NyaXB0cy9heG9sb3RsL2NyZWF0ZS1yZWxlYXNlLW5vdGVzLm1qcyAiJHtSRUxFQVNFX1RBR30iICIkcmVsZWFzZV9ub3RlcyIKICAgICAgICAgIGlmIGV4aXN0aW5nX2RyYWZ0PSIkKGdoIHJlbGVhc2UgdmlldyAiJFJFTEVBU0VfVEFHIiAtLXJlcG8gIiRHSVRIVUJfUkVQT1NJVE9SWSIgLS1qc29uIGlzRHJhZnQgLS1qcSAuaXNEcmFmdCkiOyB0aGVuCiAgICAgICAgICAgIGlmIFtbICIkZXhpc3RpbmdfZHJhZnQiICE9IHRydWUgXV07IHRoZW4KICAgICAgICAgICAgICBlY2hvICc6OmVycm9yOjpSZWxlYXNlIGlzIGFscmVhZHkgcHVibGljLiBVc2Ugd29ya2Zsb3dfZGlzcGF0Y2ggdG8gcmVzdW1lIHB1YmxpY2F0aW9uIHdpdGhvdXQgcmVidWlsZGluZy4nCiAgICAgICAgICAgICAgZXhpdCAxCiAgICAgICAgICAgIGZpCiAgICAgICAgICAgIGdoIHJlbGVhc2UgZWRpdCAiJFJFTEVBU0VfVEFHIiAtLXJlcG8gIiRHSVRIVUJfUkVQT1NJVE9SWSIgLS1ub3Rlcy1maWxlICIkcmVsZWFzZV9ub3RlcyIKICAgICAgICAgICAgZXhpdCAwCiAgICAgICAgICBmaQoKICAgICAgICAgIHJlbGVhc2VfYXJncz0oCiAgICAgICAgICAgIC0tZHJhZnQKICAgICAgICAgICAgLS1ub3Rlcy1maWxlICIkcmVsZWFzZV9ub3RlcyIKICAgICAgICAgICAgLS10aXRsZSAi56u557ucIENocm9uTGluayAke1JFTEVBU0VfVEFHfSIKICAgICAgICAgICkKICAgICAgICAgIGlmIFtbICIke1JFTEVBU0VfVEFHfSIgPT0gKi0qIF1dOyB0aGVuCiAgICAgICAgICAgIHJlbGVhc2VfYXJncys9KC0tcHJlcmVsZWFzZSkKICAgICAgICAgIGZpCiAgICAgICAgICBnaCByZWxlYXNlIGNyZWF0ZSAiJHtSRUxFQVNFX1RBR30iICIke3JlbGVhc2VfYXJnc1tAXX0iCgogICAgICAtIG5hbWU6IFByZXBhcmUgYnVpbGQgcmVzb3VyY2VzCiAgICAgICAgZW52OgogICAgICAgICAgQ0hST05MSU5LX0dJVEhVQl9UT0tFTjogJHt7IHNlY3JldHMuR0lUSFVCX1RPS0VOIH19CiAgICAgICAgcnVuOiBub2RlIHNjcmlwdHMvYXhvbG90bC9wcmVwYXJlLWJ1aWxkLXJlc291cmNlcy5tanMKICAgICAgLSBuYW1lOiBVcGxvYWQgYnVpbGQgcmVzb3VyY2VzCiAgICAgICAgdXNlczogYWN0aW9ucy91cGxvYWQtYXJ0aWZhY3RAY2Y0MzBlMDMwZGRiYjViMGFiZjkzZDIyOTYyZjQ3NTJmMzY0NmNkOSAjIHY3LjAuMgogICAgICAgIHdpdGg6CiAgICAgICAgICBuYW1lOiBkZXNrdG9wLXJlc291cmNlcwogICAgICAgICAgcGF0aDogdGFyZ2V0L2J1aWxkLXJlc291cmNlcy8KICAgICAgICAgIG92ZXJ3cml0ZTogdHJ1ZQogICAgICAgICAgcmV0ZW50aW9uLWRheXM6IDcKICAgICAgICAgIGlmLW5vLWZpbGVzLWZvdW5kOiBlcnJvcgoKICBidWlsZDoKICAgIG5hbWU6IEJ1aWxkICgke3sgbWF0cml4Lm5hbWUgfX0pCiAgICBuZWVkczogcHJlZmxpZ2h0CiAgICBzdHJhdGVneToKICAgICAgZmFpbC1mYXN0OiB0cnVlCiAgICAgIG1hdHJpeDoKICAgICAgICBpbmNsdWRlOgogICAgICAgICAgLSBuYW1lOiBXaW5kb3dzIHg2NAogICAgICAgICAgICBydW5uZXI6IHdpbmRvd3MtMjAyNQogICAgICAgICAgICBwbGF0Zm9ybTogd2luZG93cwogICAgICAgICAgLSBuYW1lOiBXaW5kb3dzIGFybTY0CiAgICAgICAgICAgIHJ1bm5lcjogd2luZG93cy0xMS1hcm0KICAgICAgICAgICAgcGxhdGZvcm06IHdpbmRvd3MKICAgIHJ1bnMtb246ICR7eyBtYXRyaXgucnVubmVyIH19CiAgICBlbnY6CiAgICAgIFNRTFhfT0ZGTElORTogdHJ1ZQogICAgICBDQVJHT19QUk9GSUxFX1JFTEVBU0VfTFRPOiAndHJ1ZScKICAgIHN0ZXBzOgogICAgICAtIG5hbWU6IENoZWNrb3V0IGNvZGUKICAgICAgICB1c2VzOiBhY3Rpb25zL2NoZWNrb3V0QDNkM2M0MmU1YWFjNWJhODA1ODI1ZGE3NjQxMGMxODEyNzNiYTkwYjEgIyB2Ny4wLjEKICAgICAgICB3aXRoOgogICAgICAgICAgc3VibW9kdWxlczogcmVjdXJzaXZlCiAgICAgIC0gbmFtZTogU2V0dXAgZGVza3RvcCBidWlsZAogICAgICAgIHVzZXM6IC4vLmdpdGh1Yi9hY3Rpb25zL3NldHVwLWRlc2t0b3AtYnVpbGQKICAgICAgICB3aXRoOgogICAgICAgICAgcHJvZmlsZTogcmVsZWFzZQogICAgICAtIG5hbWU6IFJlc2VydmUgTGludXggQVJNNjQgc3dhcCBmb3IgZnVsbCBMVE8KICAgICAgICBpZjogbWF0cml4LnJ1bm5lciA9PSAndWJ1bnR1LTI0LjA0LWFybScKICAgICAgICBzaGVsbDogYmFzaAogICAgICAgIHJ1bjogfAogICAgICAgICAgYXZhaWxhYmxlPSQoZGYgLS1vdXRwdXQ9YXZhaWwgLUIxICIkUlVOTkVSX1RFTVAiIHwgYXdrICdOUiA9PSAyIHsgcHJpbnQgJDEgfScpCiAgICAgICAgICByZXF1aXJlZD0kKCgxNCAqIDEwMjQgKiAxMDI0ICogMTAyNCkpCiAgICAgICAgICBpZiBbICIkYXZhaWxhYmxlIiAtbHQgIiRyZXF1aXJlZCIgXTsgdGhlbgogICAgICAgICAgICBlY2hvICdJbnN1ZmZpY2llbnQgZGlzayBzcGFjZSBmb3IgQVJNNjQgcmVsZWFzZSBzd2FwJyA+JjIKICAgICAgICAgICAgZXhpdCAxCiAgICAgICAgICBmaQogICAgICAgICAgc3dhcF9maWxlPSIkUlVOTkVSX1RFTVAvYXhvbG90bC1yZWxlYXNlLnN3YXAiCiAgICAgICAgICBzdWRvIGZhbGxvY2F0ZSAtbCAxMkcgIiRzd2FwX2ZpbGUiCiAgICAgICAgICBzdWRvIGNobW9kIDYwMCAiJHN3YXBfZmlsZSIKICAgICAgICAgIHN1ZG8gbWtzd2FwICIkc3dhcF9maWxlIgogICAgICAgICAgc3VkbyBzd2Fwb24gIiRzd2FwX2ZpbGUiCiAgICAgIC0gbmFtZTogU2V0IHJlbGVhc2UgdmVyc2lvbgogICAgICAgIHJ1bjogbm9kZSBzY3JpcHRzL2F4b2xvdGwvc2V0LXZlcnNpb24ubWpzICIke3sgZ2l0aHViLnJlZl9uYW1lIH19IgogICAgICAtIG5hbWU6IENvbXBpbGUgYXBwbGljYXRpb24gb25jZSB3aXRoIGZ1bGwgTFRPCiAgICAgICAgZW52OgogICAgICAgICAgQ1VSU0VGT1JHRV9BUElfS0VZOiAke3sgc2VjcmV0cy5DVVJTRUZPUkdFX0FQSV9LRVkgfX0KICAgICAgICBydW46IG5vZGUgc2NyaXB0cy9heG9sb3RsL2J1aWxkLWRlc2t0b3AubWpzIC0tcHJvZmlsZSByZWxlYXNlCiAgICAgIC0gbmFtZTogQ29tcGlsZSBXaW5kb3dzIGluc3RhbGxlciBVSQogICAgICAgIGlmOiBydW5uZXIub3MgPT0gJ1dpbmRvd3MnCiAgICAgICAgcnVuOiBub2RlIHNjcmlwdHMvYXhvbG90bC9idWlsZC1kZXNrdG9wLm1qcyAtLXByb2ZpbGUgcmVsZWFzZSAtLWluc3RhbGxlci1vbmx5CiAgICAgIC0gbmFtZTogUGFja2FnZSByZWxlYXNlIGFzc2V0cwogICAgICAgIGVudjoKICAgICAgICAgIFRBVVJJX1NJR05JTkdfUFJJVkFURV9LRVk6ICR7eyBzZWNyZXRzLlRBVVJJX1NJR05JTkdfUFJJVkFURV9LRVkgfX0KICAgICAgICAgIFRBVVJJX1NJR05JTkdfUFJJVkFURV9LRVlfUEFTU1dPUkQ6ICR7eyBzZWNyZXRzLlRBVVJJX1NJR05JTkdfUFJJVkFURV9LRVlfUEFTU1dPUkQgfX0KICAgICAgICBzaGVsbDogYmFzaAogICAgICAgIHJ1bjogfAogICAgICAgICAgaWYgWyAiJFJVTk5FUl9PUyIgPSBXaW5kb3dzIF07IHRoZW4KICAgICAgICAgICAgbm9kZSBzY3JpcHRzL2F4b2xvdGwvcGFja2FnZS13aW5kb3dzLm1qcyAtLXByb2ZpbGUgcmVsZWFzZSAtLW91dHB1dCB0YXJnZXQvcmVsZWFzZS1hc3NldHMvdXBsb2FkCiAgICAgICAgICBlbHNlCiAgICAgICAgICAgIHBucG0gLS1maWx0ZXIgQG1vZHJpbnRoL2FwcCB0YXVyaSBidW5kbGUgLS1jaSAtLWNvbmZpZyB0YXVyaS1yZWxlYXNlLmNvbmYuanNvbiAtLWNvbmZpZyB0YXVyaS11cGRhdGVyLmNvbmYuanNvbgogICAgICAgICAgICBub2RlIHNjcmlwdHMvYXhvbG90bC9zdGFnZS1yZWxlYXNlLWFzc2V0cy5tanMgLS1pbnB1dCB0YXJnZXQvcmVsZWFzZS9idW5kbGUgLS1vdXRwdXQgdGFyZ2V0L3JlbGVhc2UtYXNzZXRzL3VwbG9hZCAtLXBsYXRmb3JtIGxpbnV4IC0tc2lnbi1wYWNrYWdlcwogICAgICAgICAgZmkKICAgICAgLSBuYW1lOiBVcGxvYWQgcmVsZWFzZSBhc3NldHMKICAgICAgICBlbnY6CiAgICAgICAgICBHSF9UT0tFTjogJHt7IHNlY3JldHMuR0lUSFVCX1RPS0VOIH19CiAgICAgICAgc2hlbGw6IGJhc2gKICAgICAgICBydW46IG5vZGUgc2NyaXB0cy9heG9sb3RsL3VwbG9hZC1yZWxlYXNlLWFzc2V0cy5tanMgIiRHSVRIVUJfUkVGX05BTUUiIHRhcmdldC9yZWxlYXNlLWFzc2V0cy91cGxvYWQKCiAgd2ViLWRlbW86CiAgICBuYW1lOiBQYWNrYWdlIHdlYiBkZW1vCiAgICBuZWVkczogcHJlZmxpZ2h0CiAgICBydW5zLW9uOiB1YnVudHUtMjQuMDQKICAgIHRpbWVvdXQtbWludXRlczogMjAKICAgIHN0ZXBzOgogICAgICAtIG5hbWU6IENoZWNrb3V0IGNvZGUKICAgICAgICB1c2VzOiBhY3Rpb25zL2NoZWNrb3V0QDNkM2M0MmU1YWFjNWJhODA1ODI1ZGE3NjQxMGMxODEyNzNiYTkwYjEgIyB2Ny4wLjEKICAgICAgICB3aXRoOgogICAgICAgICAgc3VibW9kdWxlczogcmVjdXJzaXZlCiAgICAgIC0gbmFtZTogU2V0dXAgcG5wbQogICAgICAgIHVzZXM6IHBucG0vYWN0aW9uLXNldHVwQDczZTQ2OTkyZTA1YjE5YWJkMzFmMmYzYzIwZTBlNzM3MGQ3NjIxMTUgIyB2Ni4xLjEKICAgICAgLSBuYW1lOiBTZXR1cCBOb2RlLmpzCiAgICAgICAgdXNlczogYWN0aW9ucy9zZXR1cC1ub2RlQDk0OWZlYjI0MTNkNjQ1ODc5NGRjZDI0OTFjNGJhYmJiY2UwYzE1YzEgIyB2Ny4xLjAKICAgICAgICB3aXRoOgogICAgICAgICAgbm9kZS12ZXJzaW9uLWZpbGU6IC5udm1yYwogICAgICAgICAgY2FjaGU6IHBucG0KICAgICAgLSBuYW1lOiBJbnN0YWxsIGRlcGVuZGVuY2llcwogICAgICAgIHJ1bjogcG5wbSBpbnN0YWxsIC0tZnJvemVuLWxvY2tmaWxlCiAgICAgIC0gbmFtZTogU2V0IHJlbGVhc2UgdmVyc2lvbgogICAgICAgIHJ1bjogbm9kZSBzY3JpcHRzL2F4b2xvdGwvc2V0LXZlcnNpb24ubWpzICIke3sgZ2l0aHViLnJlZl9uYW1lIH19IgogICAgICAtIG5hbWU6IFBhY2thZ2Ugd2ViIGRlbW8KICAgICAgICBydW46IG5vZGUgc2NyaXB0cy9heG9sb3RsL3BhY2thZ2Utd2ViLWRlbW8ubWpzICIkR0lUSFVCX1JFRl9OQU1FIiB0YXJnZXQvcmVsZWFzZS1hc3NldHMvd2ViLWRlbW8KICAgICAgLSBuYW1lOiBVcGxvYWQgd2ViIGRlbW8KICAgICAgICBlbnY6CiAgICAgICAgICBHSF9UT0tFTjogJHt7IHNlY3JldHMuR0lUSFVCX1RPS0VOIH19CiAgICAgICAgcnVuOiBub2RlIHNjcmlwdHMvYXhvbG90bC91cGxvYWQtcmVsZWFzZS1hc3NldHMubWpzICIkR0lUSFVCX1JFRl9OQU1FIiB0YXJnZXQvcmVsZWFzZS1hc3NldHMvd2ViLWRlbW8KCiAgdmVyaWZ5LWFuZC1wdWJsaXNoOgogICAgbmFtZTogVmVyaWZ5IGFuZCBwdWJsaXNoIGV4aXN0aW5nIGFzc2V0cwogICAgIyBXYWl0cyBmb3IgdGhlIHdlYiBkZW1vIHNvIHRoZSBtaXJyb3JzIGNvcHkgaXQsIGJ1dCBpdHMgcmVzdWx0IGRvZXMgbm90IGdhdGUgcHVibGljYXRpb24uCiAgICBuZWVkczogW2J1aWxkLCB3ZWItZGVtb10KICAgIGlmOiA+LQogICAgICAke3sgIWNhbmNlbGxlZCgpICYmCiAgICAgICAgICAoZ2l0aHViLmV2ZW50X25hbWUgPT0gJ3dvcmtmbG93X2Rpc3BhdGNoJyB8fAogICAgICAgICAgIChnaXRodWIuZXZlbnRfbmFtZSA9PSAncHVzaCcgJiYgbmVlZHMuYnVpbGQucmVzdWx0ID09ICdzdWNjZXNzJykpIH19CiAgICBydW5zLW9uOiB1YnVudHUtMjQuMDQKICAgIHRpbWVvdXQtbWludXRlczogMTUKICAgIG91dHB1dHM6CiAgICAgIHJlbGVhc2Utc2hhOiAke3sgc3RlcHMucmVsZWFzZS1yZWYub3V0cHV0cy5zaGEgfX0KICAgIHN0ZXBzOgogICAgICAtIG5hbWU6IENoZWNrb3V0IGNvZGUKICAgICAgICB1c2VzOiBhY3Rpb25zL2NoZWNrb3V0QDNkM2M0MmU1YWFjNWJhODA1ODI1ZGE3NjQxMGMxODEyNzNiYTkwYjEgIyB2Ny4wLjEKICAgICAgICB3aXRoOgogICAgICAgICAgZmV0Y2gtZGVwdGg6IDAKICAgICAgICAgIHJlZjogJHt7IGdpdGh1Yi5zaGEgfX0KICAgICAgLSBuYW1lOiBTZXR1cCBOb2RlLmpzCiAgICAgICAgdXNlczogYWN0aW9ucy9zZXR1cC1ub2RlQDk0OWZlYjI0MTNkNjQ1ODc5NGRjZDI0OTFjNGJhYmJiY2UwYzE1YzEgIyB2Ny4xLjAKICAgICAgICB3aXRoOgogICAgICAgICAgbm9kZS12ZXJzaW9uLWZpbGU6IC5udm1yYwogICAgICAtIG5hbWU6IFZhbGlkYXRlIHJlcXVlc3RlZCByZWxlYXNlIHRhZwogICAgICAgIGlkOiByZWxlYXNlLXJlZgogICAgICAgIGVudjoKICAgICAgICAgIE1BTlVBTF9SRUY6ICR7eyBnaXRodWIucmVmIH19CiAgICAgICAgICBFVkVOVF9OQU1FOiAke3sgZ2l0aHViLmV2ZW50X25hbWUgfX0KICAgICAgICBydW46IHwKICAgICAgICAgIGlmIFtbICIkRVZFTlRfTkFNRSIgPT0gd29ya2Zsb3dfZGlzcGF0Y2ggJiYgIiRNQU5VQUxfUkVGIiAhPSByZWZzL2hlYWRzL21haW4gXV07IHRoZW4KICAgICAgICAgICAgZWNobyAnOjplcnJvcjo6UmVzdW1lIHJlbGVhc2VzIGZyb20gbWFpbiBzbyBwdWJsaWNhdGlvbiB1c2VzIHRoZSBjdXJyZW50IHNjcmlwdHMuJwogICAgICAgICAgICBleGl0IDEKICAgICAgICAgIGZpCiAgICAgICAgICBub2RlIC0taW5wdXQtdHlwZT1tb2R1bGUgLWUgJ2ltcG9ydCB7IHJlbGVhc2VWZXJzaW9uIH0gZnJvbSAiLi9zY3JpcHRzL2F4b2xvdGwvcmVsZWFzZS11dGlscy5tanMiOyByZWxlYXNlVmVyc2lvbihwcm9jZXNzLmVudi5SRUxFQVNFX1RBRyknCiAgICAgICAgICByZWxlYXNlX3NoYT0iJChnaXQgcmV2LXBhcnNlIC0tdmVyaWZ5ICJyZWZzL3RhZ3MvJHtSRUxFQVNFX1RBR31ee2NvbW1pdH0iKSIKICAgICAgICAgIGVjaG8gInNoYT0kcmVsZWFzZV9zaGEiID4+ICIkR0lUSFVCX09VVFBVVCIKICAgICAgLSBuYW1lOiBWZXJpZnkgYW5kIGZpbmFsaXplIEdpdEh1YiByZWxlYXNlCiAgICAgICAgZW52OgogICAgICAgICAgR0hfVE9LRU46ICR7eyBzZWNyZXRzLkdJVEhVQl9UT0tFTiB9fQogICAgICAgICAgUkVMRUFTRV9UQVJHRVQ6ICR7eyBpbnB1dHMudGFyZ2V0IHx8ICdhbGwnIH19CiAgICAgICAgICBDSFJPTkxJTktfUkVRVUlSRV9XSU5ET1dTX0FSTTY0OiAke3sgZ2l0aHViLmV2ZW50X25hbWUgPT0gJ3B1c2gnIH19CiAgICAgICAgcnVuOiB8CiAgICAgICAgICBhcmdzPSgpCiAgICAgICAgICBpZiBbWyAiJFJFTEVBU0VfVEFSR0VUIiAhPSBhbGwgJiYgIiRSRUxFQVNFX1RBUkdFVCIgIT0gZ2l0aHViIF1dOyB0aGVuCiAgICAgICAgICAgIGFyZ3MrPSgtLXB1Ymxpc2hlZC1vbmx5KQogICAgICAgICAgZmkKICAgICAgICAgIG5vZGUgc2NyaXB0cy9heG9sb3RsL2ZpbmFsaXplLWdpdGh1Yi1yZWxlYXNlLm1qcyAiJFJFTEVBU0VfVEFHIiByZWxlYXNlLWNoZWNrICIke2FyZ3NbQF19IgoKICAgICAgLSBuYW1lOiBCdWlsZCBVcGRhdGUgU2VydmVyIGFydGlmYWN0IGNhdGFsb2cKICAgICAgICBydW46IHwKICAgICAgICAgIG5vZGUgc2NyaXB0cy9heG9sb3RsL2NyZWF0ZS11cGRhdGUtc2VydmVyLWNhdGFsb2cubWpzIFwKICAgICAgICAgICAgcmVsZWFzZS1jaGVjay9yZWxlYXNlLmpzb24gXAogICAgICAgICAgICAiJHtSRUxFQVNFX1RBR30iIFwKICAgICAgICAgICAgcmVsZWFzZS1jaGVjay91cGRhdGUtc2VydmVyLWNhdGFsb2cuanNvbgogICAgICAgICAgbm9kZSBzY3JpcHRzL2F4b2xvdGwvY3JlYXRlLXVwZGF0ZS1zZXJ2ZXItY2F0YWxvZy50ZXN0Lm1qcwoKICAgICAgLSBuYW1lOiBVcGxvYWQgcHVibGlzaGVkIHJlbGVhc2UgbWV0YWRhdGEKICAgICAgICB1c2VzOiBhY3Rpb25zL3VwbG9hZC1hcnRpZmFjdEBjZjQzMGUwMzBkZGJiNWIwYWJmOTNkMjI5NjJmNDc1MmYzNjQ2Y2Q5ICMgdjcuMC4yCiAgICAgICAgd2l0aDoKICAgICAgICAgIG5hbWU6IHB1Ymxpc2hlZC1yZWxlYXNlLW1ldGFkYXRhCiAgICAgICAgICBwYXRoOiByZWxlYXNlLWNoZWNrLwogICAgICAgICAgb3ZlcndyaXRlOiB0cnVlCiAgICAgICAgICByZXRlbnRpb24tZGF5czogNwogICAgICAgICAgaWYtbm8tZmlsZXMtZm91bmQ6IGVycm9yCgogIG5vdGlmeS1kaXNjb3JkOgogICAgbmFtZTogTm90aWZ5IERpc2NvcmQKICAgIG5lZWRzOiBbdmVyaWZ5LWFuZC1wdWJsaXNoLCBub3RpZnktdXBkYXRlLXNlcnZlcl0KICAgIGlmOiAke3sgIWNhbmNlbGxlZCgpICYmIG5lZWRzLnZlcmlmeS1hbmQtcHVibGlzaC5yZXN1bHQgPT0gJ3N1Y2Nlc3MnICYmIChnaXRodWIuZXZlbnRfbmFtZSA9PSAncHVzaCcgfHwgaW5wdXRzLnRhcmdldCA9PSAnYWxsJyB8fCBpbnB1dHMudGFyZ2V0ID09ICdkaXNjb3JkJykgfX0KICAgIHBlcm1pc3Npb25zOgogICAgICBjb250ZW50czogcmVhZAogICAgdXNlczogLi8uZ2l0aHViL3dvcmtmbG93cy9kaXNjb3JkLXJlbGVhc2UueW1sCiAgICB3aXRoOgogICAgICB0YWc6ICR7eyBpbnB1dHMudGFnIHx8IGdpdGh1Yi5yZWZfbmFtZSB9fQogICAgc2VjcmV0czoKICAgICAgRElTQ09SRF9CT1RfVE9LRU46ICR7eyBzZWNyZXRzLkRJU0NPUkRfQk9UX1RPS0VOIH19CgogIHB1Ymxpc2gtY2xvdWQtcmVsZWFzZToKICAgIG5hbWU6IFB1Ymxpc2ggdG8gQ2FtenkgQ2xvdWQgKFIyICsgY2F0YWxvZykKICAgIG5lZWRzOiB2ZXJpZnktYW5kLXB1Ymxpc2gKICAgIHRpbWVvdXQtbWludXRlczogNjAKICAgIGlmOiAke3sgIWNhbmNlbGxlZCgpICYmIG5lZWRzLnZlcmlmeS1hbmQtcHVibGlzaC5yZXN1bHQgPT0gJ3N1Y2Nlc3MnICYmIChnaXRodWIuZXZlbnRfbmFtZSA9PSAncHVzaCcgfHwgaW5wdXRzLnRhcmdldCA9PSAnYWxsJyB8fCBpbnB1dHMudGFyZ2V0ID09ICd1cGRhdGUtc2VydmVyJykgfX0KICAgIHJ1bnMtb246IHVidW50dS0yNC4wNAogICAgc3RlcHM6CiAgICAgIC0gbmFtZTogQ2hlY2tvdXQgY29kZQogICAgICAgIHVzZXM6IGFjdGlvbnMvY2hlY2tvdXRAM2QzYzQyZTVhYWM1YmE4MDU4MjVkYTc2NDEwYzE4MTI3M2JhOTBiMSAjIHY3LjAuMQogICAgICAgIHdpdGg6CiAgICAgICAgICByZWY6IG1haW4KICAgICAgLSBuYW1lOiBTZXR1cCBOb2RlLmpzCiAgICAgICAgdXNlczogYWN0aW9ucy9zZXR1cC1ub2RlQDk0OWZlYjI0MTNkNjQ1ODc5NGRjZDI0OTFjNGJhYmJiY2UwYzE1YzEgIyB2Ny4xLjAKICAgICAgICB3aXRoOgogICAgICAgICAgbm9kZS12ZXJzaW9uLWZpbGU6IC5udm1yYwogICAgICAtIG5hbWU6IERvd25sb2FkIHB1Ymxpc2hlZCByZWxlYXNlIG1ldGFkYXRhCiAgICAgICAgdXNlczogYWN0aW9ucy9kb3dubG9hZC1hcnRpZmFjdEA5MDAwODI3Y2NiYTZiZGFiNjQzZThiNmZkMzNhYzA2NTRhZWY4MzMzICMgdjguMC4yCiAgICAgICAgd2l0aDoKICAgICAgICAgIG5hbWU6IHB1Ymxpc2hlZC1yZWxlYXNlLW1ldGFkYXRhCiAgICAgICAgICBwYXRoOiByZWxlYXNlLWNoZWNrCiAgICAgIC0gbmFtZTogQ2FwdHVyZSByZWxlYXNlIG5vdGVzCiAgICAgICAgZW52OgogICAgICAgICAgR0hfVE9LRU46ICR7eyBzZWNyZXRzLkdJVEhVQl9UT0tFTiB9fQogICAgICAgIHJ1bjogZ2ggcmVsZWFzZSB2aWV3ICIke1JFTEVBU0VfVEFHfSIgLS1qc29uIGJvZHkgLS1qcSAuYm9keSA+IHJlbGVhc2UtY2hlY2svY2xvdWQtbm90ZXMubWQKICAgICAgLSBuYW1lOiBVcGxvYWQgYXJ0aWZhY3RzIHRvIFIyIGFuZCByZWJ1aWxkIGNhdGFsb2cKICAgICAgICBlbnY6CiAgICAgICAgICBDTE9VRF9VUExPQURfVE9LRU46ICR7eyBzZWNyZXRzLkNMT1VEX1VQTE9BRF9UT0tFTiB9fQogICAgICAgICAgQ0xPVURfQ0ROX1VSTDogaHR0cHM6Ly9jaHJvbmxpbmstZGwuY2FtenkudW5vCiAgICAgICAgICBDTE9VRF9OT1RFU19GSUxFOiByZWxlYXNlLWNoZWNrL2Nsb3VkLW5vdGVzLm1kCiAgICAgICAgICBSRVFVSVJFX1VQTE9BRDogJzEnCiAgICAgICAgcnVuOiBub2RlIHNjcmlwdHMvYXhvbG90bC9wdWJsaXNoLWNsb3VkLXJlbGVhc2UubWpzIHJlbGVhc2UtY2hlY2svdXBkYXRlLXNlcnZlci1jYXRhbG9nLmpzb24gIiR7UkVMRUFTRV9UQUd9IgogICAgICAtIG5hbWU6IENvbW1pdCBjYXRhbG9nCiAgICAgICAgcnVuOiB8CiAgICAgICAgICBpZiBnaXQgZGlmZiAtLXF1aWV0IC0tIGNsb3VkL2NhdGFsb2cuanNvbjsgdGhlbgogICAgICAgICAgICBlY2hvICdjYXRhbG9nIHVuY2hhbmdlZCcKICAgICAgICAgICAgZXhpdCAwCiAgICAgICAgICBmaQogICAgICAgICAgZ2l0IGNvbmZpZyB1c2VyLm5hbWUgJ2NhbXp5LWNsb3VkJwogICAgICAgICAgZ2l0IGNvbmZpZyB1c2VyLmVtYWlsICdjbG91ZEBjYW16eS50ZWNoJwogICAgICAgICAgZ2l0IGNvbW1pdCAtbSAiY2hvcmUoY2xvdWQpOiBwdWJsaXNoICR7UkVMRUFTRV9UQUd9IGNhdGFsb2ciIC0tIGNsb3VkL2NhdGFsb2cuanNvbgogICAgICAgICAgZ2l0IHB1c2ggb3JpZ2luIEhFQUQ6bWFpbgoKICBub3RpZnktdXBkYXRlLXNlcnZlcjoKICAgIG5hbWU6IE5vdGlmeSBVcGRhdGUgU2VydmVyCiAgICBuZWVkczogdmVyaWZ5LWFuZC1wdWJsaXNoCiAgICB0aW1lb3V0LW1pbnV0ZXM6IDQ1CiAgICBpZjogJHt7ICFjYW5jZWxsZWQoKSAmJiBuZWVkcy52ZXJpZnktYW5kLXB1Ymxpc2gucmVzdWx0ID09ICdzdWNjZXNzJyAmJiAoZ2l0aHViLmV2ZW50X25hbWUgPT0gJ3B1c2gnIHx8IGlucHV0cy50YXJnZXQgPT0gJ2FsbCcgfHwgaW5wdXRzLnRhcmdldCA9PSAndXBkYXRlLXNlcnZlcicpIH19CiAgICBydW5zLW9uOiB1YnVudHUtMjQuMDQKICAgIHN0ZXBzOgogICAgICAtIG5hbWU6IENoZWNrb3V0IGNvZGUKICAgICAgICB1c2VzOiBhY3Rpb25zL2NoZWNrb3V0QDNkM2M0MmU1YWFjNWJhODA1ODI1ZGE3NjQxMGMxODEyNzNiYTkwYjEgIyB2Ny4wLjEKICAgICAgICB3aXRoOgogICAgICAgICAgcmVmOiAke3sgZ2l0aHViLnNoYSB9fQogICAgICAtIG5hbWU6IFNldHVwIE5vZGUuanMKICAgICAgICB1c2VzOiBhY3Rpb25zL3NldHVwLW5vZGVAOTQ5ZmViMjQxM2Q2NDU4Nzk0ZGNkMjQ5MWM0YmFiYmJjZTBjMTVjMSAjIHY3LjEuMAogICAgICAgIHdpdGg6CiAgICAgICAgICBub2RlLXZlcnNpb24tZmlsZTogLm52bXJjCiAgICAgIC0gbmFtZTogRG93bmxvYWQgcHVibGlzaGVkIHJlbGVhc2UgbWV0YWRhdGEKICAgICAgICB1c2VzOiBhY3Rpb25zL2Rvd25sb2FkLWFydGlmYWN0QDkwMDA4MjdjY2JhNmJkYWI2NDNlOGI2ZmQzM2FjMDY1NGFlZjgzMzMgIyB2OC4wLjIKICAgICAgICB3aXRoOgogICAgICAgICAgbmFtZTogcHVibGlzaGVkLXJlbGVhc2UtbWV0YWRhdGEKICAgICAgICAgIHBhdGg6IHJlbGVhc2UtY2hlY2sKICAgICAgLSBuYW1lOiBOb3RpZnkgVXBkYXRlIFNlcnZlciB0byBwdWJsaXNoIHJlbGVhc2UgYXNzZXRzCiAgICAgICAgZW52OgogICAgICAgICAgVVBEQVRFX1NFUlZFUl9VUkw6ICR7eyBzZWNyZXRzLlVQREFURV9TRVJWRVJfVVJMIH19CiAgICAgICAgICBVUERBVEVfU0VSVkVSX1dFQkhPT0tfU0VDUkVUOiAke3sgc2VjcmV0cy5VUERBVEVfU0VSVkVSX1dFQkhPT0tfU0VDUkVUIH19CiAgICAgICAgICBVUERBVEVfU0VSVkVSX0ZPUkNFX1VQREFURTogJ2ZhbHNlJwogICAgICAgIHJ1bjogfAogICAgICAgICAgbm9kZSBzY3JpcHRzL2F4b2xvdGwvcHVibGlzaC11cGRhdGUtc2VydmVyLm1qcyBcCiAgICAgICAgICAgIHJlbGVhc2UtY2hlY2svdXBkYXRlLXNlcnZlci1jYXRhbG9nLmpzb24gXAogICAgICAgICAgICByZWxlYXNlLWNoZWNrL3JlbGVhc2UuanNvbiBcCiAgICAgICAgICAgICIke1JFTEVBU0VfVEFHfSIKCiAgc3luYy13ZWJzaXRlLXJlbGVhc2UtZGF0YToKICAgIG5hbWU6IFN5bmMgcmVsZWFzZSBkYXRhIHRvIHRoZSB3ZWJzaXRlIHJlcG9zaXRvcnkKICAgIG5lZWRzOiBbdmVyaWZ5LWFuZC1wdWJsaXNoXQogICAgaWY6ICR7eyAhY2FuY2VsbGVkKCkgJiYgbmVlZHMudmVyaWZ5LWFuZC1wdWJsaXNoLnJlc3VsdCA9PSAnc3VjY2VzcycgJiYgKGdpdGh1Yi5ldmVudF9uYW1lID09ICdwdXNoJyB8fCBpbnB1dHMudGFyZ2V0ID09ICdhbGwnIHx8IGlucHV0cy50YXJnZXQgPT0gJ3dlYnNpdGUnKSB9fQogICAgdXNlczogLi8uZ2l0aHViL3dvcmtmbG93cy9zeW5jLXdlYnNpdGUtcmVsZWFzZS1kYXRhLnltbAogICAgd2l0aDoKICAgICAgdGFnOiAke3sgaW5wdXRzLnRhZyB8fCBnaXRodWIucmVmX25hbWUgfX0KICAgICAgcmVsZWFzZS1tZXRhZGF0YS1hcnRpZmFjdDogcHVibGlzaGVkLXJlbGVhc2UtbWV0YWRhdGEKICAgICAgZGVwbG95LXVuY2hhbmdlZDogJHt7IGdpdGh1Yi5ldmVudF9uYW1lID09ICd3b3JrZmxvd19kaXNwYXRjaCcgfX0KICAgIHNlY3JldHM6CiAgICAgIFdFQlNJVEVfU1lOQ19BUFBfUFJJVkFURV9LRVk6ICR7eyBzZWNyZXRzLldFQlNJVEVfU1lOQ19BUFBfUFJJVkFURV9LRVkgfX0KICAgICAgV0VCU0lURV9TWU5DX1RPS0VOOiAke3sgc2VjcmV0cy5XRUJTSVRFX1NZTkNfVE9LRU4gfX0KCiAgbWlycm9yLWNuYjoKICAgIG5hbWU6IE1pcnJvciByZWxlYXNlIHRvIENOQgogICAgbmVlZHM6IHZlcmlmeS1hbmQtcHVibGlzaAogICAgaWY6ICR7eyAhY2FuY2VsbGVkKCkgJiYgbmVlZHMudmVyaWZ5LWFuZC1wdWJsaXNoLnJlc3VsdCA9PSAnc3VjY2VzcycgJiYgKGdpdGh1Yi5ldmVudF9uYW1lID09ICdwdXNoJyB8fCBpbnB1dHMudGFyZ2V0ID09ICdhbGwnIHx8IGlucHV0cy50YXJnZXQgPT0gJ2NuYicpIH19CiAgICBydW5zLW9uOiB1YnVudHUtMjQuMDQKICAgIHN0ZXBzOgogICAgICAtIG5hbWU6IENoZWNrb3V0IGNvZGUKICAgICAgICB1c2VzOiBhY3Rpb25zL2NoZWNrb3V0QDNkM2M0MmU1YWFjNWJhODA1ODI1ZGE3NjQxMGMxODEyNzNiYTkwYjEgIyB2Ny4wLjEKICAgICAgICB3aXRoOgogICAgICAgICAgcmVmOiAke3sgZ2l0aHViLnNoYSB9fQogICAgICAtIG5hbWU6IFNldHVwIE5vZGUuanMKICAgICAgICB1c2VzOiBhY3Rpb25zL3NldHVwLW5vZGVAOTQ5ZmViMjQxM2Q2NDU4Nzk0ZGNkMjQ5MWM0YmFiYmJjZTBjMTVjMSAjIHY3LjEuMAogICAgICAgIHdpdGg6CiAgICAgICAgICBub2RlLXZlcnNpb24tZmlsZTogLm52bXJjCiAgICAgIC0gbmFtZTogRG93bmxvYWQgcHVibGlzaGVkIHJlbGVhc2UgbWV0YWRhdGEKICAgICAgICB1c2VzOiBhY3Rpb25zL2Rvd25sb2FkLWFydGlmYWN0QDkwMDA4MjdjY2JhNmJkYWI2NDNlOGI2ZmQzM2FjMDY1NGFlZjgzMzMgIyB2OC4wLjIKICAgICAgICB3aXRoOgogICAgICAgICAgbmFtZTogcHVibGlzaGVkLXJlbGVhc2UtbWV0YWRhdGEKICAgICAgICAgIHBhdGg6IHJlbGVhc2UtY2hlY2sKICAgICAgLSBuYW1lOiBNaXJyb3IgcHVibGlzaGVkIHJlbGVhc2UgdG8gQ05CCiAgICAgICAgZW52OgogICAgICAgICAgQ05CX1JFUE9fVVJMX0hUVFBTOiAke3sgc2VjcmV0cy5DTkJfUkVQT19VUkxfSFRUUFMgfX0KICAgICAgICAgIENOQl9UT0tFTjogJHt7IHNlY3JldHMuQ05CX1RPS0VOIH19CiAgICAgICAgICBDTkJfVE9LRU5fVVNFUl9OQU1FOiAke3sgc2VjcmV0cy5DTkJfVE9LRU5fVVNFUl9OQU1FIH19CiAgICAgICAgICBHSVRIVUJfVE9LRU46ICR7eyBzZWNyZXRzLkdJVEhVQl9UT0tFTiB9fQogICAgICAgICAgUkVMRUFTRV9TSEE6ICR7eyBuZWVkcy52ZXJpZnktYW5kLXB1Ymxpc2gub3V0cHV0cy5yZWxlYXNlLXNoYSB9fQogICAgICAgIHJ1bjogfAogICAgICAgICAgc2V0IC1ldW8gcGlwZWZhaWwKICAgICAgICAgIGlmIFtbIC16ICIke0NOQl9UT0tFTjotfSIgXV07IHRoZW4KICAgICAgICAgICAgZWNobyAiQ05CX1RPS0VOIGlzIG5vdCBjb25maWd1cmVkIgogICAgICAgICAgICBleGl0IDEKICAgICAgICAgIGZpCgogICAgICAgICAgY25iX3VybD0iJHtDTkJfUkVQT19VUkxfSFRUUFM6LWh0dHBzOi8vY25iLmNvb2wvYXhsbWMvQXhvbG90bC5naXR9IgogICAgICAgICAgdG9rZW5fdXNlcj0iJHtDTkJfVE9LRU5fVVNFUl9OQU1FOi1jbmJ9IgogICAgICAgICAgYXV0aD0iJChwcmludGYgJyVzOiVzJyAiJHRva2VuX3VzZXIiICIkQ05CX1RPS0VOIiB8IGJhc2U2NCAtdzApIgogICAgICAgICAgZ2l0X2NuYigpIHsKICAgICAgICAgICAgZ2l0IC1jICJodHRwLmV4dHJhSGVhZGVyPUF1dGhvcml6YXRpb246IEJhc2ljICRhdXRoIiAiJEAiCiAgICAgICAgICB9CgogICAgICAgICAgZ2l0IGZldGNoIG9yaWdpbiAicmVmcy90YWdzLyR7UkVMRUFTRV9UQUd9OnJlZnMvdGFncy8ke1JFTEVBU0VfVEFHfSIKICAgICAgICAgIHRlc3QgIiQoZ2l0IHJldi1wYXJzZSAicmVmcy90YWdzLyR7UkVMRUFTRV9UQUd9Xntjb21taXR9IikiID0gIiRSRUxFQVNFX1NIQSIKICAgICAgICAgIGdpdF9jbmIgcHVzaCAtLWZvcmNlICIkY25iX3VybCIgXAogICAgICAgICAgICAicmVmcy90YWdzLyR7UkVMRUFTRV9UQUd9OnJlZnMvdGFncy8ke1JFTEVBU0VfVEFHfSIKCiAgICAgICAgICBub2RlIHNjcmlwdHMvYXhvbG90bC9jbmItcmVsZWFzZS5tanMgZmluYWxpemUgIiR7UkVMRUFTRV9UQUd9IiBjbmItcmVsZWFzZS9maW5hbAogICAgICAgICAgbm9kZSBzY3JpcHRzL2F4b2xvdGwvdmVyaWZ5LXVwZGF0ZS1tYW5pZmVzdC5tanMgXAogICAgICAgICAgICBjbmItcmVsZWFzZS9maW5hbC9sYXRlc3QuanNvbiAiJHtSRUxFQVNFX1RBR30iIGNuYgoKICBtaXJyb3ItYWxpeXVub3NzOgogICAgbmFtZTogTWlycm9yIHJlbGVhc2UgdG8gQWxpeXVuIE9TUwogICAgbmVlZHM6IHZlcmlmeS1hbmQtcHVibGlzaAogICAgaWY6ICR7eyAhY2FuY2VsbGVkKCkgJiYgbmVlZHMudmVyaWZ5LWFuZC1wdWJsaXNoLnJlc3VsdCA9PSAnc3VjY2VzcycgJiYgKGdpdGh1Yi5ldmVudF9uYW1lID09ICdwdXNoJyB8fCBpbnB1dHMudGFyZ2V0ID09ICdhbGwnIHx8IGlucHV0cy50YXJnZXQgPT0gJ2FsaXl1bm9zcycpIH19CiAgICBydW5zLW9uOiB1YnVudHUtMjQuMDQKICAgIHRpbWVvdXQtbWludXRlczogNDUKICAgIHBlcm1pc3Npb25zOgogICAgICBjb250ZW50czogcmVhZAogICAgY29uY3VycmVuY3k6CiAgICAgIGdyb3VwOiBhbGl5dW5vc3MtcmVsZWFzZS1taXJyb3IKICAgICAgY2FuY2VsLWluLXByb2dyZXNzOiBmYWxzZQogICAgc3RlcHM6CiAgICAgIC0gbmFtZTogQ2hlY2tvdXQgY29kZQogICAgICAgIHVzZXM6IGFjdGlvbnMvY2hlY2tvdXRAM2QzYzQyZTVhYWM1YmE4MDU4MjVkYTc2NDEwYzE4MTI3M2JhOTBiMSAjIHY3LjAuMQogICAgICAgIHdpdGg6CiAgICAgICAgICByZWY6ICR7eyBnaXRodWIuc2hhIH19CiAgICAgIC0gbmFtZTogU2V0dXAgTm9kZS5qcwogICAgICAgIHVzZXM6IGFjdGlvbnMvc2V0dXAtbm9kZUA5NDlmZWIyNDEzZDY0NTg3OTRkY2QyNDkxYzRiYWJiYmNlMGMxNWMxICMgdjcuMS4wCiAgICAgICAgd2l0aDoKICAgICAgICAgIG5vZGUtdmVyc2lvbi1maWxlOiAubnZtcmMKICAgICAgLSBuYW1lOiBJbnN0YWxsIE9TUyBTREsKICAgICAgICBydW46IG5wbSBpbnN0YWxsIC0tcHJlZml4ICIkUlVOTkVSX1RFTVAvYWxpeXVub3NzLXNkayIgLS1pZ25vcmUtc2NyaXB0cyAtLW5vLWF1ZGl0IC0tbm8tZnVuZCBhbGktb3NzQDYuMjMuMAogICAgICAtIG5hbWU6IERvd25sb2FkIHB1Ymxpc2hlZCByZWxlYXNlIG1ldGFkYXRhCiAgICAgICAgdXNlczogYWN0aW9ucy9kb3dubG9hZC1hcnRpZmFjdEA5MDAwODI3Y2NiYTZiZGFiNjQzZThiNmZkMzNhYzA2NTRhZWY4MzMzICMgdjguMC4yCiAgICAgICAgd2l0aDoKICAgICAgICAgIG5hbWU6IHB1Ymxpc2hlZC1yZWxlYXNlLW1ldGFkYXRhCiAgICAgICAgICBwYXRoOiByZWxlYXNlLWNoZWNrCiAgICAgIC0gbmFtZTogVXBsb2FkIGFsbCByZWxlYXNlIGFzc2V0cyBhbmQgcHJ1bmUgZXhwaXJlZCB2ZXJzaW9ucwogICAgICAgIGVudjoKICAgICAgICAgIEdIX1RPS0VOOiAke3sgc2VjcmV0cy5HSVRIVUJfVE9LRU4gfX0KICAgICAgICAgIEFMSVlVTl9PU1NfU0RLX0RJUjogJHt7IHJ1bm5lci50ZW1wIH19L2FsaXl1bm9zcy1zZGsKICAgICAgICAgIEFMSVlVTl9PU1NfUkVHSU9OOiAke3sgc2VjcmV0cy5BTElZVU5fT1NTX1JFR0lPTiB9fQogICAgICAgICAgQUxJWVVOX09TU19CVUNLRVQ6ICR7eyBzZWNyZXRzLkFMSVlVTl9PU1NfQlVDS0VUIH19CiAgICAgICAgICBBTElZVU5fT1NTX0FDQ0VTU19LRVlfSUQ6ICR7eyBzZWNyZXRzLkFMSVlVTl9PU1NfQUNDRVNTX0tFWV9JRCB9fQogICAgICAgICAgQUxJWVVOX09TU19BQ0NFU1NfS0VZX1NFQ1JFVDogJHt7IHNlY3JldHMuQUxJWVVOX09TU19BQ0NFU1NfS0VZX1NFQ1JFVCB9fQogICAgICAgICAgQUxJWVVOX09TU19TVFNfVE9LRU46ICR7eyBzZWNyZXRzLkFMSVlVTl9PU1NfU1RTX1RPS0VOIH19CiAgICAgICAgICBSRUxFQVNFX1JFVEVOVElPTl9DT1VOVDogJHt7IHZhcnMuUkVMRUFTRV9SRVRFTlRJT05fQ09VTlQgfHwgJzMnIH19CiAgICAgICAgICBCRVRBX1JFVEVOVElPTl9DT1VOVDogJHt7IHZhcnMuQkVUQV9SRVRFTlRJT05fQ09VTlQgfHwgJzMnIH19CiAgICAgICAgcnVuOiBub2RlIHNjcmlwdHMvYXhvbG90bC9hbGl5dW5vc3MtcmVsZWFzZS5tanMgcmVsZWFzZS1jaGVjay9yZWxlYXNlLmpzb24gIiR7UkVMRUFTRV9UQUd9IgoKICBtaXJyb3ItZ2l0bGluazoKICAgIG5hbWU6IE1pcnJvciByZWxlYXNlIHRvIEdpdExpbmsKICAgIG5lZWRzOiB2ZXJpZnktYW5kLXB1Ymxpc2gKICAgIGlmOiAke3sgIWNhbmNlbGxlZCgpICYmIG5lZWRzLnZlcmlmeS1hbmQtcHVibGlzaC5yZXN1bHQgPT0gJ3N1Y2Nlc3MnICYmIChnaXRodWIuZXZlbnRfbmFtZSA9PSAncHVzaCcgfHwgaW5wdXRzLnRhcmdldCA9PSAnYWxsJyB8fCBpbnB1dHMudGFyZ2V0ID09ICdnaXRsaW5rJykgfX0KICAgIHJ1bnMtb246IHVidW50dS0yNC4wNAogICAgc3RlcHM6CiAgICAgIC0gbmFtZTogQ2hlY2tvdXQgY29kZQogICAgICAgIHVzZXM6IGFjdGlvbnMvY2hlY2tvdXRAM2QzYzQyZTVhYWM1YmE4MDU4MjVkYTc2NDEwYzE4MTI3M2JhOTBiMSAjIHY3LjAuMQogICAgICAgIHdpdGg6CiAgICAgICAgICByZWY6ICR7eyBnaXRodWIuc2hhIH19CiAgICAgIC0gbmFtZTogU2V0dXAgTm9kZS5qcwogICAgICAgIHVzZXM6IGFjdGlvbnMvc2V0dXAtbm9kZUA5NDlmZWIyNDEzZDY0NTg3OTRkY2QyNDkxYzRiYWJiYmNlMGMxNWMxICMgdjcuMS4wCiAgICAgICAgd2l0aDoKICAgICAgICAgIG5vZGUtdmVyc2lvbi1maWxlOiAubnZtcmMKICAgICAgLSBuYW1lOiBEb3dubG9hZCBwdWJsaXNoZWQgcmVsZWFzZSBtZXRhZGF0YQogICAgICAgIHVzZXM6IGFjdGlvbnMvZG93bmxvYWQtYXJ0aWZhY3RAOTAwMDgyN2NjYmE2YmRhYjY0M2U4YjZmZDMzYWMwNjU0YWVmODMzMyAjIHY4LjAuMgogICAgICAgIHdpdGg6CiAgICAgICAgICBuYW1lOiBwdWJsaXNoZWQtcmVsZWFzZS1tZXRhZGF0YQogICAgICAgICAgcGF0aDogcmVsZWFzZS1jaGVjawogICAgICAtIG5hbWU6IE1pcnJvciBwdWJsaXNoZWQgcmVsZWFzZSB0byBHaXRMaW5rCiAgICAgICAgZW52OgogICAgICAgICAgR0lUTElOS19UT0tFTjogJHt7IHNlY3JldHMuR0lUTElOS19UT0tFTiB9fQogICAgICAgICAgR0lUTElOS19SRVBPX1NMVUc6ICR7eyB2YXJzLkdJVExJTktfUkVQT19TTFVHIH19CiAgICAgICAgICBHSVRIVUJfVE9LRU46ICR7eyBzZWNyZXRzLkdJVEhVQl9UT0tFTiB9fQogICAgICAgIHJ1bjogfAogICAgICAgICAgc2V0IC1ldW8gcGlwZWZhaWwKICAgICAgICAgIGlmIFtbIC16ICIke0dJVExJTktfVE9LRU46LX0iIF1dOyB0aGVuCiAgICAgICAgICAgIGVjaG8gIkdJVExJTktfVE9LRU4gaXMgbm90IGNvbmZpZ3VyZWQiCiAgICAgICAgICAgIGV4aXQgMQogICAgICAgICAgZmkKCiAgICAgICAgICBub2RlIHNjcmlwdHMvYXhvbG90bC9naXRsaW5rLXJlbGVhc2UubWpzIGZpbmFsaXplICIke1JFTEVBU0VfVEFHfSIgZ2l0bGluay1yZWxlYXNlL2ZpbmFsCiAgICAgIC0gbmFtZTogVmVyaWZ5IG1pcnJvcmVkIEdpdExpbmsgcmVsZWFzZSB3aXRob3V0IGEgdG9rZW4KICAgICAgICBlbnY6CiAgICAgICAgICBHSVRMSU5LX1JFUE9fU0xVRzogJHt7IHZhcnMuR0lUTElOS19SRVBPX1NMVUcgfX0KICAgICAgICBydW46IG5vZGUgc2NyaXB0cy9heG9sb3RsL2dpdGxpbmstcmVsZWFzZS5tanMgdmVyaWZ5ICIke1JFTEVBU0VfVEFHfSIK
+name: ChronLink release
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Existing release tag to resume (no compilation)'
+        required: true
+        type: string
+      target:
+        description: 'Publication tasks to run using existing release assets'
+        required: true
+        default: all
+        type: choice
+        options:
+          - all
+          - github
+          - update-server
+          - website
+          - cnb
+          - gitlink
+          - aliyunoss
+          - discord
+  push:
+    tags:
+      - 'v*'
+      - '!v1.9.9'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: axolotl-release-${{ inputs.tag || github.ref_name }}
+  cancel-in-progress: false
+
+env:
+  RELEASE_TAG: ${{ inputs.tag || github.ref_name }}
+
+jobs:
+  preflight:
+    name: Release preflight
+    if: github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    env:
+      SQLX_OFFLINE: true
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          submodules: recursive
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+
+      - name: Setup Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - name: Setup Rustfmt
+        run: rustup component add rustfmt
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Run release guardrails
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          node --test scripts/axolotl/release-policy.test.mjs scripts/axolotl/windows-package-architecture.test.mjs
+          node --test scripts/axolotl/aliyunoss-release.test.mjs
+          node --test scripts/axolotl/set-version.test.mjs
+          node --test scripts/axolotl/update-manifest.test.mjs scripts/axolotl/finalize-github-release.test.mjs scripts/axolotl/publish-update-server.test.mjs scripts/axolotl/cnb-release.test.mjs scripts/axolotl/gitlink-release.test.mjs scripts/axolotl/create-website-release-metadata.test.mjs
+          node scripts/axolotl/create-update-server-catalog.test.mjs
+          node scripts/axolotl/check-migrations.mjs --release
+          node scripts/axolotl/brand-guard.mjs
+          node scripts/axolotl/i18n-check.mjs
+          node --test scripts/axolotl/create-release-notes.test.mjs
+          node --test scripts/axolotl/publish-discord-release.test.mjs
+          cargo fmt --all --check
+
+      - name: Prepare draft release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          node --input-type=module -e 'import { releaseVersion } from "./scripts/axolotl/release-utils.mjs"; releaseVersion(process.env.RELEASE_TAG)'
+          release_notes="${RUNNER_TEMP}/axolotl-release-notes.md"
+          node scripts/axolotl/create-release-notes.mjs "${RELEASE_TAG}" "$release_notes"
+          if existing_draft="$(gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --json isDraft --jq .isDraft)"; then
+            if [[ "$existing_draft" != true ]]; then
+              echo '::error::Release is already public. Use workflow_dispatch to resume publication without rebuilding.'
+              exit 1
+            fi
+            gh release edit "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --notes-file "$release_notes"
+            exit 0
+          fi
+
+          release_args=(
+            --draft
+            --notes-file "$release_notes"
+            --title "竹络 ChronLink ${RELEASE_TAG}"
+          )
+          if [[ "${RELEASE_TAG}" == *-* ]]; then
+            release_args+=(--prerelease)
+          fi
+          gh release create "${RELEASE_TAG}" "${release_args[@]}"
+
+      - name: Prepare build resources
+        env:
+          CHRONLINK_GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/axolotl/prepare-build-resources.mjs
+      - name: Upload build resources
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: desktop-resources
+          path: target/build-resources/
+          overwrite: true
+          retention-days: 7
+          if-no-files-found: error
+
+  build:
+    name: Build (${{ matrix.name }})
+    needs: preflight
+    strategy:
+      fail-fast: true
+      matrix:
+        include:
+          - name: Windows x64
+            runner: windows-2025
+            platform: windows
+          - name: Windows arm64
+            runner: windows-11-arm
+            platform: windows
+    runs-on: ${{ matrix.runner }}
+    env:
+      SQLX_OFFLINE: true
+      CARGO_PROFILE_RELEASE_LTO: 'true'
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          submodules: recursive
+      - name: Setup desktop build
+        uses: ./.github/actions/setup-desktop-build
+        with:
+          profile: release
+      - name: Reserve Linux ARM64 swap for full LTO
+        if: matrix.runner == 'ubuntu-24.04-arm'
+        shell: bash
+        run: |
+          available=$(df --output=avail -B1 "$RUNNER_TEMP" | awk 'NR == 2 { print $1 }')
+          required=$((14 * 1024 * 1024 * 1024))
+          if [ "$available" -lt "$required" ]; then
+            echo 'Insufficient disk space for ARM64 release swap' >&2
+            exit 1
+          fi
+          swap_file="$RUNNER_TEMP/axolotl-release.swap"
+          sudo fallocate -l 12G "$swap_file"
+          sudo chmod 600 "$swap_file"
+          sudo mkswap "$swap_file"
+          sudo swapon "$swap_file"
+      - name: Set release version
+        run: node scripts/axolotl/set-version.mjs "${{ github.ref_name }}"
+      - name: Compile application once with full LTO
+        env:
+          CURSEFORGE_API_KEY: ${{ secrets.CURSEFORGE_API_KEY }}
+        run: node scripts/axolotl/build-desktop.mjs --profile release
+      - name: Compile Windows installer UI
+        if: runner.os == 'Windows'
+        run: node scripts/axolotl/build-desktop.mjs --profile release --installer-only
+      - name: Package release assets
+        env:
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+        shell: bash
+        run: |
+          if [ "$RUNNER_OS" = Windows ]; then
+            node scripts/axolotl/package-windows.mjs --profile release --output target/release-assets/upload
+          else
+            pnpm --filter @modrinth/app tauri bundle --ci --config tauri-release.conf.json --config tauri-updater.conf.json
+            node scripts/axolotl/stage-release-assets.mjs --input target/release/bundle --output target/release-assets/upload --platform linux --sign-packages
+          fi
+      - name: Upload release assets
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        shell: bash
+        run: node scripts/axolotl/upload-release-assets.mjs "$GITHUB_REF_NAME" target/release-assets/upload
+
+  web-demo:
+    name: Package web demo
+    needs: preflight
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          submodules: recursive
+      - name: Setup pnpm
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - name: Setup Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Set release version
+        run: node scripts/axolotl/set-version.mjs "${{ github.ref_name }}"
+      - name: Package web demo
+        run: node scripts/axolotl/package-web-demo.mjs "$GITHUB_REF_NAME" target/release-assets/web-demo
+      - name: Upload web demo
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/axolotl/upload-release-assets.mjs "$GITHUB_REF_NAME" target/release-assets/web-demo
+
+  verify-and-publish:
+    name: Verify and publish existing assets
+    # Waits for the web demo so the mirrors copy it, but its result does not gate publication.
+    needs: [build, web-demo]
+    if: >-
+      ${{ !cancelled() &&
+          (github.event_name == 'workflow_dispatch' ||
+           (github.event_name == 'push' && needs.build.result == 'success')) }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    outputs:
+      release-sha: ${{ steps.release-ref.outputs.sha }}
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          ref: ${{ github.sha }}
+      - name: Setup Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+      - name: Validate requested release tag
+        id: release-ref
+        env:
+          MANUAL_REF: ${{ github.ref }}
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          if [[ "$EVENT_NAME" == workflow_dispatch && "$MANUAL_REF" != refs/heads/main ]]; then
+            echo '::error::Resume releases from main so publication uses the current scripts.'
+            exit 1
+          fi
+          node --input-type=module -e 'import { releaseVersion } from "./scripts/axolotl/release-utils.mjs"; releaseVersion(process.env.RELEASE_TAG)'
+          release_sha="$(git rev-parse --verify "refs/tags/${RELEASE_TAG}^{commit}")"
+          echo "sha=$release_sha" >> "$GITHUB_OUTPUT"
+      - name: Verify and finalize GitHub release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RELEASE_TARGET: ${{ inputs.target || 'all' }}
+          CHRONLINK_REQUIRE_WINDOWS_ARM64: ${{ github.event_name == 'push' }}
+        run: |
+          args=()
+          if [[ "$RELEASE_TARGET" != all && "$RELEASE_TARGET" != github ]]; then
+            args+=(--published-only)
+          fi
+          node scripts/axolotl/finalize-github-release.mjs "$RELEASE_TAG" release-check "${args[@]}"
+
+      - name: Build Update Server artifact catalog
+        run: |
+          node scripts/axolotl/create-update-server-catalog.mjs \
+            release-check/release.json \
+            "${RELEASE_TAG}" \
+            release-check/update-server-catalog.json
+          node scripts/axolotl/create-update-server-catalog.test.mjs
+
+      - name: Upload published release metadata
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: published-release-metadata
+          path: release-check/
+          overwrite: true
+          retention-days: 7
+          if-no-files-found: error
+
+  notify-discord:
+    name: Notify Discord
+    needs: [verify-and-publish, notify-update-server]
+    if: ${{ !cancelled() && needs.verify-and-publish.result == 'success' && (github.event_name == 'push' || inputs.target == 'all' || inputs.target == 'discord') }}
+    permissions:
+      contents: read
+    uses: ./.github/workflows/discord-release.yml
+    with:
+      tag: ${{ inputs.tag || github.ref_name }}
+    secrets:
+      DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
+
+  publish-cloud-release:
+    name: Publish to Camzy Cloud (R2 + catalog)
+    needs: verify-and-publish
+    timeout-minutes: 60
+    if: ${{ !cancelled() && needs.verify-and-publish.result == 'success' && (github.event_name == 'push' || inputs.target == 'all' || inputs.target == 'update-server') }}
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+      - name: Setup Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+      - name: Download published release metadata
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: published-release-metadata
+          path: release-check
+      - name: Capture release notes
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release view "${RELEASE_TAG}" --json body --jq .body > release-check/cloud-notes.md
+      - name: Upload artifacts to R2 and rebuild catalog
+        env:
+          CLOUD_UPLOAD_TOKEN: ${{ secrets.CLOUD_UPLOAD_TOKEN }}
+          CLOUD_CDN_URL: https://chronlink-dl.camzy.uno
+          CLOUD_NOTES_FILE: release-check/cloud-notes.md
+          REQUIRE_UPLOAD: '1'
+        run: node scripts/axolotl/publish-cloud-release.mjs release-check/update-server-catalog.json "${RELEASE_TAG}"
+      - name: Commit catalog
+        run: |
+          if git diff --quiet -- cloud/catalog.json; then
+            echo 'catalog unchanged'
+            exit 0
+          fi
+          git config user.name 'camzy-cloud'
+          git config user.email 'cloud@camzy.tech'
+          git commit -m "chore(cloud): publish ${RELEASE_TAG} catalog" -- cloud/catalog.json
+          git push origin HEAD:main
+
+  notify-update-server:
+    name: Notify Update Server
+    needs: verify-and-publish
+    timeout-minutes: 45
+    if: ${{ !cancelled() && needs.verify-and-publish.result == 'success' && (github.event_name == 'push' || inputs.target == 'all' || inputs.target == 'update-server') }}
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+      - name: Setup Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+      - name: Download published release metadata
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: published-release-metadata
+          path: release-check
+      - name: Notify Update Server to publish release assets
+        env:
+          UPDATE_SERVER_URL: ${{ secrets.UPDATE_SERVER_URL }}
+          UPDATE_SERVER_WEBHOOK_SECRET: ${{ secrets.UPDATE_SERVER_WEBHOOK_SECRET }}
+          UPDATE_SERVER_FORCE_UPDATE: 'false'
+        run: |
+          node scripts/axolotl/publish-update-server.mjs \
+            release-check/update-server-catalog.json \
+            release-check/release.json \
+            "${RELEASE_TAG}"
+
+  sync-website-release-data:
+    name: Sync release data to the website repository
+    needs: [verify-and-publish]
+    if: ${{ !cancelled() && needs.verify-and-publish.result == 'success' && (github.event_name == 'push' || inputs.target == 'all' || inputs.target == 'website') }}
+    uses: ./.github/workflows/sync-website-release-data.yml
+    with:
+      tag: ${{ inputs.tag || github.ref_name }}
+      release-metadata-artifact: published-release-metadata
+      deploy-unchanged: ${{ github.event_name == 'workflow_dispatch' }}
+    secrets:
+      WEBSITE_SYNC_APP_PRIVATE_KEY: ${{ secrets.WEBSITE_SYNC_APP_PRIVATE_KEY }}
+      WEBSITE_SYNC_TOKEN: ${{ secrets.WEBSITE_SYNC_TOKEN }}
+
+  mirror-cnb:
+    name: Mirror release to CNB
+    needs: verify-and-publish
+    if: ${{ !cancelled() && needs.verify-and-publish.result == 'success' && (github.event_name == 'push' || inputs.target == 'all' || inputs.target == 'cnb') }}
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+      - name: Setup Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+      - name: Download published release metadata
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: published-release-metadata
+          path: release-check
+      - name: Mirror published release to CNB
+        env:
+          CNB_REPO_URL_HTTPS: ${{ secrets.CNB_REPO_URL_HTTPS }}
+          CNB_TOKEN: ${{ secrets.CNB_TOKEN }}
+          CNB_TOKEN_USER_NAME: ${{ secrets.CNB_TOKEN_USER_NAME }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RELEASE_SHA: ${{ needs.verify-and-publish.outputs.release-sha }}
+        run: |
+          set -euo pipefail
+          if [[ -z "${CNB_TOKEN:-}" ]]; then
+            echo "CNB_TOKEN is not configured"
+            exit 1
+          fi
+
+          cnb_url="${CNB_REPO_URL_HTTPS:-https://cnb.cool/axlmc/Axolotl.git}"
+          token_user="${CNB_TOKEN_USER_NAME:-cnb}"
+          auth="$(printf '%s:%s' "$token_user" "$CNB_TOKEN" | base64 -w0)"
+          git_cnb() {
+            git -c "http.extraHeader=Authorization: Basic $auth" "$@"
+          }
+
+          git fetch origin "refs/tags/${RELEASE_TAG}:refs/tags/${RELEASE_TAG}"
+          test "$(git rev-parse "refs/tags/${RELEASE_TAG}^{commit}")" = "$RELEASE_SHA"
+          git_cnb push --force "$cnb_url" \
+            "refs/tags/${RELEASE_TAG}:refs/tags/${RELEASE_TAG}"
+
+          node scripts/axolotl/cnb-release.mjs finalize "${RELEASE_TAG}" cnb-release/final
+          node scripts/axolotl/verify-update-manifest.mjs \
+            cnb-release/final/latest.json "${RELEASE_TAG}" cnb
+
+  mirror-aliyunoss:
+    name: Mirror release to Aliyun OSS
+    needs: verify-and-publish
+    if: ${{ !cancelled() && needs.verify-and-publish.result == 'success' && (github.event_name == 'push' || inputs.target == 'all' || inputs.target == 'aliyunoss') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    concurrency:
+      group: aliyunoss-release-mirror
+      cancel-in-progress: false
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+      - name: Setup Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+      - name: Install OSS SDK
+        run: npm install --prefix "$RUNNER_TEMP/aliyunoss-sdk" --ignore-scripts --no-audit --no-fund ali-oss@6.23.0
+      - name: Download published release metadata
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: published-release-metadata
+          path: release-check
+      - name: Upload all release assets and prune expired versions
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ALIYUN_OSS_SDK_DIR: ${{ runner.temp }}/aliyunoss-sdk
+          ALIYUN_OSS_REGION: ${{ secrets.ALIYUN_OSS_REGION }}
+          ALIYUN_OSS_BUCKET: ${{ secrets.ALIYUN_OSS_BUCKET }}
+          ALIYUN_OSS_ACCESS_KEY_ID: ${{ secrets.ALIYUN_OSS_ACCESS_KEY_ID }}
+          ALIYUN_OSS_ACCESS_KEY_SECRET: ${{ secrets.ALIYUN_OSS_ACCESS_KEY_SECRET }}
+          ALIYUN_OSS_STS_TOKEN: ${{ secrets.ALIYUN_OSS_STS_TOKEN }}
+          RELEASE_RETENTION_COUNT: ${{ vars.RELEASE_RETENTION_COUNT || '3' }}
+          BETA_RETENTION_COUNT: ${{ vars.BETA_RETENTION_COUNT || '3' }}
+        run: node scripts/axolotl/aliyunoss-release.mjs release-check/release.json "${RELEASE_TAG}"
+
+  mirror-gitlink:
+    name: Mirror release to GitLink
+    needs: verify-and-publish
+    if: ${{ !cancelled() && needs.verify-and-publish.result == 'success' && (github.event_name == 'push' || inputs.target == 'all' || inputs.target == 'gitlink') }}
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+      - name: Setup Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+      - name: Download published release metadata
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: published-release-metadata
+          path: release-check
+      - name: Mirror published release to GitLink
+        env:
+          GITLINK_TOKEN: ${{ secrets.GITLINK_TOKEN }}
+          GITLINK_REPO_SLUG: ${{ vars.GITLINK_REPO_SLUG }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          if [[ -z "${GITLINK_TOKEN:-}" ]]; then
+            echo "GITLINK_TOKEN is not configured"
+            exit 1
+          fi
+
+          node scripts/axolotl/gitlink-release.mjs finalize "${RELEASE_TAG}" gitlink-release/final
+      - name: Verify mirrored GitLink release without a token
+        env:
+          GITLINK_REPO_SLUG: ${{ vars.GITLINK_REPO_SLUG }}
+        run: node scripts/axolotl/gitlink-release.mjs verify "${RELEASE_TAG}"
