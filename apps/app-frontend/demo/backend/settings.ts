@@ -72,6 +72,14 @@ const settings: AppSettings = {
     allow_external_scheme: true,
     allow_privileged_scheme: false,
     onboarded: true,
+    oobe_completed_steps: [
+        'language_v1',
+        'account_v1',
+        'migration_v1',
+        'java_v1',
+        'appearance_v1',
+        'welcome_v1',
+    ],
     onboarding_version: 99,
     onboarding_instance_tour_completed: true,
 

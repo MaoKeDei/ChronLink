@@ -47,13 +47,13 @@ export function installDemoBackend() {
     // `@tauri-apps/plugin-os` reads these synchronously.
     Object.assign(window, {
         __TAURI_OS_PLUGIN_INTERNALS__: {
-            platform: 'macos',
-            os_type: 'macos',
-            family: 'unix',
-            arch: 'aarch64',
-            version: '15.5.0',
-            eol: '\n',
-            exe_extension: '',
+            platform: 'windows',
+            os_type: 'windows',
+            family: 'windows',
+            arch: 'x86_64',
+            version: '10.0.19045',
+            eol: '\r\n',
+            exe_extension: 'exe',
         },
     })
     mockIPC(
