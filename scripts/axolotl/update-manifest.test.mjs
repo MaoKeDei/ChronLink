@@ -177,12 +177,12 @@ test('generate stable tagged URLs from draft assets and verify the repository an
         for (const update of Object.values(cnbManifest.platforms)) {
             update.url = update.url.replace(
                 'https://github.com/Axolotl-Launcher/Axolotl/releases/download/',
-                'https://cnb.cool/axlmc/Axolotl/-/releases/download/',
+                'https://cnb.cool/maoxinhe/ChronLink/-/releases/download/',
             )
         }
         cnbManifest.artifacts.portable.url = cnbManifest.artifacts.portable.url.replace(
             'https://github.com/Axolotl-Launcher/Axolotl/releases/download/',
-            'https://cnb.cool/axlmc/Axolotl/-/releases/download/',
+            'https://cnb.cool/maoxinhe/ChronLink/-/releases/download/',
         )
         fs.writeFileSync(outputPath, JSON.stringify(cnbManifest))
         const cnbResult = verify(undefined, 'cnb')

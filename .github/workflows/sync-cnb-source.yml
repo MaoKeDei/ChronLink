@@ -50,7 +50,7 @@ jobs:
             exit 0
           fi
 
-          cnb_url="${CNB_REPO_URL_HTTPS:-https://cnb.cool/axlmc/Axolotl.git}"
+          cnb_url="${CNB_REPO_URL_HTTPS:-https://cnb.cool/maoxinhe/ChronLink.git}"
           token_user="${CNB_TOKEN_USER_NAME:-cnb}"
           auth="$(printf '%s:%s' "$token_user" "$CNB_TOKEN" | base64 -w0)"
           git_cnb() {

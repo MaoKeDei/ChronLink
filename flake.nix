@@ -2,12 +2,10 @@
   description = "ChronLink: Your last launcher.";
 
   nixConfig = {
-    extra-substituters = [
-      "https://axlmc.cachix.org"
-    ];
-    extra-trusted-public-keys = [
-      "axlmc.cachix.org-1:dmsRJqFQqLMfvRveerHV3DxDCW1wq1N+TX1+dryYWZU="
-    ];
+    # No binary cache yet: our builds are not signed by the upstream project, and
+    # trusting its key would silently substitute upstream artifacts.
+    extra-substituters = [ ];
+    extra-trusted-public-keys = [ ];
   };
 
   inputs = {

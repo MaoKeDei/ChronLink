@@ -3,7 +3,7 @@ import { setTimeout } from 'node:timers/promises'
 import { pathToFileURL } from 'node:url'
 
 export async function checkDeployment(fetcher = fetch) {
-    const origin = 'https://telemetry.axlmc.org'
+    const origin = 'https://chronlink-telemetry.camzy.uno'
     const health = await fetcher(`${origin}/health`, { signal: AbortSignal.timeout(15_000) })
     assert.equal(health.status, 200, 'Worker health endpoint failed')
     const healthBody = await health.json()
