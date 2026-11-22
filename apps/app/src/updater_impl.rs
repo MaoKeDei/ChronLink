@@ -27,8 +27,8 @@ const UPDATE_SERVER_LATEST_URL: &str =
     "https://chronlink-update.camzy.uno/latest";
 const UPDATE_SERVER_API: &str =
     "https://chronlink-update.camzy.uno/api/versions";
-const UPDATE_ARTIFACT_BASE: &str = "https://dl.camzy.tech/";
-const UPDATE_NODE_DNS: &str = "dl.camzy.tech";
+const UPDATE_ARTIFACT_BASE: &str = "https://chronlink-dl.camzy.uno/";
+const UPDATE_NODE_DNS: &str = "chronlink-dl.camzy.uno";
 const UPDATE_NODE_PROBE_TIMEOUT: Duration = Duration::from_secs(8);
 const UPDATE_NODE_PROBE_BYTES: u64 = 4 * 1024 * 1024;
 
@@ -1918,7 +1918,7 @@ mod tests {
             "/dist/1.10.0/Axolotl_x64-setup.nsis.zip",
         ] {
             let url = update_artifact_url(path).unwrap();
-            assert_eq!(url.host_str(), Some("dl.camzy.tech"));
+            assert_eq!(url.host_str(), Some("chronlink-dl.camzy.uno"));
             assert_eq!(url.scheme(), "https");
             assert_eq!(
                 url.path().trim_start_matches('/'),
@@ -1935,7 +1935,7 @@ mod tests {
         .unwrap();
         assert_eq!(
             update_artifact_url(manifest_url.path()).unwrap().as_str(),
-            "https://dl.camzy.tech/dist/1.10.0/Axolotl%20Launcher%25.zip"
+            "https://chronlink-dl.camzy.uno/dist/1.10.0/Axolotl%20Launcher%25.zip"
         );
     }
 
