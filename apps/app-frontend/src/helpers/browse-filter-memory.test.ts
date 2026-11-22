@@ -2,7 +2,7 @@ import { expect, it } from 'vitest'
 
 import { getBrowseFilterMemory, setBrowseFilterMemory } from './browse-filter-memory.ts'
 
-const storageKey = 'axolotl-browse-filter-memory-v1'
+const storageKey = 'chronlink-browse-filter-memory-v1'
 const originalStorageDescriptor = Object.getOwnPropertyDescriptor(globalThis, 'localStorage')
 
 function installMemoryStorage() {

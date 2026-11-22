@@ -38,7 +38,7 @@ function serializeMessage(message: BaseMessage): ModelMessage {
 
 /** Keeps credentials and transport in Rust while preserving opaque provider state. */
 export class LogAgentModel extends BaseChatModel<ModelOptions> {
-    modelName = 'axolotl-logagent:diagnostics'
+    modelName = 'chronlink-logagent:diagnostics'
     private gateway: AgentGateway
 
     constructor(gateway: AgentGateway) {
@@ -47,7 +47,7 @@ export class LogAgentModel extends BaseChatModel<ModelOptions> {
     }
 
     _llmType() {
-        return 'axolotl-logagent'
+        return 'chronlink-logagent'
     }
 
     get callKeys() {

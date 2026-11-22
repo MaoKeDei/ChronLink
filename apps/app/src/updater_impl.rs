@@ -1213,7 +1213,7 @@ async fn with_staged_package<T: Send + 'static>(
 ) -> Result<T> {
     tokio::task::spawn_blocking(move || {
         let directory = tempfile::Builder::new()
-            .prefix("axolotl-package-")
+            .prefix("chronlink-package-")
             .tempdir()?;
         let path = directory.path().join(format!("update.{variant}"));
         write_package_exclusively(&path, &data)?;
@@ -1331,7 +1331,7 @@ mod tests {
         assert!(
             !super::bounded_package_probe(
                 tokio::process::Command::new(
-                    "axolotl-nonexistent-rpm-probe-611fedca"
+                    "chronlink-nonexistent-rpm-probe-611fedca"
                 ),
                 timeout,
             )
@@ -1429,7 +1429,7 @@ mod tests {
             move |path| -> std::io::Result<()> {
                 *captured.lock().unwrap() = Some(path.to_path_buf());
                 std::process::Command::new(
-                    "axolotl-missing-package-installer-66b39c7d",
+                    "chronlink-missing-package-installer-66b39c7d",
                 )
                 .output()
                 .map(|_| ())

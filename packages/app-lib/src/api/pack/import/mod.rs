@@ -1245,12 +1245,12 @@ async fn copy_import_file_atomically(
     })?;
     io::create_dir_all(parent).await?;
 
-    let temporary = create_import_temp_path(parent, ".axolotl-import-").await?;
+    let temporary = create_import_temp_path(parent, ".chronlink-import-").await?;
     io::copy(src, &temporary).await?;
 
     let backup = if tokio::fs::try_exists(dest).await? {
         let backup =
-            create_import_temp_path(parent, ".axolotl-import-backup-").await?;
+            create_import_temp_path(parent, ".chronlink-import-backup-").await?;
         tokio::fs::remove_file(&backup).await?;
         tokio::fs::rename(dest, &backup).await.map_err(|error| {
             crate::ErrorKind::IOError(IOError::with_path(error, dest))
@@ -1426,7 +1426,7 @@ mod import_copy_tests {
             .unwrap()
             .map(|entry| entry.unwrap().file_name())
             .filter(|name| {
-                name.to_string_lossy().starts_with(".axolotl-import-")
+                name.to_string_lossy().starts_with(".chronlink-import-")
             })
             .collect();
         assert!(leftovers.is_empty(), "staging files remain: {leftovers:?}");

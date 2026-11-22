@@ -20,8 +20,8 @@ pub(super) const FILE: &str = "records.db";
 const RELATIVE_FILE: &str = "data/records.db";
 pub(super) const DOMAIN: &str = "daily-playtime";
 pub(super) const RECEIPT: &str = "data/persistence/imports/daily-playtime.json";
-const DESCRIPTOR: &str = "axolotl-playtime-store";
-const FORMAT: &str = "axolotl-daily-playtime";
+const DESCRIPTOR: &str = "chronlink-playtime-store";
+const FORMAT: &str = "chronlink-daily-playtime";
 const FENCE: &str = "records:daily-playtime";
 const COMMITTED: i64 = 1;
 const EXCLUDED: i64 = 2;
@@ -165,7 +165,7 @@ async fn validate_connection(
     connection: &mut SqliteConnection,
 ) -> crate::Result<()> {
     let format: (String, i64) = sqlx::query_as(
-        "SELECT protocol,version FROM axolotl_records_format WHERE singleton=1",
+        "SELECT protocol,version FROM chronlink_records_format WHERE singleton=1",
     )
     .fetch_one(&mut *connection)
     .await?;
@@ -198,7 +198,7 @@ async fn validate_table(
 }
 
 async fn has_format(connection: &mut SqliteConnection) -> crate::Result<bool> {
-    Ok(sqlx::query_scalar("SELECT EXISTS(SELECT 1 FROM sqlite_schema WHERE name = 'axolotl_records_format')")
+    Ok(sqlx::query_scalar("SELECT EXISTS(SELECT 1 FROM sqlite_schema WHERE name = 'chronlink_records_format')")
         .fetch_one(connection).await?)
 }
 
@@ -260,9 +260,9 @@ async fn adopt(
     }
     sqlx::query("CREATE INDEX IF NOT EXISTS instance_daily_playtime_played_on ON instance_daily_playtime(played_on)")
         .execute(&mut *tx).await?;
-    sqlx::query("CREATE TABLE axolotl_records_format (singleton INTEGER PRIMARY KEY CHECK(singleton=1),protocol TEXT NOT NULL,version INTEGER NOT NULL)")
+    sqlx::query("CREATE TABLE chronlink_records_format (singleton INTEGER PRIMARY KEY CHECK(singleton=1),protocol TEXT NOT NULL,version INTEGER NOT NULL)")
         .execute(&mut *tx).await?;
-    sqlx::query("INSERT INTO axolotl_records_format(singleton,protocol,version) VALUES(1,?,1)")
+    sqlx::query("INSERT INTO chronlink_records_format(singleton,protocol,version) VALUES(1,?,1)")
         .bind(FORMAT).execute(&mut *tx).await?;
     tx.commit().await?;
     connection.close().await?;
@@ -641,7 +641,7 @@ mod tests {
             SqliteConnection::connect_with(&options(&source).await.unwrap())
                 .await
                 .unwrap();
-        sqlx::query("UPDATE axolotl_records_format SET version=9000")
+        sqlx::query("UPDATE chronlink_records_format SET version=9000")
             .execute(&mut history)
             .await
             .unwrap();

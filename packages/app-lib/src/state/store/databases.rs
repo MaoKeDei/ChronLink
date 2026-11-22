@@ -226,7 +226,7 @@ pub(super) async fn mark_installation(
         crate::state::persistence::document::write_json(
             &path,
             serde_json::to_vec(&serde_json::json!({
-                "protocol": "axolotl-storage-installation",
+                "protocol": "chronlink-storage-installation",
                 "schema_version": 1,
             }))?,
         )
@@ -549,8 +549,8 @@ where
         let mut absent_authorities = backup_independent_files(settings_dir,&staging).await?;
         absent_authorities.extend(absent_settings);
         capture_missing_authorities(settings_dir, &staging, &mut exclusions, &mut absent_authorities).await?;
-        crate::state::persistence::document::write_json(&staging.join("snapshot.json"),serde_json::to_vec(&serde_json::json!({"protocol":"axolotl-storage-snapshot","version":layout::SNAPSHOT_VERSION,"absent_authorities":absent_authorities,"optional_exclusions":exclusions,"core":["system.db","instances.db","storage.db"]}))?).await?;
-        tokio::fs::write(staging.join("complete"), b"axolotl database set\n")
+        crate::state::persistence::document::write_json(&staging.join("snapshot.json"),serde_json::to_vec(&serde_json::json!({"protocol":"chronlink-storage-snapshot","version":layout::SNAPSHOT_VERSION,"absent_authorities":absent_authorities,"optional_exclusions":exclusions,"core":["system.db","instances.db","storage.db"]}))?).await?;
+        tokio::fs::write(staging.join("complete"), b"chronlink database set\n")
             .await?;
         tokio::fs::rename(&staging, &destination).await?;
         Ok::<(), crate::Error>(())
@@ -755,33 +755,33 @@ async fn capture_missing_authorities(
 }
 
 pub(super) const IMPORT_AUTHORITIES: [(&str, &str, &str); 8] = [
-    ("accounts", layout::ACCOUNTS, "axolotl-accounts"),
-    ("telemetry", layout::TELEMETRY, "axolotl-telemetry"),
-    ("media", layout::MEDIA, "axolotl-media"),
+    ("accounts", layout::ACCOUNTS, "chronlink-accounts"),
+    ("telemetry", layout::TELEMETRY, "chronlink-telemetry"),
+    ("media", layout::MEDIA, "chronlink-media"),
     (
         "worlds",
         "data/user-state/worlds.json",
-        "axolotl-world-choices",
+        "chronlink-world-choices",
     ),
     (
         "joins",
         "data/user-state/joins.json",
-        "axolotl-server-joins",
+        "chronlink-server-joins",
     ),
     (
         "shared_logs",
         "data/user-state/shared_logs.json",
-        "axolotl-shared-logs",
+        "chronlink-shared-logs",
     ),
     (
         "resource_favorites",
         "data/user-state/resource_favorites.json",
-        "axolotl-resource-favorites",
+        "chronlink-resource-favorites",
     ),
     (
         "instance_pins",
         "data/user-state/instance_pins.json",
-        "axolotl-instance-pins",
+        "chronlink-instance-pins",
     ),
 ];
 
@@ -1620,14 +1620,14 @@ mod tests {
         )
         .await
         .unwrap();
-        tokio::fs::write(root.path().join("data/telemetry/telemetry.json.previous"), br#"{"protocol":"axolotl-telemetry","schema_version":1,"revision":1,"data":{"installation_id":"preserved","outbox":{}}}"#).await.unwrap();
+        tokio::fs::write(root.path().join("data/telemetry/telemetry.json.previous"), br#"{"protocol":"chronlink-telemetry","schema_version":1,"revision":1,"data":{"installation_id":"preserved","outbox":{}}}"#).await.unwrap();
         tokio::fs::write(
             root.path().join("data/persistence/imports/telemetry.json"),
             b"corrupt receipt",
         )
         .await
         .unwrap();
-        tokio::fs::write(root.path().join("data/persistence/imports/telemetry.json.previous"), br#"{"protocol":"axolotl-import","schema_version":1,"revision":1,"data":{"name":"telemetry","target":"data/telemetry/telemetry.json","complete":true}}"#).await.unwrap();
+        tokio::fs::write(root.path().join("data/persistence/imports/telemetry.json.previous"), br#"{"protocol":"chronlink-import","schema_version":1,"revision":1,"data":{"name":"telemetry","target":"data/telemetry/telemetry.json","complete":true}}"#).await.unwrap();
         fn tree(root: &Path) -> std::collections::BTreeMap<PathBuf, Vec<u8>> {
             fn visit(
                 base: &Path,
@@ -1714,7 +1714,7 @@ mod tests {
         let persistence =
             crate::state::persistence::Persistence::new(root.path());
         let target = persistence
-            .document("data/accounts/accounts.json", "axolotl-accounts", 1)
+            .document("data/accounts/accounts.json", "chronlink-accounts", 1)
             .unwrap();
         crate::state::persistence::import::Import::new(
             &persistence,
@@ -1974,7 +1974,7 @@ mod tests {
         }
         // Takeover already completed on the first open. A newer authority
         // stays unavailable and must not be replaced from the retired SQL.
-        let newer_media = br#"{"protocol":"axolotl-media","schema_version":2,"revision":1,"data":{"future_reference":"retain"}}"#;
+        let newer_media = br#"{"protocol":"chronlink-media","schema_version":2,"revision":1,"data":{"future_reference":"retain"}}"#;
         tokio::fs::write(
             temporary.path().join("data/media/media.json"),
             newer_media,

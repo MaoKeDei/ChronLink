@@ -22,7 +22,7 @@ const input = path.resolve(root, values.input)
 const targets = ['aarch64-apple-darwin', 'x86_64-apple-darwin']
 const manifests = targets.map((target) => {
     const directory = path.join(input, target)
-    const manifest = JSON.parse(fs.readFileSync(path.join(directory, 'axolotl-build.json'), 'utf8'))
+    const manifest = JSON.parse(fs.readFileSync(path.join(directory, 'chronlink-build.json'), 'utf8'))
     const binary = requireFile(path.join(directory, 'ChronLink'))
     run('lipo', [binary, '-verify_arch', target.startsWith('aarch64') ? 'arm64' : 'x86_64'])
     if (

@@ -9,11 +9,11 @@ pub(crate) fn domain(persistence: &Persistence) -> Domain {
     Domain::new(
         persistence,
         "resource_favorites",
-        "axolotl-resource-favorites",
+        "chronlink-resource-favorites",
     )
 }
 pub(crate) fn pins(persistence: &Persistence) -> Domain {
-    Domain::new(persistence, "instance_pins", "axolotl-instance-pins")
+    Domain::new(persistence, "instance_pins", "chronlink-instance-pins")
 }
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub(crate) struct Favorite {

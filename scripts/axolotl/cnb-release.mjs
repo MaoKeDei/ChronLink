@@ -318,7 +318,7 @@ function publishUpdateBranch(manifestPath) {
         return
     }
 
-    const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'axolotl-cnb-update-'))
+    const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'chronlink-cnb-update-'))
     const auth = Buffer.from(`${tokenUser}:${token}`).toString('base64')
     const git = (...args) => execFileSync('git', args, { cwd: directory, stdio: 'inherit' })
     git('init')

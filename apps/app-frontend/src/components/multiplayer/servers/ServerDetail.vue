@@ -278,7 +278,7 @@ async function shareOnline() {
         if (!window.confirm(formatMessage(messages.switchWarning))) return
         if (!(await multiplayerSession.switchProvider('hongshi'))) return
     }
-    localStorage.setItem('axolotl-multiplayer-provider', 'hongshi')
+    localStorage.setItem('chronlink-multiplayer-provider', 'hongshi')
     const pending = multiplayerSession.hostHongshi(port, null, null)
     await router.push({
         path: '/multiplayer/rooms',

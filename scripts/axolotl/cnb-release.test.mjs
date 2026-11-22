@@ -6,7 +6,7 @@ import path from 'node:path'
 import test from 'node:test'
 
 test('CNB mirrors the configured GitHub repository and verifies the final tagged manifest', (t) => {
-    const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'axolotl-cnb-test-'))
+    const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'chronlink-cnb-test-'))
     t.after(() => fs.rmSync(directory, { recursive: true, force: true }))
     const tag = 'v1.11.0-beta.1'
     const names = [

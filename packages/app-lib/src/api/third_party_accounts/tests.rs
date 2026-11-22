@@ -94,7 +94,7 @@ fn credential_adapter_reuses_the_shared_store_and_provider_namespace() {
     assert!(
         keys.iter()
             .all(|key| key
-                .starts_with("axolotl-account:third-party:shimu:oauth"))
+                .starts_with("chronlink-account:third-party:shimu:oauth"))
     );
     oauth_credentials::write(&store, None).unwrap();
     assert!(host.store().unwrap().keys().is_empty());

@@ -19,7 +19,7 @@ pub(crate) struct JoinLogEntry {
     pub join_time: DateTime<Utc>,
 }
 pub(crate) fn domain(persistence: &Persistence) -> Domain {
-    Domain::new(persistence, "joins", "axolotl-server-joins")
+    Domain::new(persistence, "joins", "chronlink-server-joins")
 }
 pub(super) fn decode(raw: &Value) -> Option<(JoinLogKey, JoinLogEntry)> {
     if !supported(raw) {

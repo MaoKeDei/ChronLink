@@ -11,7 +11,7 @@ use sqlx::SqlitePool;
 use std::io::{Read, Write};
 use std::path::Path;
 
-const PROTOCOL: &str = "axolotl-instance-recovery";
+const PROTOCOL: &str = "chronlink-instance-recovery";
 const SHARD_BYTES: usize = 1024 * 1024;
 const MAX_TOTAL_BYTES: usize = 64 * 1024 * 1024;
 const MAX_SHARDS: usize = 4096;

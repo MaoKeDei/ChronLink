@@ -103,7 +103,7 @@ impl Transaction {
         )
         .await?;
         let intent = Intent {
-            protocol: "axolotl-sync-commit".into(),
+            protocol: "chronlink-sync-commit".into(),
             schema_version: 1,
             expected: self.head.revision,
             desired,
@@ -141,7 +141,7 @@ pub(crate) async fn replay(root: &Path, token: &str) -> crate::Result<()> {
     }
     let raw: serde_json::Value = serde_json::from_slice(&bytes)?;
     if raw.get("protocol").and_then(serde_json::Value::as_str)
-        != Some("axolotl-sync-commit")
+        != Some("chronlink-sync-commit")
         || raw
             .get("schema_version")
             .and_then(serde_json::Value::as_u64)

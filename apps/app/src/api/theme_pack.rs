@@ -638,7 +638,7 @@ fn export_snapshot_archive(
     let sequence = SNAPSHOT_SEQUENCE.fetch_add(1, Ordering::Relaxed);
     let nonce = nanos ^ (u128::from(sequence) << 64);
     let temporary = parent.join(format!(
-        ".axolotl-theme-snapshot-{}-{nonce}.tmp",
+        ".chronlink-theme-snapshot-{}-{nonce}.tmp",
         std::process::id()
     ));
     match write_snapshot_archive(

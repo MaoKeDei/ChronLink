@@ -537,7 +537,7 @@ async fn detected_system_proxy_preserves_reqwest_and_native_http2_and_no_proxy_b
                 if bypass {
                     "127.0.0.1"
                 } else {
-                    "axolotl-do-not-bypass.invalid"
+                    "chronlink-do-not-bypass.invalid"
                 },
             );
         }

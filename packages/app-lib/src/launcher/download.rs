@@ -1475,7 +1475,7 @@ fn normalize_version_timestamps(
 }
 
 fn derived_version_cache_marker_path(path: &Path) -> PathBuf {
-    path.with_extension("json.axolotl-format")
+    path.with_extension("json.chronlink-format")
 }
 
 async fn derived_version_cache_is_current(path: &Path) -> bool {

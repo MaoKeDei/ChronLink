@@ -903,7 +903,7 @@ mod tests {
     use serde_json::json;
 
     #[test]
-    fn pcl_ce_jvm_arguments_expand_before_axolotl_runtime_options() {
+    fn pcl_ce_jvm_arguments_expand_before_chronlink_runtime_options() {
         let directory = tempfile::tempdir().unwrap();
         let path = directory.path();
         let manifest = [

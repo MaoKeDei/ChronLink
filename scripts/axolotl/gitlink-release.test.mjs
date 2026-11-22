@@ -416,7 +416,7 @@ test('Downloaded assets are rejected when size or digest disagrees', () => {
 })
 
 test('GitLink mirror appends missing assets, verifies the public release, and prunes', (t) => {
-    const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'axolotl-gitlink-test-'))
+    const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'chronlink-gitlink-test-'))
     t.after(() => fs.rmSync(directory, { recursive: true, force: true }))
     const tag = 'v1.10.0'
     const fixture = createFixture(tag)
@@ -471,7 +471,7 @@ test('GitLink mirror appends missing assets, verifies the public release, and pr
 })
 
 test('GitLink creates beta releases with the tag-derived flag and retries uploads', (t) => {
-    const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'axolotl-gitlink-test-'))
+    const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'chronlink-gitlink-test-'))
     t.after(() => fs.rmSync(directory, { recursive: true, force: true }))
     const tag = 'v1.10.0-beta.5'
     const fixture = createFixture(tag)
@@ -515,7 +515,7 @@ test('GitLink creates beta releases with the tag-derived flag and retries upload
 })
 
 test('GitLink mirror aborts when a write returns status !== 0', (t) => {
-    const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'axolotl-gitlink-test-'))
+    const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'chronlink-gitlink-test-'))
     t.after(() => fs.rmSync(directory, { recursive: true, force: true }))
     const tag = 'v1.10.0'
     const fixture = createFixture(tag)
@@ -539,7 +539,7 @@ test('GitLink mirror aborts when a write returns status !== 0', (t) => {
 })
 
 test('GitLink verify reads the public release without a token', (t) => {
-    const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'axolotl-gitlink-test-'))
+    const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'chronlink-gitlink-test-'))
     t.after(() => fs.rmSync(directory, { recursive: true, force: true }))
     const tag = 'v1.10.0'
     const fixture = createFixture(tag)
@@ -566,7 +566,7 @@ test('GitLink verify reads the public release without a token', (t) => {
 })
 
 test('GitLink verify fails for missing, draft, and under-populated releases', (t) => {
-    const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'axolotl-gitlink-test-'))
+    const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'chronlink-gitlink-test-'))
     t.after(() => fs.rmSync(directory, { recursive: true, force: true }))
     const tag = 'v1.10.0'
     const fixture = createFixture(tag)

@@ -117,7 +117,7 @@ test('one notification contains bilingual text and both direct links for every i
         notification.payload.components[0].components[0].url,
         `https://github.com/${repository}/releases/tag/${tag}`,
     )
-    assert.doesNotMatch(embed.footer.text, /axolotl-release:/)
+    assert.doesNotMatch(embed.footer.text, /chronlink-release:/)
 })
 
 test('mirror links follow the website route, omit v and encode filenames', () => {
@@ -439,7 +439,7 @@ test('reruns paginate history and skip the delivered text before downloading', a
 test('upgrades old text and rendered changelogs in place instead of posting another notification', async () => {
     for (const history of [
         { embeds: [{ footer: { text: `${plan().marker}:notes-1` } }] },
-        { attachments: [{ filename: `axolotl-release-${release.id}.png` }] },
+        { attachments: [{ filename: `chronlink-release-${release.id}.png` }] },
     ]) {
         const mock = mockDiscord({
             history: [[historical(history)]],

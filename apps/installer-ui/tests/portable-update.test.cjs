@@ -17,7 +17,7 @@ const helper =
         .find((candidate) => fs.existsSync(candidate))
 const compiler = path.join(process.env.LOCALAPPDATA || '', 'tauri/NSIS/makensis.exe')
 const directory = windows
-    ? fs.mkdtempSync(path.join(os.tmpdir(), 'axolotl-portable-worker-'))
+    ? fs.mkdtempSync(path.join(os.tmpdir(), 'chronlink-portable-worker-'))
     : null
 
 after(async () => {
@@ -54,7 +54,7 @@ function setup(label) {
     assert.ok(helper && fs.existsSync(helper), 'Build chronlink-installer-ui first')
     assert.ok(fs.existsSync(compiler), 'Install Tauri NSIS first')
     const target = path.join(directory, `${label} 中文 portable`)
-    const stage = path.join(target, '.axolotl-update-fixture')
+    const stage = path.join(target, '.chronlink-update-fixture')
     fs.mkdirSync(path.join(stage, 'payload'), { recursive: true })
     fs.mkdirSync(path.join(target, '.ChronLink'))
     fs.writeFileSync(path.join(target, '.ChronLink/app.db'), 'keep database')

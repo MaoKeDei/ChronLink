@@ -840,7 +840,7 @@ Function PageLeaveOptions
 
   ClearErrors
   CreateDirectory "$ResourceDir"
-  FileOpen $0 "$ResourceDir\.axolotl-write-test" w
+  FileOpen $0 "$ResourceDir\.chronlink-write-test" w
   ${If} ${Errors}
     ClearErrors
     ${NSD_SetText} $OptionsError "$(axlResourceDirectoryNotWritable)"
@@ -848,7 +848,7 @@ Function PageLeaveOptions
   ${EndIf}
   FileWrite $0 "竹络 ChronLink"
   FileClose $0
-  Delete "$ResourceDir\.axolotl-write-test"
+  Delete "$ResourceDir\.chronlink-write-test"
 FunctionEnd
 
 ; 5. Choose program and application directories

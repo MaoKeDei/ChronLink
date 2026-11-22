@@ -400,8 +400,8 @@ const {
     updateTerracotta,
 } = useMultiplayerSession()
 
-const providerStorageKey = 'axolotl-multiplayer-provider'
-const nodeStorageKey = 'axolotl-hongshi-node'
+const providerStorageKey = 'chronlink-multiplayer-provider'
+const nodeStorageKey = 'chronlink-hongshi-node'
 const route = useRoute()
 const storedProvider =
     typeof route.query.provider === 'string'

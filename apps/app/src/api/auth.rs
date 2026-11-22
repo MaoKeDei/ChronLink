@@ -134,10 +134,10 @@ pub async fn login<R: Runtime>(
         (() => {{
             const labels = {trouble_links};
             const addHelpBar = () => {{
-                if (document.getElementById('axolotl-minecraft-login-help')) return;
+                if (document.getElementById('chronlink-minecraft-login-help')) return;
 
                 const bar = document.createElement('div');
-                bar.id = 'axolotl-minecraft-login-help';
+                bar.id = 'chronlink-minecraft-login-help';
                 bar.style.cssText = 'box-sizing:border-box;position:sticky;top:0;z-index:2147483647;display:flex;align-items:center;gap:8px;width:100%;min-height:36px;padding:8px 16px;background:#fff;color:#1f1f1f;border-bottom:1px solid #d1d1d1;font:13px/20px system-ui,sans-serif;';
                 const trouble = document.createElement('span');
                 trouble.textContent = labels.trouble;
@@ -151,11 +151,11 @@ pub async fn login<R: Runtime>(
                     return link;
                 }};
 
-                bar.append(createLink(labels.browserLogin, 'axolotl-auth://browser'));
+                bar.append(createLink(labels.browserLogin, 'chronlink-auth://browser'));
                 const separator = document.createElement('span');
                 separator.textContent = '|';
                 bar.append(separator);
-                bar.append(createLink(labels.deviceCode, 'axolotl-auth://device-code'));
+                bar.append(createLink(labels.deviceCode, 'chronlink-auth://device-code'));
                 document.body.prepend(bar);
             }};
 
@@ -185,10 +185,10 @@ pub async fn login<R: Runtime>(
     .initialization_script(help_bar_script)
     .on_navigation(move |url| {
         let alternative = match url.host_str() {
-            Some("browser") if url.scheme() == "axolotl-auth" => {
+            Some("browser") if url.scheme() == "chronlink-auth" => {
                 Some(MinecraftLoginAlternative::Browser)
             }
-            Some("device-code") if url.scheme() == "axolotl-auth" => {
+            Some("device-code") if url.scheme() == "chronlink-auth" => {
                 Some(MinecraftLoginAlternative::DeviceCode)
             }
             _ => None,

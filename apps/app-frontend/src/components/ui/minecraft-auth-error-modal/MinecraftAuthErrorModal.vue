@@ -20,7 +20,7 @@ import {
 import { useClipboard } from '@vueuse/core'
 import { computed, ref } from 'vue'
 
-import { AxolotlBrandConfig } from '@/config'
+import { ChronLinkBrandConfig } from '@/config'
 import { login as login_flow, set_default_user } from '@/helpers/auth.js'
 import i18n from '@/i18n.config'
 import { handleSevereError } from '@/store/error.js'
@@ -308,7 +308,7 @@ const debugInfo = computed(() => rawError.value || formatMessage(messages.noErro
         </div>
         <template #actions>
             <div class="flex flex-wrap items-center justify-end gap-2">
-                <ButtonLink :href="AxolotlBrandConfig.supportUrl" @click="modal?.hide()">
+                <ButtonLink :href="ChronLinkBrandConfig.supportUrl" @click="modal?.hide()">
                     <MessagesSquareIcon /> {{ formatMessage(messages.contactSupport) }}
                 </ButtonLink>
                 <Button type="colored" color="brand" :disabled="loadingSignIn" @click="signInAgain">

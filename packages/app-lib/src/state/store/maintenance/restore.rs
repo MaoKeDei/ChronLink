@@ -169,7 +169,7 @@ pub(crate) async fn restore_snapshot(
     finish_restore(&root).await?;
     let metadata: serde_json::Value =
         bounded_json(&bundle.join("snapshot.json")).await?;
-    if metadata["protocol"] != "axolotl-storage-snapshot"
+    if metadata["protocol"] != "chronlink-storage-snapshot"
         || metadata["version"] != layout::SNAPSHOT_VERSION
         || !tokio::fs::try_exists(bundle.join("complete")).await?
     {
@@ -312,8 +312,8 @@ pub(crate) async fn restore_snapshot(
         // as part of this restored generation. The coordinator fence also
         // covers subsequent loss of both JSON files and their fallbacks.
         files.retain(|file| file.source != staged.join(records_db::FILE));
-        let descriptor = serde_json::json!({"protocol":"axolotl-restored-unavailable","schema_version":1,"revision":1,"data":{"domain":records_db::DOMAIN,"reason":"excluded-from-restored-snapshot"}});
-        let takeover = serde_json::json!({"protocol":"axolotl-import","schema_version":1,"revision":1,"data":{"name":records_db::DOMAIN,"target":layout::PLAYTIME,"complete":true,"restored_unavailable":true}});
+        let descriptor = serde_json::json!({"protocol":"chronlink-restored-unavailable","schema_version":1,"revision":1,"data":{"domain":records_db::DOMAIN,"reason":"excluded-from-restored-snapshot"}});
+        let takeover = serde_json::json!({"protocol":"chronlink-import","schema_version":1,"revision":1,"data":{"name":records_db::DOMAIN,"target":layout::PLAYTIME,"complete":true,"restored_unavailable":true}});
         for (relative, value) in [
             (layout::PLAYTIME, descriptor),
             (records_db::RECEIPT, takeover),
@@ -402,7 +402,7 @@ pub(crate) async fn restore_snapshot(
     let descriptor = staged.join(layout::SYNC_AUTHORITY);
     if sync_available {
         let mut value = bounded_json(&descriptor).await?;
-        if value["protocol"] != "axolotl-sync-authority"
+        if value["protocol"] != "chronlink-sync-authority"
             || value["schema_version"] != 1
             || value["data"]["contract"] != 1
         {
@@ -421,7 +421,7 @@ pub(crate) async fn restore_snapshot(
     } else {
         // Missing optional state is an explicit unavailable authority. This
         // blocks old-state import or an accidental mix with the current head.
-        crate::state::persistence::document::write_json(&descriptor,serde_json::to_vec(&serde_json::json!({"protocol":"axolotl-sync-unavailable","schema_version":1,"data":{"reason":"excluded-from-restored-snapshot"}}))?).await?;
+        crate::state::persistence::document::write_json(&descriptor,serde_json::to_vec(&serde_json::json!({"protocol":"chronlink-sync-unavailable","schema_version":1,"data":{"reason":"excluded-from-restored-snapshot"}}))?).await?;
         if !files.iter().any(|file| file.source == descriptor) {
             files.push(File {
                 source: descriptor.clone(),
@@ -468,8 +468,8 @@ pub(crate) async fn restore_snapshot(
             };
             let relative_receipt =
                 format!("{}/{name}.json", layout::IMPORT_RECEIPTS);
-            let unavailable = serde_json::json!({"protocol":"axolotl-restored-unavailable","schema_version":1,"revision":1,"data":{"domain":name,"reason":"excluded-from-restored-snapshot"}});
-            let takeover = serde_json::json!({"protocol":"axolotl-import","schema_version":1,"revision":1,"data":{"name":name,"target":target,"complete":true,"restored_unavailable":true}});
+            let unavailable = serde_json::json!({"protocol":"chronlink-restored-unavailable","schema_version":1,"revision":1,"data":{"domain":name,"reason":"excluded-from-restored-snapshot"}});
+            let takeover = serde_json::json!({"protocol":"chronlink-import","schema_version":1,"revision":1,"data":{"name":name,"target":target,"complete":true,"restored_unavailable":true}});
             for (relative, value) in
                 [(&target, unavailable), (&relative_receipt, takeover)]
             {
@@ -540,7 +540,7 @@ pub(crate) async fn restore_snapshot(
                 _ => serde_json::json!({"entries":{}}),
             };
             let authority = serde_json::json!({"protocol":protocol,"schema_version":1,"revision":1,"data":data});
-            let takeover = serde_json::json!({"protocol":"axolotl-import","schema_version":1,"revision":1,"data":{"name":name,"target":target,"complete":true,"restored_absent":true}});
+            let takeover = serde_json::json!({"protocol":"chronlink-import","schema_version":1,"revision":1,"data":{"name":name,"target":target,"complete":true,"restored_absent":true}});
             for (relative, value) in
                 [(target, authority), (marker.as_str(), takeover)]
             {
@@ -565,7 +565,7 @@ pub(crate) async fn restore_snapshot(
     }
     // The commit receipt is durable before the first old authority is moved.
     let intent = Intent {
-        protocol: "axolotl-storage-restore".into(),
+        protocol: "chronlink-storage-restore".into(),
         version: 1,
         root: root.clone(),
         content_root,
@@ -591,7 +591,7 @@ pub(crate) async fn finish_restore(root: &Path) -> crate::Result<()> {
         return Ok(());
     }
     let intent: Intent = serde_json::from_value(bounded_json(&marker).await?)?;
-    if intent.protocol != "axolotl-storage-restore"
+    if intent.protocol != "chronlink-storage-restore"
         || intent.version != 1
         || intent.root != root
         || intent.workspace.parent() != Some(root)
@@ -851,7 +851,7 @@ mod tests {
             .unwrap();
         let persistence = Persistence::new(directory.path());
         let target = persistence
-            .document("data/accounts/accounts.json", "axolotl-accounts", 1)
+            .document("data/accounts/accounts.json", "chronlink-accounts", 1)
             .unwrap();
         let loaded =
             std::sync::Arc::new(std::sync::atomic::AtomicBool::new(false));
@@ -1082,7 +1082,7 @@ mod tests {
             .await
             .unwrap();
         let intent = Intent {
-            protocol: "axolotl-storage-restore".into(),
+            protocol: "chronlink-storage-restore".into(),
             version: 1,
             root: root.clone(),
             content_root: root.clone(),

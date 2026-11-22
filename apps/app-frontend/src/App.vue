@@ -115,7 +115,7 @@ import { useDropImport } from '@/composables/useDropImport'
 import { minecraftLaunchErrorKey } from '@/composables/useMinecraftLaunchError'
 import { setupMojangAuthMonitor, useMojangAuthStatus } from '@/composables/useMojangAuth'
 import { useNetworkStatus } from '@/composables/useNetworkStatus'
-import { AxolotlBrandConfig, config } from '@/config'
+import { ChronLinkBrandConfig, config } from '@/config'
 import { startMcpUiBridge } from '@/features/mcp/interface'
 import McpConnectionOverlay from '@/features/mcp/McpConnectionOverlay.vue'
 import { startMcpStateSync } from '@/features/mcp/runtime'
@@ -385,7 +385,7 @@ void appVersion
         console.warn('Failed to read the app version for the Beta label', error)
     })
 const tauriApiClient = new TauriModrinthClient({
-    userAgent: async () => AxolotlBrandConfig.userAgent(await appVersion, await getOsType()),
+    userAgent: async () => ChronLinkBrandConfig.userAgent(await appVersion, await getOsType()),
     labrinthBaseUrl: config.labrinthBaseUrl,
     features: [new VerboseLoggingFeature()],
 })
@@ -911,7 +911,7 @@ function handleDirectLinkSyncReport(event: Event) {
 function startDirectLinkSync() {
     const readRoots = () => {
         try {
-            const parsed = JSON.parse(localStorage.getItem('axolotl-minecraft-directories') ?? '[]')
+            const parsed = JSON.parse(localStorage.getItem('chronlink-minecraft-directories') ?? '[]')
             return Array.isArray(parsed)
                 ? parsed.flatMap((value) => {
                       if (typeof value === 'string' && value.trim()) {
@@ -2963,7 +2963,7 @@ setAppUpdateActions({
         if (version && getAnnouncementByVersion(version)) {
             updateAnnouncementModal.value?.show(version)
         } else {
-            openUrl(AxolotlBrandConfig.website)
+            openUrl(ChronLinkBrandConfig.website)
         }
     },
 })

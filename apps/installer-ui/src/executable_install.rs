@@ -463,7 +463,7 @@ fn record(parent: &Path, message: &str) {
     if let Ok(mut file) = OpenOptions::new()
         .create(true)
         .append(true)
-        .open(parent.join(".axolotl-install.log"))
+        .open(parent.join(".chronlink-install.log"))
     {
         let _ = writeln!(file, "{}: {message}", std::process::id());
         let _ = file.sync_data();

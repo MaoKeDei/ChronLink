@@ -13,7 +13,7 @@ import {
 } from './i18n-icu-contract'
 
 test('retains messages referenced by JSON data without treating locale dictionaries as source', async () => {
-    const root = await mkdtemp(join(tmpdir(), 'axolotl-i18n-references-'))
+    const root = await mkdtemp(join(tmpdir(), 'chronlink-i18n-references-'))
     try {
         await mkdir(join(root, 'data'))
         await mkdir(join(root, 'locales', 'zh-CN'), { recursive: true })

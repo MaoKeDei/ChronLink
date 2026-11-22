@@ -5,9 +5,9 @@ This Worker accepts only opted-in launcher heartbeat batches. It stores anonymou
 ## Provisioning
 
 ```sh
-pnpm exec wrangler d1 create axolotl-telemetry
+pnpm exec wrangler d1 create chronlink-telemetry
 pnpm exec wrangler secret put INSTALLATION_HMAC_SECRET
-pnpm exec wrangler d1 migrations apply axolotl-telemetry --remote
+pnpm exec wrangler d1 migrations apply chronlink-telemetry --remote
 ```
 
 Replace `database_id` in `wrangler.toml` and keep the Worker on the Free plan. The production custom domain is declared in `wrangler.toml`. Configure Cloudflare usage notifications at 50%, 75%, and 90% for Workers and D1. Do not enable Workers Paid.
@@ -27,7 +27,7 @@ Configure these repository Actions settings:
 | Setting                 | Kind               | Purpose                                                                                           |
 | ----------------------- | ------------------ | ------------------------------------------------------------------------------------------------- |
 | `CLOUDFLARE_API_TOKEN`  | Secret             | Reuses the website token for Worker deployment and D1 migrations.                                 |
-| `CLOUDFLARE_ACCOUNT_ID` | Secret             | Reuses the website account ID; this account must contain `axolotl-telemetry` and its D1 database. |
+| `CLOUDFLARE_ACCOUNT_ID` | Secret             | Reuses the website account ID; this account must contain `chronlink-telemetry` and its D1 database. |
 | `CLOUDFLARE_ZONE_ID`    | Variable, optional | Required only when selecting `configure_rate_limit`.                                              |
 
 The token must be scoped to the correct account/zone and allow Workers script deployment, D1 edits/migrations, and management of the Worker's custom domain/routes. Configuring the optional edge rule additionally requires zone rate-limiting/WAF rule write access. The website and Telemetry workflows share this token and account configuration.
@@ -48,8 +48,8 @@ Production runs are serialized and a new dispatch does not cancel a running migr
 Pause ingestion during the migration/deployment window, then apply all pending forward migrations before deploying this Worker:
 
 ```sh
-pnpm exec wrangler d1 migrations list axolotl-telemetry --remote
-pnpm exec wrangler d1 migrations apply axolotl-telemetry --remote
+pnpm exec wrangler d1 migrations list chronlink-telemetry --remote
+pnpm exec wrangler d1 migrations apply chronlink-telemetry --remote
 pnpm deploy
 pnpm configure:rate-limit
 ```

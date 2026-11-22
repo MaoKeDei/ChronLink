@@ -13,7 +13,7 @@ const file = {
     modId: projectId,
     isAvailable: true,
     displayName: 'Local Fixture 1.0.0',
-    fileName: 'axolotl-local-fixture-1.0.0.jar',
+    fileName: 'chronlink-local-fixture-1.0.0.jar',
     releaseType: 1,
     fileStatus: 4,
     hashes: [],
@@ -21,7 +21,7 @@ const file = {
     fileLength: fileBody.length,
     downloadCount: 1,
     fileSizeOnDisk: fileBody.length,
-    downloadUrl: `http://${host}:${port}/files/axolotl-local-fixture-1.0.0.jar`,
+    downloadUrl: `http://${host}:${port}/files/chronlink-local-fixture-1.0.0.jar`,
     gameVersions: ['1.21.1', 'Fabric'],
     sortableGameVersions: [],
     dependencies: [],
@@ -40,7 +40,7 @@ const project = {
     id: projectId,
     gameId: 432,
     name: 'Axolotl Local Fixture',
-    slug: 'axolotl-local-fixture',
+    slug: 'chronlink-local-fixture',
     links: {
         websiteUrl: 'https://www.curseforge.com/minecraft/mc-mods',
         wikiUrl: null,
@@ -106,7 +106,7 @@ const server = createServer((request, response) => {
     const path = url.pathname
     process.stdout.write(`${request.method} ${url.pathname}${url.search}\n`)
 
-    if (path === '/files/axolotl-local-fixture-1.0.0.jar') {
+    if (path === '/files/chronlink-local-fixture-1.0.0.jar') {
         response.writeHead(200, {
             'content-type': 'application/java-archive',
             'content-length': fileBody.length,

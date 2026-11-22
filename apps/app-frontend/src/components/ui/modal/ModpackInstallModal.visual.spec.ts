@@ -73,7 +73,7 @@ const mounted: ReturnType<typeof mount>[] = []
 afterEach(() => {
     mounted.splice(0).forEach((wrapper) => wrapper.unmount())
     document.getElementById('teleports')?.remove()
-    localStorage.removeItem('axolotl-minecraft-directories')
+    localStorage.removeItem('chronlink-minecraft-directories')
     vi.clearAllMocks()
 })
 function setup(directories: unknown[] = []) {
@@ -81,7 +81,7 @@ function setup(directories: unknown[] = []) {
     const teleports = document.createElement('div')
     teleports.id = 'teleports'
     document.body.appendChild(teleports)
-    localStorage.setItem('axolotl-minecraft-directories', JSON.stringify(directories))
+    localStorage.setItem('chronlink-minecraft-directories', JSON.stringify(directories))
     native.join.mockImplementation(async (...parts: string[]) => parts.join('/'))
     const wrapper = mount(ModpackInstallModal, {
         attachTo: document.body,
@@ -136,7 +136,7 @@ it.each(['isolated', 'automatic', 'shared'])(
         expect(wrapper.emitted('install')).toEqual([
             ['release', '../Pack', mode === 'shared' ? root : root + '/versions/.._Pack'],
         ])
-        localStorage.setItem('axolotl-minecraft-directories', '[]')
+        localStorage.setItem('chronlink-minecraft-directories', '[]')
         wrapper.vm.show(data)
         await flushPromises()
         expect(document.body.textContent).not.toContain('Game directory')

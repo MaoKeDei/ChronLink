@@ -119,7 +119,7 @@ test('lookup paginates and falls back safely on API errors or missing trusted hi
 })
 
 test('cancelled desktop push followed by docs retains desktop scope; successful baseline advances', (t) => {
-    const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'axolotl-ci-scope-'))
+    const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'chronlink-ci-scope-'))
     t.after(() => fs.rmSync(directory, { recursive: true, force: true }))
     const git = (args) =>
         execFileSync('git', args, {
@@ -139,7 +139,7 @@ test('cancelled desktop push followed by docs retains desktop scope; successful 
         return git(['rev-parse', 'HEAD'])
     }
     const initial = commit(
-        '.github/workflows/axolotl-ci.yml',
+        '.github/workflows/chronlink-ci.yml',
         `env:\n  CI_SCOPE_PROTOCOL: ${scopeProtocol}\n`,
     )
     const desktop = commit('apps/app/src/main.rs', 'desktop')

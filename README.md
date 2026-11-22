@@ -5,7 +5,7 @@
 
   <p>
     <a href="https://github.com/maoxinhe/ChronLink/actions">
-      <img src="https://img.shields.io/github/actions/workflow/status/maoxinhe/ChronLink/axolotl-ci.yml?style=for-the-badge&logo=github" alt="Desktop CI" />
+      <img src="https://img.shields.io/github/actions/workflow/status/maoxinhe/ChronLink/chronlink-ci.yml?style=for-the-badge&logo=github" alt="Desktop CI" />
     </a>
     <a href="https://github.com/maoxinhe/ChronLink/releases">
       <img src="https://img.shields.io/github/downloads/maoxinhe/ChronLink/total?style=for-the-badge&logo=github" alt="Downloads" />

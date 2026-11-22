@@ -45,7 +45,7 @@ jobs:
           cache: pnpm
       - name: Install Worker and repository tooling dependencies
         working-directory: .
-        run: pnpm install --frozen-lockfile --filter @axolotl/telemetry-worker... --filter @axolotl/monorepo...
+        run: pnpm install --frozen-lockfile --filter @chronlink/telemetry-worker... --filter @chronlink/monorepo...
       - name: Check formatting and types
         run: pnpm lint
       - name: Run Worker and deployment regression tests
@@ -99,8 +99,8 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
         run: |
-          pnpm exec wrangler d1 migrations list axolotl-telemetry --remote
-          pnpm exec wrangler d1 migrations apply axolotl-telemetry --remote
+          pnpm exec wrangler d1 migrations list chronlink-telemetry --remote
+          pnpm exec wrangler d1 migrations apply chronlink-telemetry --remote
       - name: Deploy with ingestion enabled
         id: enable
         if: ${{ !inputs.dry_run }}

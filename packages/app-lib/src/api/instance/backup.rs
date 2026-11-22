@@ -3862,7 +3862,7 @@ pub(crate) async fn move_default_repository_for_launcher_directory(
     }
 
     let temporary = destination_parent
-        .join(format!(".axolotl-backup-move-{}", Uuid::new_v4()));
+        .join(format!(".chronlink-backup-move-{}", Uuid::new_v4()));
     let copy_result: crate::Result<()> = async {
         io::copy_dir(source, &temporary).await?;
         validate_repository_at(&temporary).await?;
@@ -4036,7 +4036,7 @@ async fn move_repository_inner(destination: PathBuf) -> crate::Result<()> {
             rename_backup_path(&source, &destination).await?;
         } else {
             let temporary = destination_parent
-                .join(format!(".axolotl-backup-move-{}", Uuid::new_v4()));
+                .join(format!(".chronlink-backup-move-{}", Uuid::new_v4()));
             let copy_result: crate::Result<()> = async {
                 io::copy_dir(&source, &temporary).await?;
                 validate_repository_at(&temporary).await?;
@@ -4160,7 +4160,7 @@ async fn validate_repository_at(root: &Path) -> crate::Result<()> {
         )
         .into());
     }
-    if schema_name != "axolotl-instance-backups" {
+    if schema_name != "chronlink-instance-backups" {
         return Err(crate::ErrorKind::FSError(
             "Moved directory is not an Axolotl backup repository".to_string(),
         )

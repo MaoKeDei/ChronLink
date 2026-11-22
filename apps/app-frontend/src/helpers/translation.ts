@@ -6,7 +6,7 @@ import { fetch as tauriFetch } from '@tauri-apps/plugin-http'
 import { type as getOsType } from '@tauri-apps/plugin-os'
 import { LRUCache } from 'lru-cache'
 
-import { AxolotlBrandConfig } from '@/config'
+import { ChronLinkBrandConfig } from '@/config'
 import { invoke } from '@/helpers/invoke'
 
 import {
@@ -413,7 +413,7 @@ let mirrorUserAgent: Promise<string> | undefined
  */
 function getMirrorUserAgent(): Promise<string> {
     mirrorUserAgent ??= Promise.all([getVersion(), getOsType()])
-        .then(([version, os]) => AxolotlBrandConfig.userAgent(version, os))
+        .then(([version, os]) => ChronLinkBrandConfig.userAgent(version, os))
         .catch((error) => {
             mirrorUserAgent = undefined
             throw error

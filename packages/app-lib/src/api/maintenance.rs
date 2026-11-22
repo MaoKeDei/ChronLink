@@ -291,7 +291,7 @@ mod tests {
         tokio::fs::create_dir_all(bundle.join("state"))
             .await
             .unwrap();
-        let manifest = serde_json::to_vec(&serde_json::json!({"protocol":"axolotl-storage-snapshot","version":crate::state::layout::SNAPSHOT_VERSION,"core":["system.db","instances.db","storage.db"]})).unwrap();
+        let manifest = serde_json::to_vec(&serde_json::json!({"protocol":"chronlink-storage-snapshot","version":crate::state::layout::SNAPSHOT_VERSION,"core":["system.db","instances.db","storage.db"]})).unwrap();
         tokio::fs::write(bundle.join("snapshot.json"), &manifest)
             .await
             .unwrap();

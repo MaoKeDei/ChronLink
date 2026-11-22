@@ -23,10 +23,10 @@ const announcement = {
 }
 
 async function fixture(t, config) {
-    const directory = await fs.mkdtemp(path.join(os.tmpdir(), 'axolotl-release-notes-test-'))
+    const directory = await fs.mkdtemp(path.join(os.tmpdir(), 'chronlink-release-notes-test-'))
     t.after(async () => {
         assert.equal(path.dirname(directory), path.resolve(os.tmpdir()))
-        assert.ok(path.basename(directory).startsWith('axolotl-release-notes-test-'))
+        assert.ok(path.basename(directory).startsWith('chronlink-release-notes-test-'))
         await fs.rm(directory, { recursive: true, force: true })
     })
     await fs.mkdir(path.join(directory, 'apps/app-frontend/src/announcements'), { recursive: true })

@@ -2,7 +2,7 @@ import { pathToFileURL } from 'node:url'
 
 export const telemetryRule = {
     action: 'block',
-    ref: 'axolotl_telemetry_ingress',
+    ref: 'chronlink_telemetry_ingress',
     description: 'Axolotl telemetry batch ingress limit',
     enabled: true,
     expression:

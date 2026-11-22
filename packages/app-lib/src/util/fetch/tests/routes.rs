@@ -71,22 +71,22 @@ fn cache_busted_urls_preserve_existing_query() {
             "https://cdn-alt.modrinth.com/data/project/version/file.jar?download=1",
             2,
         ),
-        "https://cdn-alt.modrinth.com/data/project/version/file.jar?download=1&axolotl_retry=2"
+        "https://cdn-alt.modrinth.com/data/project/version/file.jar?download=1&chronlink_retry=2"
     );
     assert_eq!(
         cache_busted_download_url(
             "https://cdn-alt.modrinth.com/data/project/version/file.jar",
             1,
         ),
-        "https://cdn-alt.modrinth.com/data/project/version/file.jar?axolotl_retry=1"
+        "https://cdn-alt.modrinth.com/data/project/version/file.jar?chronlink_retry=1"
     );
     // A previous buster is replaced, not stacked.
     assert_eq!(
         cache_busted_download_url(
-            "https://cdn-alt.modrinth.com/data/project/version/file.jar?axolotl_retry=1&download=1",
+            "https://cdn-alt.modrinth.com/data/project/version/file.jar?chronlink_retry=1&download=1",
             3,
         ),
-        "https://cdn-alt.modrinth.com/data/project/version/file.jar?download=1&axolotl_retry=3"
+        "https://cdn-alt.modrinth.com/data/project/version/file.jar?download=1&chronlink_retry=3"
     );
 }
 

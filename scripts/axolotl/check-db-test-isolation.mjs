@@ -77,7 +77,7 @@ function escapeAnnotation(value) {
     return value.replaceAll('%', '%25').replaceAll('\r', '%0D').replaceAll('\n', '%0A')
 }
 
-export function analyzeWorkflow(source, file = '.github/workflows/axolotl-ci.yml') {
+export function analyzeWorkflow(source, file = '.github/workflows/chronlink-ci.yml') {
     const issues = []
     const lines = source.split('\n')
     let installLine = null
@@ -200,7 +200,7 @@ export function analyzeWorkflow(source, file = '.github/workflows/axolotl-ci.yml
     }
 }
 
-export function validateRequiredSelectors(source, file = '.github/workflows/axolotl-ci.yml') {
+export function validateRequiredSelectors(source, file = '.github/workflows/chronlink-ci.yml') {
     const issues = []
     const lines = source.split('\n')
     const isIsolatedCommand = (line) => {
@@ -425,7 +425,7 @@ export function analyzeRepository({ workflows, rustSources, dbSources }) {
         nextestCommands += result.nextestCount
         workflowCommands += result.nextestCount + result.theseusCommandCount
         if (result.installVersion) nextestVersions.add(result.installVersion)
-        if (file.endsWith('axolotl-ci.yml')) {
+        if (file.endsWith('chronlink-ci.yml')) {
             issues.push(...validateRequiredSelectors(source, file))
         }
     }

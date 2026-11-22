@@ -14,11 +14,11 @@ import {
 } from './library-display-mode.ts'
 import { getSidebarExpanded, setSidebarExpanded } from './sidebar-state.ts'
 
-const storageKey = 'axolotl-browse-content-display-mode'
-const projectTypeStorageKey = 'axolotl-browse-content-project-type'
-const libraryDisplayModeStorageKey = 'axolotl-library-display-mode'
-const instanceLibraryDisplayModeStorageKey = 'axolotl-instance-library-display-mode'
-const sidebarStorageKey = 'axolotl-right-sidebar-expanded'
+const storageKey = 'chronlink-browse-content-display-mode'
+const projectTypeStorageKey = 'chronlink-browse-content-project-type'
+const libraryDisplayModeStorageKey = 'chronlink-library-display-mode'
+const instanceLibraryDisplayModeStorageKey = 'chronlink-instance-library-display-mode'
+const sidebarStorageKey = 'chronlink-right-sidebar-expanded'
 const originalStorageDescriptor = Object.getOwnPropertyDescriptor(globalThis, 'localStorage')
 
 function installMemoryStorage() {

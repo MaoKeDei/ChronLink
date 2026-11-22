@@ -16,7 +16,7 @@ describe('desktop theme persistence', () => {
                 async () =>
                     (
                         await browser.execute(() =>
-                            JSON.parse(localStorage.getItem('axolotl-e2e-settings') ?? '{}'),
+                            JSON.parse(localStorage.getItem('chronlink-e2e-settings') ?? '{}'),
                         )
                     ).theme === mode,
                 { timeoutMsg: `Settings never saved the ${mode} theme` },

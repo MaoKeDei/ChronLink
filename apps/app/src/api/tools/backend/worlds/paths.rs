@@ -41,7 +41,7 @@ async fn metadata_targets(
         path.push(part);
         no_link(&path).await?;
     }
-    for suffix in ["_old", ".axolotl-tmp"] {
+    for suffix in ["_old", ".chronlink-tmp"] {
         let mut candidate = path.as_os_str().to_owned();
         candidate.push(suffix);
         no_link(Path::new(&candidate)).await?;

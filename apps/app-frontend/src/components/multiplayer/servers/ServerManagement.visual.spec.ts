@@ -202,7 +202,7 @@ async function render(
 
 it('keeps server identities and actions inside the management viewport', async () => {
     api.list = data()
-    localStorage.setItem('axolotl-library-display-mode', 'standard')
+    localStorage.setItem('chronlink-library-display-mode', 'standard')
     const { wrapper, host } = await render(ServersOverview)
     for (const [width, theme] of [
         [1100, 'dark'],

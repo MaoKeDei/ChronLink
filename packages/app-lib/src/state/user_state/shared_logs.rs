@@ -33,7 +33,7 @@ struct Metadata {
     token_ref: Option<String>,
 }
 pub(crate) fn domain(persistence: &Persistence) -> Domain {
-    Domain::new(persistence, "shared_logs", "axolotl-shared-logs")
+    Domain::new(persistence, "shared_logs", "chronlink-shared-logs")
 }
 fn sessions() -> &'static Mutex<HashMap<String, String>> {
     static VALUES: OnceLock<Mutex<HashMap<String, String>>> = OnceLock::new();

@@ -15,7 +15,7 @@ import {
 } from './patterns.ts'
 import { type BannerDesign, type BannerLayer, createBannerLayer } from './types.ts'
 
-export const BANNER_DESIGN_FORMAT = 'axolotl-banner'
+export const BANNER_DESIGN_FORMAT = 'chronlink-banner'
 export const BANNER_DESIGN_VERSION = 1
 
 /**

@@ -38,7 +38,7 @@ async fn initialize_inner(
     let shared = sync_state::root(&persistence).await?;
     let target = persistence.document(
         layout::SYNC_AUTHORITY,
-        "axolotl-sync-authority",
+        "chronlink-sync-authority",
         1,
     )?;
     let source_root = root.to_owned();
@@ -438,7 +438,7 @@ pub(crate) async fn authority(
 ) -> crate::Result<std::path::PathBuf> {
     let configured = sync_state::root(persistence).await?;
     let read = persistence
-        .document(layout::SYNC_AUTHORITY, "axolotl-sync-authority", 1)?
+        .document(layout::SYNC_AUTHORITY, "chronlink-sync-authority", 1)?
         .read()
         .await?;
     if !matches!(

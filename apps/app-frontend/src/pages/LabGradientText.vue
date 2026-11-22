@@ -514,8 +514,8 @@ async function exportPresets(template = false) {
     try {
         const path = await save({
             defaultPath: template
-                ? 'axolotl-gradient-presets-template.json'
-                : 'axolotl-gradient-presets.json',
+                ? 'chronlink-gradient-presets-template.json'
+                : 'chronlink-gradient-presets.json',
             filters: [{ name: 'JSON', extensions: ['json'] }],
         })
         if (!path) return
@@ -1023,7 +1023,7 @@ function formatAdapterName(adapterId: GradientFormatId): string {
 
 <style scoped>
 @font-face {
-    font-family: 'axolotl-lab-minecraft';
+    font-family: 'chronlink-lab-minecraft';
     font-style: normal;
     font-weight: 400;
     src: url(v-bind(minecraftPreviewFont)) format('truetype');
@@ -1141,7 +1141,7 @@ function formatAdapterName(adapterId: GradientFormatId): string {
     background-position: center bottom;
     background-repeat: no-repeat;
     background-size: cover;
-    font-family: 'axolotl-lab-minecraft', monospace;
+    font-family: 'chronlink-lab-minecraft', monospace;
     font-size: 18px;
     line-height: 24px;
     word-break: break-all;
