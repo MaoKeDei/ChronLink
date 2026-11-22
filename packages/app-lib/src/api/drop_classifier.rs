@@ -727,7 +727,7 @@ fn classify_zip_entries<R: std::io::Read + std::io::Seek>(
     let launcher_type = if entries.has_chronlink_config(base)
         || entries.has_direct_chronlink_config(base)
     {
-        Some(ImportLauncherType::Axolotl)
+        Some(ImportLauncherType::ChronLink)
     } else if entries.has_file(base, "multimc.cfg") {
         Some(ImportLauncherType::MultiMC)
     } else if entries.has_file(base, "prismlauncher.cfg") {
@@ -1658,7 +1658,7 @@ fn classify_folder_content_inner(
     // Check launcher signatures in priority order.
     if is_chronlink_folder(path) {
         return DroppedItemType::Launcher {
-            launcher_type: ImportLauncherType::Axolotl,
+            launcher_type: ImportLauncherType::ChronLink,
             base_path: path.to_path_buf(),
             inner_base: None,
         };

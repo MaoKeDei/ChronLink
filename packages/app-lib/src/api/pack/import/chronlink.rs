@@ -235,7 +235,7 @@ mod tests {
         .await
         .unwrap();
         let mut job = InstallJobState::new(InstallRequest::ImportInstance {
-            launcher_type: super::super::ImportLauncherType::Axolotl,
+            launcher_type: super::super::ImportLauncherType::ChronLink,
             base_path: root.path().into(),
             instance_folder: "old-instance".into(),
             instance_path: None,

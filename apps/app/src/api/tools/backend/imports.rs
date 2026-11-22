@@ -15,7 +15,7 @@ pub(super) struct ImportSource {
 
 fn launcher(value: &str) -> Result<ImportLauncherType, ToolError> {
     Ok(match value {
-        "axolotl" => ImportLauncherType::Axolotl,
+        "axolotl" => ImportLauncherType::ChronLink,
         "multimc" => ImportLauncherType::MultiMC,
         "prism" => ImportLauncherType::PrismLauncher,
         "atlauncher" => ImportLauncherType::ATLauncher,

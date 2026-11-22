@@ -80,7 +80,7 @@ pub enum ImportLauncherType {
 impl fmt::Display for ImportLauncherType {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
-            ImportLauncherType::Axolotl => write!(f, "Axolotl"),
+            ImportLauncherType::ChronLink => write!(f, "ChronLink"),
             ImportLauncherType::MultiMC => write!(f, "MultiMC"),
             ImportLauncherType::PrismLauncher => write!(f, "PrismLauncher"),
             ImportLauncherType::ATLauncher => write!(f, "ATLauncher"),
@@ -105,7 +105,9 @@ pub async fn get_importable_instances(
     base_path: PathBuf,
 ) -> crate::Result<Vec<ImportableInstance>> {
     let instances = match launcher_type {
-        ImportLauncherType::Axolotl => get_axolotl_instances(&base_path).await,
+        ImportLauncherType::ChronLink => {
+            get_axolotl_instances(&base_path).await
+        }
         ImportLauncherType::ModrinthApp => {
             get_modrinth_app_instances(&base_path).await
         }
@@ -909,7 +911,7 @@ async fn import_via_launcher(
             )
             .await
         }
-        ImportLauncherType::Axolotl => {
+        ImportLauncherType::ChronLink => {
             chronlink::import_chronlink(
                 instance_path.clone(),
                 instance_id,
@@ -1003,7 +1005,7 @@ pub fn get_default_launcher_path(
                 None
             }
         }
-        ImportLauncherType::Axolotl => None,
+        ImportLauncherType::ChronLink => None,
         ImportLauncherType::HMCL => None,
         ImportLauncherType::Generic => {
             #[cfg(any(target_os = "windows", target_os = "macos"))]
@@ -1097,7 +1099,7 @@ pub async fn is_valid_importable_instance(
             curseforge::is_valid_curseforge(instance_path).await
         }
         ImportLauncherType::ModrinthApp => instance_path.is_dir(),
-        ImportLauncherType::Axolotl => {
+        ImportLauncherType::ChronLink => {
             instance_path.join("chronlink_config.json").is_file()
         }
         ImportLauncherType::PCL2
@@ -2058,7 +2060,7 @@ mod generic_instance_scan_tests {
             assert!(matches!(
                 classify_dropped_item(base),
                 DroppedItemType::Launcher {
-                    launcher_type: ImportLauncherType::Axolotl,
+                    launcher_type: ImportLauncherType::ChronLink,
                     base_path,
                     inner_base: None,
                 } if base_path == base
