@@ -1,4 +1,4 @@
--- ChronLink equivalent migration for instance settings synchronization and the
+-- Axolotl equivalent migration for instance settings synchronization and the
 -- unified screenshot index. Kept as one atomic migration for this fork.
 
 CREATE TABLE sync_feature_settings (

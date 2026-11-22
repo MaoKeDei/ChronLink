@@ -1,4 +1,4 @@
--- ChronLink stores managed server-project entries alongside the local additions
+-- Axolotl stores managed server-project entries alongside the local additions
 -- that are composed with the launcher-wide multiplayer server list. Extend
 -- the original sync table constraint without changing the already-applied
 -- instance-sync migration.
