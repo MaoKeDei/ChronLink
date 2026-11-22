@@ -4160,10 +4160,7 @@ async fn validate_repository_at(root: &Path) -> crate::Result<()> {
         )
         .into());
     }
-    if !matches!(
-        schema_name.as_str(),
-        "chronlink-instance-backups"
-    ) {
+    if !matches!(schema_name.as_str(), "chronlink-instance-backups") {
         return Err(crate::ErrorKind::FSError(
             "Moved directory is not a ChronLink backup repository".to_string(),
         )
