@@ -59,7 +59,7 @@ export function assetDownloadUrl(tag, filename, source = 'github') {
     const base =
         source === 'github'
             ? githubDownloadBase()
-            : `https://cnb.cool/${process.env.CNB_REPO_SLUG || 'maoxinhe/ChronLink'}/-/releases/download`
+            : `https://cnb.cool/${process.env.CNB_REPO_SLUG || 'maio.ke/launcher'}/-/releases/download`
     if (!['github', 'cnb'].includes(source)) throw new Error(`Unknown release source: ${source}`)
     return `${base}/${encodeURIComponent(tag)}/${encodeURIComponent(filename)}`
 }
