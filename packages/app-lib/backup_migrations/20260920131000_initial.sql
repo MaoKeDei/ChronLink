@@ -5,7 +5,7 @@ CREATE TABLE repository_meta (
 );
 
 INSERT INTO repository_meta (id, schema_name, created_at)
-VALUES (0, 'chronlink-instance-backups', unixepoch('subsec') * 1000);
+VALUES (0, 'axolotl-instance-backups', unixepoch('subsec') * 1000);
 
 CREATE TABLE instance_backup_configs (
 	instance_id TEXT PRIMARY KEY,

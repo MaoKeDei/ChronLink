@@ -5,8 +5,8 @@ import { useRouter } from 'vue-router'
 
 import McpConnectionStatus from '@/features/mcp/McpConnectionStatus.vue'
 
-import ChronLinkLogo from './ChronLinkLogo.vue'
 import Breadcrumbs from './Breadcrumbs.vue'
+import ChronLinkLogo from './ChronLinkLogo.vue'
 
 defineProps<{
     isBetaBuild?: boolean
