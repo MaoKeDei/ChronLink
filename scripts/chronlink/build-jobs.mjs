@@ -11,7 +11,7 @@ export function runWithBuildJobs(
         env: {
             ...env,
             CARGO_BUILD_JOBS:
-                env.CARGO_BUILD_JOBS || (platform === 'darwin' && arch === 'arm64' ? '2' : '4'),
+                env.CARGO_BUILD_JOBS || '4',
         },
     })
 }

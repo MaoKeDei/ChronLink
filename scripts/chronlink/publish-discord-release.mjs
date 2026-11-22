@@ -42,18 +42,15 @@ export function updateServerDownloadUrl(tag, filename) {
 }
 
 function isDiscordInstaller(asset) {
-    return /\.(dmg|deb)$/i.test(asset.name) || /_modern-setup\.exe$/i.test(asset.name)
+    return /\.deb$/i.test(asset.name) || /_modern-setup\.exe$/i.test(asset.name)
 }
 
 function installerLabel(filename) {
-    const arch = /universal/i.test(filename)
-        ? 'Universal'
-        : /arm64|aarch64/i.test(filename)
-          ? 'ARM64'
-          : /x64|amd64|x86_64/i.test(filename)
-            ? 'x64'
-            : ''
-    if (/\.dmg$/i.test(filename)) return `macOS ${arch}`.trim()
+    const arch = /arm64|aarch64/i.test(filename)
+        ? 'ARM64'
+        : /x64|amd64|x86_64/i.test(filename)
+          ? 'x64'
+          : ''
     if (/\.deb$/i.test(filename)) return `Linux ${arch} · DEB`.replace(/ +/g, ' ')
     const variant = /modern/i.test(filename) ? 'Modern' : /nsis/i.test(filename) ? 'NSIS' : 'EXE'
     return `Windows ${arch} · ${variant}`.replace(/ +/g, ' ')
@@ -142,7 +139,7 @@ export function buildReleaseNotification(
     if (title.length > 220 || url.length > 512)
         throw new Error('Release tag is too long for Discord')
     const installers = release.assets.filter(isDiscordInstaller)
-    for (const extension of ['exe', 'dmg', 'deb']) {
+    for (const extension of ['exe', 'deb']) {
         if (!installers.some((asset) => asset.name.toLowerCase().endsWith(`.${extension}`))) {
             throw new Error(
                 `Release is missing a ${extension === 'exe' ? 'Modern Windows .exe' : `.${extension}`} installer`,

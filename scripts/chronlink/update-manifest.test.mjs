@@ -21,8 +21,6 @@ test('generate stable tagged URLs from draft assets and verify the repository an
         'ChronLink_1.11.0-beta.1_x64_portable.zip',
     ]
     const platformNames = {
-        'darwin-aarch64': names[0],
-        'darwin-x86_64': names[0],
         'linux-aarch64': names[1],
         'linux-x86_64': names[2],
         'windows-x86_64': names[3],
@@ -62,14 +60,14 @@ test('generate stable tagged URLs from draft assets and verify the repository an
             const manifest = JSON.parse(fs.readFileSync(outputPath, 'utf8'))
             assert.equal(manifest.version, '1.11.0-beta.1')
             assert.equal(manifest.notes, release.body)
-            assert.equal(Object.keys(manifest.platforms).length, 5)
+            assert.equal(Object.keys(manifest.platforms).length, 3)
             assert.equal(
-                manifest.platforms['darwin-aarch64'].url,
-                `https://github.com/${repository}/releases/download/${tag}/${encodeURIComponent(names[0])}`,
+                manifest.platforms['linux-aarch64'].url,
+                `https://github.com/${repository}/releases/download/${tag}/${encodeURIComponent(names[1])}`,
             )
-            assert.deepEqual(
-                manifest.platforms['darwin-aarch64'],
-                manifest.platforms['darwin-x86_64'],
+            assert.equal(
+                manifest.platforms['linux-x86_64'].url,
+                `https://github.com/${repository}/releases/download/${tag}/${encodeURIComponent(names[2])}`,
             )
             for (const update of Object.values(manifest.platforms))
                 assert.equal(update.signature, signature)
@@ -124,17 +122,17 @@ test('generate stable tagged URLs from draft assets and verify the repository an
             `https://github.com/ChronLink-Launcher/ChronLink/releases/download/${tag}/wrong-platform_x64-setup.nsis.zip`,
         ]) {
             const manifest = structuredClone(original)
-            manifest.platforms['darwin-aarch64'].url = url
+            manifest.platforms['linux-x86_64'].url = url
             fs.writeFileSync(outputPath, JSON.stringify(manifest))
             assert.notEqual(verify().status, 0, `Accepted unexpected URL: ${url}`)
         }
 
         const invalidDigest = structuredClone(original)
-        invalidDigest.platforms['darwin-aarch64'].sha256 = sha256(names[0]).slice(0, 32)
+        invalidDigest.platforms['linux-x86_64'].sha256 = sha256(names[2]).slice(0, 32)
         fs.writeFileSync(outputPath, JSON.stringify(invalidDigest))
         const invalidDigestResult = verify()
         assert.notEqual(invalidDigestResult.status, 0)
-        assert.match(invalidDigestResult.stderr, /Invalid SHA-256 digest for darwin-aarch64/)
+        assert.match(invalidDigestResult.stderr, /Invalid SHA-256 digest for linux-x86_64/)
 
         const legacyManifest = structuredClone(original)
         for (const update of Object.values(legacyManifest.platforms)) delete update.sha256
@@ -190,12 +188,12 @@ test('generate stable tagged URLs from draft assets and verify the repository an
 
         const missingAttachment = structuredClone(release)
         missingAttachment.assets = missingAttachment.assets.filter(
-            (asset) => asset.name !== `${names[0]}.sig`,
+            (asset) => asset.name !== `${names[1]}.sig`,
         )
         fs.writeFileSync(releasePath, JSON.stringify(missingAttachment))
         assert.match(generate().stderr, /Missing release signature attachment/)
         fs.writeFileSync(releasePath, JSON.stringify(release))
-        fs.unlinkSync(path.join(directory, `${names[0]}.sig`))
+        fs.unlinkSync(path.join(directory, `${names[1]}.sig`))
         assert.match(generate().stderr, /Missing updater signature/)
         fs.writeFileSync(releasePath, JSON.stringify({ ...release, tag_name: 'v1.10.4-beta.1' }))
         assert.match(generate().stderr, /does not match/)
@@ -279,7 +277,7 @@ test('a Windows-only release needs only the platforms it actually built', async 
     t.after(() => fs.rmSync(directory, { recursive: true, force: true }))
     const tag = 'v1.11.2-beta.4'
     const signature = 'windows-signature'.repeat(6)
-    // Only Windows updater bundles + portable zips; no macOS universal or Linux AppImage.
+    // Only Windows updater bundles + portable zips; no Linux AppImage.
     const names = [
         `ChronLink_1.11.2-beta.4_x64-setup.nsis.zip`,
         `ChronLink_1.11.2-beta.4_arm64-setup.nsis.zip`,
@@ -309,7 +307,7 @@ test('a Windows-only release needs only the platforms it actually built', async 
 
     // A platform that WAS built must still be complete: dropping the x64 signature is fatal.
     const missingSig = structuredClone(release)
-    missingSig.assets = missingSig.assets.filter((asset) => asset.name !== `${names[0]}.sig`)
+    missingSig.assets = missingSig.assets.filter((asset) => asset.name !== `${names[1]}.sig`)
     assert.throws(() => createUpdateManifest(missingSig, directory, tag), /signature attachment/)
     // Dropping the arm64 setup while other arm64 assets remain must also fail, not silently skip.
     const partialArm64 = structuredClone(release)

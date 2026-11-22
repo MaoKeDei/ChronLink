@@ -19,15 +19,13 @@ test('CNB mirrors the configured GitHub repository and verifies the final tagged
         'ChronLink_1.11.0-beta.1_arm64_portable.zip',
     ]
     const platforms = Object.fromEntries(
-        ['darwin-aarch64', 'darwin-x86_64', 'linux-aarch64', 'linux-x86_64', 'windows-x86_64'].map(
-            (platform, index) => [
-                platform,
-                {
-                    signature: 'signature'.repeat(12),
-                    url: `https://github.com/Example/Fork/releases/download/${tag}/${names[Math.max(0, index - 1)]}`,
-                },
-            ],
-        ),
+        ['linux-aarch64', 'linux-x86_64', 'windows-x86_64'].map((platform, index) => [
+            platform,
+            {
+                signature: 'signature'.repeat(12),
+                url: `https://github.com/Example/Fork/releases/download/${tag}/${names[index + 1]}`,
+            },
+        ]),
     )
     platforms['windows-aarch64'] = {
         signature: 'signature'.repeat(12),
@@ -121,8 +119,8 @@ test('CNB mirrors the configured GitHub repository and verifies the final tagged
     const output = JSON.parse(fs.readFileSync(path.join(directory, 'latest.json'), 'utf8'))
     assert.equal(output.version, '1.11.0-beta.1')
     assert.equal(
-        output.platforms['darwin-aarch64'].url,
-        `https://cnb.cool/maio.ke/launcher/-/releases/download/${tag}/${names[0]}`,
+        output.platforms['linux-aarch64'].url,
+        `https://cnb.cool/maio.ke/launcher/-/releases/download/${tag}/${names[1]}`,
     )
     assert.equal(
         output.platforms['windows-aarch64'].url,

@@ -269,7 +269,6 @@ jobs:
       matrix:
         os:
           # - windows-2025
-          # - macos-26
           - ubuntu-24.04
     runs-on: ${{ matrix.os }}
     env:
@@ -297,7 +296,6 @@ jobs:
         run: |
           case "$RUNNER_OS" in
             Windows) platform=windows ;;
-            macOS) platform=darwin ;;
             Linux) platform=linux ;;
           esac
           echo "TAURI_ENV_PLATFORM=$platform" >> "$GITHUB_ENV"

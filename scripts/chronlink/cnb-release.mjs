@@ -265,8 +265,6 @@ async function mirrorGithubAssets(release, githubRelease) {
 
 function createCnbManifest(githubManifest, mirroredNames) {
     const requiredPlatforms = [
-        'darwin-aarch64',
-        'darwin-x86_64',
         'linux-aarch64',
         'linux-x86_64',
         'windows-x86_64',

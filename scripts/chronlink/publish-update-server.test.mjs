@@ -49,13 +49,13 @@ test('webhook retries stay byte-identical despite volatile metadata and asset or
 
 test('preserve multi-platform updater targets in the webhook payload', () => {
     const { catalog, release } = fixture()
-    catalog.artifacts[0].targetPlatforms = ['darwin-aarch64', 'darwin-x86_64']
+    catalog.artifacts[0].targetPlatforms = ['linux-x86_64', 'windows-x86_64']
 
     const payload = createUpdateServerPayload(catalog, release, tag)
 
     assert.deepEqual(payload.catalog.artifacts[0].targetPlatforms, [
-        'darwin-aarch64',
-        'darwin-x86_64',
+        'linux-x86_64',
+        'windows-x86_64',
     ])
 })
 

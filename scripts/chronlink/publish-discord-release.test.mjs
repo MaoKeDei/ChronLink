@@ -38,7 +38,7 @@ const release = {
     tag_name: tag,
     draft: false,
     published_at: '2026-01-01T00:00:00Z',
-    assets: ['exe', 'dmg', 'deb', 'deb', 'exe.sig', 'rpm'].map((extension, index) => ({
+    assets: ['exe', 'deb', 'deb', 'exe.sig', 'rpm'].map((extension, index) => ({
         id: index + 100,
         name: index === 0 ? 'ChronLink_x64_modern-setup.exe' : `ChronLink-${index}.${extension}`,
         size: 4,
@@ -97,7 +97,7 @@ test('one notification contains bilingual text and both direct links for every i
     const notification = plan()
     assert.deepEqual(
         notification.installers.map((asset) => asset.id),
-        [100, 101, 102, 103],
+        [100, 101, 102],
     )
     assert.equal(notification.payload.embeds.length, 1)
     const embed = notification.payload.embeds[0]
@@ -106,7 +106,7 @@ test('one notification contains bilingual text and both direct links for every i
     assert.equal(notification.textFiles.length, 0)
     assert.match(embed.description, /新增测试功能\nAdded a test feature/)
     assert.match(embed.description, /中文说明\nEnglish notes/)
-    assert.equal(embed.fields.length, 4)
+    assert.equal(embed.fields.length, 3)
     for (const [index, field] of embed.fields.entries()) {
         assert.ok(
             field.value.includes(updateServerDownloadUrl(tag, notification.installers[index].name)),
@@ -128,16 +128,18 @@ test('mirror links follow the website route, omit v and encode filenames', () =>
 })
 
 test('only Modern Windows installers are uploaded or linked; NSIS and legacy EXEs are excluded', async () => {
-    const excluded = ['ChronLink_x64_nsis-setup.exe', 'ChronLink_x64-setup.exe'].map((name, index) => ({
-        id: 900 + index,
-        name,
-        size: 4,
-        browser_download_url: assetDownloadUrl(tag, name),
-    }))
+    const excluded = ['ChronLink_x64_nsis-setup.exe', 'ChronLink_x64-setup.exe'].map(
+        (name, index) => ({
+            id: 900 + index,
+            name,
+            size: 4,
+            browser_download_url: assetDownloadUrl(tag, name),
+        }),
+    )
     const notification = plan({ ...release, assets: [...release.assets, ...excluded] })
     assert.deepEqual(
         notification.installers.map((asset) => asset.id),
-        [100, 101, 102, 103],
+        [100, 101, 102],
     )
     assert.doesNotMatch(JSON.stringify(notification.payload), /nsis-setup|x64-setup/)
     const mock = mockDiscord()
@@ -304,7 +306,7 @@ test('rejects unpublished, mismatched, incomplete and foreign release metadata b
         { draft: true },
         { published_at: null },
         { tag_name: 'v2.3.5' },
-        { assets: release.assets.filter((asset) => !asset.name.endsWith('.dmg')) },
+        { assets: release.assets.filter((asset) => !asset.name.endsWith('.deb')) },
         {
             assets: [
                 { ...release.assets[0], browser_download_url: 'https://example.com/file.exe' },
@@ -323,7 +325,7 @@ test('sends one message with all attachments and mentions only update-notify at 
     assert.deepEqual(await send(mock), { sent: 1, skipped: 0 })
     assert.equal(mock.sent.length, 1)
     const { payload, files } = mock.sent[0]
-    assert.equal(files.length, 4)
+    assert.equal(files.length, 3)
     assert.ok(files.every((file) => !file.name.endsWith('.png')))
     assert.deepEqual(payload.allowed_mentions, { parse: [], roles: [roleId] })
     assert.equal(payload.content, `<@&${roleId}>`)
@@ -400,7 +402,7 @@ test('Discord size rejection retains all text, the release image and both downlo
         assert.equal(mock.sent[0].payload.attachments.length, 0)
         assert.match(mock.sent[0].payload.embeds[0].description, /Added a test feature/)
         assert.equal(mock.sent[0].payload.embeds[0].image.url, 'https://example.com/banner.png')
-        assert.equal(mock.sent[0].payload.embeds[0].fields.length, 4)
+        assert.equal(mock.sent[0].payload.embeds[0].fields.length, 3)
     }
     const mock = mockDiscord()
     await assert.rejects(

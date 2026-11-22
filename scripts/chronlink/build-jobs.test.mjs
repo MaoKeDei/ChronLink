@@ -6,10 +6,8 @@ import { fileURLToPath } from 'node:url'
 
 import { runWithBuildJobs } from './build-jobs.mjs'
 
-test('selects two jobs only for macOS ARM64 and forwards command, arguments and working directory', () => {
+test('always selects four jobs and forwards command, arguments and working directory', () => {
     for (const [platform, arch, jobs] of [
-        ['darwin', 'arm64', '2'],
-        ['darwin', 'x64', '4'],
         ['linux', 'arm64', '4'],
         ['linux', 'x64', '4'],
         ['win32', 'x64', '4'],
@@ -47,7 +45,7 @@ test('preserves an explicit job override for Tauri and propagates command failur
                 ['exec', 'tauri', 'dev'],
                 {},
                 {
-                    platform: 'darwin',
+                    platform: 'linux',
                     arch: 'arm64',
                     env: { CARGO_BUILD_JOBS: '6' },
                     runCommand(command, args, options) {
@@ -62,17 +60,17 @@ test('preserves an explicit job override for Tauri and propagates command failur
     )
 })
 
-test('an empty override uses the platform default', () => {
+test('an empty override uses the default job count', () => {
     runWithBuildJobs(
         'cargo',
         ['--version'],
         {},
         {
-            platform: 'darwin',
+            platform: 'linux',
             arch: 'arm64',
             env: { CARGO_BUILD_JOBS: '' },
             runCommand(command, args, options) {
-                assert.equal(options.env.CARGO_BUILD_JOBS, '2')
+                assert.equal(options.env.CARGO_BUILD_JOBS, '4')
             },
         },
     )

@@ -27,13 +27,10 @@ const files = [
     'ChronLink_1.9.5-beta.1_amd64.deb.sig',
     'ChronLink_1.9.5-beta.1_arm64.deb',
     'ChronLink_1.9.5-beta.1_arm64.deb.sig',
-    'ChronLink_1.9.5-beta.1_universal.dmg',
     'ChronLink_1.9.5-beta.1_x64-setup.exe',
     'ChronLink_1.9.5-beta.1_x64-setup.exe.sig',
     'ChronLink_1.9.5-beta.1_x64-setup.nsis.zip',
     'ChronLink_1.9.5-beta.1_x64-setup.nsis.zip.sig',
-    'ChronLink_universal.app.tar.gz',
-    'ChronLink_universal.app.tar.gz.sig',
     'ChronLink_1.9.5-beta.1_x64_modern-setup.exe',
     'ChronLink_1.9.5-beta.1_x64_modern-setup.exe.sig',
     'ChronLink_1.9.5-beta.1_x64_nsis-setup.exe',
@@ -64,7 +61,12 @@ try {
     )
     const result = spawnSync(
         process.execPath,
-        ['scripts/chronlink/create-update-server-catalog.mjs', releasePath, 'v1.9.5-beta.1', output],
+        [
+            'scripts/chronlink/create-update-server-catalog.mjs',
+            releasePath,
+            'v1.9.5-beta.1',
+            output,
+        ],
         {
             cwd: path.resolve(import.meta.dirname, '..', '..'),
             encoding: 'utf8',
@@ -94,11 +96,6 @@ try {
         catalog.artifacts.find((artifact) => artifact.filename.endsWith('_x64_portable.zip'))
             .signatureFilename,
         'ChronLink_1.9.5-beta.1_x64_portable.zip.sig',
-    )
-    assert.deepEqual(
-        catalog.artifacts.find((artifact) => artifact.filename.endsWith('_universal.app.tar.gz'))
-            .targetPlatforms,
-        ['darwin-aarch64', 'darwin-x86_64'],
     )
     for (const [suffix, kind, variant] of [
         ['_arm64_modern-setup.exe', 'installer', 'modern'],

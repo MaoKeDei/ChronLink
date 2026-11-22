@@ -52,7 +52,9 @@ function fixture(t, releaseTag = tag) {
         if (args[1] === 'download') {
             const output = args[args.indexOf('--dir') + 1]
             if (args.includes('*.sig')) {
-                for (const name of names.slice(state.omitSignature ? 1 : 0)) {
+                for (const name of names.filter(
+                    (_, index) => !(state.omitSignature && index === 1),
+                )) {
                     fs.writeFileSync(
                         path.join(output, `${name}.sig`),
                         `${'signature'.repeat(12)}\n`,
@@ -84,8 +86,8 @@ test('publish draft assets, refresh public metadata and preserve the manifest on
     assert.equal(release.draft, false)
     assert.equal(release.assets.length, 11)
     assert.equal(
-        JSON.parse(state.manifest).platforms['darwin-aarch64'].url,
-        assetDownloadUrl(tag, names[0]),
+        JSON.parse(state.manifest).platforms['linux-x86_64'].url,
+        assetDownloadUrl(tag, names[2]),
     )
     assert.equal(
         JSON.parse(fs.readFileSync(path.join(directory, 'release.json'))).published_at,
@@ -121,7 +123,7 @@ test('a damaged published manifest is not silently overwritten', (t) => {
     const { directory, state, run } = fixture(t)
     finalizeGithubRelease(tag, directory, { run })
     const manifest = JSON.parse(state.manifest)
-    manifest.platforms['darwin-aarch64'].signature = 'different signature'.repeat(4)
+    manifest.platforms['linux-x86_64'].signature = 'different signature'.repeat(4)
     state.manifest = JSON.stringify(manifest)
     state.calls.length = 0
     assert.throws(() => finalizeGithubRelease(tag, directory, { run }), /does not match/)

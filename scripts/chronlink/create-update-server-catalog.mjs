@@ -44,9 +44,6 @@ function describe(filename) {
     if (/_(?:x64|arm64)_portable\.zip$/.test(filename)) {
         return { kind: 'portable', platform: 'windows', targetPlatforms: [], variant: 'portable' }
     }
-    if (filename.endsWith('.dmg')) {
-        return { kind: 'installer', platform: 'macos', targetPlatforms: [], variant: 'dmg' }
-    }
     if (filename.endsWith('.AppImage')) {
         return { kind: 'installer', platform: 'linux', targetPlatforms: [], variant: 'appimage' }
     }

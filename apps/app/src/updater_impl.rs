@@ -409,8 +409,6 @@ fn update_platform() -> Result<&'static str> {
         ("windows", "aarch64") => Ok("windows-aarch64"),
         ("linux", "x86_64") => Ok("linux-x86_64"),
         ("linux", "aarch64") => Ok("linux-aarch64"),
-        ("macos", "x86_64") => Ok("darwin-x86_64"),
-        ("macos", "aarch64") => Ok("darwin-aarch64"),
         (os, arch) => {
             Err(theseus::Error::from(theseus::ErrorKind::OtherError(format!(
                 "Unsupported updater platform: {os}-{arch}"
