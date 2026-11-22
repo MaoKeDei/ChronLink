@@ -73,8 +73,8 @@ pub async fn install(
                 if !manifest.supports_launcher(&super::launcher_version()) {
                     let _ = std::fs::remove_dir_all(&staging_for_task);
                     return Err(ErrorKind::InputError(format!(
-                        "Theme pack {} requires Axolotl {} and this launcher does not satisfy it",
-                        manifest.id, manifest.engines.axolotl
+                        "Theme pack {} requires ChronLink {} and this launcher does not satisfy it",
+                        manifest.id, manifest.engines.chronlink
                     ))
                     .into());
                 }
