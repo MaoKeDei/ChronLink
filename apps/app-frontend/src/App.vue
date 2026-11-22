@@ -911,7 +911,9 @@ function handleDirectLinkSyncReport(event: Event) {
 function startDirectLinkSync() {
     const readRoots = () => {
         try {
-            const parsed = JSON.parse(localStorage.getItem('chronlink-minecraft-directories') ?? '[]')
+            const parsed = JSON.parse(
+                localStorage.getItem('chronlink-minecraft-directories') ?? '[]',
+            )
             return Array.isArray(parsed)
                 ? parsed.flatMap((value) => {
                       if (typeof value === 'string' && value.trim()) {
