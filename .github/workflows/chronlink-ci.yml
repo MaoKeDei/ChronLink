@@ -1,10 +1,10 @@
 name: ChronLink desktop CI
 
+# The full desktop matrix is expensive (20+ minutes). It runs on pull
+# requests and on manual dispatch only, so that automated commits landing on
+# main (release metadata, website data, smoke fixtures) cannot cancel or
+# starve a validation run. Merge to main is already covered by the PR run.
 on:
-  push:
-    branches: [main]
-    paths-ignore:
-      - 'apps/telemetry-worker/**'
   pull_request:
     paths-ignore:
       - 'apps/telemetry-worker/**'
@@ -12,7 +12,7 @@ on:
 
 concurrency:
   group: desktop-ci-${{ github.event_name }}-${{ github.event.pull_request.number || github.ref }}${{ github.event_name == 'workflow_dispatch' && format('-{0}', github.run_id) || '' }}
-  cancel-in-progress: ${{ github.event_name != 'workflow_dispatch' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
   CI_SCOPE_PROTOCOL: cumulative-v1
