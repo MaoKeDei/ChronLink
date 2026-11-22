@@ -309,7 +309,21 @@ it('keeps navigation and all active actions inside the window with long names', 
                 expect(rect.left).toBeGreaterThanOrEqual(downloadRect.left)
                 expect(rect.right).toBeLessThanOrEqual(downloadRect.right)
             }
-            const actions = wrapper.getComponent(AppActionBar).findAll('button')
+            const headerRect = header.getBoundingClientRect()
+            // Only the controls that sit in the titlebar row itself: a popout
+            // menu renders its entries into a teleported layer, and those are
+            // positioned against their trigger rather than laid out beside it.
+            const actions = wrapper
+                .getComponent(AppActionBar)
+                .findAll('button')
+                .filter((action) => {
+                    const rect = action.element.getBoundingClientRect()
+                    return (
+                        rect.width > 0 &&
+                        rect.bottom > headerRect.top &&
+                        rect.top < headerRect.bottom
+                    )
+                })
             let previousRight = 0
             for (const action of actions) {
                 const rect = action.element.getBoundingClientRect()

@@ -2279,7 +2279,10 @@ mod tests {
         .unwrap();
         std::fs::write(
             root.path().join("appearance.json"),
-            r#"{"schema_version":1,"data":{"custom_background_blur":"lots","theme":"light"}}"#,
+            format!(
+                r#"{{"schema_version":1,"data":{{"custom_background_blur":"lots","theme":"{}"}}}}"#,
+                non_default_theme().as_str()
+            ),
         )
         .unwrap();
 
@@ -2293,7 +2296,7 @@ mod tests {
         );
         assert_eq!(
             settings.theme.as_str(),
-            "light",
+            non_default_theme().as_str(),
             "a key beside an unreadable one still comes from the same document"
         );
         assert_ne!(
@@ -2659,8 +2662,10 @@ mod tests {
     #[test]
     fn provided_prefers_the_deployment_value() {
         let defaults = default_values().unwrap();
-        let config =
-            Map::from_iter([("theme".to_string(), Value::from("light"))]);
+        let config = Map::from_iter([(
+            "theme".to_string(),
+            Value::from(non_default_theme().as_str()),
+        )]);
 
         assert_ne!(
             config.get("theme"),
@@ -2805,8 +2810,11 @@ mod tests {
         let local = tempfile::tempdir().unwrap();
         let deployment = tempfile::tempdir().unwrap();
         let written = local.path().join("appearance.json");
-        let contents = br#"{"schema_version":1,"data":{"theme":"dark"}}"#;
-        std::fs::write(&written, contents).unwrap();
+        let contents = format!(
+            r#"{{"schema_version":1,"data":{{"theme":"{}"}}}}"#,
+            Settings::default().theme.as_str()
+        );
+        std::fs::write(&written, &contents).unwrap();
         // One document is enough for the deployment to count as one, and it
         // belongs to another domain.
         std::fs::write(
@@ -2819,14 +2827,14 @@ mod tests {
         prune_redundant(&documents).await.unwrap();
 
         assert_eq!(
-            Settings::default().theme.as_str(),
-            "dark",
+            data(local.path(), "appearance").get("theme"),
+            Some(&Value::from(Settings::default().theme.as_str())),
             "the entry pins the value the build defaults to, so only the \
              shipped document can make it redundant"
         );
         assert_eq!(
-            std::fs::read(&written).unwrap().as_slice(),
-            contents.as_slice(),
+            std::fs::read_to_string(&written).unwrap(),
+            contents,
             "a domain the deployment ships no document for keeps its local entries"
         );
     }
@@ -2975,6 +2983,16 @@ mod tests {
             contents.as_slice(),
             "no deployment means no repeated value to drop"
         );
+    }
+
+    /// A theme the build does not default to, so a document carrying it proves
+    /// the document answered rather than the default.
+    fn non_default_theme() -> Theme {
+        if Settings::default().theme.as_str() == "light" {
+            Theme::Dark
+        } else {
+            Theme::Light
+        }
     }
 
     /// The `data` a document a test reads back carries.
@@ -3134,7 +3152,7 @@ mod tests {
         let documents = Documents::at(local.path().to_path_buf(), &pool);
         let mut settings = Settings::default();
         settings.locale = "zh_cn".to_string();
-        settings.theme = Theme::Light;
+        settings.theme = non_default_theme();
         store(&documents, &settings).await.unwrap();
 
         // Rewritten the way another build could have left it: the same values
@@ -3157,7 +3175,7 @@ mod tests {
         );
         assert_eq!(
             data(local.path(), "appearance").get("theme"),
-            Some(&Value::from("light")),
+            Some(&Value::from(non_default_theme().as_str())),
             "the document a store left alone still carries what it was given"
         );
     }
@@ -3180,7 +3198,7 @@ mod tests {
             &documents,
             &Handle::new(pool.clone()),
             "theme",
-            Value::from("light"),
+            Value::from(non_default_theme().as_str()),
         )
         .await
         .unwrap();
@@ -3188,7 +3206,7 @@ mod tests {
         let data = data(local.path(), "appearance");
         assert_eq!(
             data.get("theme"),
-            Some(&Value::from("light")),
+            Some(&Value::from(non_default_theme().as_str())),
             "the key the write names carries the value it was given"
         );
         assert_eq!(

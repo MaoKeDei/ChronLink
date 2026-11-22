@@ -344,9 +344,16 @@ it('walks the whole flow and records each step as the user moves past it', async
     await waitFor(() => document.body.textContent!.includes('Match system'), {
         label: 'appearance options',
     })
-    const light = Array.from(document.querySelectorAll<HTMLElement>('[role="radio"]')).find(
-        (element) => element.textContent?.includes('Light'),
-    )!
+    const pickTheme = (label: string) =>
+        Array.from(document.querySelectorAll<HTMLElement>('[role="radio"]')).find((element) =>
+            element.textContent?.includes(label),
+        )!
+    // The store may already sit on light (the build default), where choosing it
+    // again is a no-op. Selecting dark first makes the light click a real change
+    // whichever theme the store started on.
+    pickTheme('Dark').click()
+    await flushPromises()
+    const light = pickTheme('Light')
     light.click()
     await flushPromises()
     expect(document.documentElement.classList.contains('light-mode')).toBe(true)
