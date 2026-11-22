@@ -44,8 +44,10 @@ jobs:
         run: |
           set -euo pipefail
           if [[ -z "${CNB_TOKEN:-}" ]]; then
-            echo "CNB_TOKEN is not configured"
-            exit 1
+            # The mirror is optional: without a token there is nothing to push
+            # to, and failing here would mark every push to this repository red.
+            echo "::notice::CNB_TOKEN is not configured; skipping the CNB mirror"
+            exit 0
           fi
 
           cnb_url="${CNB_REPO_URL_HTTPS:-https://cnb.cool/axlmc/Axolotl.git}"
