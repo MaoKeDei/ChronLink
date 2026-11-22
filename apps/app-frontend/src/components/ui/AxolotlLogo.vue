@@ -9,7 +9,7 @@
 </template>
 
 <script setup lang="ts">
-import axolotlVisual from '@modrinth/assets/branding/chronlink.png'
+import axolotlVisual from '@/assets/chronlink.png'
 
 defineProps<{
     iconOnly?: boolean

@@ -57,6 +57,15 @@ const JSON_CORS: Record<string, string> = {
     'Access-Control-Allow-Headers': 'Accept,X-ChronLink-Channel,X-ChronLink-Platform,X-ChronLink-Version',
 }
 
+// The response depends entirely on the request headers, so any cache in front
+// of us must key on them rather than on the URL alone; public caching made a
+// macOS client receive the Windows package.
+const LATEST_HEADERS = {
+    'Cache-Control': 'no-store',
+    'Vary': 'X-ChronLink-Platform, X-ChronLink-Channel',
+    ...JSON_CORS,
+}
+
 function json(body: unknown, status = 200, extra: Record<string, string> = {}) {
     return new Response(JSON.stringify(body), {
         status,
@@ -216,7 +225,8 @@ export default {
             const channel = channelOf(request, url)
             const platform = normalizePlatform(request.headers.get('x-chronlink-platform'))
             const entry = pickLatest(catalog, channel, platform)
-            if (!entry) return new Response(null, { status: 204, headers: JSON_CORS })
+            if (!entry)
+                return new Response(null, { status: 204, headers: LATEST_HEADERS })
             const platforms: Record<string, PlatformEntry> = {}
             if (platform) {
                 platforms[platform] = entry.platforms![platform]
@@ -231,7 +241,7 @@ export default {
                     platforms,
                 },
                 200,
-                { 'Cache-Control': 'public, max-age=60' },
+                LATEST_HEADERS,
             )
         }
 
