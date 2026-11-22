@@ -21,7 +21,7 @@ use opentelemetry_sdk::trace::SdkTracer;
 use parking_lot::Mutex;
 
 /// Target attached to every exported structured event.
-const EVENT_TARGET: &str = "axolotl.observability";
+const EVENT_TARGET: &str = "chronlink.observability";
 
 pub(crate) struct OtlpSink {
     logger: Option<SdkLogger>,
@@ -322,12 +322,12 @@ mod tests {
         let sink = OtlpSink::new(None, test_tracer(), provider.meter("test"));
 
         sink.add_counter(
-            "axolotl.errors",
+            "chronlink.errors",
             1,
             &[Attribute::new(attrs::OUTCOME, "error")],
         );
         sink.record_histogram(
-            "axolotl.ipc.duration",
+            "chronlink.ipc.duration",
             12.5,
             &[Attribute::new("command", "list_instances")],
         );
@@ -340,8 +340,8 @@ mod tests {
             .flat_map(|scope| scope.metrics())
             .map(|metric| metric.name().to_owned())
             .collect();
-        assert!(names.iter().any(|name| name == "axolotl.errors"));
-        assert!(names.iter().any(|name| name == "axolotl.ipc.duration"));
+        assert!(names.iter().any(|name| name == "chronlink.errors"));
+        assert!(names.iter().any(|name| name == "chronlink.ipc.duration"));
 
         provider.shutdown().unwrap();
     }

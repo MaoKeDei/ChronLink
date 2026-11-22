@@ -470,7 +470,8 @@ fn read_chronlink_config(source: &Path) -> Option<ChronLinkConfigMetadata> {
         return None;
     }
     let content = std::fs::read_to_string(&path).ok()?;
-    let config: ChronLinkConfigMetadata = serde_json::from_str(&content).ok()?;
+    let config: ChronLinkConfigMetadata =
+        serde_json::from_str(&content).ok()?;
     (config.schema_version == Some(1)).then_some(config)
 }
 

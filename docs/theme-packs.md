@@ -28,7 +28,7 @@ device names, and symlinks are rejected.
   "name": { "en-US": "Example theme", "zh-CN": "示例主题" },
   "version": "1.0.0",
   "description": { "en-US": "A short description" },
-  "engines": { "axolotl": ">=1.11.0" },
+  "engines": { "chronlink": ">=1.11.0" },
   "capabilities": ["tokens", "styles", "pages"],
   "tokens": {
     "light": { "--surface-1": "#ebebeb", "--surface-3": "#ffffff", "--color-text-primary": "#1a202c" },
@@ -53,7 +53,7 @@ device names, and symlinks are rejected.
 ```
 
 - `id` uses `[a-z0-9._-]`, starts with a letter or digit, does not end with `.`, is not a Windows device name, and the `chronlink-` prefix is reserved.
-- `engines.axolotl` is a semver requirement checked against the running
+- `engines.chronlink` is a semver requirement checked against the running
   launcher version.
 - `tokens` must contain at least `--surface-1`, `--surface-3`, and
   `--color-text-primary` for both modes. Values cannot contain `url()`,

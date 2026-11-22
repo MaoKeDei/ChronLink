@@ -62,9 +62,9 @@ pub struct ThemePackEngines {
     /// A semver requirement against the launcher version, for example
     /// `">=1.11.0"`.
     ///
-    /// Theme packs written before the rename declare this as `engines.axolotl`;
+    /// Theme packs written before the rename declare this as `engines.chronlink`;
     /// the alias keeps those packs installable while new packs emit `chronlink`.
-    #[serde(alias = "axolotl")]
+    #[serde(alias = "chronlink")]
     pub chronlink: String,
 }
 

@@ -236,7 +236,7 @@ function confirmRemove(pack: InstalledThemePack) {
                                         ·
                                         {{
                                             formatMessage(themeSuiteMessages.engineLabel, {
-                                                version: pack.manifest.engines.axolotl,
+                                                version: pack.manifest.engines.chronlink,
                                             })
                                         }}
                                     </span>

@@ -343,7 +343,7 @@ mod tests {
                     "id": "{id}",
                     "name": {{"en-US": "Test"}},
                     "version": "1.0.0",
-                    "engines": {{"axolotl": ">=1.0.0"}},
+                    "engines": {{"chronlink": ">=1.0.0"}},
                     "capabilities": ["tokens"]
                 }}"##
             ),
@@ -411,7 +411,7 @@ mod tests {
                 .unwrap();
             zip.write_all(
                 format!(
-                    r##"{{"schemaVersion":1,"id":"{id}","name":{{"en-US":"Test"}},"version":"1.0.0","engines":{{"axolotl":">=1.0.0"}},"capabilities":["tokens"],"tokens":{{"light":{{"--surface-1":"#ffffff","--surface-3":"#f5f5f5","--color-text-primary":"#101215"}},"dark":{{"--surface-1":"#101215","--surface-3":"#262b34","--color-text-primary":"#eceff4"}}}}}}"##
+                    r##"{{"schemaVersion":1,"id":"{id}","name":{{"en-US":"Test"}},"version":"1.0.0","engines":{{"chronlink":">=1.0.0"}},"capabilities":["tokens"],"tokens":{{"light":{{"--surface-1":"#ffffff","--surface-3":"#f5f5f5","--color-text-primary":"#101215"}},"dark":{{"--surface-1":"#101215","--surface-3":"#262b34","--color-text-primary":"#eceff4"}}}}}}"##
                 )
                 .as_bytes(),
             )
@@ -456,7 +456,7 @@ mod tests {
                     "id": "archive-pack",
                     "name": {"en-US": "Archive"},
                     "version": "1.0.0",
-                    "engines": {"axolotl": ">=1.0.0"},
+                    "engines": {"chronlink": ">=1.0.0"},
                     "capabilities": ["tokens"],
                     "tokens": {
                         "light": {"--surface-1": "#ffffff", "--surface-3": "#f5f5f5", "--color-text-primary": "#101215"},

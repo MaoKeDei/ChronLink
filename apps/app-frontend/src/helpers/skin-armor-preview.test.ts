@@ -36,7 +36,7 @@ it('armor preview selections survive storage round trips', () => {
 it('invalid stored armor values fall back per slot and field', () => {
     withStorage((values) => {
         values.set(
-            'axolotl:skin-armor-preview',
+            'chronlink:skin-armor-preview',
             JSON.stringify({
                 helmet: { material: 'diamond', trimPattern: 'invalid', trimMaterial: 'gold' },
                 boots: { material: 'turtle', trimPattern: 'sentry', trimMaterial: 'invalid' },

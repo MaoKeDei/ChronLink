@@ -30,7 +30,7 @@ export const COMMAND_GUIDES: CommandGuideEntry[] = [
         summaryKey: 'app.lab.command-generator.guide.summon.summary',
         examples: [
             {
-                command: '/summon minecraft:axolotl ~ ~ ~',
+                command: '/summon minecraft:chronlink ~ ~ ~',
                 explanationKey: 'app.lab.command-generator.guide.summon.ex1',
             },
             {

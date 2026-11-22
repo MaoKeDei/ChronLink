@@ -57,9 +57,9 @@ export async function initialize_state() {
             documentResponseStartMs: Math.round(navigation?.responseStart ?? 0) || undefined,
             documentResponseEndMs: Math.round(navigation?.responseEnd ?? 0) || undefined,
             domInteractiveMs: Math.round(navigation?.domInteractive ?? 0) || undefined,
-            entryEvaluatedMs: startupMark('axolotl:entry-evaluated'),
-            mountStartedMs: startupMark('axolotl:mount-started'),
-            mountFinishedMs: startupMark('axolotl:mount-finished'),
+            entryEvaluatedMs: startupMark('chronlink:entry-evaluated'),
+            mountStartedMs: startupMark('chronlink:mount-started'),
+            mountFinishedMs: startupMark('chronlink:mount-finished'),
             initializeSentMs: Math.round(performance.now()),
         },
     })

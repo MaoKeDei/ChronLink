@@ -15,7 +15,7 @@ import i18nPlugin from '@/plugins/i18n'
 import i18nDebugPlugin from '@/plugins/i18n-debug'
 import router from '@/routes'
 
-performance.mark('axolotl:entry-evaluated')
+performance.mark('chronlink:entry-evaluated')
 
 const pinia = createPinia()
 
@@ -54,7 +54,7 @@ app.use(i18nDebugPlugin)
 app.directive('overlay-scrollbars', overlayScrollbarsDirective)
 app.directive('tooltip', tooltipDirective)
 
-performance.mark('axolotl:mount-started')
+performance.mark('chronlink:mount-started')
 app.mount('#app')
-performance.mark('axolotl:mount-finished')
+performance.mark('chronlink:mount-finished')
 void initializeLocale().catch(console.error)

@@ -73,12 +73,12 @@ pub fn signals() -> &'static [&'static str] {
     SIGNALS.get().copied().unwrap_or(&["metrics", "traces"])
 }
 
-/// Record one failed operation in the `axolotl.errors` counter.
+/// Record one failed operation in the `chronlink.errors` counter.
 ///
 /// `kind` must be a stable category such as `timeout` or `io`, never a raw
 /// error message; `domain` is the subsystem, such as `instance` or `network`.
 pub fn record_error(domain: &'static str, kind: &'static str) {
-    telemetry().counter("axolotl.errors").add(
+    telemetry().counter("chronlink.errors").add(
         1,
         &[
             Attribute::new(attrs::OUTCOME, "error"),
@@ -112,7 +112,7 @@ pub fn start(app_identifier: &str) -> Option<ObservabilityGuard> {
                 Ok(Some(config)) => config,
                 Ok(None) => return None,
                 Err(error) => {
-                    eprintln!("axolotl: observability is disabled: {error}");
+                    eprintln!("chronlink: observability is disabled: {error}");
                     return None;
                 }
             };
@@ -139,7 +139,7 @@ pub fn start(app_identifier: &str) -> Option<ObservabilityGuard> {
                 }
                 Err(error) => {
                     eprintln!(
-                        "axolotl: failed to start observability: {error}"
+                        "chronlink: failed to start observability: {error}"
                     );
                     None
                 }

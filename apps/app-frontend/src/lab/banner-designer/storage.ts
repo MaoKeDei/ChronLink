@@ -3,9 +3,9 @@ import { isBannerPatternId, MAX_BANNER_LAYERS } from './patterns.ts'
 import type { BannerGameVersion } from './serialization.ts'
 import { type BannerDesign, type BannerLayer, cloneBannerDesign, designsMatch } from './types.ts'
 
-const RECENT_KEY = 'axolotl:lab:banner-designer:recent:v1'
+const RECENT_KEY = 'chronlink:lab:banner-designer:recent:v1'
 const MAX_RECENT = 6
-const EXPORT_KEY = 'axolotl:lab:banner-designer:export:v1'
+const EXPORT_KEY = 'chronlink:lab:banner-designer:export:v1'
 
 /** Shapes the export modal can copy, mirroring its format chips. */
 export type BannerExportFormat = 'give' | 'data' | 'json'

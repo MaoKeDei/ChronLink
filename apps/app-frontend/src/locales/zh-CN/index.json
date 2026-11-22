@@ -12171,7 +12171,7 @@
     "message": "MCP 模型上下文协议 Codex Claude Code Cursor VS Code 安装 连接 智能体 Agent"
   },
   "app.mcp.codex-step": {
-    "message": "将以下配置合并到 ~/.codex/config.toml。如果已有 axolotl 区块，请替换原区块，不要重复添加。保存后重启 Codex，使新配置生效。"
+    "message": "将以下配置合并到 ~/.codex/config.toml。如果已有 chronlink 区块，请替换原区块，不要重复添加。保存后重启 Codex，使新配置生效。"
   },
   "app.mcp.connected": {
     "message": "AI 已连接"

@@ -111,7 +111,7 @@ export const mcpMessages = defineMessages({
     codexStep: {
         id: 'app.mcp.codex-step',
         defaultMessage:
-            'Merge this into ~/.codex/config.toml. Replace any existing axolotl section instead of adding a duplicate, then restart Codex to load the configuration.',
+            'Merge this into ~/.codex/config.toml. Replace any existing chronlink section instead of adding a duplicate, then restart Codex to load the configuration.',
     },
     claudeStep: {
         id: 'app.mcp.claude-step',

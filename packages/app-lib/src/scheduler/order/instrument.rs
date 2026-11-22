@@ -216,8 +216,9 @@ pub(super) mod enabled {
             );
             return None;
         };
-        let policy = read_json(&repo_path("scripts/chronlink/sched-policy.json"))
-            .unwrap_or(Value::Null);
+        let policy =
+            read_json(&repo_path("scripts/chronlink/sched-policy.json"))
+                .unwrap_or(Value::Null);
         Table::from_json(&registry, &policy, violations)
     }
 

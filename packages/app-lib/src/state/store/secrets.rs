@@ -854,7 +854,7 @@ mod tests {
     /// neither puts its own path into the name.
     #[test]
     fn a_data_directory_names_its_own_entries() {
-        let release = Path::new("/home/player/.local/share/axolotl");
+        let release = Path::new("/home/player/.local/share/chronlink");
         let branch = Path::new("/home/player/.local/share/chronlink-branch");
 
         assert_eq!(namespace_of(release), namespace_of(release));

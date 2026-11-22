@@ -45,10 +45,10 @@ pub struct ChronLinkContentSet {
     pub loader_version: Option<String>,
 }
 
-/// Imports an Axolotl instance by reading `chronlink_config.json` and applying
+/// Imports an ChronLink instance by reading `chronlink_config.json` and applying
 /// the migratable fields to the new profile. Invalid or unsupported configs
 /// fall back to the generic instance import so the game files still arrive.
-pub(crate) async fn import_axolotl(
+pub(crate) async fn import_chronlink(
     source_path: PathBuf,
     instance_id: &str,
     reporter: InstallProgressReporter,
@@ -61,7 +61,7 @@ pub(crate) async fn import_axolotl(
         .await
         .unwrap_or_else(|error| {
             tracing::warn!(
-                "Axolotl import: could not read {}: {error}; falling back to generic import",
+                "ChronLink import: could not read {}: {error}; falling back to generic import",
                 config_path.display()
             );
             (String::new(), encoding_rs::UTF_8)
@@ -72,7 +72,7 @@ pub(crate) async fn import_axolotl(
         Ok(config) => config,
         Err(error) => {
             tracing::warn!(
-                "Axolotl import: invalid config {}: {error}; falling back to generic import",
+                "ChronLink import: invalid config {}: {error}; falling back to generic import",
                 config_path.display()
             );
             return generic::import_generic(
@@ -88,7 +88,7 @@ pub(crate) async fn import_axolotl(
         }
     };
     tracing::debug!(
-        "Axolotl import: config instance_id={} path={} generated_at={} symlink_target={:?}",
+        "ChronLink import: config instance_id={} path={} generated_at={} symlink_target={:?}",
         config.instance_id,
         config.path,
         config.generated_at,
@@ -99,7 +99,7 @@ pub(crate) async fn import_axolotl(
         || config.content_set.game_version.trim().is_empty()
     {
         tracing::warn!(
-            "Axolotl import: unsupported schema or missing game version for {}; falling back to generic import",
+            "ChronLink import: unsupported schema or missing game version for {}; falling back to generic import",
             config_path.display()
         );
         return generic::import_generic(
@@ -206,7 +206,7 @@ mod tests {
     };
 
     #[tokio::test]
-    async fn axolotl_import_keeps_unmanaged_link_during_its_active_job() {
+    async fn chronlink_import_keeps_unmanaged_link_during_its_active_job() {
         let root = tempfile::tempdir().unwrap();
         let directories = DirectoryInfo {
             settings_dir: root.path().join("settings"),

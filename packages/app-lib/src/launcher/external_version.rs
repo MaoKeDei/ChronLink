@@ -158,7 +158,7 @@ fn generated_fml_runtime_libraries(
             crate::ErrorKind::LauncherError(format!("FML client runtime artifact {key} has no Maven coordinate: {}", entry.client))
         })?;
         let path = daedalus::get_path_from_artifact(coordinate)?;
-        if coordinate.starts_with("com.axolotl.loader-installer:embedded:")
+        if coordinate.starts_with("com.chronlink.loader-installer:embedded:")
             || !direct_ensure::safe_maven_relative_path(&path)
             || !path.ends_with(".jar")
         {
@@ -291,7 +291,7 @@ pub(crate) fn project_manifest(
         .filter(|library| {
             !library
                 .name
-                .starts_with("com.axolotl.loader-installer:embedded:")
+                .starts_with("com.chronlink.loader-installer:embedded:")
                 && (library.include_in_classpath
                     || library.natives.is_some()
                     || is_native_only_library(library)
@@ -745,7 +745,7 @@ mod tests {
             {"name": "optifine:OptiFine:1.20.1_HD_U_I6", "downloadable": false},
             {"name": "example:runtime:1.0"},
             {"name": "processor:tool:1", "include_in_classpath": false},
-            {"name": "com.axolotl.loader-installer:embedded:1:client@lzma", "include_in_classpath": false, "downloadable": false}
+            {"name": "com.chronlink.loader-installer:embedded:1:client@lzma", "include_in_classpath": false, "downloadable": false}
         ])).unwrap()
     }
 
@@ -1369,7 +1369,7 @@ mod tests {
         let mut info = fml_version_info(false);
         for coordinate in [
             "[example:../../escape:1]",
-            "[com.axolotl.loader-installer:embedded:1:patched@jar]",
+            "[com.chronlink.loader-installer:embedded:1:patched@jar]",
         ] {
             info.data
                 .as_mut()

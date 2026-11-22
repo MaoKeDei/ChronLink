@@ -784,7 +784,7 @@ mod tests {
             "ChronLink\\resources\\evil",
             "/ChronLink/evil",
             "Other/file",
-            "ChronLink/resources/seed-map/AXOLOTL-CUBIOMES.DLL",
+            "ChronLink/resources/seed-map/CHRONLINK-CUBIOMES.DLL",
         ] {
             assert!(
                 prepare(&archive(&[(name, b"malicious")]), executable.clone())

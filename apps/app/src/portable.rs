@@ -24,11 +24,7 @@ pub unsafe fn init_portable_mode() -> bool {
         return false;
     };
 
-    let portable_dir = [PORTABLE_DIR_NAME, LEGACY_PORTABLE_DIR_NAME]
-        .iter()
-        .map(|name| app_dir.join(name))
-        .find(|candidate| candidate.is_dir())
-        .unwrap_or_else(|| app_dir.join(PORTABLE_DIR_NAME));
+    let portable_dir = app_dir.join(PORTABLE_DIR_NAME);
 
     if !portable_dir.is_dir() {
         return false;

@@ -19,7 +19,7 @@ vi.mock('@/components/lab/command-generator/CommandGeneratorItemPickerModal.vue'
 }))
 
 it('keeps the command workspace readable across window widths and themes', async () => {
-    localStorage.removeItem('axolotl:command-generator:user-presets')
+    localStorage.removeItem('chronlink:command-generator:user-presets')
     const teleports = document.createElement('div')
     teleports.id = 'teleports'
     document.body.append(teleports)

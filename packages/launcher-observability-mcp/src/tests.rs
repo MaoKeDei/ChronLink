@@ -131,7 +131,7 @@ fn source() -> Arc<dyn Source> {
         ],
         counters: vec![
             CounterSeries {
-                name: "axolotl.errors".into(),
+                name: "chronlink.errors".into(),
                 value: 3,
                 attributes: Map::default(),
             },
@@ -142,7 +142,7 @@ fn source() -> Arc<dyn Source> {
             },
         ],
         histograms: vec![HistogramSeries {
-            name: "axolotl.ipc.duration".into(),
+            name: "chronlink.ipc.duration".into(),
             count: 2,
             min: 1.0,
             max: 3.0,
@@ -338,11 +338,14 @@ async fn filters_events_metrics_and_spans() {
     assert_eq!(events[0]["name"], "install.job");
 
     let metrics = client
-        .tool("observability_metrics", json!({"name_prefix": "axolotl."}))
+        .tool(
+            "observability_metrics",
+            json!({"name_prefix": "chronlink."}),
+        )
         .await;
     let metrics: Value = serde_json::from_str(&result_text(&metrics)).unwrap();
     assert_eq!(metrics["counters"].as_array().unwrap().len(), 1);
-    assert_eq!(metrics["counters"][0]["name"], "axolotl.errors");
+    assert_eq!(metrics["counters"][0]["name"], "chronlink.errors");
     assert_eq!(metrics["histograms"][0]["count"], 2);
 
     let spans = client

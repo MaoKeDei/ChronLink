@@ -2,7 +2,7 @@ import { isSchematicSource } from '@/helpers/schematics'
 
 import type { SchematicPreviewSource } from './backend'
 
-const RECENT_KEY = 'axolotl:lab:schematic-preview:recent:v1'
+const RECENT_KEY = 'chronlink:lab:schematic-preview:recent:v1'
 const MAX_RECENT = 5
 
 export type RecentSchematic = {

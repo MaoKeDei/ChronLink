@@ -77,7 +77,7 @@ function createModel() {
         props.content,
         props.language ?? 'plaintext',
         monaco.Uri.parse(
-            `inmemory://axolotl/${modelScope}/${(props.filePath ?? 'document').split('/').map(encodeURIComponent).join('/')}`,
+            `inmemory://chronlink/${modelScope}/${(props.filePath ?? 'document').split('/').map(encodeURIComponent).join('/')}`,
         ),
     )
     editor.setModel(model)

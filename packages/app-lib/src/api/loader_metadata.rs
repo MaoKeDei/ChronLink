@@ -2145,7 +2145,7 @@ fn parse_installer(
             .and_then(|extension| extension.to_str())
             .unwrap_or("bin");
         let coordinate = format!(
-            "com.axolotl.loader-installer:embedded:{}:{}-{}@{}",
+            "com.chronlink.loader-installer:embedded:{}:{}-{}@{}",
             sanitize_coordinate_part(&partial.id),
             sanitize_coordinate_part(&key),
             side,
@@ -3283,7 +3283,7 @@ mod tests {
             library.name == "example:generated:1.0" && !library.downloadable
         }));
         let data = parsed.profile.data.unwrap();
-        assert!(data["BINPATCH"].client.starts_with("[com.axolotl."));
+        assert!(data["BINPATCH"].client.starts_with("[com.chronlink."));
         assert_eq!(
             data[INSTALLER_URL_KEY].client,
             "https://example.com/installer.jar"

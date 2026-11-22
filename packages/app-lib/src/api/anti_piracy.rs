@@ -21,7 +21,7 @@ const MAINLAND_CHINA_TIMEZONES: &[&str] = &[
     "Asia/Beijing",
 ];
 const PROOF_KEY: &str = "official-minecraft-login-proof-v1";
-const PROOF_MESSAGE: &[u8] = b"axolotl:official-minecraft-login:1:1";
+const PROOF_MESSAGE: &[u8] = b"chronlink:official-minecraft-login:1:1";
 const RESTRICTED_ERROR: &str = "OFFLINE_ACCOUNT_RESTRICTED";
 static REGION: AtomicU8 = AtomicU8::new(0);
 static SESSION_OFFICIAL_LOGIN: AtomicBool = AtomicBool::new(false);

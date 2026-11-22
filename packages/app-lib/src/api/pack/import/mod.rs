@@ -28,7 +28,7 @@ use crate::{
 };
 
 pub mod atlauncher;
-mod axolotl;
+mod chronlink;
 pub mod curseforge;
 pub(crate) mod direct_link;
 pub mod gamedir_resolve;
@@ -311,7 +311,7 @@ async fn get_hmcl_instances(
 /// `chronlink_config.json` is itself an instance; otherwise direct child
 /// folders with their own config are treated as instances. A ChronLink data
 /// directory keeps those folders under `profiles`.
-async fn get_axolotl_instances(
+async fn get_chronlink_instances(
     base_path: &Path,
 ) -> crate::Result<Vec<ImportableInstance>> {
     if base_path.join("chronlink_config.json").is_file() {
@@ -327,18 +327,18 @@ async fn get_axolotl_instances(
         }]);
     }
 
-    let instances = scan_axolotl_instances(base_path).await?;
+    let instances = scan_chronlink_instances(base_path).await?;
     if !instances.is_empty() {
         return Ok(instances);
     }
     let profiles = base_path.join(crate::state::INSTANCES_FOLDER_NAME);
     if profiles.is_dir() {
-        return scan_axolotl_instances(&profiles).await;
+        return scan_chronlink_instances(&profiles).await;
     }
     Ok(instances)
 }
 
-async fn scan_axolotl_instances(
+async fn scan_chronlink_instances(
     base_path: &Path,
 ) -> crate::Result<Vec<ImportableInstance>> {
     let mut instances = Vec::new();
@@ -910,7 +910,7 @@ async fn import_via_launcher(
             .await
         }
         ImportLauncherType::Axolotl => {
-            axolotl::import_axolotl(
+            chronlink::import_chronlink(
                 instance_path.clone(),
                 instance_id,
                 reporter.clone(),
@@ -2040,7 +2040,7 @@ mod generic_instance_scan_tests {
     use tempfile::tempdir;
 
     #[tokio::test]
-    async fn axolotl_data_root_scans_profiles_not_runtime_metadata() {
+    async fn chronlink_data_root_scans_profiles_not_runtime_metadata() {
         use crate::api::drop_classifier::{
             DroppedItemType, classify_dropped_item,
         };
@@ -2063,7 +2063,7 @@ mod generic_instance_scan_tests {
                     inner_base: None,
                 } if base_path == base
             ));
-            let instances = get_axolotl_instances(base).await.unwrap();
+            let instances = get_chronlink_instances(base).await.unwrap();
             assert_eq!(instances.len(), 1);
             assert_eq!(instances[0].name, "old-instance");
             assert_eq!(instances[0].path, instance.to_string_lossy());

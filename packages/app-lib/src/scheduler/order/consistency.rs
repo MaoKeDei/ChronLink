@@ -192,9 +192,10 @@ fn registry(root: &Path) -> Value {
 fn the_annotated_nesting_paths_hold_under_the_generated_ranks() {
     let root = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../..");
     let registry = registry(&root);
-    let policy =
-        std::fs::read_to_string(root.join("scripts/chronlink/sched-policy.json"))
-            .unwrap();
+    let policy = std::fs::read_to_string(
+        root.join("scripts/chronlink/sched-policy.json"),
+    )
+    .unwrap();
     let dir = tempfile::tempdir().unwrap();
     let out = dir.path().join("violations.json");
     let probe = Probe::new(

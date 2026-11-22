@@ -101,7 +101,7 @@ impl Artifact {
             local,
             download,
             cache_path: PathBuf::from(format!(
-                "com/axolotl/multimc/artifacts/{digest}.jar"
+                "com/chronlink/multimc/artifacts/{digest}.jar"
             )),
             always_stale: raw.get("MMC-hint").and_then(Value::as_str)
                 == Some("always-stale"),
@@ -329,7 +329,7 @@ impl PreparedRuntime {
         }
         let base = base.to_path_buf();
         let mods = self.jar_mods.clone();
-        let output = game_dir.join(".axolotl/multimc-minecraft.jar");
+        let output = game_dir.join(".chronlink/multimc-minecraft.jar");
         let target = output.clone();
         let lock = fetch::destination_download_lock(&output);
         let _guard = lock.lock().await;

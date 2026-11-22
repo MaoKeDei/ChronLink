@@ -13,7 +13,7 @@ use crate::state::user_state::shared_logs::{SharedLogRecord, SharedLogs};
 
 const LOGSHARE_BASE_URL: &str = "https://api.logshare.cn";
 const LOGSHARE_AI_READ_TIMEOUT_SECS: u64 = 300;
-const LOGSHARE_SOURCE_PREFIX: &str = "axolotl";
+const LOGSHARE_SOURCE_PREFIX: &str = "chronlink";
 
 #[derive(Serialize, Deserialize, Debug, Clone)]
 pub struct LogShareSettings {
@@ -811,7 +811,7 @@ mod tests {
                 name: "latest.log".into(),
                 content: "[INFO] Loading mod 测试\n".repeat(300_000),
             }],
-            source: "axolotl/test".into(),
+            source: "chronlink/test".into(),
         };
         let encoded = encode_upload(&body, &limits()).unwrap();
         assert!(encoded.compressed);
@@ -839,7 +839,7 @@ mod tests {
         let body = UploadBody {
             content: Some("测\n".repeat(10)),
             files: Vec::new(),
-            source: "axolotl/test".into(),
+            source: "chronlink/test".into(),
         };
         let mut limit = limits();
         limit.max_files = 0;
@@ -861,7 +861,7 @@ mod tests {
                 name: "latest.log".into(),
                 content: "log".into(),
             }],
-            source: "axolotl/test".into(),
+            source: "chronlink/test".into(),
         };
         let value = serde_json::to_value(body).unwrap();
         assert!(value.get("content").is_none());

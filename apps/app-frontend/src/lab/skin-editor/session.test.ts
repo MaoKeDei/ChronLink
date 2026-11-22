@@ -79,8 +79,8 @@ describe('skin editor preferences', () => {
     })
 
     it('always suggests a local PNG filename for export', () => {
-        expect(normalizeExportFilename('Axolotl')).toBe('Axolotl.png')
-        expect(normalizeExportFilename('Axolotl.PNG')).toBe('Axolotl.PNG')
+        expect(normalizeExportFilename('ChronLink')).toBe('ChronLink.png')
+        expect(normalizeExportFilename('ChronLink.PNG')).toBe('ChronLink.PNG')
         expect(normalizeExportFilename('   ')).toBe('skin.png')
     })
 })
@@ -90,11 +90,11 @@ describe('skin editor messages', () => {
         expect(
             parseSkinEditorMessage({
                 type: 'chronlink-skin-theme-ready',
-                recovery: { updatedAt: 42, name: 'Axolotl.png' },
+                recovery: { updatedAt: 42, name: 'ChronLink.png' },
             }),
         ).toEqual({
             type: 'chronlink-skin-theme-ready',
-            recovery: { updatedAt: 42, name: 'Axolotl.png' },
+            recovery: { updatedAt: 42, name: 'ChronLink.png' },
         })
         expect(
             parseSkinEditorMessage({

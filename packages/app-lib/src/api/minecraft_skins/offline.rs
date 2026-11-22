@@ -13,10 +13,12 @@ use crate::{
 
 use super::{Credentials, png_util};
 
-pub(crate) const OFFLINE_SKIN_PACK_FILE_NAME: &str = "Axolotl Offline Skin.zip";
-pub(crate) const OFFLINE_SKIN_PACK_LEGACY_ID: &str = "Axolotl Offline Skin.zip";
+pub(crate) const OFFLINE_SKIN_PACK_FILE_NAME: &str =
+    "ChronLink Offline Skin.zip";
+pub(crate) const OFFLINE_SKIN_PACK_LEGACY_ID: &str =
+    "ChronLink Offline Skin.zip";
 pub(crate) const OFFLINE_SKIN_PACK_MODERN_ID: &str =
-    "file/Axolotl Offline Skin.zip";
+    "file/ChronLink Offline Skin.zip";
 
 #[derive(Debug, Clone, Copy)]
 pub(crate) struct OfflineSkinPackOptions {

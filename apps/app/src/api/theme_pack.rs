@@ -766,7 +766,7 @@ fn snapshot_manifest(
         "id": format!("snapshot-{exported_at}-{nonce}"),
         "name": { "en-US": "Appearance snapshot" },
         "version": "1.0.0",
-        "engines": { "axolotl": ">=1.0.0" },
+        "engines": { "chronlink": ">=1.0.0" },
         "capabilities": ["tokens"],
         "tokens": {
             "light": &snapshot.tokens_light,
@@ -1907,7 +1907,7 @@ mod tests {
             "id": "aurora",
             "name": { "en-US": "Aurora" },
             "version": "2.1.0",
-            "engines": { "axolotl": ">=1.0.0" },
+            "engines": { "chronlink": ">=1.0.0" },
             "capabilities": ["tokens"],
             "tokens": {
                 "light": {

@@ -48,7 +48,7 @@ const clients = computed(
                 name: 'Codex',
                 instructions: messages.codexStep,
                 code: [
-                    '[mcp_servers.axolotl]',
+                    '[mcp_servers.chronlink]',
                     `url = ${JSON.stringify(endpoint.value)}`,
                     'startup_timeout_sec = 60',
                     ...(state.value.require_auth
@@ -62,7 +62,7 @@ const clients = computed(
             {
                 name: 'Claude Code',
                 instructions: messages.claudeStep,
-                code: `claude mcp add --transport http axolotl "${endpoint.value}"${state.value.require_auth ? ` --header "Authorization: Bearer ${bearer.value}"` : ''}`,
+                code: `claude mcp add --transport http chronlink "${endpoint.value}"${state.value.require_auth ? ` --header "Authorization: Bearer ${bearer.value}"` : ''}`,
                 url: 'https://code.claude.com/docs/en/mcp',
             },
             {
@@ -71,7 +71,7 @@ const clients = computed(
                 code: JSON.stringify(
                     {
                         mcpServers: {
-                            axolotl: {
+                            chronlink: {
                                 url: endpoint.value,
                                 headers: authorizationHeaders.value,
                             },
@@ -88,7 +88,7 @@ const clients = computed(
                 code: JSON.stringify(
                     {
                         servers: {
-                            axolotl: {
+                            chronlink: {
                                 type: 'http',
                                 url: endpoint.value,
                                 headers: authorizationHeaders.value,

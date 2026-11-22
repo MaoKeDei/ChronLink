@@ -16,7 +16,7 @@ fn enables_offline_skin_pack_when_options_file_is_new() {
 
     assert_eq!(
         options,
-        "resourcePacks:[\"vanilla\",\"file/Axolotl Offline Skin.zip\"]"
+        "resourcePacks:[\"vanilla\",\"file/ChronLink Offline Skin.zip\"]"
     );
 }
 
@@ -37,13 +37,13 @@ fn adds_modern_offline_skin_pack_without_removing_existing_packs() {
 
     assert_eq!(
         options,
-        "resourcePacks:[\"vanilla\",\"file/user-pack.zip\",\"file/Axolotl Offline Skin.zip\"]"
+        "resourcePacks:[\"vanilla\",\"file/user-pack.zip\",\"file/ChronLink Offline Skin.zip\"]"
     );
 }
 
 #[test]
 fn removes_both_offline_skin_pack_id_variants() {
-    let mut options = "resourcePacks:[\"vanilla\",\"Axolotl Offline Skin.zip\",\"file/Axolotl Offline Skin.zip\"]".to_string();
+    let mut options = "resourcePacks:[\"vanilla\",\"ChronLink Offline Skin.zip\",\"file/ChronLink Offline Skin.zip\"]".to_string();
 
     update_offline_skin_resource_pack_option(
         &mut options,

@@ -151,11 +151,11 @@ describe('buildCommand', () => {
     it('generates a summon command with NBT', () => {
         expect(
             buildCommand('summon', {
-                entity: 'minecraft:axolotl',
+                entity: 'minecraft:chronlink',
                 pos: '~ ~ ~',
                 nbt: '{Variant:0}',
             }),
-        ).toBe('/summon minecraft:axolotl ~ ~ ~ {Variant:0}')
+        ).toBe('/summon minecraft:chronlink ~ ~ ~ {Variant:0}')
     })
 
     it('generates a command with no arguments', () => {

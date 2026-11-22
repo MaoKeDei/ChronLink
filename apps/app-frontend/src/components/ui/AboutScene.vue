@@ -275,7 +275,7 @@ function main() {
 
     let mixer: THREE.AnimationMixer | undefined
     async function load() {
-        const axlGLTF = await loadGLTF('/models/axolotl.gltf')
+        const axlGLTF = await loadGLTF('/models/chronlink.gltf')
         if (disposed) {
             disposeObject(axlGLTF.scene)
             return

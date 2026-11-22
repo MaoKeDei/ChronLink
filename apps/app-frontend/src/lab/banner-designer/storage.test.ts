@@ -74,10 +74,10 @@ it('recent banners retain at most six entries', () => {
 it('recent banners drop records that no longer parse', () => {
     useStorage()
     recordRecentBanner(design('blue'))
-    const raw = JSON.parse(localStorage.getItem('axolotl:lab:banner-designer:recent:v1') ?? '[]')
+    const raw = JSON.parse(localStorage.getItem('chronlink:lab:banner-designer:recent:v1') ?? '[]')
     raw.push({ id: 'broken', savedAt: 1, design: { baseColor: 'chartreuse', layers: [] } })
     raw.push({ id: 'legacy', savedAt: 1, design: { baseColor: 'blue', layers: [{}] } })
-    localStorage.setItem('axolotl:lab:banner-designer:recent:v1', JSON.stringify(raw))
+    localStorage.setItem('chronlink:lab:banner-designer:recent:v1', JSON.stringify(raw))
 
     const records = loadRecentBanners()
     expect(records.length).toBe(1)
@@ -97,7 +97,7 @@ it('recent banners can be removed individually or cleared', () => {
 
 it('a broken store degrades to an empty list', () => {
     useStorage()
-    localStorage.setItem('axolotl:lab:banner-designer:recent:v1', 'not json')
+    localStorage.setItem('chronlink:lab:banner-designer:recent:v1', 'not json')
     expect(loadRecentBanners()).toEqual([])
 })
 
@@ -113,17 +113,17 @@ it('the export preference survives a reload', () => {
 it('an unknown export preference falls back to the defaults', () => {
     useStorage()
     localStorage.setItem(
-        'axolotl:lab:banner-designer:export:v1',
+        'chronlink:lab:banner-designer:export:v1',
         JSON.stringify({ format: 'schematic', version: 'modern' }),
     )
     expect(loadExportPreference()).toBe(null)
 
     localStorage.setItem(
-        'axolotl:lab:banner-designer:export:v1',
+        'chronlink:lab:banner-designer:export:v1',
         JSON.stringify({ format: 'give', version: '1.20.4' }),
     )
     expect(loadExportPreference()).toBe(null)
 
-    localStorage.setItem('axolotl:lab:banner-designer:export:v1', 'not json')
+    localStorage.setItem('chronlink:lab:banner-designer:export:v1', 'not json')
     expect(loadExportPreference()).toBe(null)
 })

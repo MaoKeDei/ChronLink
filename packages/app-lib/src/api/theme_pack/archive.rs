@@ -372,7 +372,7 @@ mod tests {
                     "id": "test-pack",
                     "name": {"en-US": "Test"},
                     "version": "1.0.0",
-                    "engines": {"axolotl": ">=1.0.0"},
+                    "engines": {"chronlink": ">=1.0.0"},
                     "capabilities": ["tokens"],
                     "tokens": {
                         "light": {"--surface-1": "#ffffff", "--surface-3": "#f5f5f5", "--color-text-primary": "#101215"},
@@ -446,7 +446,7 @@ mod tests {
                 "id": "test-pack",
                 "name": {"en-US": "Test"},
                 "version": "1.0.0",
-                "engines": {"axolotl": ">=1.0.0"},
+                "engines": {"chronlink": ">=1.0.0"},
                 "capabilities": ["tokens", "pages"],
                 "tokens": {
                     "light": {"--surface-1": "#ffffff", "--surface-3": "#f5f5f5", "--color-text-primary": "#101215"},

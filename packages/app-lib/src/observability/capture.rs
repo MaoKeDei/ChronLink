@@ -465,10 +465,10 @@ mod tests {
     fn aggregates_metrics_instead_of_keeping_samples() {
         let capture = Capture::new(8);
         let attributes = [Attribute::new("command", "instance_list")];
-        capture.add_counter("axolotl.ipc.duration", 2, &attributes);
-        capture.add_counter("axolotl.ipc.duration", 3, &attributes);
-        capture.record_histogram("axolotl.ipc.duration", 10.0, &attributes);
-        capture.record_histogram("axolotl.ipc.duration", 4.0, &attributes);
+        capture.add_counter("chronlink.ipc.duration", 2, &attributes);
+        capture.add_counter("chronlink.ipc.duration", 3, &attributes);
+        capture.record_histogram("chronlink.ipc.duration", 10.0, &attributes);
+        capture.record_histogram("chronlink.ipc.duration", 4.0, &attributes);
 
         let counters = capture.counters();
         assert_eq!(counters.len(), 1);

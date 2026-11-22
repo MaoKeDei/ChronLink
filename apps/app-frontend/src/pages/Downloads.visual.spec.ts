@@ -192,7 +192,7 @@ function downloadingJob(provider: InstallJobSnapshot['provider']): InstallJobSna
 }
 
 it('links the slow-download hint to settings and distinguishes temporary and persistent dismissal', async () => {
-    const storageKey = 'axolotl:downloads:hide-slow-downloads-hint'
+    const storageKey = 'chronlink:downloads:hide-slow-downloads-hint'
     const previousPreference = localStorage.getItem(storageKey)
     localStorage.removeItem(storageKey)
     fixture.locale = 'zh-CN'

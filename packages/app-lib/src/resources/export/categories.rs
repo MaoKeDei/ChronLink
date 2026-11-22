@@ -256,7 +256,7 @@ const FORBIDDEN: &[&str] = &[
     "accounts.json",
     "launcher_accounts.json",
     "launcher_profiles.json",
-    ".axolotl/",
+    ".chronlink/",
     ".theseus/",
 ];
 

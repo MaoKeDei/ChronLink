@@ -134,7 +134,7 @@ const messages = defineMessages({
     attribution: {
         id: 'app.settings.about.attribution',
         defaultMessage:
-            '竹络 ChronLink is an independently maintained fork of the open-source Axolotl launcher, which itself builds on the Modrinth codebase. Upstream copyright and attribution are kept under GPL-3.0.',
+            '竹络 ChronLink is an independently maintained fork of the open-source ChronLink launcher, which itself builds on the Modrinth codebase. Upstream copyright and attribution are kept under GPL-3.0.',
     },
     notAffiliated: {
         id: 'app.settings.about.not-affiliated',

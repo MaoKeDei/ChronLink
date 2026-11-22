@@ -727,7 +727,7 @@ const { formatMessage } = useVIntl()
 const formatBytes = useFormatBytes()
 const formatDate = useFormatDateTime({ dateStyle: 'medium', timeStyle: 'short' })
 const downloadSettingsHref = '/settings?target=resources-force-multiconnection#content-downloads'
-const hideSlowDownloadsHint = useLocalStorage('axolotl:downloads:hide-slow-downloads-hint', false, {
+const hideSlowDownloadsHint = useLocalStorage('chronlink:downloads:hide-slow-downloads-hint', false, {
     writeDefaults: false,
 })
 const slowDownloadsHintClosed = ref(false)

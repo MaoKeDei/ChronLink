@@ -241,7 +241,7 @@ const commandCatalogMessages = defineMessages({
     },
     'app.lab.command-generator.guide.summon.ex1': {
         id: 'app.lab.command-generator.guide.summon.ex1',
-        defaultMessage: 'Summon an axolotl at your current position',
+        defaultMessage: 'Summon an chronlink at your current position',
     },
     'app.lab.command-generator.guide.summon.ex2': {
         id: 'app.lab.command-generator.guide.summon.ex2',
@@ -1000,8 +1000,8 @@ const commandCatalogMessages = defineMessages({
         id: 'app.lab.command-generator.preset.entity-type.horse',
         defaultMessage: 'Horse',
     },
-    'app.lab.command-generator.preset.entity-type.axolotl': {
-        id: 'app.lab.command-generator.preset.entity-type.axolotl',
+    'app.lab.command-generator.preset.entity-type.chronlink': {
+        id: 'app.lab.command-generator.preset.entity-type.chronlink',
         defaultMessage: '竹络 ChronLink',
     },
     'app.lab.command-generator.preset.entity-type.zombie': {

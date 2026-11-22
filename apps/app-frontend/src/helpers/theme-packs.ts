@@ -9,7 +9,7 @@ export type ThemePackManifest = {
     name: Record<string, string>
     version: string
     description: Record<string, string>
-    engines: { axolotl: string }
+    engines: { chronlink: string }
     capabilities: ThemePackCapability[]
     tokens: { light: Record<string, string>; dark: Record<string, string> }
     styles: string[]

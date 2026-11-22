@@ -15,7 +15,7 @@ use crate::pack::import::mmc::MMCPack;
 use crate::state::ModLoader;
 use crate::util::io;
 
-pub(crate) const PROFILE_DIR: &str = ".axolotl/multimc";
+pub(crate) const PROFILE_DIR: &str = ".chronlink/multimc";
 
 pub(crate) struct MultiMcProfile {
     root: PathBuf,
@@ -525,7 +525,7 @@ impl MultiMcProfile {
             let hash = sha1_smol::Sha1::from(&bytes).hexdigest();
             // Namespace bundled JARs by content so importing a patch cannot
             // overwrite another instance's library with the same coordinate.
-            library.name = format!("com.axolotl.multimc:local-{hash}:1");
+            library.name = format!("com.chronlink.multimc:local-{hash}:1");
             library.downloadable = false;
             library.downloads = None;
             let destination = libraries_dir

@@ -418,7 +418,7 @@ async fn write_inner<T: Serialize>(
                         .is_symlink()
                 {
                     boundary = actual.clone();
-                    directory = actual.join(".axolotl/operations");
+                    directory = actual.join(".chronlink/operations");
                 }
             }
         }
@@ -1220,7 +1220,7 @@ pub(crate) async fn restore_references(
                             .is_symlink()
                     {
                         boundary = actual.clone();
-                        destination = actual.join(".axolotl/operations");
+                        destination = actual.join(".chronlink/operations");
                     }
                 }
             }
@@ -1868,7 +1868,7 @@ mod tests {
                     .join(crate::state::layout::EXTERNAL_OPERATIONS)
             )
         );
-        assert!(!external.path().join(".axolotl").exists());
+        assert!(!external.path().join(".chronlink").exists());
     }
 }
 
