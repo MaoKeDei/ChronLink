@@ -1,6 +1,6 @@
 # REVIEW.md — Agent commit, push, review and archiving discipline
 
-> This file is the single home for **all Agent delivery work** in the Axolotl repository: commits, pushes, pull requests, commit and PR messages, code review, self-review, workflow reuse and archiving of carried-over work.
+> This file is the single home for **all Agent delivery work** in the ChronLink repository: commits, pushes, pull requests, commit and PR messages, code review, self-review, workflow reuse and archiving of carried-over work.
 > Read it before starting. It works **together with** [AGENTS.md](AGENTS.md) and the `AGENTS.md` files of the subdirectories and does not replace them; technical standards are in [standards/](standards/README.md), environment setup in [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## 1. Scope and priority
@@ -28,7 +28,7 @@
   - TOML changes (`Cargo.toml`, `.cargo/config.toml`, `tombi.toml`, etc.) → `tombi fmt --check` (the repository has this gate, and when it is red it is red on **all** branches).
   - Frontend changes → the affected package's `fix` and `lint`, see [frontend development](standards/frontend/DEVELOPMENT.md).
   - Rust changes → `cargo fmt --all --check`, plus the matching tests per [packages/app-lib/AGENTS.md](packages/app-lib/AGENTS.md) or [apps/app/AGENTS.md](apps/app/AGENTS.md).
-  - Agent instruction or skill changes → `pnpm axolotl:check-agents`.
+  - Agent instruction or skill changes → `pnpm chronlink:check-agents`.
 - **Stage only your own paths**: use `git add <specific paths>`. When other Agents or the user may be changing the same working tree, **never** use `git add -A` or `git add .`; before committing, confirm with `git show --name-only HEAD` that the committed files match the intent.
 - **One commit does one thing**; documentation changes are committed separately from code changes; **never rewrite pushed commits just to normalize history**.
 - **`[skip ci]`**: only for commits that do **not** affect the desktop app (`apps/app/`, `apps/app-frontend/` and their build, packaging, runtime or app-specific dependencies), and appended after the conventional prefix, for example `docs(agents): … [skip ci]`. Desktop-affecting commits **never** use it.
@@ -110,7 +110,7 @@ When you find a mistake: correct the conclusion → explain what the earlier sta
 
 ## 9. Reusing workflows
 
-- Prefer the existing assets: the project skills in [.agents/skills/](.agents/skills/), the technical standards in [standards/](standards/README.md), the `pnpm axolotl:*` scripts, and each package's existing `test`/`lint`/`fix`/`build`.
+- Prefer the existing assets: the project skills in [.agents/skills/](.agents/skills/), the technical standards in [standards/](standards/README.md), the `pnpm chronlink:*` scripts, and each package's existing `test`/`lint`/`fix`/`build`.
 - **Do not create long-term scripts for one-off verification**; clean up temporary artifacts when finishing, and write intermediate and archived artifacts to `.agents/plans/` (see "Global Safeguards" in [AGENTS.md](AGENTS.md)).
 - Proven reusable procedures:
   - **Worktree isolation**: give each parallel task its own worktree so they do not overwrite each other.
@@ -138,4 +138,4 @@ Each item is a criterion measured in this repository that comes up repeatedly:
 - **Dependency install threshold**: [pnpm-workspace.yaml](pnpm-workspace.yaml) sets `minimumReleaseAge`; new versions inside the window are rejected by the repository's own gate. The only workaround is the request-level `--config.minimumReleaseAgeExclude`; never change repository settings.
 - **turbo env passthrough**: the `env` of a task in [turbo.jsonc](turbo.jsonc) is a closed whitelist; undeclared variables are stripped. `RUST_*`, `NEXTEST_*` etc. are already listed; new variables must be declared alongside.
 - **Frontend visual gate**: the worker count and per-test timeout of `test:visual` affect flakiness; when changing these two values, base them on the measured duration of the slowest single case, not the file's total time.
-- **The gate scripts themselves**: `pnpm axolotl:check-agents` validates Markdown links and Skill frontmatter in instructions and skills; `trackedGuidance` in [scripts/axolotl/check-agents.mjs](scripts/axolotl/check-agents.mjs) decides which files are validated, and a new root instruction file must be included there.
+- **The gate scripts themselves**: `pnpm chronlink:check-agents` validates Markdown links and Skill frontmatter in instructions and skills; `trackedGuidance` in [scripts/chronlink/check-agents.mjs](scripts/chronlink/check-agents.mjs) decides which files are validated, and a new root instruction file must be included there.

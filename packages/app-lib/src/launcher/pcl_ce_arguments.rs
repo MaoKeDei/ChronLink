@@ -50,7 +50,7 @@ fn is_32_bit_system() -> bool {
     cfg!(target_pointer_width = "32")
 }
 
-/// Project PCL-CE's dynamic launch arguments into Axolotl's typed model.
+/// Project PCL-CE's dynamic launch arguments into ChronLink's typed model.
 /// Rule selection happens before reading values; retained argument objects
 /// keep their shape so the existing tokenization path is not changed here.
 pub(super) fn normalize(

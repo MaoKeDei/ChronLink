@@ -1,4 +1,4 @@
-//! Public source adapters. Reference: Axolotl PR #1016's acquisition protocols.
+//! Public source adapters. Reference: ChronLink PR #1016's acquisition protocols.
 
 mod covers;
 

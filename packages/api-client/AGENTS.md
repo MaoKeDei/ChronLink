@@ -1,6 +1,6 @@
 # @modrinth/api-client
 
-Platform-agnostic client used by Axolotl for public content-service APIs. It supports Nuxt, Tauri and generic Node/browser environments. Modrinth account login, friends and commercial hosting integrations have been removed from this fork; do not reintroduce their modules, node authentication or socket clients during upstream synchronization.
+Platform-agnostic client used by ChronLink for public content-service APIs. It supports Nuxt, Tauri and generic Node/browser environments. Modrinth account login, friends and commercial hosting integrations have been removed from this fork; do not reintroduce their modules, node authentication or socket clients during upstream synchronization.
 
 ## Architecture
 
@@ -23,7 +23,7 @@ const version = await client.labrinth.versions_v3.getVersion('version-id')
 
 API modules must use `this.client.request()` or `this.client.upload()` for HTTP calls. Do not call `$fetch`, `fetch` or another transport directly from modules: doing so bypasses the platform and middleware chain. The existing node-only ISO3166 data module is the exception.
 
-Axolotl's desktop content client is anonymous. Generic authentication middleware may be used by an explicitly authenticated consumer, but must not implicitly read historical Modrinth launcher sessions or attach them to public requests.
+ChronLink's desktop content client is anonymous. Generic authentication middleware may be used by an explicitly authenticated consumer, but must not implicitly read historical Modrinth launcher sessions or attach them to public requests.
 
 For external services, pass the full base URL as `api` and set `skipAuth: true`:
 

@@ -20,7 +20,7 @@ const CONFIG_SCHEMA_VERSION: u32 = 1;
 
 #[derive(Deserialize, Clone, Debug)]
 #[serde(rename_all = "snake_case")]
-pub struct AxolotlConfigFile {
+pub struct ChronLinkConfigFile {
     pub schema_version: u32,
     pub instance_id: String,
     pub path: String,
@@ -30,14 +30,14 @@ pub struct AxolotlConfigFile {
     pub update_channel: String,
     pub symlink_target: Option<String>,
     pub groups: Vec<String>,
-    pub content_set: AxolotlContentSet,
+    pub content_set: ChronLinkContentSet,
     pub link: crate::state::instances::InstanceLink,
     pub launch_overrides: InstanceLaunchOverridesData,
 }
 
 #[derive(Deserialize, Clone, Debug)]
 #[serde(rename_all = "snake_case")]
-pub struct AxolotlContentSet {
+pub struct ChronLinkContentSet {
     pub source_kind: String,
     pub game_version: String,
     pub protocol_version: Option<u32>,
@@ -68,7 +68,7 @@ pub(crate) async fn import_axolotl(
         })
         .0;
 
-    let config = match serde_json::from_str::<AxolotlConfigFile>(&content) {
+    let config = match serde_json::from_str::<ChronLinkConfigFile>(&content) {
         Ok(config) => config,
         Err(error) => {
             tracing::warn!(
@@ -135,7 +135,7 @@ pub(crate) async fn import_axolotl(
 async fn apply_imported_config(
     state: &State,
     instance_id: &str,
-    config: AxolotlConfigFile,
+    config: ChronLinkConfigFile,
     icon_path: Option<PathBuf>,
 ) -> crate::Result<()> {
     let source_kind =

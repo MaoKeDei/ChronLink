@@ -12,7 +12,7 @@ plugins {
     id("com.gradleup.shadow") version "9.2.2"
 }
 
-providers.gradleProperty("axolotlBuildDir").orNull?.let {
+providers.gradleProperty("chronlinkBuildDir").orNull?.let {
     layout.buildDirectory.set(file(it))
 }
 

@@ -32,7 +32,7 @@ struct TrayLabels {
 fn tray_labels(locale: &str) -> TrayLabels {
     if locale.eq_ignore_ascii_case("zh-CN") {
         TrayLabels {
-            show_launcher: "显示 Axolotl 启动器",
+            show_launcher: "显示竹络启动器",
             launch_instance: "启动实例",
             launch_failed: "无法启动实例",
             lightweight_mode: "轻量模式",
@@ -41,7 +41,7 @@ fn tray_labels(locale: &str) -> TrayLabels {
         }
     } else if locale.eq_ignore_ascii_case("zh-TW") {
         TrayLabels {
-            show_launcher: "顯示 Axolotl 啟動器",
+            show_launcher: "顯示竹絡啟動器",
             launch_instance: "啟動實例",
             launch_failed: "無法啟動實例",
             lightweight_mode: "輕量模式",

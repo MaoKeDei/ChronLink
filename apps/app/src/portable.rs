@@ -1,11 +1,14 @@
 use std::sync::atomic::{AtomicBool, Ordering};
 
-const PORTABLE_DIR_NAME: &str = ".Axolotl";
+const PORTABLE_DIR_NAME: &str = ".ChronLink";
+/// Older builds looked only for `.ChronLink`; keep honouring it so portable
+/// installs created before the rename keep working.
+const LEGACY_PORTABLE_DIR_NAME: &str = ".ChronLink";
 
 static PORTABLE_MODE: AtomicBool = AtomicBool::new(false);
 
 /// 在启动时初始化便携模式
-/// 检查 `.Axolotl` 文件夹是否存在且可写
+/// 检查 `.ChronLink`（旧版本为 `.ChronLink`）文件夹是否存在且可写
 /// 如果存在且可写，将 `THESEUS_CONFIG_DIR` 环境变量设置为该路径
 /// 返回 `true` 如果便携模式已启用，否则返回 `false`
 ///
@@ -21,7 +24,11 @@ pub unsafe fn init_portable_mode() -> bool {
         return false;
     };
 
-    let portable_dir = app_dir.join(PORTABLE_DIR_NAME);
+    let portable_dir = [PORTABLE_DIR_NAME, LEGACY_PORTABLE_DIR_NAME]
+        .iter()
+        .map(|name| app_dir.join(name))
+        .find(|candidate| candidate.is_dir())
+        .unwrap_or_else(|| app_dir.join(PORTABLE_DIR_NAME));
 
     if !portable_dir.is_dir() {
         return false;

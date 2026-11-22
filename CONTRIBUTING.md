@@ -35,11 +35,11 @@
 
 ```powershell
 # 品牌名和文本合规检查
-pnpm axolotl:brand-guard
+pnpm chronlink:brand-guard
 # Agent 指令与 Skills 完整性检查
-pnpm axolotl:check-agents
+pnpm chronlink:check-agents
 # 国际化词条检查
-pnpm axolotl:i18n-check
+pnpm chronlink:i18n-check
 # 前端格式化及 lint
 pnpm prepr:frontend:app
 # Rust 格式化检查
@@ -54,7 +54,7 @@ scheduler 生成器与后续门禁通过 `SCHED_ARTIFACT_DIR` 共享同一轮检
 
 ```powershell
 $env:SCHED_ARTIFACT_DIR = node -e 'process.stdout.write(require("node:fs").mkdtempSync(require("node:path").join(require("node:os").tmpdir(), "chronlink-scheduler-")))'
-node scripts/axolotl/sched-resource-inventory.mjs
+node scripts/chronlink/sched-resource-inventory.mjs
 # 在同一环境中运行 desktop CI 的 Check scheduler resource gates 所列全部门禁。
 ```
 
@@ -64,7 +64,7 @@ Bash 中可用 `export SCHED_ARTIFACT_DIR="$(mktemp -d)"` 准备目录。CI 在 
 
 ### Rust 覆盖率
 
-CI 的 `coverage` 作业用 [`cargo-llvm-cov`](https://github.com/taiki-e/cargo-llvm-cov) 在 Linux 上测量 workspace 的行覆盖率，`scripts/axolotl/rust-coverage.mjs` 是本地与 CI 共用的唯一入口。产物在 `target/coverage/` 下（`lcov.info`、`total.txt`、`summary.txt`、`html/`），CI 把它整个作为 `rust-coverage` 工件上传，保留 7 天。
+CI 的 `coverage` 作业用 [`cargo-llvm-cov`](https://github.com/taiki-e/cargo-llvm-cov) 在 Linux 上测量 workspace 的行覆盖率，`scripts/chronlink/rust-coverage.mjs` 是本地与 CI 共用的唯一入口。产物在 `target/coverage/` 下（`lcov.info`、`total.txt`、`summary.txt`、`html/`），CI 把它整个作为 `rust-coverage` 工件上传，保留 7 天。
 
 本地先准备工具与构建前置条件（子模块缺失时 `apps/app` 的构建脚本会失败；跳过 Blockbench 皮肤编辑器可以省下一次前端构建）：
 
@@ -165,13 +165,13 @@ pnpm app:dev
 
 ```powershell
 # 列出已应用的迁移
-node scripts/axolotl/downgrade-app-db.mjs --list
+node scripts/chronlink/downgrade-app-db.mjs --list
 
 # 演练：显示将移除哪些迁移记录、删除哪些列
-node scripts/axolotl/downgrade-app-db.mjs --to 20260903120000
+node scripts/chronlink/downgrade-app-db.mjs --to 20260903120000
 
 # 实际执行
-node scripts/axolotl/downgrade-app-db.mjs --to 20260903120000 --apply
+node scripts/chronlink/downgrade-app-db.mjs --to 20260903120000 --apply
 ```
 
 `--to` 是**阈值而非单条**：它会移除**该版本及其之后**的全部迁移记录。请填你确认可以回退到的最老版本。
@@ -179,7 +179,7 @@ node scripts/axolotl/downgrade-app-db.mjs --to 20260903120000 --apply
 脚本默认在正式的数据目录里找库；如果那个库属于带后缀的构建，用 `--suffix` 指过去：
 
 ```powershell
-node scripts/axolotl/downgrade-app-db.mjs --suffix pr538 --to 20260903120000 --apply
+node scripts/chronlink/downgrade-app-db.mjs --suffix pr538 --to 20260903120000 --apply
 ```
 
 恢复备份的方法：关闭启动器，删除 `app.db` 及其 `-wal`/`-shm` 边车文件，再把 `app.db.before-downgrade-<时间戳>` 改名回 `app.db`。
@@ -188,20 +188,20 @@ node scripts/axolotl/downgrade-app-db.mjs --suffix pr538 --to 20260903120000 --a
 
 - 只认识登记在案的迁移结构。遇到未登记的迁移会**拒绝执行**，因为删掉记录却留下它建的 schema 对象，会让重新安装该构建时因对象重复而失败。开发与 CI 中应补齐登记，不得用 `--allow-unmapped` 绕过。
 - 若某个已登记迁移对应的列在库里不存在，说明登记的表结构与数据库不符（版本号被复用、列被改名等），脚本同样拒绝执行。
-- 迁移维护的完整约束以 [app-lib 指令](packages/app-lib/AGENTS.md#database-migration-safety) 为准。降级脚本使用 `REVERTIBLE_SCHEMA` 登记新增列、表以及独立索引和触发器；数据迁移也要登记空对象 `{}`。修改迁移或映射后运行 `node scripts/axolotl/downgrade-app-db.test.mjs`。
+- 迁移维护的完整约束以 [app-lib 指令](packages/app-lib/AGENTS.md#database-migration-safety) 为准。降级脚本使用 `REVERTIBLE_SCHEMA` 登记新增列、表以及独立索引和触发器；数据迁移也要登记空对象 `{}`。修改迁移或映射后运行 `node scripts/chronlink/downgrade-app-db.test.mjs`。
 
 该脚本依赖 Node 内置的 `node:sqlite`，并要求 Windows（解析默认数据目录需要 `APPDATA`；其他平台请用 `--db` 指定路径）。
 
 ## 仓库范围
 
-Axolotl 的产品改动主要位于：
+竹络 ChronLink 的产品改动主要位于：
 
 - `apps/app-frontend`
 - `apps/app`
 - `packages/app-lib`
 - 上述包所需的共享 UI 与资源包
 
-本仓库**不包含** Modrinth 网站、Labrinth API 或其运营服务源码。桌面端保留对 Modrinth 公共 API 的客户端兼容；如果需要参考上游实现，请仅手动挑选与 Axolotl 产品相关的改动，避免直接合并无关代码。
+本仓库**不包含** Modrinth 网站、Labrinth API 或其运营服务源码。桌面端保留对 Modrinth 公共 API 的客户端兼容；如果需要参考上游实现，请仅手动挑选与竹络 ChronLink 产品相关的改动，避免直接合并无关代码。
 
 ## 发布新版本
 
@@ -225,10 +225,10 @@ notice 会显示在 GitHub Release 的发布日期之后、更新内容之前，
 请在打标签前提交 notice 配置。Workflow 读取标签对应的文件，之后仅修改 `main` 或重跑同一标签不会读取新的内容。可以在本地预览：
 
 ```powershell
-node scripts/axolotl/create-release-notes.mjs v1.10.0-beta.4 release-preview.md
+node scripts/chronlink/create-release-notes.mjs v1.10.0-beta.4 release-preview.md
 ```
 
-预览要求公告目录中已有对应版本；检查后删除临时的 `release-preview.md`。运行 `node --test scripts/axolotl/create-release-notes.test.mjs` 可检查生成规则。
+预览要求公告目录中已有对应版本；检查后删除临时的 `release-preview.md`。运行 `node --test scripts/chronlink/create-release-notes.test.mjs` 可检查生成规则。
 
 **自动发布工作流执行步骤**：
 

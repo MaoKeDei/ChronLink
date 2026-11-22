@@ -297,7 +297,7 @@ const PROVIDERS: &[AiProviderDefinition] = &[
         true,
         ["account_id"]
     ),
-    // Sponsored listing; scripts/axolotl/sync-lobehub-models.mjs syncs its
+    // Sponsored listing; scripts/chronlink/sync-lobehub-models.mjs syncs its
     // models from CodeFlow's public pricing API instead of LobeHub. See
     // SPONSORED_PROVIDERS.
     provider!(
@@ -831,7 +831,7 @@ const PROVIDERS: &[AiProviderDefinition] = &[
 ];
 
 /// Sponsored provider ids. These listings are part of paid partnerships and
-/// must survive LobeHub model syncing; scripts/axolotl/sync-lobehub-models.mjs
+/// must survive LobeHub model syncing; scripts/chronlink/sync-lobehub-models.mjs
 /// refuses to rewrite ai.rs when any of them is missing.
 const SPONSORED_PROVIDERS: &[&str] = &["codeflow", "fastai"];
 

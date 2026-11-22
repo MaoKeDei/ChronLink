@@ -1673,14 +1673,14 @@ mod tests {
         serde_json::from_value(serde_json::json!({
             "version": "1.10.5",
             "artifacts": [
-                artifact("installer", Some("rpm"), "x86_64", "Axolotl.Launcher-1.10.5-1.x86_64.rpm"),
-                artifact("installer", Some("appimage"), "x86_64", "Axolotl.Launcher_1.10.5_amd64.AppImage"),
-                artifact("updater", Some("tauri"), "x86_64", "Axolotl.Launcher_1.10.5_amd64.AppImage.tar.gz"),
-                artifact("installer", Some("deb"), "x86_64", "Axolotl.Launcher_1.10.5_amd64.deb"),
-                artifact("installer", Some("deb"), "aarch64", "Axolotl.Launcher_1.10.5_arm64.deb"),
-                artifact("signature", None, "", "Axolotl.Launcher-1.10.5-1.x86_64.rpm.sig"),
-                artifact("signature", None, "", "Axolotl.Launcher_1.10.5_amd64.AppImage.tar.gz.sig"),
-                artifact("signature", None, "", "Axolotl.Launcher_1.10.5_amd64.deb.sig"),
+                artifact("installer", Some("rpm"), "x86_64", "ChronLink-1.10.5-1.x86_64.rpm"),
+                artifact("installer", Some("appimage"), "x86_64", "ChronLink_1.10.5_amd64.AppImage"),
+                artifact("updater", Some("tauri"), "x86_64", "ChronLink_1.10.5_amd64.AppImage.tar.gz"),
+                artifact("installer", Some("deb"), "x86_64", "ChronLink_1.10.5_amd64.deb"),
+                artifact("installer", Some("deb"), "aarch64", "ChronLink_1.10.5_arm64.deb"),
+                artifact("signature", None, "", "ChronLink-1.10.5-1.x86_64.rpm.sig"),
+                artifact("signature", None, "", "ChronLink_1.10.5_amd64.AppImage.tar.gz.sig"),
+                artifact("signature", None, "", "ChronLink_1.10.5_amd64.deb.sig"),
             ]
         }))
         .unwrap()
@@ -1691,8 +1691,8 @@ mod tests {
         let mut release = linux_release();
         release.artifacts.retain(|entry| entry.kind != "signature");
         for (variant, filename) in [
-            ("deb", "Axolotl.Launcher_1.10.5_amd64.deb"),
-            ("rpm", "Axolotl.Launcher-1.10.5-1.x86_64.rpm"),
+            ("deb", "ChronLink_1.10.5_amd64.deb"),
+            ("rpm", "ChronLink-1.10.5-1.x86_64.rpm"),
         ] {
             let package =
                 select_package_artifact(&release, variant, "x86_64").unwrap();
@@ -1914,8 +1914,8 @@ mod tests {
     #[test]
     fn relative_artifacts_use_the_distribution_origin() {
         for path in [
-            "dist/1.10.0/Axolotl_amd64.deb",
-            "/dist/1.10.0/Axolotl_x64-setup.nsis.zip",
+            "dist/1.10.0/ChronLink_amd64.deb",
+            "/dist/1.10.0/ChronLink_x64-setup.nsis.zip",
         ] {
             let url = update_artifact_url(path).unwrap();
             assert_eq!(url.host_str(), Some("dl.camzy.tech"));
@@ -1930,12 +1930,12 @@ mod tests {
     #[test]
     fn manifest_paths_keep_their_encoding_on_distribution() {
         let manifest_url = url::Url::parse(
-            "https://chronlink-update.camzy.uno/dist/1.10.0/Axolotl%20Launcher%25.zip",
+            "https://chronlink-update.camzy.uno/dist/1.10.0/ChronLink%20Launcher%25.zip",
         )
         .unwrap();
         assert_eq!(
             update_artifact_url(manifest_url.path()).unwrap().as_str(),
-            "https://dl.camzy.tech/dist/1.10.0/Axolotl%20Launcher%25.zip"
+            "https://dl.camzy.tech/dist/1.10.0/ChronLink%20Launcher%25.zip"
         );
     }
 

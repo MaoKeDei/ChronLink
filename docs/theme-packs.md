@@ -80,15 +80,15 @@ separately gated by the `app` capability, which only the main launcher webview
 receives. The CSP also forbids direct network access; every request must go
 through the launcher.
 
-Pages call the frozen `window.axolotlTheme` object:
+Pages call the frozen `window.chronlinkTheme` object:
 
 ```js
-const state = await window.axolotlTheme.storage.read('state')
-const results = await window.axolotlTheme.network.fetch({
+const state = await window.chronlinkTheme.storage.read('state')
+const results = await window.chronlinkTheme.network.fetch({
   url: 'https://api.example.com/items',
   method: 'GET',
 })
-const logs = await window.axolotlTheme.instances.logs(instanceId)
+const logs = await window.chronlinkTheme.instances.logs(instanceId)
 ```
 
 Available methods:
@@ -118,7 +118,7 @@ already-used port is refused. Browser storage (`localStorage`,
 `sessionStorage`, IndexedDB) is therefore isolated per pack. Cross-origin
 reads of another pack's stylesheets or scripts are blocked by the browser;
 static assets are still public by nature, so do not put secrets in a pack
-archive. Keep persistent page state in `axolotlTheme.storage`.
+archive. Keep persistent page state in `chronlinkTheme.storage`.
 
 ## Limits
 

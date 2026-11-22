@@ -116,7 +116,7 @@ const LOG_COMPACTION_THRESHOLD: usize = 20;
 const MAX_LOG_DISPLAY_BYTES: usize = 2 * 1024 * 1024;
 const MAX_LOG_DISPLAY_LINE_BYTES: usize = 64 * 1024;
 const LOG_DISPLAY_TRUNCATION_MARKER: &str =
-    "\n… [log display truncated by Axolotl] …\n";
+    "\n… [log display truncated by ChronLink] …\n";
 
 #[derive(Serialize, Debug)]
 pub struct LatestLogCursor {
@@ -980,7 +980,7 @@ mod tests {
 
         assert!(compacted.display_truncated);
         assert!(compacted.output.len() <= MAX_LOG_DISPLAY_BYTES);
-        assert!(compacted.output.contains("truncated by Axolotl"));
+        assert!(compacted.output.contains("truncated by ChronLink"));
         assert!(compacted.output.is_char_boundary(compacted.output.len()));
     }
 

@@ -3,7 +3,7 @@
  *
  * The launcher's node probe requires byte ranges with an exact Content-Range,
  * so this worker must answer 206 correctly. Objects are stored with keys equal
- * to the catalog `relative_path` (for example `dist/1.11.2/Axolotl_x64.zip`).
+ * to the catalog `relative_path` (for example `dist/1.11.2/ChronLink_x64.zip`).
  */
 
 interface Env {

@@ -42,7 +42,7 @@ jobs:
         env:
           CHANGE_BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
           GH_TOKEN: ${{ github.token }}
-        run: node scripts/axolotl/ci-changes.mjs
+        run: node scripts/chronlink/ci-changes.mjs
 
   guardrails:
     name: Run guardrails checks
@@ -68,43 +68,43 @@ jobs:
           MIGRATION_BASE_REF: ${{ github.event.pull_request.base.sha || github.event.before }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          node --test scripts/axolotl/ci-changes.test.mjs
-          node --test scripts/axolotl/build-jobs.test.mjs
-          node --test scripts/axolotl/rust-coverage.test.mjs
-          node --test scripts/axolotl/check-db-test-isolation.test.mjs
-          node --test scripts/axolotl/release-policy.test.mjs
-          node --test scripts/axolotl/aliyunoss-release.test.mjs
-          node --test scripts/axolotl/set-version.test.mjs
-          node --test scripts/axolotl/update-manifest.test.mjs scripts/axolotl/finalize-github-release.test.mjs scripts/axolotl/publish-update-server.test.mjs scripts/axolotl/cnb-release.test.mjs scripts/axolotl/gitlink-release.test.mjs scripts/axolotl/create-website-release-metadata.test.mjs
-          node scripts/axolotl/create-update-server-catalog.test.mjs
-          node scripts/axolotl/check-migrations.mjs --base "${MIGRATION_BASE_REF:-HEAD^}"
-          node scripts/axolotl/check-migrations.mjs --release
+          node --test scripts/chronlink/ci-changes.test.mjs
+          node --test scripts/chronlink/build-jobs.test.mjs
+          node --test scripts/chronlink/rust-coverage.test.mjs
+          node --test scripts/chronlink/check-db-test-isolation.test.mjs
+          node --test scripts/chronlink/release-policy.test.mjs
+          node --test scripts/chronlink/aliyunoss-release.test.mjs
+          node --test scripts/chronlink/set-version.test.mjs
+          node --test scripts/chronlink/update-manifest.test.mjs scripts/chronlink/finalize-github-release.test.mjs scripts/chronlink/publish-update-server.test.mjs scripts/chronlink/cnb-release.test.mjs scripts/chronlink/gitlink-release.test.mjs scripts/chronlink/create-website-release-metadata.test.mjs
+          node scripts/chronlink/create-update-server-catalog.test.mjs
+          node scripts/chronlink/check-migrations.mjs --base "${MIGRATION_BASE_REF:-HEAD^}"
+          node scripts/chronlink/check-migrations.mjs --release
       - name: Check brand guidelines
-        run: node scripts/axolotl/brand-guard.mjs
+        run: node scripts/chronlink/brand-guard.mjs
       - name: Check agents
-        run: node scripts/axolotl/check-agents.mjs
+        run: node scripts/chronlink/check-agents.mjs
       - name: Check internationalization
-        run: node scripts/axolotl/i18n-check.mjs
+        run: node scripts/chronlink/i18n-check.mjs
       - name: Check CSS variables
-        run: node scripts/axolotl/check-css-vars.mjs
+        run: node scripts/chronlink/check-css-vars.mjs
       - name: Check orphan components
-        run: node scripts/axolotl/check-orphan-components.mjs
+        run: node scripts/chronlink/check-orphan-components.mjs
       - name: Check scoped styles
-        run: node scripts/axolotl/check-scoped-styles.mjs
+        run: node scripts/chronlink/check-scoped-styles.mjs
       - name: Check retired UI
-        run: node scripts/axolotl/check-retired-ui.mjs
+        run: node scripts/chronlink/check-retired-ui.mjs
       - name: Check dead colours
-        run: node scripts/axolotl/check-dead-colours.mjs
+        run: node scripts/chronlink/check-dead-colours.mjs
       - name: Check dead colours (tests)
-        run: node scripts/axolotl/check-dead-colours.test.mjs
+        run: node scripts/chronlink/check-dead-colours.test.mjs
       - name: Check downgrade for app database
-        run: node scripts/axolotl/downgrade-app-db.test.mjs
+        run: node scripts/chronlink/downgrade-app-db.test.mjs
       - name: Check database test isolation
-        run: node scripts/axolotl/check-db-test-isolation.mjs
+        run: node scripts/chronlink/check-db-test-isolation.mjs
       - name: Check release notes
-        run: node --test scripts/axolotl/create-release-notes.test.mjs
+        run: node --test scripts/chronlink/create-release-notes.test.mjs
       - name: Check Discord release notifications
-        run: node --test scripts/axolotl/publish-discord-release.test.mjs
+        run: node --test scripts/chronlink/publish-discord-release.test.mjs
       - name: Check scheduler resource gates
         # Blocking since the scheduler policy is part of the tree: a new lock,
         # spawn or std::fs site fails until its policy entry lands, and a stale
@@ -125,24 +125,24 @@ jobs:
               echo "::error::scheduler gate failed: $* (exit $status)"
             fi
           }
-          gate 0 node scripts/axolotl/sched-resource-inventory.mjs
-          gate 0 node scripts/axolotl/sched-resource-golden-check.mjs
-          gate 0 node --test scripts/axolotl/sched-resource-fixtures.test.mjs scripts/axolotl/sched-gates.test.mjs
-          gate 0 node scripts/axolotl/sched-resource-consistency-check.mjs
-          gate 0 node scripts/axolotl/sched-leaf-primitive-check.mjs
-          gate 0 node scripts/axolotl/sched-l0-resource-check.mjs
-          gate 0 node scripts/axolotl/sched-level-predicate-check.mjs
-          gate 0 node scripts/axolotl/sched-bare-spawn-check.mjs
-          gate 0 node scripts/axolotl/sched-whitelist-check.mjs
-          gate 0 node scripts/axolotl/sched-enter-ban-check.mjs
-          gate 0 node scripts/axolotl/sched-tag-check.mjs
-          gate 0 node scripts/axolotl/sched-unbounded-sender-check.mjs
+          gate 0 node scripts/chronlink/sched-resource-inventory.mjs
+          gate 0 node scripts/chronlink/sched-resource-golden-check.mjs
+          gate 0 node --test scripts/chronlink/sched-resource-fixtures.test.mjs scripts/chronlink/sched-gates.test.mjs
+          gate 0 node scripts/chronlink/sched-resource-consistency-check.mjs
+          gate 0 node scripts/chronlink/sched-leaf-primitive-check.mjs
+          gate 0 node scripts/chronlink/sched-l0-resource-check.mjs
+          gate 0 node scripts/chronlink/sched-level-predicate-check.mjs
+          gate 0 node scripts/chronlink/sched-bare-spawn-check.mjs
+          gate 0 node scripts/chronlink/sched-whitelist-check.mjs
+          gate 0 node scripts/chronlink/sched-enter-ban-check.mjs
+          gate 0 node scripts/chronlink/sched-tag-check.mjs
+          gate 0 node scripts/chronlink/sched-unbounded-sender-check.mjs
           # Exit 1 here means the design falls back to per-family orders (an
           # accepted outcome, spec §11.8 R5); only other codes fail.
-          gate 1 node scripts/axolotl/sched-recall-gap-gate.mjs
+          gate 1 node scripts/chronlink/sched-recall-gap-gate.mjs
           # Within each family the order is enforced: every acquisition point
           # the per-family order can judge must carry an annotation.
-          gate 0 node scripts/axolotl/sched-order-annotation-check.mjs --require-annotations
+          gate 0 node scripts/chronlink/sched-order-annotation-check.mjs --require-annotations
           if [ "${#failed[@]}" -gt 0 ]; then
             printf 'failed scheduler gates:\n'
             printf '  %s\n' "${failed[@]}"
@@ -248,9 +248,9 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
       - name: Prepare build resources
-        run: node scripts/axolotl/prepare-build-resources.mjs
+        run: node scripts/chronlink/prepare-build-resources.mjs
       - name: Test Java agent cache and offline behavior
-        run: node --test scripts/axolotl/java-build.test.mjs
+        run: node --test scripts/chronlink/java-build.test.mjs
       - name: Upload build resources
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -304,7 +304,7 @@ jobs:
       - name: Build frontend
         run: pnpm turbo run build --filter=@modrinth/app-frontend
       - name: Check for dead alpha utilities
-        run: node scripts/axolotl/check-dead-utilities.mjs
+        run: node scripts/chronlink/check-dead-utilities.mjs
       - name: Test version metadata writes
         run: cargo nextest run --package theseus --no-fail-fast --no-tests=fail writing_version_info_creates_missing_parent_directory
       - name: Test launcher memory behavior
@@ -412,11 +412,11 @@ jobs:
       - name: Compile Windows application and installer UI without release optimization
         if: runner.os == 'Windows'
         run: |
-          node scripts/axolotl/build-desktop.mjs --profile ci
-          node scripts/axolotl/build-desktop.mjs --profile ci --installer-only
+          node scripts/chronlink/build-desktop.mjs --profile ci
+          node scripts/chronlink/build-desktop.mjs --profile ci --installer-only
       - name: Package and verify both Windows installers from one binary
         if: runner.os == 'Windows'
-        run: node scripts/axolotl/package-windows.mjs --profile ci --output target/ci-installers
+        run: node scripts/chronlink/package-windows.mjs --profile ci --output target/ci-installers
       - name: Test transactional Windows executable updates
         if: runner.os == 'Windows'
         shell: pwsh
@@ -468,7 +468,7 @@ jobs:
         run: rustup component add llvm-tools-preview
       - name: Measure coverage
         run: |
-          node scripts/axolotl/rust-coverage.mjs \
+          node scripts/chronlink/rust-coverage.mjs \
             --keep-report-on-test-fail --fail-under "$COVERAGE_MIN_LINES"
       # The gate fails after the reports are written, so the artifacts below
       # still publish the evidence for a red run.
@@ -503,4 +503,4 @@ jobs:
       - name: Require all selected checks to pass
         env:
           RESULTS: ${{ toJSON(needs) }}
-        run: node scripts/axolotl/ci-result.mjs
+        run: node scripts/chronlink/ci-result.mjs

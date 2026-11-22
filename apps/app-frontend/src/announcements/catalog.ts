@@ -117,8 +117,8 @@ export const launcherAnnouncements: readonly LauncherAnnouncement[] = [
                 },
                 {
                     'en-US':
-                        'Fixed importing unmanaged instances from an older Axolotl data directory.',
-                    'zh-CN': '修复从旧 Axolotl 数据目录导入非托管实例的问题。',
+                        'Fixed importing unmanaged instances from an older 竹络 ChronLink data directory.',
+                    'zh-CN': '修复从旧竹络数据目录导入非托管实例的问题。',
                 },
                 {
                     'en-US':

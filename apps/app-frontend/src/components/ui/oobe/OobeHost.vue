@@ -9,7 +9,7 @@ import {
 } from '@modrinth/ui'
 import { computed, onMounted, reactive, ref } from 'vue'
 
-import AxolotlLogo from '@/components/ui/AxolotlLogo.vue'
+import ChronLinkLogo from '@/components/ui/ChronLinkLogo.vue'
 import WindowControls from '@/components/ui/WindowControls.vue'
 import { AppNotificationManager } from '@/providers/app-notifications'
 
@@ -135,7 +135,7 @@ onMounted(focusHeading)
             class="oobe-titlebar relative z-[1] grid h-12 shrink-0 grid-cols-[1fr_auto_1fr] items-stretch pl-4"
         >
             <div data-tauri-drag-region class="flex items-center gap-2">
-                <span class="pointer-events-none flex h-6"><AxolotlLogo icon-only /></span>
+                <span class="pointer-events-none flex h-6"><ChronLinkLogo icon-only /></span>
                 <span
                     data-tauri-drag-region
                     class="text-sm font-semibold text-[var(--color-text-tertiary)]"

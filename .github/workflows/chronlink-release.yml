@@ -69,25 +69,25 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          node --test scripts/axolotl/release-policy.test.mjs scripts/axolotl/windows-package-architecture.test.mjs
-          node --test scripts/axolotl/aliyunoss-release.test.mjs
-          node --test scripts/axolotl/set-version.test.mjs
-          node --test scripts/axolotl/update-manifest.test.mjs scripts/axolotl/finalize-github-release.test.mjs scripts/axolotl/publish-update-server.test.mjs scripts/axolotl/cnb-release.test.mjs scripts/axolotl/gitlink-release.test.mjs scripts/axolotl/create-website-release-metadata.test.mjs
-          node scripts/axolotl/create-update-server-catalog.test.mjs
-          node scripts/axolotl/check-migrations.mjs --release
-          node scripts/axolotl/brand-guard.mjs
-          node scripts/axolotl/i18n-check.mjs
-          node --test scripts/axolotl/create-release-notes.test.mjs
-          node --test scripts/axolotl/publish-discord-release.test.mjs
+          node --test scripts/chronlink/release-policy.test.mjs scripts/chronlink/windows-package-architecture.test.mjs
+          node --test scripts/chronlink/aliyunoss-release.test.mjs
+          node --test scripts/chronlink/set-version.test.mjs
+          node --test scripts/chronlink/update-manifest.test.mjs scripts/chronlink/finalize-github-release.test.mjs scripts/chronlink/publish-update-server.test.mjs scripts/chronlink/cnb-release.test.mjs scripts/chronlink/gitlink-release.test.mjs scripts/chronlink/create-website-release-metadata.test.mjs
+          node scripts/chronlink/create-update-server-catalog.test.mjs
+          node scripts/chronlink/check-migrations.mjs --release
+          node scripts/chronlink/brand-guard.mjs
+          node scripts/chronlink/i18n-check.mjs
+          node --test scripts/chronlink/create-release-notes.test.mjs
+          node --test scripts/chronlink/publish-discord-release.test.mjs
           cargo fmt --all --check
 
       - name: Prepare draft release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          node --input-type=module -e 'import { releaseVersion } from "./scripts/axolotl/release-utils.mjs"; releaseVersion(process.env.RELEASE_TAG)'
+          node --input-type=module -e 'import { releaseVersion } from "./scripts/chronlink/release-utils.mjs"; releaseVersion(process.env.RELEASE_TAG)'
           release_notes="${RUNNER_TEMP}/chronlink-release-notes.md"
-          node scripts/axolotl/create-release-notes.mjs "${RELEASE_TAG}" "$release_notes"
+          node scripts/chronlink/create-release-notes.mjs "${RELEASE_TAG}" "$release_notes"
           if existing_draft="$(gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --json isDraft --jq .isDraft)"; then
             if [[ "$existing_draft" != true ]]; then
               echo '::error::Release is already public. Use workflow_dispatch to resume publication without rebuilding.'
@@ -110,7 +110,7 @@ jobs:
       - name: Prepare build resources
         env:
           CHRONLINK_GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: node scripts/axolotl/prepare-build-resources.mjs
+        run: node scripts/chronlink/prepare-build-resources.mjs
       - name: Upload build resources
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -162,14 +162,14 @@ jobs:
           sudo mkswap "$swap_file"
           sudo swapon "$swap_file"
       - name: Set release version
-        run: node scripts/axolotl/set-version.mjs "${{ github.ref_name }}"
+        run: node scripts/chronlink/set-version.mjs "${{ github.ref_name }}"
       - name: Compile application once with full LTO
         env:
           CURSEFORGE_API_KEY: ${{ secrets.CURSEFORGE_API_KEY }}
-        run: node scripts/axolotl/build-desktop.mjs --profile release
+        run: node scripts/chronlink/build-desktop.mjs --profile release
       - name: Compile Windows installer UI
         if: runner.os == 'Windows'
-        run: node scripts/axolotl/build-desktop.mjs --profile release --installer-only
+        run: node scripts/chronlink/build-desktop.mjs --profile release --installer-only
       - name: Package release assets
         env:
           TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
@@ -177,16 +177,16 @@ jobs:
         shell: bash
         run: |
           if [ "$RUNNER_OS" = Windows ]; then
-            node scripts/axolotl/package-windows.mjs --profile release --output target/release-assets/upload
+            node scripts/chronlink/package-windows.mjs --profile release --output target/release-assets/upload
           else
             pnpm --filter @modrinth/app tauri bundle --ci --config tauri-release.conf.json --config tauri-updater.conf.json
-            node scripts/axolotl/stage-release-assets.mjs --input target/release/bundle --output target/release-assets/upload --platform linux --sign-packages
+            node scripts/chronlink/stage-release-assets.mjs --input target/release/bundle --output target/release-assets/upload --platform linux --sign-packages
           fi
       - name: Upload release assets
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         shell: bash
-        run: node scripts/axolotl/upload-release-assets.mjs "$GITHUB_REF_NAME" target/release-assets/upload
+        run: node scripts/chronlink/upload-release-assets.mjs "$GITHUB_REF_NAME" target/release-assets/upload
 
   web-demo:
     name: Package web demo
@@ -208,13 +208,13 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
       - name: Set release version
-        run: node scripts/axolotl/set-version.mjs "${{ github.ref_name }}"
+        run: node scripts/chronlink/set-version.mjs "${{ github.ref_name }}"
       - name: Package web demo
-        run: node scripts/axolotl/package-web-demo.mjs "$GITHUB_REF_NAME" target/release-assets/web-demo
+        run: node scripts/chronlink/package-web-demo.mjs "$GITHUB_REF_NAME" target/release-assets/web-demo
       - name: Upload web demo
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: node scripts/axolotl/upload-release-assets.mjs "$GITHUB_REF_NAME" target/release-assets/web-demo
+        run: node scripts/chronlink/upload-release-assets.mjs "$GITHUB_REF_NAME" target/release-assets/web-demo
 
   verify-and-publish:
     name: Verify and publish existing assets
@@ -248,7 +248,7 @@ jobs:
             echo '::error::Resume releases from main so publication uses the current scripts.'
             exit 1
           fi
-          node --input-type=module -e 'import { releaseVersion } from "./scripts/axolotl/release-utils.mjs"; releaseVersion(process.env.RELEASE_TAG)'
+          node --input-type=module -e 'import { releaseVersion } from "./scripts/chronlink/release-utils.mjs"; releaseVersion(process.env.RELEASE_TAG)'
           release_sha="$(git rev-parse --verify "refs/tags/${RELEASE_TAG}^{commit}")"
           echo "sha=$release_sha" >> "$GITHUB_OUTPUT"
       - name: Verify and finalize GitHub release
@@ -261,15 +261,15 @@ jobs:
           if [[ "$RELEASE_TARGET" != all && "$RELEASE_TARGET" != github ]]; then
             args+=(--published-only)
           fi
-          node scripts/axolotl/finalize-github-release.mjs "$RELEASE_TAG" release-check "${args[@]}"
+          node scripts/chronlink/finalize-github-release.mjs "$RELEASE_TAG" release-check "${args[@]}"
 
       - name: Build Update Server artifact catalog
         run: |
-          node scripts/axolotl/create-update-server-catalog.mjs \
+          node scripts/chronlink/create-update-server-catalog.mjs \
             release-check/release.json \
             "${RELEASE_TAG}" \
             release-check/update-server-catalog.json
-          node scripts/axolotl/create-update-server-catalog.test.mjs
+          node scripts/chronlink/create-update-server-catalog.test.mjs
 
       - name: Upload published release metadata
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -322,7 +322,7 @@ jobs:
           CLOUD_CDN_URL: https://dl.camzy.tech
           CLOUD_NOTES_FILE: release-check/cloud-notes.md
           REQUIRE_UPLOAD: '1'
-        run: node scripts/axolotl/publish-cloud-release.mjs release-check/update-server-catalog.json "${RELEASE_TAG}"
+        run: node scripts/chronlink/publish-cloud-release.mjs release-check/update-server-catalog.json "${RELEASE_TAG}"
       - name: Commit catalog
         run: |
           if git diff --quiet -- cloud/catalog.json; then
@@ -360,7 +360,7 @@ jobs:
           UPDATE_SERVER_WEBHOOK_SECRET: ${{ secrets.UPDATE_SERVER_WEBHOOK_SECRET }}
           UPDATE_SERVER_FORCE_UPDATE: 'false'
         run: |
-          node scripts/axolotl/publish-update-server.mjs \
+          node scripts/chronlink/publish-update-server.mjs \
             release-check/update-server-catalog.json \
             release-check/release.json \
             "${RELEASE_TAG}"
@@ -423,8 +423,8 @@ jobs:
           git_cnb push --force "$cnb_url" \
             "refs/tags/${RELEASE_TAG}:refs/tags/${RELEASE_TAG}"
 
-          node scripts/axolotl/cnb-release.mjs finalize "${RELEASE_TAG}" cnb-release/final
-          node scripts/axolotl/verify-update-manifest.mjs \
+          node scripts/chronlink/cnb-release.mjs finalize "${RELEASE_TAG}" cnb-release/final
+          node scripts/chronlink/verify-update-manifest.mjs \
             cnb-release/final/latest.json "${RELEASE_TAG}" cnb
 
   mirror-aliyunoss:
@@ -465,7 +465,7 @@ jobs:
           ALIYUN_OSS_STS_TOKEN: ${{ secrets.ALIYUN_OSS_STS_TOKEN }}
           RELEASE_RETENTION_COUNT: ${{ vars.RELEASE_RETENTION_COUNT || '3' }}
           BETA_RETENTION_COUNT: ${{ vars.BETA_RETENTION_COUNT || '3' }}
-        run: node scripts/axolotl/aliyunoss-release.mjs release-check/release.json "${RELEASE_TAG}"
+        run: node scripts/chronlink/aliyunoss-release.mjs release-check/release.json "${RELEASE_TAG}"
 
   mirror-gitlink:
     name: Mirror release to GitLink
@@ -498,8 +498,8 @@ jobs:
             exit 1
           fi
 
-          node scripts/axolotl/gitlink-release.mjs finalize "${RELEASE_TAG}" gitlink-release/final
+          node scripts/chronlink/gitlink-release.mjs finalize "${RELEASE_TAG}" gitlink-release/final
       - name: Verify mirrored GitLink release without a token
         env:
           GITLINK_REPO_SLUG: ${{ vars.GITLINK_REPO_SLUG }}
-        run: node scripts/axolotl/gitlink-release.mjs verify "${RELEASE_TAG}"
+        run: node scripts/chronlink/gitlink-release.mjs verify "${RELEASE_TAG}"

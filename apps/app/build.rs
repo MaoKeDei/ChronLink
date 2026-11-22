@@ -23,7 +23,7 @@ fn build_blockbench_skin_editor() {
     if let Some(resources) = std::env::var_os("CHRONLINK_BUILD_RESOURCES") {
         run_command(
             Command::new("node")
-                .arg("scripts/axolotl/prepare-build-resources.mjs")
+                .arg("scripts/chronlink/prepare-build-resources.mjs")
                 .arg("--consume")
                 .arg("--output")
                 .arg(&resources)
@@ -57,7 +57,7 @@ fn build_blockbench_skin_editor() {
 
     run_command(
         Command::new("node")
-            .arg("scripts/axolotl/build-blockbench-skin-editor.mjs")
+            .arg("scripts/chronlink/build-blockbench-skin-editor.mjs")
             .arg(std::env::var_os("OUT_DIR").expect("Cargo output directory"))
             .current_dir("../.."),
         "Blockbench skin editor build and resource sync",
@@ -310,13 +310,13 @@ fn main() {
         "cargo:rerun-if-changed=../../third-party/blockbench/package-lock.json"
     );
     println!(
-        "cargo:rerun-if-changed=../../scripts/axolotl/build-blockbench-skin-editor.mjs"
+        "cargo:rerun-if-changed=../../scripts/chronlink/build-blockbench-skin-editor.mjs"
     );
     println!(
-        "cargo:rerun-if-changed=../../scripts/axolotl/desktop-build-utils.mjs"
+        "cargo:rerun-if-changed=../../scripts/chronlink/desktop-build-utils.mjs"
     );
     println!(
-        "cargo:rerun-if-changed=../../scripts/axolotl/sync-blockbench-skin-editor.mjs"
+        "cargo:rerun-if-changed=../../scripts/chronlink/sync-blockbench-skin-editor.mjs"
     );
     println!("cargo:rerun-if-changed=../../third-party/blockbench/build.js");
     println!(

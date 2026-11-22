@@ -5,7 +5,7 @@
 
 Platform-agnostic TypeScript client for Modrinth's API across Node.js, browsers, Nuxt, and Tauri.
 
-This workspace package supports Axolotl Launcher’s content API requests. It retains its upstream license and package name; Modrinth Hosting integrations are not included.
+This workspace package supports 竹络 ChronLink’s content API requests. It retains its upstream license and package name; Modrinth Hosting integrations are not included.
 
 ## Installation
 
@@ -74,7 +74,7 @@ import { getVersion } from '@tauri-apps/api/app'
 import { AuthFeature, TauriModrinthClient } from '@modrinth/api-client'
 
 const client = new TauriModrinthClient({
-  userAgent: async () => `Axolotl-Launcher/${await getVersion()}`,
+  userAgent: async () => `ChronLink/${await getVersion()}`,
   features: [new AuthFeature({ token: process.env.MODRINTH_TOKEN })],
 })
 

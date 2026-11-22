@@ -111,7 +111,7 @@ impl MultiMcProfile {
             let path =
                 root.join("patches").join(format!("{}.json", component.uid));
             if !path.is_file() {
-                // These components are supplied by Axolotl's normal Minecraft
+                // These components are supplied by ChronLink's normal Minecraft
                 // and loader metadata. Other components must never disappear.
                 if !component.uid.starts_with("net.legacyfabric")
                     && !component.uid.starts_with("com.cleanroommc")

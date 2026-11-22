@@ -124,4 +124,4 @@ runs:
       run: |
         resources="$(node -p 'require("node:path").resolve("target/build-resources")')"
         echo "CHRONLINK_BUILD_RESOURCES=$resources" >> "$GITHUB_ENV"
-        node scripts/axolotl/prepare-build-resources.mjs --consume --output "$resources"
+        node scripts/chronlink/prepare-build-resources.mjs --consume --output "$resources"

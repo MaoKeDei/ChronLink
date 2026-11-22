@@ -59,13 +59,13 @@ FunctionEnd
   ; unique sibling file. Never point File at the installed main executable.
   File "/oname=$AxlExecutableStage" "${SOURCE}"
   InitPluginsDir
-  File "/oname=$PLUGINSDIR\AxolotlExecutableInstall.exe" "${AXL_INSTALLER_UI_PATH}"
+  File "/oname=$PLUGINSDIR\ChronLinkExecutableInstall.exe" "${AXL_INSTALLER_UI_PATH}"
   StrCpy $0 2
   ; The helper duplicates this ownership handle before it examines the stage,
   ; so terminating the installer cannot admit a competing commit too early.
   System::Call 'kernel32::GetCurrentProcessId() i.r1'
   ClearErrors
-  ExecWait '"$PLUGINSDIR\AxolotlExecutableInstall.exe" --install-executable "$AxlExecutableStage" "${TARGET}" "${AXL_EXECUTABLE_BYTES}" "${AXL_EXECUTABLE_SHA256}" "$1" "$AxlInstallLock"' $0
+  ExecWait '"$PLUGINSDIR\ChronLinkExecutableInstall.exe" --install-executable "$AxlExecutableStage" "${TARGET}" "${AXL_EXECUTABLE_BYTES}" "${AXL_EXECUTABLE_SHA256}" "$1" "$AxlInstallLock"' $0
   ${If} ${Errors}
   ${OrIf} $0 != 0
     Delete "$AxlExecutableStage"

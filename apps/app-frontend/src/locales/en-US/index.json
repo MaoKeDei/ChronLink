@@ -2421,7 +2421,7 @@
     "message": "The database was last opened by a newer version of 竹络, which upgraded it to a format this version cannot read. Your instances and settings are still there."
   },
   "app.error.state-database-newer-fix-downgrade": {
-    "message": "If you are trying out a build rather than using the launcher normally, revert the database with scripts/axolotl/downgrade-app-db.mjs instead."
+    "message": "If you are trying out a build rather than using the launcher normally, revert the database with scripts/chronlink/downgrade-app-db.mjs instead."
   },
   "app.error.state-database-newer-fix-intro": {
     "message": "To start the launcher again, either:"

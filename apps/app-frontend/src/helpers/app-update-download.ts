@@ -4,6 +4,6 @@ export async function openManualAppUpdate(
     openUrl: (url: string) => Promise<void> | void,
 ): Promise<void> {
     await openUrl(
-        `https://github.com/Axolotl-Launcher/Axolotl/releases/tag/${encodeURIComponent(`v${version}`)}`,
+        `https://github.com/maoxinhe/ChronLink/releases/tag/${encodeURIComponent(`v${version}`)}`,
     )
 }

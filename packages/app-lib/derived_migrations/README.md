@@ -18,7 +18,7 @@ not run in a transaction starts with `-- no-transaction`.
 
 ## Outside the downgrade tool
 
-`scripts/axolotl/downgrade-app-db.mjs` indexes the `_sqlx_migrations` table of
+`scripts/chronlink/downgrade-app-db.mjs` indexes the `_sqlx_migrations` table of
 **app.db only**. Nothing here is registered in `REVERTIBLE_SCHEMA`, and
 deriving a downgrade for this database is not a thing to add: its records are
 rebuildable, so the answer to a version this build does not know is to disable

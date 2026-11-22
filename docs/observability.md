@@ -1,6 +1,6 @@
 # Observability and OTLP
 
-Axolotl exports traces, metrics, and structured events through the OpenTelemetry
+竹络 ChronLink exports traces, metrics, and structured events through the OpenTelemetry
 Protocol (OTLP). Export is **off by default** and is currently a developer /
 diagnostics facility, not a user-facing privacy setting. It shares no endpoint
 or consent with the existing anonymous heartbeat in

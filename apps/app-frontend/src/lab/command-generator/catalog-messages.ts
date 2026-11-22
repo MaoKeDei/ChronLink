@@ -1002,7 +1002,7 @@ const commandCatalogMessages = defineMessages({
     },
     'app.lab.command-generator.preset.entity-type.axolotl': {
         id: 'app.lab.command-generator.preset.entity-type.axolotl',
-        defaultMessage: 'Axolotl',
+        defaultMessage: '竹络 ChronLink',
     },
     'app.lab.command-generator.preset.entity-type.zombie': {
         id: 'app.lab.command-generator.preset.entity-type.zombie',

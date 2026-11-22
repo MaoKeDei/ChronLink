@@ -3,7 +3,7 @@ import { pathToFileURL } from 'node:url'
 export const telemetryRule = {
     action: 'block',
     ref: 'chronlink_telemetry_ingress',
-    description: 'Axolotl telemetry batch ingress limit',
+    description: 'ChronLink telemetry batch ingress limit',
     enabled: true,
     expression:
         'http.host eq "chronlink-telemetry.camzy.uno" and http.request.method eq "POST" and http.request.uri.path eq "/v1/batch"',
@@ -48,7 +48,7 @@ export async function configureRateLimit({
             method: 'POST',
             body: JSON.stringify({
                 kind: 'zone',
-                name: 'Axolotl rate limits',
+                name: 'ChronLink rate limits',
                 phase: 'http_ratelimit',
                 rules: [telemetryRule],
             }),
@@ -68,5 +68,5 @@ export async function configureRateLimit({
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
     const result = await configureRateLimit()
-    console.log(`${result} the Axolotl telemetry batch rate-limit rule`)
+    console.log(`${result} the ChronLink telemetry batch rate-limit rule`)
 }

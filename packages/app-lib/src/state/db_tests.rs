@@ -364,7 +364,7 @@ async fn an_older_build_refuses_the_scheduler_schema_as_a_downgrade() {
         )
     ));
     let message = error.user_facing_message();
-    assert!(message.contains("was created by a newer Axolotl build"));
+    assert!(message.contains("was created by a newer 竹络 ChronLink build"));
     assert!(message.contains("20261110120000"));
     pool.close().await;
 }

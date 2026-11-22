@@ -62,7 +62,7 @@ pub struct ImportableInstance {
 
 #[derive(Debug, Clone, Copy, Serialize, Deserialize, PartialEq, Eq)]
 pub enum ImportLauncherType {
-    Axolotl,
+    ChronLink,
     MultiMC,
     PrismLauncher,
     ATLauncher,
@@ -307,9 +307,9 @@ async fn get_hmcl_instances(
     Ok(collector.instances)
 }
 
-/// Collects Axolotl instances from a base path. A base path holding
+/// Collects ChronLink instances from a base path. A base path holding
 /// `chronlink_config.json` is itself an instance; otherwise direct child
-/// folders with their own config are treated as instances. An Axolotl data
+/// folders with their own config are treated as instances. A ChronLink data
 /// directory keeps those folders under `profiles`.
 async fn get_axolotl_instances(
     base_path: &Path,

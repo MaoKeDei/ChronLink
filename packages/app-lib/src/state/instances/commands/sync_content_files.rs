@@ -19,7 +19,7 @@ use uuid::Uuid;
 /// Resolves the directory whose game content (`mods`, `resourcepacks`, ...)
 /// belongs to this instance.
 ///
-/// Ordinary instances own their profile directory under Axolotl's instances
+/// Ordinary instances own their profile directory under ChronLink's instances
 /// folder, honouring a per-instance `game_dir_override`
 /// (`DirectoryInfo::instance_game_dir`). Directly associated instances have no
 /// profile directory: their content lives inside the externally managed
@@ -1232,7 +1232,7 @@ mod tests {
         );
 
         // A second refresh reuses the fingerprint baseline. It must continue to
-        // use the linked external root rather than the Axolotl profile path.
+        // use the linked external root rather than the ChronLink profile path.
         let refreshed = sync_instance_content_files(&instance, &state)
             .await
             .unwrap();

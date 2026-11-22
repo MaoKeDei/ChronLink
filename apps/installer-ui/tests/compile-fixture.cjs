@@ -36,7 +36,7 @@ const helper = path.resolve(
     options['installer-helper'] || path.join(root, 'target/release/chronlink-installer-ui.exe'),
 )
 fs.copyFileSync(helper, path.join(out, 'fixture.exe'))
-fs.copyFileSync(helper, path.join(out, 'AxolotlUninstallFixture.exe'))
+fs.copyFileSync(helper, path.join(out, 'ChronLinkUninstallFixture.exe'))
 fs.writeFileSync(path.join(out, 'resource.txt'), 'fixture resource')
 const hook = fs
     .readFileSync(path.join(root, 'apps/app/nsis/hooks.nsi'), 'utf8')
@@ -54,15 +54,15 @@ for (const file of ['utils.nsh', 'FileAssociation.nsh']) {
 }
 const values = {
     compression: 'none',
-    manufacturer: 'AxolotlUninstallTest',
-    product_name: 'Axolotl Uninstall Fixture',
+    manufacturer: 'ChronLinkUninstallTest',
+    product_name: 'ChronLink Uninstall Fixture',
     version: '1.0.0',
     version_with_build: '1.0.0.0',
     install_mode: 'currentUser',
     installer_icon: path.join(root, 'apps/app/icons/icon.ico'),
     uninstaller_icon: path.join(root, 'apps/app/icons/icon.ico'),
-    main_binary_name: 'AxolotlUninstallFixture',
-    main_binary_path: path.join(out, 'AxolotlUninstallFixture.exe'),
+    main_binary_name: 'ChronLinkUninstallFixture',
+    main_binary_path: path.join(out, 'ChronLinkUninstallFixture.exe'),
     bundle_id: 'tech.camzy.chronlink.uninstall-fixture',
     out_file: path.join(out, 'setup.exe'),
     arch: 'x64',
@@ -71,7 +71,7 @@ const values = {
     display_language_selector: 'false',
     install_webview2_mode: 'skip',
     installer_hooks: path.join(out, 'hooks.nsi'),
-    start_menu_folder: 'Axolotl Uninstall Fixture',
+    start_menu_folder: 'ChronLink Uninstall Fixture',
     languages: ['English', 'SimpChinese'],
     language_files: ['English.nsh', 'SimpChinese.nsh'].map((file) => path.join(languageRoot, file)),
     resources: { [path.join(out, 'resource.txt')]: ['resources', 'resources\\resource.txt'] },
@@ -82,7 +82,7 @@ const values = {
         { ext: ['axlfixturepack'] },
         {
             ext: ['axlfixtureschem', 'axlfixturelitematic', 'axlfixtureschematic'],
-            name: 'AxolotlFixtureSchematic',
+            name: 'ChronLinkFixtureSchematic',
         },
     ],
     deep_link_protocols: [],

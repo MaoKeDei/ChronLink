@@ -409,7 +409,7 @@ let mirrorUserAgent: Promise<string> | undefined
 
 /**
  * MCIM may only serve launchers whose User-Agent is registered with it, so its
- * requests carry Axolotl's registered one instead of the HTTP plugin's default.
+ * requests carry ChronLink's registered one instead of the HTTP plugin's default.
  */
 function getMirrorUserAgent(): Promise<string> {
     mirrorUserAgent ??= Promise.all([getVersion(), getOsType()])

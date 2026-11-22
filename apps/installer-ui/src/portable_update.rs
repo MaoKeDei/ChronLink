@@ -740,7 +740,7 @@ mod tests {
         fs::write(root.path().join(MAIN), pe(1)).unwrap();
         fs::write(root.path().join(HELPER), pe(1)).unwrap();
         fs::create_dir(root.path().join(".ChronLink")).unwrap();
-        fs::write(root.path().join(".Axolotl/app.db"), b"user database")
+        fs::write(root.path().join(".ChronLink/app.db"), b"user database")
             .unwrap();
         fs::write(root.path().join("user-file.txt"), b"unrelated").unwrap();
         fs::create_dir_all(root.path().join("resources/blockbench-skin"))

@@ -354,7 +354,7 @@ impl ZipEntrySet {
     }
 
     /// Whether a direct child folder under `base` has `chronlink_config.json`
-    /// (a container of Axolotl instances).
+    /// (a container of ChronLink instances).
     fn has_direct_chronlink_config(&self, base: &str) -> bool {
         self.child_folders(base).iter().any(|child| {
             self.has_file(&format!("{base}{child}/"), "chronlink_config.json")

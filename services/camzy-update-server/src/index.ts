@@ -1,5 +1,5 @@
 /**
- * Camzy update server — drop-in replacement for the Axolotl update server.
+ * Camzy update server — drop-in replacement for the ChronLink update server.
  *
  * Serves:
  *   GET /health

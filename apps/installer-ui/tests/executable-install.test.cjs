@@ -11,7 +11,7 @@ const root = path.resolve(__dirname, '../../..')
 const windows = process.platform === 'win32'
 const configuredHelper = process.env.CHRONLINK_INSTALLER_UI_PATH
 // makensis's File takes everything after the last backslash as the file name, so
-// CI's mixed-separator D:\a\Axolotl\Axolotl/target/ci/... path would match nothing.
+// CI's mixed-separator D:\a\ChronLink\ChronLink/target/ci/... path would match nothing.
 const helper = configuredHelper
     ? path.resolve(configuredHelper)
     : ['ci', 'debug', 'release']
@@ -51,7 +51,7 @@ function fixture(label, { source = helper, metadata = '', pause = false, crc = '
             `!include "${path.join(root, 'apps/app/nsis/executable-install.nsh')}"`,
             `!insertmacro AxlExecutableMetadata "${source}"`,
             metadata,
-            'Name "Axolotl executable replacement fixture"',
+            'Name "ChronLink executable replacement fixture"',
             `OutFile "${installer}"`,
             `InstallDir "${directory}"`,
             'Section',

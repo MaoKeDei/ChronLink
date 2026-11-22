@@ -216,7 +216,7 @@ pub(super) mod enabled {
             );
             return None;
         };
-        let policy = read_json(&repo_path("scripts/axolotl/sched-policy.json"))
+        let policy = read_json(&repo_path("scripts/chronlink/sched-policy.json"))
             .unwrap_or(Value::Null);
         Table::from_json(&registry, &policy, violations)
     }
@@ -536,7 +536,7 @@ pub(super) mod enabled {
             .expect("an explicit registry and artifact directory are enough");
             assert!(table.ranks.contains_key("t::a"));
             let policy: Value =
-                read_json(&repo_path("scripts/axolotl/sched-policy.json"))
+                read_json(&repo_path("scripts/chronlink/sched-policy.json"))
                     .expect("the committed policy reads");
             assert_eq!(
                 table.exceptions.len(),

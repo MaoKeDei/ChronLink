@@ -1084,7 +1084,7 @@ mod tests {
     #[test]
     fn install_request_includes_launch_after_choice() {
         let command = serde_json::from_str::<UiCommand>(
-            r#"{"command":"install","installDir":"C:\\Axolotl","resourceDir":"C:\\AxolotlData","desktopShortcut":true,"launchAfter":true}"#,
+            r#"{"command":"install","installDir":"C:\\ChronLink","resourceDir":"C:\\ChronLinkData","desktopShortcut":true,"launchAfter":true}"#,
         )
         .expect("install request should deserialize");
         let UiCommand::Install(request) = command else {
@@ -1121,8 +1121,8 @@ mod tests {
     fn installer_arguments_follow_the_file_association_choice() {
         let request =
             |file_association, schematic_file_association| InstallRequest {
-                install_dir: r"C:\Axolotl".to_string(),
-                resource_dir: r"C:\AxolotlData".to_string(),
+                install_dir: r"C:\ChronLink".to_string(),
+                resource_dir: r"C:\ChronLinkData".to_string(),
                 desktop_shortcut: true,
                 file_association,
                 schematic_file_association,

@@ -233,7 +233,7 @@ const THEME_PAGE_API: &str = r#"
     window.__TAURI_INTERNALS__.invoke('plugin:theme-pack|theme_pack_page_request', {
       request: { method: method, params: params || {} },
     });
-  Object.defineProperty(window, 'axolotlTheme', {
+  Object.defineProperty(window, 'chronlinkTheme', {
     value: Object.freeze({
       request: call,
       network: {

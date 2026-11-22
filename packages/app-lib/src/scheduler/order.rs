@@ -7,7 +7,7 @@
 //! Descending acquisition within a family is a structural violation
 //! (`V_struct`).
 //!
-//! Two checks use these rules. `scripts/axolotl/sched-order-annotation-check.mjs`
+//! Two checks use these rules. `scripts/chronlink/sched-order-annotation-check.mjs`
 //! judges the sched-order annotations statically; [`instrument`] checks
 //! the same annotated sites at run time in test runs with
 //! `SCHED_ORDER_GUARD=1`.

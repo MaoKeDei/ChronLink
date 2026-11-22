@@ -40,7 +40,7 @@ jobs:
       - name: Generate model catalog
         run: >-
           node --disable-warning=ExperimentalWarning --experimental-vm-modules
-          scripts/axolotl/sync-lobehub-models.mjs
+          scripts/chronlink/sync-lobehub-models.mjs
           --upstream "$RUNNER_TEMP/lobehub"
           --commit "${{ steps.upstream.outputs.sha }}"
 

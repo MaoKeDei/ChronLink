@@ -58,5 +58,5 @@ Only affected domains are stated, and a deployment's key is written locally only
 - `cargo test -p theseus --lib settings::` — defaults, historical importer expectations, ranges, and the write path.
 - `cargo test -p theseus --lib documents::` — the layers, `DOMAINS`, handover, and the document version rules.
 - `cargo test -p theseus --lib state::store::configuration::` — restart hydration, staged commit recovery, and preservation of unknown data.
-- `node scripts/axolotl/downgrade-app-db.test.mjs` — mandatory whenever a migration or its `REVERTIBLE_SCHEMA` entry changes; it replays the upgrade, the downgrade and the re-upgrade.
+- `node scripts/chronlink/downgrade-app-db.test.mjs` — mandatory whenever a migration or its `REVERTIBLE_SCHEMA` entry changes; it replays the upgrade, the downgrade and the re-upgrade.
 - `cargo fmt --all --check` and `cargo check -p theseus --tests` for the crate itself.

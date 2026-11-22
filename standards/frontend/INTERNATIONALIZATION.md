@@ -109,7 +109,7 @@ Render with the `<IntlFormatted>` component using named slots:
 
 The slot element decides the navigation primitive: an `<a>` when the target is external, a `<RouterLink>` for in-app routes.
 
-For simple emphasis (`'Welcome to <strong>Axolotl</strong>!'`):
+For simple emphasis (`'Welcome to <strong>ChronLink</strong>!'`):
 
 ```vue
 <template #strong="{ children }">

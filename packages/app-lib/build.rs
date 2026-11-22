@@ -157,7 +157,7 @@ fn build_java_jars() {
     if let Some(resources) = env::var_os("CHRONLINK_BUILD_RESOURCES") {
         let resources = PathBuf::from(resources);
         let status = Command::new("node")
-            .arg("scripts/axolotl/prepare-build-resources.mjs")
+            .arg("scripts/chronlink/prepare-build-resources.mjs")
             .arg("--verify")
             .arg("--output")
             .arg(&resources)
@@ -207,7 +207,7 @@ fn build_java_jars() {
     let mut command = Command::new(gradle_path);
     command
         .arg(format!(
-            "-PaxolotlBuildDir={}",
+            "-PchronlinkBuildDir={}",
             out_dir.join("java").display()
         ))
         .arg("build")

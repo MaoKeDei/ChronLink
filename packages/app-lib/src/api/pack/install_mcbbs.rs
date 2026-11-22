@@ -178,7 +178,7 @@ pub(crate) async fn install_mcbbs_pack_with_reporter(
             "optifine" => optifine_version = Some(addon.version.clone()),
             "labymod" => {
                 return Err(crate::ErrorKind::InputError(
-                    "Unsupported loader LabyMod: Axolotl does not install, update, or repair LabyMod instances"
+                    "Unsupported loader LabyMod: 竹络 ChronLink does not install, update, or repair LabyMod instances"
                         .to_string(),
                 )
                 .into());

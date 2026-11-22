@@ -1,7 +1,7 @@
 //! T4.7: the run-time order check against the generated ranks. The checker
 //! tests run on a small table of their own; the replay of the annotated
 //! nesting paths needs the generated registry and skips when it is absent
-//! (it is produced by `node scripts/axolotl/sched-resource-inventory.mjs`).
+//! (it is produced by `node scripts/chronlink/sched-resource-inventory.mjs`).
 
 #![cfg(debug_assertions)]
 
@@ -158,7 +158,7 @@ fn an_unregistered_ident_is_reported() {
 fn registry(root: &Path) -> Value {
     let dir =
         tempfile::tempdir().expect("a temporary directory for the registry");
-    let script = root.join("scripts/axolotl/sched-resource-inventory.mjs");
+    let script = root.join("scripts/chronlink/sched-resource-inventory.mjs");
     let output = std::process::Command::new("node")
         .arg(&script)
         .arg("--out")
@@ -193,7 +193,7 @@ fn the_annotated_nesting_paths_hold_under_the_generated_ranks() {
     let root = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../..");
     let registry = registry(&root);
     let policy =
-        std::fs::read_to_string(root.join("scripts/axolotl/sched-policy.json"))
+        std::fs::read_to_string(root.join("scripts/chronlink/sched-policy.json"))
             .unwrap();
     let dir = tempfile::tempdir().unwrap();
     let out = dir.path().join("violations.json");

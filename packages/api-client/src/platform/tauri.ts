@@ -28,7 +28,7 @@ interface HttpError extends Error {
  * import { getVersion } from '@tauri-apps/api/app'
  *
  * const client = new TauriModrinthClient({
- *   userAgent: async () => `Axolotl-Launcher/${await getVersion()}`,
+ *   userAgent: async () => `ChronLink/${await getVersion()}`,
  *   features: [
  *     new AuthFeature({ token: async () => getOAuthToken() })
  *   ]

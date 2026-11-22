@@ -90,8 +90,8 @@ jobs:
             echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
 
-      # The launcher itself is built and cached by Axolotl-Cachix
-      # (Axolotl-Launcher/Axolotl-Cachix), so this job only proves that the
+      # The launcher itself is not served from any upstream binary cache
+      # so this job only proves that the
       # refreshed inputs still evaluate and fetch their pnpm dependencies.
       - name: Recompute the pnpm dependency hash
         id: pnpm-deps

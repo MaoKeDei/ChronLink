@@ -109,7 +109,7 @@ async fn remove_instance_files_and_state(
     )
     .await?;
 
-    // Directly associated instances have no Axolotl profile directory. Their
+    // Directly associated instances have no ChronLink profile directory. Their
     // version directory is the instance itself, so removal deliberately
     // deletes the externally managed content in place. Keep the shared
     // `.minecraft` root (assets/libraries/other versions) intact.
