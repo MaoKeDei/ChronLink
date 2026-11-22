@@ -1,21 +1,3 @@
 {
-    "announcements": [
-        {
-            "id": "e2e-1795331145",
-            "title": "竹络端到端联调",
-            "summary": null,
-            "content": "控制台写入后应立即出现在客户端接口与公告中心。",
-            "type": "notification",
-            "priority": "high",
-            "channels": [
-                "release",
-                "beta"
-            ],
-            "starts_at": "2026-11-21T23:50:00.000Z",
-            "ends_at": null,
-            "action_label": null,
-            "action_url": null,
-            "published_at": "2026-11-22T07:05:47.000Z"
-        }
-    ]
+    "announcements": []
 }
