@@ -325,10 +325,18 @@ it('keeps navigation and all active actions inside the window with long names', 
                     )
                 })
             let previousRight = 0
+            const measured: string[] = []
             for (const action of actions) {
                 const rect = action.element.getBoundingClientRect()
+                const label =
+                    action.element.getAttribute('aria-label') ??
+                    (action.element.textContent ?? '').trim().slice(0, 24)
+                measured.push(`${label}@${rect.left.toFixed(1)}..${rect.right.toFixed(1)}`)
                 expect(rect.width).toBeGreaterThanOrEqual(20)
-                expect(rect.left).toBeGreaterThanOrEqual(previousRight)
+                expect(
+                    rect.left,
+                    `overlap at ${windowWidth}px / ${fontSize}px: ${measured.join(' | ')}`,
+                ).toBeGreaterThanOrEqual(previousRight)
                 expect(rect.right).toBeLessThanOrEqual(header.getBoundingClientRect().right)
                 expect(
                     action.element.contains(

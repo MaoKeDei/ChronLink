@@ -525,7 +525,9 @@
       "form": "tauri::async_runtime::spawn",
       "count": 1,
       "reason": "One native tray worker coalesces event notifications and serializes menu updates for the application lifetime.",
-      "sites": ["start: tauri::async_runtime::spawn(async move {"]
+      "sites": [
+        "start: tauri::async_runtime::spawn(async move {"
+      ]
     },
     {
       "file": "apps/app/src/main.rs",
@@ -550,11 +552,10 @@
     {
       "file": "apps/app/src/main.rs",
       "form": "tauri::async_runtime::spawn",
-      "count": 8,
+      "count": 7,
       "reason": "phase-0 baseline: existing Tauri runtime spawn; moves to scheduler dispatch with the governed items (spec §5.6) or stays operation-scoped",
       "sites": [
         "initialize_state: tauri::async_runtime::spawn(async move {",
-        "initialize_state: tauri::async_runtime::spawn(async {",
         "main: tauri::async_runtime::spawn(api::utils::handle_command(",
         "main: tauri::async_runtime::spawn(api::utils::handle_command(",
         "main: tauri::async_runtime::spawn(async move {",
@@ -754,7 +755,7 @@
         "start_uninstall: let _ = fs::remove_file(&status_path);",
         "start_uninstall: let _ = fs::remove_file(status_path);",
         "validate_request: if fs::create_dir_all(&resource_dir).is_err() {",
-        "validate_request: if fs::write(&write_test, b\"Axolotl Launcher\").is_err() {",
+        "validate_request: if fs::write(&write_test, b\"竹络 ChronLink\").is_err() {",
         "validate_request: let _ = fs::remove_file(write_test);"
       ]
     },
