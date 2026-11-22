@@ -12,7 +12,7 @@ use crate::State;
 use crate::state::Settings;
 use crate::state::telemetry_state::TelemetryState;
 
-const ENDPOINT: &str = "https://chronlink-telemetry.camzy.uno/v1/batch";
+const ENDPOINT: &str = "https://user.camzy.tech/launcher/v2/telemetry/v1/batch";
 const MAX_BATCH_EVENTS: usize = 10;
 const MAX_BATCH_BYTES: usize = 60 * 1024;
 

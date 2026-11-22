@@ -24,9 +24,9 @@ use tokio::time::Instant;
 use url::Url;
 
 const UPDATE_SERVER_LATEST_URL: &str =
-    "https://chronlink-update.camzy.uno/latest";
+    "https://user.camzy.tech/launcher/v2/latest";
 const UPDATE_SERVER_API: &str =
-    "https://chronlink-update.camzy.uno/api/versions";
+    "https://user.camzy.tech/launcher/v2/api/versions";
 const UPDATE_ARTIFACT_BASE: &str = "https://dl.camzy.tech/";
 const UPDATE_NODE_DNS: &str = "dl.camzy.tech";
 const UPDATE_NODE_PROBE_TIMEOUT: Duration = Duration::from_secs(8);
@@ -1903,11 +1903,11 @@ mod tests {
     fn metadata_endpoints_stay_on_update_server() {
         assert_eq!(
             update_endpoint().unwrap().as_str(),
-            "https://chronlink-update.camzy.uno/latest"
+            "https://user.camzy.tech/launcher/v2/latest"
         );
         assert_eq!(
             UPDATE_SERVER_API,
-            "https://chronlink-update.camzy.uno/api/versions"
+            "https://user.camzy.tech/launcher/v2/api/versions"
         );
     }
 

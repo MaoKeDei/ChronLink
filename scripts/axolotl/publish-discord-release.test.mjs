@@ -513,7 +513,7 @@ test('waits for matching published mirror artifacts and bounds incomplete-public
         attempts: 3,
         sleep: async (delay) => delays.push(delay),
         fetchImpl: async (url) => {
-            assert.equal(url, 'https://chronlink-update.camzy.uno/api/versions/2.3.4-beta.1')
+            assert.equal(url, 'https://user.camzy.tech/launcher/v2/api/versions/2.3.4-beta.1')
             calls++
             if (calls === 1) return new Response('', { status: 404 })
             if (calls === 2) return Response.json({ status: 'pending', artifacts: [] })

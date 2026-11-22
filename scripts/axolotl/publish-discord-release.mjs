@@ -451,7 +451,7 @@ export async function waitForUpdateServer(
     for (let attempt = 0; attempt < attempts; attempt++) {
         try {
             const response = await fetchImpl(
-                `https://chronlink-update.camzy.uno/api/versions/${encodeURIComponent(version)}`,
+                `https://user.camzy.tech/launcher/v2/api/versions/${encodeURIComponent(version)}`,
                 { signal: AbortSignal.timeout(15000) },
             )
             if (response.ok) {

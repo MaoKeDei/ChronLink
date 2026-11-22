@@ -63,7 +63,7 @@
           "url": "https://api.purpurmc.org/*"
         },
         {
-          "url": "https://chronlink-update.camzy.uno/*"
+          "url": "https://user.camzy.tech/*"
         },
         {
           "url": "http://localhost:8000/*"
