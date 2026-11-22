@@ -71,7 +71,6 @@ zip = { workspace = true }
 workspace = true
 features = [
   "devtools",
-  "macos-private-api",
   "protocol-asset",
   "tray-icon",
   "unstable"

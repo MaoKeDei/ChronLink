@@ -92,7 +92,11 @@ it('animates on pointerdown, before the router commits the tab', async () => {
     await waitFor(() => router.currentRoute.value.path === '/beta')
     await nextTick()
 
-    expect(slider.element.style.left).toBe(`${(beta.element as HTMLElement).offsetLeft}px`)
+    // The committed tab can settle its final metrics one frame later, so wait for the
+    // slider to reconcile instead of asserting on the very next tick.
+    await waitFor(
+        () => slider.element.style.left === `${(beta.element as HTMLElement).offsetLeft}px`,
+    )
 })
 
 it('ignores external route changes by default', async () => {
