@@ -14,7 +14,7 @@ import { inject, onMounted, onScopeDispose, ref } from 'vue'
 
 import pandaMark from '@/assets/panda-mark.png'
 import EasterEggBambooModal from '@/components/ui/easteregg/EasterEggBambooModal.vue'
-import { AxolotlBrandConfig } from '@/config'
+import { ChronLinkBrandConfig } from '@/config'
 import { teamMembers } from '@/data/about'
 
 import SettingsSection from './SettingsSection.vue'
@@ -25,9 +25,9 @@ const version = ref('')
 
 const replayOobe = inject<() => void>('replayOobe')
 
-const licenseUrl = `${AxolotlBrandConfig.repositoryUrl}/blob/main/LICENSE`
-const copyingUrl = `${AxolotlBrandConfig.repositoryUrl}/blob/main/COPYING.md`
-const thirdPartyLicensesUrl = `${AxolotlBrandConfig.repositoryUrl}/tree/main/third-party/licenses`
+const licenseUrl = `${ChronLinkBrandConfig.repositoryUrl}/blob/main/LICENSE`
+const copyingUrl = `${ChronLinkBrandConfig.repositoryUrl}/blob/main/COPYING.md`
+const thirdPartyLicensesUrl = `${ChronLinkBrandConfig.repositoryUrl}/tree/main/third-party/licenses`
 
 onMounted(() => {
     void getVersion()
@@ -161,17 +161,17 @@ const messages = defineMessages({
 
 const projectLinks = [
     {
-        href: AxolotlBrandConfig.website,
+        href: ChronLinkBrandConfig.website,
         label: messages.projectWebsite,
         icon: GlobeIcon,
     },
     {
-        href: AxolotlBrandConfig.repositoryUrl,
+        href: ChronLinkBrandConfig.repositoryUrl,
         label: messages.repository,
         icon: GithubIcon,
     },
     {
-        href: AxolotlBrandConfig.supportUrl,
+        href: ChronLinkBrandConfig.supportUrl,
         label: messages.reportIssue,
         icon: IssuesIcon,
     },
@@ -202,7 +202,7 @@ const projectLinks = [
                     <h2 class="m-0 text-xl font-semibold text-[var(--color-text-primary)]">
                         {{
                             formatMessage(messages.productTitle, {
-                                productName: AxolotlBrandConfig.productName,
+                                productName: ChronLinkBrandConfig.productName,
                             })
                         }}
                     </h2>

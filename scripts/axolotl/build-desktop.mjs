@@ -47,7 +47,7 @@ if (values['installer-only']) {
     run('pnpm', args, { cwd: app })
     requireFile(binary)
     fs.writeFileSync(
-        path.join(targetDirectory, 'axolotl-build.json'),
+        path.join(targetDirectory, 'chronlink-build.json'),
         `${JSON.stringify(
             {
                 schema: 1,

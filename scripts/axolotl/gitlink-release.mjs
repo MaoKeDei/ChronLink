@@ -553,7 +553,7 @@ async function finalizeRelease(tag, outputDirectory) {
             `${missingAssets.length} to upload`,
     )
 
-    const temporaryDirectory = fs.mkdtempSync(path.join(os.tmpdir(), 'axolotl-gitlink-'))
+    const temporaryDirectory = fs.mkdtempSync(path.join(os.tmpdir(), 'chronlink-gitlink-'))
     let uploaded = []
     try {
         uploaded = await mirrorAssets(config, missingAssets, temporaryDirectory)

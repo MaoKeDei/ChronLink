@@ -149,7 +149,7 @@ pub(crate) async fn complete_bundle(
         return Ok(false);
     };
     let manifest: serde_json::Value = serde_json::from_slice(&bytes)?;
-    Ok(manifest["protocol"] == "axolotl-storage-snapshot"
+    Ok(manifest["protocol"] == "chronlink-storage-snapshot"
         && manifest["version"] == crate::state::layout::SNAPSHOT_VERSION
         && manifest["core"]
             == serde_json::json!(["system.db", "instances.db", "storage.db"]))

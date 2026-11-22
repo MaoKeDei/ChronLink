@@ -194,7 +194,7 @@ async function rooms() {
 beforeEach(() => {
     vi.clearAllMocks()
     localStorage.clear()
-    localStorage.setItem('axolotl-multiplayer-provider', 'hongshi')
+    localStorage.setItem('chronlink-multiplayer-provider', 'hongshi')
     fixture.query = {}
     fixture.ports = []
     fixture.state = {

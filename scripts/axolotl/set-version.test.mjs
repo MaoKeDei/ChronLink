@@ -9,10 +9,10 @@ import { fileURLToPath } from 'node:url'
 const script = fileURLToPath(new URL('./set-version.mjs', import.meta.url))
 
 async function fixture(t) {
-    const directory = await fs.mkdtemp(path.join(os.tmpdir(), 'axolotl-set-version-test-'))
+    const directory = await fs.mkdtemp(path.join(os.tmpdir(), 'chronlink-set-version-test-'))
     t.after(async () => {
         assert.equal(path.dirname(directory), path.resolve(os.tmpdir()))
-        assert.ok(path.basename(directory).startsWith('axolotl-set-version-test-'))
+        assert.ok(path.basename(directory).startsWith('chronlink-set-version-test-'))
         await fs.rm(directory, { recursive: true, force: true })
     })
     const files = {

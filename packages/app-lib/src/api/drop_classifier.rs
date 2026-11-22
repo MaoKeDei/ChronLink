@@ -1656,7 +1656,7 @@ fn classify_folder_content_inner(
     }
 
     // Check launcher signatures in priority order.
-    if is_axolotl_folder(path) {
+    if is_chronlink_folder(path) {
         return DroppedItemType::Launcher {
             launcher_type: ImportLauncherType::Axolotl,
             base_path: path.to_path_buf(),
@@ -2383,9 +2383,9 @@ fn has_direct_version_json(path: &Path) -> bool {
     })
 }
 
-/// Whether `path` is an Axolotl instance root or a container whose direct
-/// child folders are Axolotl instances.
-fn is_axolotl_folder(path: &Path) -> bool {
+/// Whether `path` is a ChronLink instance root or a container whose direct
+/// child folders are ChronLink instances.
+fn is_chronlink_folder(path: &Path) -> bool {
     path.join("chronlink_config.json").is_file()
         || has_direct_chronlink_config(path)
         || has_direct_chronlink_config(

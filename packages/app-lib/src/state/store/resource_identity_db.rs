@@ -20,7 +20,7 @@ pub(super) const FILE: &str = "resources.db";
 pub(super) const RECEIPT: &str = "data/persistence/resources.json";
 pub(super) const PREVIOUS_RECEIPT: &str =
     "data/persistence/resources.json.previous";
-const PROTOCOL: &str = "axolotl-resource-identities";
+const PROTOCOL: &str = "chronlink-resource-identities";
 const APPLICATION_ID: i64 = 0x4158_5249;
 const CONTRACT: i64 = 1;
 

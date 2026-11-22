@@ -1536,7 +1536,7 @@ mod tests {
     }
 
     #[test]
-    fn bili_index_request_uses_axolotl_contract_and_upstream_options() {
+    fn bili_index_request_uses_chronlink_contract_and_upstream_options() {
         let segments = vec![TranslationSegment {
             format: TranslationTextFormat::Html,
             ..segment("one", "<p>Hello <code>world</code></p>")

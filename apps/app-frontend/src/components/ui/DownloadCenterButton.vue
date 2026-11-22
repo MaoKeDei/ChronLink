@@ -21,7 +21,7 @@
                 <LoaderCircleIcon v-if="hasActivity" class="size-5 shrink-0 animate-spin" />
                 <DownloadIcon v-else class="size-5 shrink-0" />
                 <template v-if="activeJobs.length || hasLegacyDownload">
-                    <span class="max-w-[12rem] truncate text-sm font-semibold">
+                    <span class="min-w-0 max-w-[12rem] truncate text-sm font-semibold">
                         {{ firstJobTitle }}
                     </span>
                     <span

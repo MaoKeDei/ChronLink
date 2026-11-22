@@ -4,7 +4,7 @@ import { settingsHandlers, useDemoSettings } from '../demo/backend/settings'
 import { OOBE_STEP_IDS } from '../src/components/ui/oobe/step-ids'
 import type { AppSettings } from '../src/helpers/settings'
 
-const savedSettingsKey = 'axolotl-e2e-settings'
+const savedSettingsKey = 'chronlink-e2e-settings'
 const readSettings = () => settingsHandlers['plugin:settings|settings_get']({}) as AppSettings
 
 useDemoSettings({ locale: 'en-US', defaultPage: 'Home', theme: 'dark' })

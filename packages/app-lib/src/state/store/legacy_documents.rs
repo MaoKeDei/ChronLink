@@ -87,9 +87,9 @@ async fn copy_existing_document(
 pub(crate) async fn ensure_cleanup_supported(root: &Path) -> crate::Result<()> {
     let persistence = Persistence::new(root);
     for (path, protocol) in [
-        (crate::state::layout::ACCOUNTS, "axolotl-accounts"),
-        (crate::state::layout::TELEMETRY, "axolotl-telemetry"),
-        (crate::state::layout::MEDIA, "axolotl-media"),
+        (crate::state::layout::ACCOUNTS, "chronlink-accounts"),
+        (crate::state::layout::TELEMETRY, "chronlink-telemetry"),
+        (crate::state::layout::MEDIA, "chronlink-media"),
     ] {
         let read = persistence.document(path, protocol, 1)?.read().await?;
         if !matches!(
@@ -100,7 +100,7 @@ pub(crate) async fn ensure_cleanup_supported(root: &Path) -> crate::Result<()> {
             return Err(crate::ErrorKind::InputError("Cleanup is paused because independent state cannot be interpreted".into()).into());
         }
         let snapshot = read.snapshot.expect("readable document");
-        if protocol == "axolotl-media" {
+        if protocol == "chronlink-media" {
             let data = snapshot.data().expect("readable payload");
             crate::state::media::validate(data)?;
             for name in ["screenshots", "groups", "textures", "offline_skins"] {
@@ -275,9 +275,9 @@ async fn initialize_domain(
         crate::state::layout::TELEMETRY
     };
     let protocol = if domain == "accounts" {
-        "axolotl-accounts"
+        "chronlink-accounts"
     } else {
-        "axolotl-telemetry"
+        "chronlink-telemetry"
     };
     let document = persistence.document(target, protocol, 1)?;
     let credentials = super::secrets::access();

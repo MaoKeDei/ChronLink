@@ -9,7 +9,7 @@ license = "Apache-2.0 OR MIT"
 links = "tauri-plugin-http"
 publish = false
 
-[package.metadata.axolotl-upstream]
+[package.metadata.chronlink-upstream]
 version = "2.5.9"
 revision = "5c7668b6bb7c9a509f394d584568b3a922161e50"
 path = "plugins/http"

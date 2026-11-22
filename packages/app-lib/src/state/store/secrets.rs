@@ -27,7 +27,7 @@ use super::Handle;
 const MOST: usize = if cfg!(windows) { 1280 } else { 8192 };
 
 /// What every key the launcher stores starts with.
-const PREFIX: &str = "axolotl-account";
+const PREFIX: &str = "chronlink-account";
 
 /// The name this run's entries are stored under, once the data directory it
 /// belongs to is known.
@@ -855,7 +855,7 @@ mod tests {
     #[test]
     fn a_data_directory_names_its_own_entries() {
         let release = Path::new("/home/player/.local/share/axolotl");
-        let branch = Path::new("/home/player/.local/share/axolotl-branch");
+        let branch = Path::new("/home/player/.local/share/chronlink-branch");
 
         assert_eq!(namespace_of(release), namespace_of(release));
         assert_ne!(namespace_of(release), namespace_of(branch));

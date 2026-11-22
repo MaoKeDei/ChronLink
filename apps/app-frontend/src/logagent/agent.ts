@@ -8,7 +8,7 @@ import { LogAgentModel } from './model.ts'
 import { LOGAGENT_PROMPT } from './prompts.ts'
 import type { AgentGateway, LocalProgress, PreparedSession } from './types.ts'
 
-registerHarnessProfile('axolotl-logagent', {
+registerHarnessProfile('chronlink-logagent', {
     excludedTools: [
         'ls',
         'read_file',

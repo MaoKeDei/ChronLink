@@ -1,9 +1,9 @@
 // Runs before module loading, including startup failures and subsequent reloads.
 ;(() => {
-    const key = 'axolotl-e2e-errors'
+    const key = 'chronlink-e2e-errors'
     const errors = JSON.parse(sessionStorage.getItem(key) ?? '[]')
     window.__e2eErrors = errors
-    const warningKey = 'axolotl-e2e-browser-warnings'
+    const warningKey = 'chronlink-e2e-browser-warnings'
     const warnings = JSON.parse(sessionStorage.getItem(warningKey) ?? '[]')
     window.__e2eBrowserWarnings = warnings
     const describe = (value) => {

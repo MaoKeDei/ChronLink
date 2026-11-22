@@ -11,7 +11,7 @@ on:
       - '**/.cargo/config.toml'
       - .github/actions/setup-desktop-rust/**
       - .github/actions/setup-mold/**
-      - .github/workflows/axolotl-release.yml
+      - .github/workflows/chronlink-release.yml
       - .github/workflows/prepare-rust-cache.yml
 
 permissions:

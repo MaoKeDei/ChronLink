@@ -6,7 +6,7 @@ import type { MinecraftCredential } from './auth-types'
  * display state, like the browse display mode, so it lives in local storage
  * rather than in the account store.
  */
-export const ACCOUNT_ORDER_STORAGE_KEY = 'axolotl-account-order'
+export const ACCOUNT_ORDER_STORAGE_KEY = 'chronlink-account-order'
 
 /**
  * The account ids in the order the user arranged them, most preferred first.

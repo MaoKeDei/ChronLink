@@ -505,7 +505,7 @@ pub(crate) const FETCH_ALIYUN: &str = "aliyun";
 pub(crate) const FETCH_ALTERNATE: &str = "alternate";
 pub(crate) const FETCH_API: &str = "API";
 pub(crate) const FETCH_AUTHORIZATION: &str = "authorization";
-pub(crate) const FETCH_CHRONLINK_RETRY: &str = "axolotl_retry";
+pub(crate) const FETCH_CHRONLINK_RETRY: &str = "chronlink_retry";
 pub(crate) const FETCH_BMCLAPI: &str = "bmclapi";
 pub(crate) const FETCH_BMCLAPI2_BANGBANG93_COM: &str =
     "bmclapi2.bangbang93.com";

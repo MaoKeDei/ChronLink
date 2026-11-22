@@ -52,7 +52,7 @@ function cssVariable(name: string): string {
 function applyTheme() {
     if (!monaco) return
     const isLight = document.documentElement.classList.contains('light-mode')
-    monaco.editor.defineTheme('axolotl-studio', {
+    monaco.editor.defineTheme('chronlink-studio', {
         base: isLight ? 'vs' : 'vs-dark',
         inherit: true,
         rules: [],
@@ -65,7 +65,7 @@ function applyTheme() {
             'editorCursor.foreground': cssVariable('--color-brand'),
         },
     })
-    monaco.editor.setTheme('axolotl-studio')
+    monaco.editor.setTheme('chronlink-studio')
 }
 
 function createModel() {
@@ -102,7 +102,7 @@ onMounted(async () => {
             readOnly: props.readOnly,
             renderWhitespace: 'selection',
             scrollBeyondLastLine: false,
-            theme: 'axolotl-studio',
+            theme: 'chronlink-studio',
             ...props.options,
             model: null,
         })

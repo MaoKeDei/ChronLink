@@ -1636,7 +1636,7 @@ function slotEditorSlots(type: RecipeType): RecipeSlot[] {
                                 :data-recipe-slot="entry.targetSlot"
                                 :style="slotBoxStyle(entry.box)"
                                 @click="onHotspotClick(entry.targetSlot)"
-                                @axolotl-recipe-slot-drop="
+                                @chronlink-recipe-slot-drop="
                                     onSlotDropEvent($event, entry.targetSlot)
                                 "
                                 @dragover="onHotspotDragOver"

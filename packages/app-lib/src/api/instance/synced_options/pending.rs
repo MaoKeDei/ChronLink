@@ -21,7 +21,7 @@ pub(super) struct PendingChange {
     pub action: PendingAction,
 }
 
-const PROTOCOL: &str = "axolotl-sync-pending";
+const PROTOCOL: &str = "chronlink-sync-pending";
 const MAX_PENDING_BYTES: u64 = 4 * 1024 * 1024;
 
 fn document(

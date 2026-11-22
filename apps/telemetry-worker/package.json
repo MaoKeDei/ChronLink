@@ -1,5 +1,5 @@
 {
-  "name": "@axolotl/telemetry-worker",
+  "name": "@chronlink/telemetry-worker",
   "private": true,
   "type": "module",
   "scripts": {

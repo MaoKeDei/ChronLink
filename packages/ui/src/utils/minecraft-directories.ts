@@ -1,4 +1,4 @@
-export const MINECRAFT_DIRECTORIES_STORAGE_KEY = 'axolotl-minecraft-directories'
+export const MINECRAFT_DIRECTORIES_STORAGE_KEY = 'chronlink-minecraft-directories'
 export const BUILTIN_GAME_DIRECTORY = 'builtin'
 
 export interface ConfiguredMinecraftDirectory {

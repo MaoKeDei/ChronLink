@@ -3,8 +3,8 @@
  * by an in-browser backend before any app module loads.
  *
  * An embedding page can pick the starting theme with `?theme=dark|light|oled|system`
- * and switch it later by posting `{ type: 'axolotl-demo:theme', theme }`. The demo
- * posts `{ type: 'axolotl-demo:ready' }` to it once the launcher's first screen shows.
+ * and switch it later by posting `{ type: 'chronlink-demo:theme', theme }`. The demo
+ * posts `{ type: 'chronlink-demo:ready' }` to it once the launcher's first screen shows.
  * What the demo shows comes from `demo-data.json` next to this page (backend/demo-data.ts).
  */
 import type { Pinia } from 'pinia'
@@ -51,7 +51,7 @@ function splashFinished() {
 const splash = splashFinished()
 
 window.addEventListener('message', (event) => {
-    if (event.source !== window.parent || event.data?.type !== 'axolotl-demo:theme') return
+    if (event.source !== window.parent || event.data?.type !== 'chronlink-demo:theme') return
     const theme = demoTheme(event.data.theme)
     if (!theme) return
     saveDemoTheme(theme)
@@ -67,7 +67,7 @@ void loadDemoData()
         await Promise.race([splash, new Promise((resolve) => setTimeout(resolve, 30_000))])
         requestAnimationFrame(() =>
             requestAnimationFrame(() =>
-                window.parent.postMessage({ type: 'axolotl-demo:ready' }, '*'),
+                window.parent.postMessage({ type: 'chronlink-demo:ready' }, '*'),
             ),
         )
     })

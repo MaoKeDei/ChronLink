@@ -62,7 +62,7 @@ export interface ResolveServerJarInput {
 
 export type ServerStatus = 'created' | 'eula_pending' | 'ready' | 'starting' | 'running' | 'crashed'
 
-/** Persisted server manifest, stored as `axolotl-server.json` in the server directory. */
+/** Persisted server manifest, stored as `chronlink-server.json` in the server directory. */
 export interface ManagedServerManifest {
     id: string
     name: string

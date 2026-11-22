@@ -182,7 +182,7 @@ export function buildReleaseNotification(
         description =
             '完整中英更新日志见附带的 Markdown 文本或 GitHub Releases。\nFull bilingual release notes are attached as Markdown and available on GitHub Releases.'
         textFiles.push({
-            name: `axolotl-release-${release.id}.md`,
+            name: `chronlink-release-${release.id}.md`,
             bytes: Buffer.from(`# ${title}\n\n${notes}\n`),
             contentType: 'text/markdown; charset=utf-8',
         })
@@ -201,7 +201,7 @@ export function buildReleaseNotification(
     return {
         textFiles,
         footer,
-        marker: `axolotl-release:${repository}:${release.id}`,
+        marker: `chronlink-release:${repository}:${release.id}`,
         installers,
         payload: {
             allowed_mentions: { parse: [] },
@@ -378,7 +378,7 @@ export async function publishDiscordRelease({
                 return { sent: 0, skipped: 1 }
             if (
                 entry.attachments?.some(
-                    (attachment) => attachment.filename === `axolotl-release-${release.id}.png`,
+                    (attachment) => attachment.filename === `chronlink-release-${release.id}.png`,
                 ) ||
                 entry.embeds?.some(
                     (embed) => embed.footer?.text === `${notification.marker}:notes-1`,

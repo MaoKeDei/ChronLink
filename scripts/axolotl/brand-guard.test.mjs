@@ -12,7 +12,7 @@ async function runGuard(
     permissions,
     frontendConfig = 'ChronLink/${version} (${os})\n',
 ) {
-    const directory = await mkdtemp(path.join(tmpdir(), 'axolotl-brand-guard-'))
+    const directory = await mkdtemp(path.join(tmpdir(), 'chronlink-brand-guard-'))
     try {
         for (const relative of [
             'apps/app/capabilities',

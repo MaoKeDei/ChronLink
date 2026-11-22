@@ -8,7 +8,7 @@ use serde_json::{Map, Value, json};
 use std::future::Future;
 use std::path::Path;
 
-const PROTOCOL: &str = "axolotl-import";
+const PROTOCOL: &str = "chronlink-import";
 
 pub(crate) struct Import {
     marker: Document,

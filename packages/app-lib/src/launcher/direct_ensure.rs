@@ -2391,7 +2391,7 @@ mod tests {
 
         // Native extraction consumes the ensured classifier jar, like on any
         // normal launch.
-        let target = root.path().join("axolotl-cache");
+        let target = root.path().join("chronlink-cache");
         extract_linked_natives(
             &direct,
             std::slice::from_ref(&library),

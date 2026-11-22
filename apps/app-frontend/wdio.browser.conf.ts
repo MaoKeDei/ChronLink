@@ -8,7 +8,7 @@ import { createLogger, createServer, type ViteDevServer } from 'vite'
 
 const projectRoot = dirname(fileURLToPath(import.meta.url))
 const artifactDir = resolve(
-    process.env.E2E_ARTIFACT_DIR ?? mkdtempSync(resolve(tmpdir(), 'axolotl-desktop-e2e-')),
+    process.env.E2E_ARTIFACT_DIR ?? mkdtempSync(resolve(tmpdir(), 'chronlink-desktop-e2e-')),
 )
 // Workers reload this configuration and inherit the coordinator's directory.
 process.env.E2E_ARTIFACT_DIR = artifactDir

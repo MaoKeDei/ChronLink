@@ -508,5 +508,5 @@ it('offers the detailed list view and passes it to every instance section', asyn
             .findAll('[data-instance-section]')
             .every((section) => section.attributes('data-display-mode') === 'list'),
     ).toBe(true)
-    expect(localStorage.getItem('axolotl-instance-library-display-mode')).toBe('list')
+    expect(localStorage.getItem('chronlink-instance-library-display-mode')).toBe('list')
 })

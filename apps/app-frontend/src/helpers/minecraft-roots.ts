@@ -2,7 +2,7 @@ import { syncConfiguredDirectLinks } from './direct-link-sync'
 import type { DirectLinkSyncReport, ExternalMinecraftRoot } from './instance'
 
 /** Where the external `.minecraft` folders the launcher manages in place are kept. */
-export const MINECRAFT_ROOTS_STORAGE_KEY = 'axolotl-minecraft-directories'
+export const MINECRAFT_ROOTS_STORAGE_KEY = 'chronlink-minecraft-directories'
 
 /** The configured roots; a bare string from an older build reads as an automatic root. */
 export function readMinecraftRoots(): ExternalMinecraftRoot[] {

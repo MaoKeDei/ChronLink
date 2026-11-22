@@ -34,7 +34,7 @@ impl TelemetryState {
             document: persistence
                 .document(
                     crate::state::layout::TELEMETRY,
-                    "axolotl-telemetry",
+                    "chronlink-telemetry",
                     1,
                 )
                 .expect("constant telemetry document path"),

@@ -14,7 +14,7 @@ fn input_error(message: String) -> crate::Error {
 // UTF-16, so each entry can hold at most 1280 code units.
 const MAX_PASSWORD_UNITS: usize = 1280;
 const MAX_CHUNKS: usize = 1024;
-const MANIFEST_PREFIX: &str = "axolotl-oauth-chunks-v1:";
+const MANIFEST_PREFIX: &str = "chronlink-oauth-chunks-v1:";
 
 pub(crate) trait Store {
     fn read(&self, name: &str) -> crate::Result<Option<String>>;
@@ -360,7 +360,7 @@ mod tests {
 
         // This namespace is unique to the test and never uses app credentials.
         let store =
-            WindowsStore(format!("axolotl-oauth-test-{}", Uuid::new_v4()));
+            WindowsStore(format!("chronlink-oauth-test-{}", Uuid::new_v4()));
         store
             .write(OAUTH_CREDENTIAL, Some(&"a".repeat(1280)))
             .unwrap();

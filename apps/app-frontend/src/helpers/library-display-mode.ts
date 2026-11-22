@@ -1,8 +1,8 @@
 export type LibraryDisplayMode = 'standard' | 'cards'
 export type InstanceLibraryDisplayMode = LibraryDisplayMode | 'list'
 
-const LIBRARY_DISPLAY_MODE_STORAGE_KEY = 'axolotl-library-display-mode'
-const INSTANCE_LIBRARY_DISPLAY_MODE_STORAGE_KEY = 'axolotl-instance-library-display-mode'
+const LIBRARY_DISPLAY_MODE_STORAGE_KEY = 'chronlink-library-display-mode'
+const INSTANCE_LIBRARY_DISPLAY_MODE_STORAGE_KEY = 'chronlink-instance-library-display-mode'
 
 export function getLastLibraryDisplayMode(): LibraryDisplayMode {
     const value = globalThis.localStorage?.getItem(LIBRARY_DISPLAY_MODE_STORAGE_KEY)

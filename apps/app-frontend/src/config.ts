@@ -1,6 +1,6 @@
 const trimTrailingSlash = (url: string) => url.replace(/\/$/, '')
 
-export const AxolotlBrandConfig = Object.freeze({
+export const ChronLinkBrandConfig = Object.freeze({
     productName: '竹络 ChronLink',
     shortProductName: '竹络',
     website: 'https://github.com/maoxinhe/ChronLink',

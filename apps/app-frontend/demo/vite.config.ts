@@ -12,7 +12,7 @@ process.chdir(projectRoot)
 
 /** Ships demo-data.json next to the built index.html, where a site can replace it. */
 const demoData: Plugin = {
-    name: 'axolotl-demo-data',
+    name: 'chronlink-demo-data',
     generateBundle() {
         this.emitFile({
             type: 'asset',

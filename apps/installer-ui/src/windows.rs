@@ -185,7 +185,7 @@ pub fn run() -> Result<(), String> {
     let mut event_loop =
         EventLoopBuilder::<UserEvent>::with_user_event().build();
     let window = WindowBuilder::new()
-        .with_title("Axolotl Launcher")
+        .with_title("竹络 ChronLink")
         .with_inner_size(LogicalSize::new(940.0, 620.0))
         .with_min_inner_size(LogicalSize::new(940.0, 620.0))
         .with_max_inner_size(LogicalSize::new(940.0, 620.0))
@@ -558,7 +558,7 @@ impl Drop for WebViewDataDirectory {
 
 fn webview_data_directory() -> Result<WebViewDataDirectory, String> {
     tempfile::Builder::new()
-        .prefix("axolotl-installer-webview-")
+        .prefix("chronlink-installer-webview-")
         .tempdir()
         .map(WebViewDataDirectory)
         .map_err(|error| {
@@ -622,8 +622,8 @@ fn validate_request(
         return Err(("resource", "notWritable"));
     }
     let write_test = resource_dir
-        .join(format!(".axolotl-write-test-{}", std::process::id()));
-    if fs::write(&write_test, b"Axolotl Launcher").is_err() {
+        .join(format!(".chronlink-write-test-{}", std::process::id()));
+    if fs::write(&write_test, b"ChronLink").is_err() {
         return Err(("resource", "notWritable"));
     }
     let _ = fs::remove_file(write_test);
@@ -658,7 +658,7 @@ fn start_install(
 ) {
     thread::spawn(move || {
         let status_path = env::temp_dir().join(format!(
-            "axolotl-installer-{}-{}.status",
+            "chronlink-installer-{}-{}.status",
             std::process::id(),
             thread_id_suffix()
         ));
@@ -696,7 +696,7 @@ fn start_uninstall(
 ) {
     thread::spawn(move || {
         let status_path = env::temp_dir().join(format!(
-            "axolotl-uninstaller-{}-{}.status",
+            "chronlink-uninstaller-{}-{}.status",
             std::process::id(),
             thread_id_suffix()
         ));
@@ -888,7 +888,7 @@ fn install_dir_requires_elevation(install_dir: &Path) -> bool {
     };
 
     let write_test = existing_directory.join(format!(
-        ".axolotl-install-write-test-{}-{}",
+        ".chronlink-install-write-test-{}-{}",
         std::process::id(),
         thread_id_suffix(),
     ));
@@ -896,7 +896,7 @@ fn install_dir_requires_elevation(install_dir: &Path) -> bool {
         .write(true)
         .create_new(true)
         .open(&write_test)
-        .and_then(|mut file| file.write_all(b"Axolotl Launcher"))
+        .and_then(|mut file| file.write_all(b"ChronLink"))
         .is_ok();
     let removed = fs::remove_file(&write_test).is_ok();
 
@@ -1151,20 +1151,16 @@ mod tests {
     #[test]
     fn nsis_option_keeps_name_outside_quoted_value() {
         assert_eq!(
-            nsis_value_option(
-                "INSTALL_DIR",
-                r"C:\Program Files\Axolotl Launcher",
-            ),
-            r#"/INSTALL_DIR="C:\Program Files\Axolotl Launcher""#,
+            nsis_value_option("INSTALL_DIR", r"C:\Program Files\ChronLink",),
+            r#"/INSTALL_DIR="C:\Program Files\ChronLink""#,
         );
     }
 
     #[test]
     fn uninstall_directory_is_the_last_unquoted_argument() {
-        for directory in [
-            r"C:\Program Files\Axolotl Launcher",
-            "D:\\游戏\\Axolotl Launcher\\",
-        ] {
+        for directory in
+            [r"C:\Program Files\ChronLink", "D:\\游戏\\ChronLink\\"]
+        {
             for delete_app_data in [false, true] {
                 let args = uninstaller_arguments(
                     &PathBuf::from(directory),
@@ -1201,7 +1197,7 @@ mod tests {
     #[test]
     fn uninstall_success_requires_completion_and_removed_executables() {
         let directory = std::env::temp_dir()
-            .join(format!("axolotl-uninstall-result-{}", std::process::id()));
+            .join(format!("chronlink-uninstall-result-{}", std::process::id()));
         fs::create_dir_all(&directory).unwrap();
         let status = directory.join("uninstall.status");
         assert!(uninstall_result(0, &status, &directory).is_err());
@@ -1228,8 +1224,10 @@ mod tests {
 
     #[test]
     fn uninstall_preserves_unicode_failure_paths() {
-        let directory = std::env::temp_dir()
-            .join(format!("axolotl-uninstall-unicode-{}", std::process::id()));
+        let directory = std::env::temp_dir().join(format!(
+            "chronlink-uninstall-unicode-{}",
+            std::process::id()
+        ));
         fs::create_dir_all(&directory).unwrap();
         let status = directory.join("uninstall.status");
         let message = r"error:Could not remove: D:\游戏\启动器.exe";
@@ -1271,7 +1269,7 @@ mod tests {
             .expect("test directory should be created");
 
         assert!(!install_dir_requires_elevation(
-            &directory.join("Axolotl Launcher")
+            &directory.join("竹络 ChronLink")
         ));
 
         fs::remove_dir_all(directory)
@@ -1280,13 +1278,13 @@ mod tests {
 
     #[test]
     fn wide_strings_preserve_windows_paths_and_end_with_null() {
-        let value = wide_null(r"C:\Downloads\Axolotl Launcher Setup.exe");
+        let value = wide_null(r"C:\Downloads\ChronLink Setup.exe");
 
         assert_eq!(value.last(), Some(&0));
         assert_eq!(
             String::from_utf16(&value[..value.len() - 1])
                 .expect("test path should be valid UTF-16"),
-            r"C:\Downloads\Axolotl Launcher Setup.exe"
+            r"C:\Downloads\ChronLink Setup.exe"
         );
     }
 

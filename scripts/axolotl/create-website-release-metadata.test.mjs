@@ -23,7 +23,7 @@ const release = (tag, assets) => ({
 })
 
 const temporaryDirectory = (t) => {
-    const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'axolotl-website-release-'))
+    const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'chronlink-website-release-'))
     t.after(() => fs.rmSync(directory, { recursive: true, force: true }))
     return directory
 }

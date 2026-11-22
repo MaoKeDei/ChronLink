@@ -7,7 +7,7 @@ import { spawnSync } from 'node:child_process'
 
 import { stageReleaseAssets } from './stage-release-assets.mjs'
 
-const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'axolotl-update-catalog-'))
+const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'chronlink-update-catalog-'))
 const releasePath = path.join(directory, 'release.json')
 const output = path.join(directory, 'catalog.json')
 const files = [

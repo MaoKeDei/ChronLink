@@ -2733,7 +2733,7 @@ mod tests {
             dialect: LinkedLauncherDialect::Hmcl,
             game_dir_mode: None,
         };
-        let target = root.path().join("axolotl-cache");
+        let target = root.path().join("chronlink-cache");
         extract_linked_natives(
             &direct,
             &[library],
@@ -2780,7 +2780,7 @@ mod tests {
             dialect: LinkedLauncherDialect::Hmcl,
             game_dir_mode: None,
         };
-        let target = root.path().join("axolotl-cache");
+        let target = root.path().join("chronlink-cache");
         extract_linked_natives(
             &direct,
             &[library],

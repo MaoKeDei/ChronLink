@@ -86,8 +86,8 @@ export async function setUpdatePreferences(preferences: UpdatePreferences): Prom
 export type BrowseContentSource =
     'all' | 'modrinth' | 'curseforge' | 'mcarchive' | 'planet_minecraft'
 
-const BROWSE_CONTENT_SOURCE_STORAGE_KEY = 'axolotl-browse-content-source'
-const BROWSE_DEFAULT_INSTANCE_STORAGE_KEY = 'axolotl-browse-default-instance'
+const BROWSE_CONTENT_SOURCE_STORAGE_KEY = 'chronlink-browse-content-source'
+const BROWSE_DEFAULT_INSTANCE_STORAGE_KEY = 'chronlink-browse-default-instance'
 
 export function getLastBrowseContentSource(): BrowseContentSource | null {
     const value = localStorage.getItem(BROWSE_CONTENT_SOURCE_STORAGE_KEY)

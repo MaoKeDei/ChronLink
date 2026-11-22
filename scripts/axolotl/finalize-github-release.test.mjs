@@ -18,7 +18,7 @@ const names = [
 ]
 
 function fixture(t, releaseTag = tag) {
-    const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'axolotl-finalize-'))
+    const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'chronlink-finalize-'))
     t.after(() => fs.rmSync(directory, { recursive: true, force: true }))
     const state = {
         release: {

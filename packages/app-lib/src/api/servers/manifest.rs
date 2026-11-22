@@ -1,4 +1,4 @@
-//! Server manifests and per-server metadata: the `axolotl-server.json`
+//! Server manifests and per-server metadata: the `chronlink-server.json`
 //! document, derived display info, and path helpers shared by the other
 //! `servers` submodules.
 
@@ -11,7 +11,7 @@ use crate::state::State;
 use crate::util::io;
 use crate::{ErrorKind, Result};
 
-const MANIFEST_FILE: &str = "axolotl-server.json";
+const MANIFEST_FILE: &str = "chronlink-server.json";
 const DEFAULT_JAR_NAME: &str = "server.jar";
 
 pub(super) fn default_stop_command() -> String {

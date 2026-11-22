@@ -60,7 +60,7 @@ const active = ref(false)
 const centerOpen = ref(false)
 const startupNotice = ref<RemoteAnnouncement | null>(null)
 const html = computed(() => renderString(selected.value?.content ?? ''))
-const stateKey = 'axolotl-remote-announcements-v2'
+const stateKey = 'chronlink-remote-announcements-v2'
 const read = reactive(new Set<string>())
 const queuedThisSession = new Set<string>()
 const startupNotified = new Set<string>()

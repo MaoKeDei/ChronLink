@@ -3,7 +3,7 @@ import { defineMessages, NewModal, useVIntl } from '@modrinth/ui'
 import { ref } from 'vue'
 
 import pandaMark from '@/assets/panda-mark.png'
-import { AxolotlBrandConfig } from '@/config'
+import { ChronLinkBrandConfig } from '@/config'
 
 const { formatMessage } = useVIntl()
 
@@ -50,7 +50,7 @@ defineExpose({ show })
             </div>
             <div class="min-w-0">
                 <p class="m-0 text-lg font-semibold text-[var(--color-text-primary)]">
-                    {{ AxolotlBrandConfig.productName }}
+                    {{ ChronLinkBrandConfig.productName }}
                 </p>
                 <p class="m-0 mt-1 text-sm text-[var(--color-text-tertiary)]">
                     {{ formatMessage(messages.tagline) }}
@@ -60,7 +60,7 @@ defineExpose({ show })
                 {{ formatMessage(messages.hint, { name: '猫星河' }) }}
             </p>
             <a
-                :href="AxolotlBrandConfig.repositoryUrl"
+                :href="ChronLinkBrandConfig.repositoryUrl"
                 target="_blank"
                 rel="noopener noreferrer"
                 class="inline-flex items-center gap-1.5 rounded-lg bg-surface-4 px-3 py-2 text-sm font-semibold text-[var(--color-text-primary)] transition-colors hover:bg-surface-5"

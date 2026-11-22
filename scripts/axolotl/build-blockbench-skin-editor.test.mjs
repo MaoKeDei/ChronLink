@@ -13,7 +13,7 @@ import {
 import { root } from './desktop-build-utils.mjs'
 
 function fixture(t) {
-    const repositoryRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'axolotl-blockbench-'))
+    const repositoryRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'chronlink-blockbench-'))
     t.after(() => fs.rmSync(repositoryRoot, { recursive: true, force: true }))
     const blockbench = path.join(repositoryRoot, 'third-party/blockbench')
     const outDir = path.join(repositoryRoot, 'out')

@@ -130,7 +130,7 @@ function onDrop(event: DragEvent) {
         class="flex min-w-0 flex-col items-center gap-[0.35rem]"
         :class="{ 'is-drag-target': dragActive }"
         :data-recipe-slot="recipeSlot"
-        @axolotl-recipe-slot-drop="onSlotDropEvent"
+        @chronlink-recipe-slot-drop="onSlotDropEvent"
         @dragenter="onDragEnter"
         @dragover="onDragOver"
         @dragleave="onDragLeave"

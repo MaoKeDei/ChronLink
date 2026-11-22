@@ -390,7 +390,7 @@ export function createThemeSuiteContext(
                 String(now.getDate()).padStart(2, '0'),
             ].join('')
             let destination = await save({
-                defaultPath: `axolotl-theme-${stamp}.zip`,
+                defaultPath: `chronlink-theme-${stamp}.zip`,
                 filters: [
                     {
                         name: formatMessage(themeSuiteMessages.archiveFilter),

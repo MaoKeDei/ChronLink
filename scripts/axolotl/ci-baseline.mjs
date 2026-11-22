@@ -1,7 +1,7 @@
 import { execFileSync } from 'node:child_process'
 
 export const scopeProtocol = 'cumulative-v1'
-const workflowPath = '.github/workflows/axolotl-ci.yml'
+const workflowPath = '.github/workflows/chronlink-ci.yml'
 
 function command(program, args) {
     return execFileSync(program, args, {
@@ -28,7 +28,7 @@ export function findSuccessfulBaseline({
             const response = JSON.parse(
                 run('gh', [
                     'api',
-                    `repos/${repository}/actions/workflows/axolotl-ci.yml/runs?branch=${encodeURIComponent(branch)}&event=push&status=success&per_page=100&page=${page}`,
+                    `repos/${repository}/actions/workflows/chronlink-ci.yml/runs?branch=${encodeURIComponent(branch)}&event=push&status=success&per_page=100&page=${page}`,
                 ]),
             )
             if (!Array.isArray(response.workflow_runs))

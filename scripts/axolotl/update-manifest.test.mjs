@@ -7,7 +7,7 @@ import path from 'node:path'
 import test from 'node:test'
 
 test('generate stable tagged URLs from draft assets and verify the repository and tag', () => {
-    const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'axolotl-manifest-'))
+    const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'chronlink-manifest-'))
     // At or above firstTagWithArtifacts, so the portable artifact is required.
     const tag = 'v1.11.0-beta.1'
     const releasePath = path.join(directory, 'release.json')
@@ -208,7 +208,7 @@ test('Windows ARM64 metadata is complete, signed and optional for historical rel
     const { createUpdateManifest, updaterTargets, portableArtifactName, portableTargets } =
         await import('./create-update-manifest.mjs')
     const { verifyUpdateManifest } = await import('./verify-update-manifest.mjs')
-    const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'axolotl-arm64-manifest-'))
+    const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'chronlink-arm64-manifest-'))
     t.after(() => fs.rmSync(directory, { recursive: true, force: true }))
     const tag = 'v1.11.0-beta.1'
     const names = [
@@ -275,7 +275,7 @@ test('a Windows-only release needs only the platforms it actually built', async 
     const { createUpdateManifest, portableArtifactName, portableTargets } =
         await import('./create-update-manifest.mjs')
     const { verifyUpdateManifest } = await import('./verify-update-manifest.mjs')
-    const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'axolotl-windows-only-'))
+    const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'chronlink-windows-only-'))
     t.after(() => fs.rmSync(directory, { recursive: true, force: true }))
     const tag = 'v1.11.2-beta.4'
     const signature = 'windows-signature'.repeat(6)

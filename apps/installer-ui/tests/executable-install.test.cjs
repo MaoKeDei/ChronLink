@@ -19,7 +19,7 @@ const helper = configuredHelper
           .find((candidate) => fs.existsSync(candidate))
 const compiler = path.join(process.env.LOCALAPPDATA || '', 'tauri/NSIS/makensis.exe')
 const directory = windows
-    ? fs.mkdtempSync(path.join(os.tmpdir(), 'axolotl-executable-test-'))
+    ? fs.mkdtempSync(path.join(os.tmpdir(), 'chronlink-executable-test-'))
     : undefined
 after(() => {
     if (directory) {

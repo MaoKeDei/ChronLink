@@ -17,7 +17,7 @@ import { fileURLToPath } from 'node:url'
 
 const script = fileURLToPath(new URL('downgrade-app-db.mjs', import.meta.url))
 const migrationsDir = fileURLToPath(new URL('../../packages/app-lib/migrations', import.meta.url))
-const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'axolotl-downgrade-'))
+const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'chronlink-downgrade-'))
 
 const CLOSE_BEHAVIOR = 20260903120000
 const OFFICIAL_LOGIN_PROOF = 20261002120000

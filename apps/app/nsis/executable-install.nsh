@@ -16,7 +16,7 @@ Function AxlLogExecutableInstall
   Exch $0
   Push $1
   ClearErrors
-  FileOpen $1 "$INSTDIR\.axolotl-install.log" a
+  FileOpen $1 "$INSTDIR\.chronlink-install.log" a
   ${IfNot} ${Errors}
     FileWrite $1 "$0$\r$\n"
     FileClose $1
@@ -69,7 +69,7 @@ FunctionEnd
   ${If} ${Errors}
   ${OrIf} $0 != 0
     Delete "$AxlExecutableStage"
-    !insertmacro AxlExecutableFailure "Could not verify or replace the executable. See .axolotl-install.log in the installation directory."
+    !insertmacro AxlExecutableFailure "Could not verify or replace the executable. See .chronlink-install.log in the installation directory."
   ${EndIf}
 !macroend
 

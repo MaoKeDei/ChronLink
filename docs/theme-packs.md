@@ -52,7 +52,7 @@ device names, and symlinks are rejected.
 }
 ```
 
-- `id` uses `[a-z0-9._-]`, starts with a letter or digit, does not end with `.`, is not a Windows device name, and the `axolotl-` prefix is reserved.
+- `id` uses `[a-z0-9._-]`, starts with a letter or digit, does not end with `.`, is not a Windows device name, and the `chronlink-` prefix is reserved.
 - `engines.axolotl` is a semver requirement checked against the running
   launcher version.
 - `tokens` must contain at least `--surface-1`, `--surface-3`, and

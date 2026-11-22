@@ -20,7 +20,7 @@ it('creates pack.mcmeta with legacy and ranged pack formats', () => {
 
 it('creates a datapack file name with a timestamp', () => {
     expect(createDatapackFileName('1.21', new Date('2026-01-02T03:04:05'))).toBe(
-        'axolotl-recipes-1.21-20260102-030405.zip',
+        'chronlink-recipes-1.21-20260102-030405.zip',
     )
 })
 

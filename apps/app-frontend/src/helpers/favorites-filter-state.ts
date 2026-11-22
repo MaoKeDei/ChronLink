@@ -1,4 +1,4 @@
-const FAVORITES_CATEGORY_FILTER_OPEN_STORAGE_KEY = 'axolotl-favorites-category-filter-open'
+const FAVORITES_CATEGORY_FILTER_OPEN_STORAGE_KEY = 'chronlink-favorites-category-filter-open'
 
 /**
  * Whether the favorites category filter starts expanded. The panel is open for

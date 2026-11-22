@@ -218,7 +218,7 @@ export async function mirrorRelease(
     }
     // Validate retention settings before any upload or deletion.
     retentionPlan([], { releaseCount, betaCount })
-    const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'axolotl-aliyunoss-'))
+    const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'chronlink-aliyunoss-'))
     try {
         run(['release', 'download', tag, '--repo', githubRepository(), '--dir', directory])
         for (const asset of release.assets)

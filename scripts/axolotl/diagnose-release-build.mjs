@@ -6,7 +6,7 @@ import path from 'node:path'
 const args = process.argv.slice(2)
 const diagnosticsDirectory = path.join(
   process.env.RUNNER_TEMP || os.tmpdir(),
-  'axolotl-release-debug',
+  'chronlink-release-debug',
 )
 
 function record(label, contents) {

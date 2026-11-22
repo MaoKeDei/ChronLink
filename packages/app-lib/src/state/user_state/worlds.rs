@@ -6,7 +6,7 @@ use serde_json::{Value, json};
 use std::collections::HashMap;
 
 pub(crate) fn domain(persistence: &Persistence) -> Domain {
-    Domain::new(persistence, "worlds", "axolotl-world-choices")
+    Domain::new(persistence, "worlds", "chronlink-world-choices")
 }
 pub(super) fn decode(
     raw: &Value,

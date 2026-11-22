@@ -176,7 +176,7 @@ export type ThemePackNavPage = {
 }
 
 /** Fired whenever the active theme source changes so the shell can re-read nav pages. */
-export const THEME_SOURCE_CHANGED_EVENT = 'axolotl-theme-source-changed'
+export const THEME_SOURCE_CHANGED_EVENT = 'chronlink-theme-source-changed'
 
 export function notifyThemeSourceChanged(source: string): void {
     window.dispatchEvent(new CustomEvent(THEME_SOURCE_CHANGED_EVENT, { detail: source }))

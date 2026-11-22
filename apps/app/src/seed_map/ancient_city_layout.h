@@ -4,7 +4,7 @@
 #include <stdint.h>
 #include <stddef.h>
 
-char *axolotl_seed_map_ancient_city_layout(
+char *chronlink_seed_map_ancient_city_layout(
     uint64_t seed,
     int32_t mc,
     int32_t x,

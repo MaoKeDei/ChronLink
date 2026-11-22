@@ -197,8 +197,10 @@ fn create_link_elevated_blocking(
     use std::os::windows::process::CommandExt;
     use std::process::Command;
 
-    let result_file = std::env::temp_dir()
-        .join(format!("axolotl-link-result-{}.json", uuid::Uuid::new_v4()));
+    let result_file = std::env::temp_dir().join(format!(
+        "chronlink-link-result-{}.json",
+        uuid::Uuid::new_v4()
+    ));
     let request = ElevatedLinkRequest {
         target: target.to_path_buf(),
         link: link.to_path_buf(),

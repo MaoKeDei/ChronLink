@@ -309,12 +309,34 @@ it('keeps navigation and all active actions inside the window with long names', 
                 expect(rect.left).toBeGreaterThanOrEqual(downloadRect.left)
                 expect(rect.right).toBeLessThanOrEqual(downloadRect.right)
             }
-            const actions = wrapper.getComponent(AppActionBar).findAll('button')
+            const headerRect = header.getBoundingClientRect()
+            // Only the controls that sit in the titlebar row itself: a popout
+            // menu renders its entries into a teleported layer, and those are
+            // positioned against their trigger rather than laid out beside it.
+            const actions = wrapper
+                .getComponent(AppActionBar)
+                .findAll('button')
+                .filter((action) => {
+                    const rect = action.element.getBoundingClientRect()
+                    return (
+                        rect.width > 0 &&
+                        rect.bottom > headerRect.top &&
+                        rect.top < headerRect.bottom
+                    )
+                })
             let previousRight = 0
+            const measured: string[] = []
             for (const action of actions) {
                 const rect = action.element.getBoundingClientRect()
+                const label =
+                    action.element.getAttribute('aria-label') ??
+                    (action.element.textContent ?? '').trim().slice(0, 24)
+                measured.push(`${label}@${rect.left.toFixed(1)}..${rect.right.toFixed(1)}`)
                 expect(rect.width).toBeGreaterThanOrEqual(20)
-                expect(rect.left).toBeGreaterThanOrEqual(previousRight)
+                expect(
+                    rect.left,
+                    `overlap at ${windowWidth}px / ${fontSize}px: ${measured.join(' | ')}`,
+                ).toBeGreaterThanOrEqual(previousRight)
                 expect(rect.right).toBeLessThanOrEqual(header.getBoundingClientRect().right)
                 expect(
                     action.element.contains(
