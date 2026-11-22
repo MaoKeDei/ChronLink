@@ -623,7 +623,7 @@ fn validate_request(
     }
     let write_test = resource_dir
         .join(format!(".chronlink-write-test-{}", std::process::id()));
-    if fs::write(&write_test, b"竹络 ChronLink").is_err() {
+    if fs::write(&write_test, b"ChronLink").is_err() {
         return Err(("resource", "notWritable"));
     }
     let _ = fs::remove_file(write_test);
@@ -896,7 +896,7 @@ fn install_dir_requires_elevation(install_dir: &Path) -> bool {
         .write(true)
         .create_new(true)
         .open(&write_test)
-        .and_then(|mut file| file.write_all(b"竹络 ChronLink"))
+        .and_then(|mut file| file.write_all(b"ChronLink"))
         .is_ok();
     let removed = fs::remove_file(&write_test).is_ok();
 
@@ -1151,20 +1151,16 @@ mod tests {
     #[test]
     fn nsis_option_keeps_name_outside_quoted_value() {
         assert_eq!(
-            nsis_value_option(
-                "INSTALL_DIR",
-                r"C:\Program Files\ChronLink",
-            ),
+            nsis_value_option("INSTALL_DIR", r"C:\Program Files\ChronLink",),
             r#"/INSTALL_DIR="C:\Program Files\ChronLink""#,
         );
     }
 
     #[test]
     fn uninstall_directory_is_the_last_unquoted_argument() {
-        for directory in [
-            r"C:\Program Files\ChronLink",
-            "D:\\游戏\\ChronLink\\",
-        ] {
+        for directory in
+            [r"C:\Program Files\ChronLink", "D:\\游戏\\ChronLink\\"]
+        {
             for delete_app_data in [false, true] {
                 let args = uninstaller_arguments(
                     &PathBuf::from(directory),
@@ -1228,8 +1224,10 @@ mod tests {
 
     #[test]
     fn uninstall_preserves_unicode_failure_paths() {
-        let directory = std::env::temp_dir()
-            .join(format!("chronlink-uninstall-unicode-{}", std::process::id()));
+        let directory = std::env::temp_dir().join(format!(
+            "chronlink-uninstall-unicode-{}",
+            std::process::id()
+        ));
         fs::create_dir_all(&directory).unwrap();
         let status = directory.join("uninstall.status");
         let message = r"error:Could not remove: D:\游戏\启动器.exe";

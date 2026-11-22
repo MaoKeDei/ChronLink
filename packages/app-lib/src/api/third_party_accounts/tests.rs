@@ -91,11 +91,9 @@ fn credential_adapter_reuses_the_shared_store_and_provider_namespace() {
     );
     let keys = host.store().unwrap().keys();
     assert!(keys.len() > 1);
-    assert!(
-        keys.iter()
-            .all(|key| key
-                .starts_with("chronlink-account:third-party:shimu:oauth"))
-    );
+    assert!(keys.iter().all(|key| {
+        key.starts_with("chronlink-account:third-party:shimu:oauth")
+    }));
     oauth_credentials::write(&store, None).unwrap();
     assert!(host.store().unwrap().keys().is_empty());
 }

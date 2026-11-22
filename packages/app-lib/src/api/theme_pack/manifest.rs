@@ -359,7 +359,8 @@ impl ThemePackManifest {
     /// launcher builds compare on the release triple so the packs written for
     /// the upcoming stable are not rejected while testing it.
     pub fn supports_launcher(&self, version: &semver::Version) -> bool {
-        let Ok(requirement) = semver::VersionReq::parse(&self.engines.chronlink)
+        let Ok(requirement) =
+            semver::VersionReq::parse(&self.engines.chronlink)
         else {
             return false;
         };

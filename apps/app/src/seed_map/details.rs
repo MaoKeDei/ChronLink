@@ -374,7 +374,11 @@ pub fn structure_details(
         return Err(io::Error::other("The structure query is invalid."));
     }
     let supported = unsafe {
-        super::chronlink_seed_map_capability(mc, 1, query.dimension.as_cubiomes())
+        super::chronlink_seed_map_capability(
+            mc,
+            1,
+            query.dimension.as_cubiomes(),
+        )
     } as u32;
     if supported & query.feature_mask == 0 {
         return Err(io::Error::other(
@@ -532,7 +536,11 @@ pub fn underground_tile(request: UndergroundRequest) -> io::Result<Vec<u8>> {
         ));
     }
     let supported = unsafe {
-        super::chronlink_seed_map_capability(mc, 3, tile.dimension.as_cubiomes())
+        super::chronlink_seed_map_capability(
+            mc,
+            3,
+            tile.dimension.as_cubiomes(),
+        )
     } as u32;
     if request.layers & !supported != 0 {
         return Err(io::Error::other(

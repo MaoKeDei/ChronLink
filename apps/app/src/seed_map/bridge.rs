@@ -35,12 +35,12 @@ pub(super) fn ensure_available() -> std::io::Result<()> {
                         if version() != 2 || revision() != 0xa49d5bc5b709e6e2 {
                             return Err(libloading::Error::IncompatibleSize);
                         }
-                        let _: libloading::Symbol<*const ()> =
-                            library.get(b"chronlink_seed_map_java_version\0")?;
+                        let _: libloading::Symbol<*const ()> = library
+                            .get(b"chronlink_seed_map_java_version\0")?;
                         let _: libloading::Symbol<*const ()> =
                             library.get(b"chronlink_seed_map_render\0")?;
-                        let _: libloading::Symbol<*const ()> =
-                            library.get(b"chronlink_seed_map_find_features\0")?;
+                        let _: libloading::Symbol<*const ()> = library
+                            .get(b"chronlink_seed_map_find_features\0")?;
                         let _: libloading::Symbol<*const ()> =
                             library.get(b"chronlink_seed_map_get_spawn\0")?;
                         let _: libloading::Symbol<*const ()> =
@@ -54,14 +54,15 @@ pub(super) fn ensure_available() -> std::io::Result<()> {
                             .get(b"chronlink_seed_map_structure_details\0")?;
                         let _: libloading::Symbol<*const ()> = library
                             .get(b"chronlink_seed_map_ancient_city_layout\0")?;
-                        let _: libloading::Symbol<*const ()> =
-                            library.get(b"chronlink_seed_map_generate_loot\0")?;
+                        let _: libloading::Symbol<*const ()> = library
+                            .get(b"chronlink_seed_map_generate_loot\0")?;
                         let _: libloading::Symbol<*const ()> =
                             library.get(b"chronlink_seed_map_free_result\0")?;
                         let _: libloading::Symbol<*const ()> =
                             library.get(b"chronlink_seed_map_underground\0")?;
-                        let _: libloading::Symbol<*const ()> = library
-                            .get(b"chronlink_seed_map_scan_ores_cancellable\0")?;
+                        let _: libloading::Symbol<*const ()> = library.get(
+                            b"chronlink_seed_map_scan_ores_cancellable\0",
+                        )?;
                         let _: libloading::Symbol<*const ()> = library
                             .get(b"chronlink_seed_map_underground_chunk\0")?;
                     }
