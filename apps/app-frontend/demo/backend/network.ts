@@ -22,8 +22,8 @@ export function showAnnouncements(list: RemoteAnnouncement[]) {
 const routes: Route[] = [
     {
         matches: (url) =>
-            url.host === 'chronlink-update.camzy.uno' &&
-            url.pathname === '/api/public/announcements',
+            url.host === 'user.camzy.tech' &&
+            url.pathname === '/launcher/v2/api/public/announcements',
         respond: () => json({ announcements: shownAnnouncements }),
     },
 ]

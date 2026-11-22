@@ -227,7 +227,7 @@ async function refresh() {
             const [version, channel] = await Promise.all([getVersion(), getUpdateChannel()])
             endpoint = new URL(
                 import.meta.env.VITE_AXO_ANNOUNCEMENTS_URL ||
-                    'https://chronlink-update.camzy.uno/api/public/announcements',
+                    'https://user.camzy.tech/launcher/v2/api/public/announcements',
             )
             endpoint.searchParams.set('version', version)
             endpoint.searchParams.set('channel', channel === 'release' ? 'stable' : 'beta')
