@@ -25,7 +25,7 @@ jobs:
     # reaches a branch or tag pushed by a maintainer.
     if: ${{ github.actor != 'dependabot[bot]' }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 60
     steps:
       - name: Check out source
         if: ${{ github.event_name != 'delete' }}
@@ -50,7 +50,7 @@ jobs:
             exit 0
           fi
 
-          cnb_url="${CNB_REPO_URL_HTTPS:-https://cnb.cool/maoxinhe/ChronLink.git}"
+          cnb_url="${CNB_REPO_URL_HTTPS:-https://cnb.cool/maio.ke/launcher.git}"
           token_user="${CNB_TOKEN_USER_NAME:-cnb}"
           auth="$(printf '%s:%s' "$token_user" "$CNB_TOKEN" | base64 -w0)"
           git_cnb() {
