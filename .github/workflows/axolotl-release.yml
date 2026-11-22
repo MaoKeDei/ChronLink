@@ -319,7 +319,7 @@ jobs:
       - name: Upload artifacts to R2 and rebuild catalog
         env:
           CLOUD_UPLOAD_TOKEN: ${{ secrets.CLOUD_UPLOAD_TOKEN }}
-          CLOUD_CDN_URL: https://dl.camzy.tech
+          CLOUD_CDN_URL: https://chronlink-dl.camzy.uno
           CLOUD_NOTES_FILE: release-check/cloud-notes.md
           REQUIRE_UPLOAD: '1'
         run: node scripts/axolotl/publish-cloud-release.mjs release-check/update-server-catalog.json "${RELEASE_TAG}"
