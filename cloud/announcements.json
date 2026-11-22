@@ -1,21 +1,3 @@
 {
-    "announcements": [
-        {
-            "id": "ui-test-1795330973",
-            "title": "竹络用户中心联调公告",
-            "summary": "这条用于验证公告中心合并展示。",
-            "content": "如果你在公告中心看到这条，说明控制台到用户侧的链路是通的。",
-            "type": "notification",
-            "priority": "normal",
-            "channels": [
-                "release",
-                "beta"
-            ],
-            "starts_at": "2026-11-21T23:30:00.000Z",
-            "ends_at": null,
-            "action_label": null,
-            "action_url": null,
-            "published_at": "2026-11-22T07:02:55.000Z"
-        }
-    ]
+    "announcements": []
 }
