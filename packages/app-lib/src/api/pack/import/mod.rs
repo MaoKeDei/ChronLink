@@ -106,7 +106,7 @@ pub async fn get_importable_instances(
 ) -> crate::Result<Vec<ImportableInstance>> {
     let instances = match launcher_type {
         ImportLauncherType::ChronLink => {
-            get_axolotl_instances(&base_path).await
+            get_chronlink_instances(&base_path).await
         }
         ImportLauncherType::ModrinthApp => {
             get_modrinth_app_instances(&base_path).await
