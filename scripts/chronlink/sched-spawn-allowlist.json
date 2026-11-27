@@ -478,20 +478,31 @@
     {
       "file": "apps/app/src/api/utils.rs",
       "form": "spawn_blocking",
-      "count": 2,
-      "reason": "phase-0 baseline: blocking work on the shared blocking pool, which L0 must stop using (T3.6)",
+      "count": 4,
+      "reason": "reviewed MC World Explorer integration: awaited blocking worker that probes, downloads, checksum-verifies and extracts the external viewer inside the launcher data directory, both spawn sites host that work and hold no scheduler managed resource (D17)",
       "sites": [
         "highlight_in_folder: tauri::async_runtime::spawn_blocking(move || {",
-        "open_path: tauri::async_runtime::spawn_blocking(move || {"
+        "open_path: tauri::async_runtime::spawn_blocking(move || {",
+        "world_explorer_install: tauri::async_runtime::spawn_blocking(move || {",
+        "world_explorer_open: tauri::async_runtime::spawn_blocking(move || {"
       ]
     },
     {
       "file": "apps/app/src/api/utils.rs",
       "form": "std::fs",
-      "count": 1,
-      "reason": "phase-0 baseline: synchronous file I/O; must not appear in L0 or inside a critical section (D17)",
+      "count": 10,
+      "reason": "reviewed MC World Explorer integration: bounded reads of the viewer's portable settings.properties and archive extraction into the launcher-owned tools directory, no L0 path and no critical section (D17)",
       "sites": [
-        "read_file_tail: let mut file = std::fs::File::open(path)?;"
+        "read_file_tail: let mut file = std::fs::File::open(path)?;",
+        "world_explorer_apply_saves_root: if std::fs::create_dir_all(parent).is_err() {",
+        "world_explorer_apply_saves_root: let existing = std::fs::read_to_string(&settings).ok();",
+        "world_explorer_apply_saves_root: std::fs::write(&settings, updated).is_ok()",
+        "world_explorer_candidates: let Ok(entries) = std::fs::read_dir(&sub) else { continue };",
+        "world_explorer_install: let bytes = std::fs::read(&archive_path).ok()?;",
+        "world_explorer_install: let mut created = std::fs::File::create(&output).ok()?;",
+        "world_explorer_install: std::fs::create_dir_all(&output).ok()?;",
+        "world_explorer_install: std::fs::create_dir_all(parent).ok()?;",
+        "world_explorer_scan_dir: let entries = std::fs::read_dir(dir).ok()?;"
       ]
     },
     {
