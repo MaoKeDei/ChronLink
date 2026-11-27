@@ -8,7 +8,7 @@ it.each(['1.11.0', '1.11.0-beta.4'])(
         const openUrl = vi.fn().mockResolvedValue(undefined)
         await openManualAppUpdate(version, openUrl)
         expect(openUrl).toHaveBeenCalledExactlyOnceWith(
-            `https://github.com/maoxinhe/ChronLink/releases/tag/v${version}`,
+            `https://github.com/MaoKeDei/ChronLink/releases/tag/v${version}`,
         )
     },
 )
@@ -17,7 +17,7 @@ it('keeps version delimiters inside a single release tag path segment', async ()
     const openUrl = vi.fn()
     await openManualAppUpdate('1.2.3+build /?#', openUrl)
     expect(openUrl).toHaveBeenCalledExactlyOnceWith(
-        'https://github.com/maoxinhe/ChronLink/releases/tag/v1.2.3%2Bbuild%20%2F%3F%23',
+        'https://github.com/MaoKeDei/ChronLink/releases/tag/v1.2.3%2Bbuild%20%2F%3F%23',
     )
 })
 

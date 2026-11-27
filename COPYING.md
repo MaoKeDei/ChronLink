@@ -1,6 +1,6 @@
 # 授权许可 / License
 
-Copyright (c) 2026 ChronLink (https://github.com/maoxinhe/ChronLink)
+Copyright (c) 2026 ChronLink (https://github.com/MaoKeDei/ChronLink)
 
 本仓库中的内容——包括源代码、文档、图标与界面素材及其他资源——依据
 **知识共享 署名-非商业性使用-相同方式共享 4.0 国际许可协议（CC BY-NC-SA 4.0）** 授权使用。

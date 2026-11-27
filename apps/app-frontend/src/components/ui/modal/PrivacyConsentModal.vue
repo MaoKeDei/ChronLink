@@ -141,7 +141,7 @@ defineExpose({ show })
                 <Button
                     type="quiet"
                     :disabled="saving"
-                    @click="openUrl('https://github.com/maoxinhe/ChronLink')"
+                    @click="openUrl('https://github.com/MaoKeDei/ChronLink')"
                     ><ExternalIcon />
                     {{ formatMessage(messages.privacyPolicy) }}
                 </Button>

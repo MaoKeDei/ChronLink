@@ -1,6 +1,6 @@
 pub const PRODUCT_NAME: &str = "竹络 ChronLink";
 pub const SHORT_PRODUCT_NAME: &str = "竹络";
-pub const WEBSITE: &str = "https://github.com/maoxinhe/ChronLink";
+pub const WEBSITE: &str = "https://github.com/MaoKeDei/ChronLink";
 pub const BUNDLE_IDENTIFIER: &str = "tech.camzy.chronlink";
 pub const DEEP_LINK_SCHEME: &str = "chronlink";
 

@@ -4,14 +4,14 @@
   <p><strong>跨平台 Minecraft 桌面客户端 · 竹青配色 · 熊猫竹节图标 · 鸿蒙字体</strong></p>
 
   <p>
-    <a href="https://github.com/maoxinhe/ChronLink/actions">
-      <img src="https://img.shields.io/github/actions/workflow/status/maoxinhe/ChronLink/chronlink-ci.yml?style=for-the-badge&logo=github" alt="Desktop CI" />
+    <a href="https://github.com/MaoKeDei/ChronLink/actions">
+      <img src="https://img.shields.io/github/actions/workflow/status/MaoKeDei/ChronLink/chronlink-ci.yml?style=for-the-badge&logo=github" alt="Desktop CI" />
     </a>
-    <a href="https://github.com/maoxinhe/ChronLink/releases">
-      <img src="https://img.shields.io/github/downloads/maoxinhe/ChronLink/total?style=for-the-badge&logo=github" alt="Downloads" />
+    <a href="https://github.com/MaoKeDei/ChronLink/releases">
+      <img src="https://img.shields.io/github/downloads/MaoKeDei/ChronLink/total?style=for-the-badge&logo=github" alt="Downloads" />
     </a>
-    <a href="https://github.com/maoxinhe/ChronLink/stargazers">
-      <img src="https://img.shields.io/github/stars/maoxinhe/ChronLink?style=for-the-badge&logo=github&color=4c8b4f" alt="Stars" />
+    <a href="https://github.com/MaoKeDei/ChronLink/stargazers">
+      <img src="https://img.shields.io/github/stars/MaoKeDei/ChronLink?style=for-the-badge&logo=github&color=4c8b4f" alt="Stars" />
     </a>
     <a href="./apps/app/COPYING.md">
       <img src="https://img.shields.io/badge/License-GPL--3.0-blue.svg?style=for-the-badge" alt="License: GPL-3.0" />
@@ -55,7 +55,7 @@ _(注：本项目是调用 Modrinth 公开 API 的独立客户端，与 Rinth, I
 
 ## 下载与安装
 
-请前往 [GitHub Releases](https://github.com/maoxinhe/ChronLink/releases/latest) 下载适合你操作系统的最新安装包。
+请前往 [GitHub Releases](https://github.com/MaoKeDei/ChronLink/releases/latest) 下载适合你操作系统的最新安装包。
 已安装的用户每次均可通过内置的 Tauri 签名校验机制，自动在后台完成更新，无需手动下载安装更新。
 
 | 系统平台                | 推荐下载文件                              |
@@ -65,7 +65,7 @@ _(注：本项目是调用 Modrinth 公开 API 的独立客户端，与 Rinth, I
 
 ## 贡献者
 
-感谢所有为竹络 ChronLink 做出贡献的开发者与社区伙伴。完整名单见 [贡献者列表](https://github.com/maoxinhe/ChronLink/graphs/contributors)。
+感谢所有为竹络 ChronLink 做出贡献的开发者与社区伙伴。完整名单见 [贡献者列表](https://github.com/MaoKeDei/ChronLink/graphs/contributors)。
 
 ---
 
@@ -81,8 +81,8 @@ _(注：本项目是调用 Modrinth 公开 API 的独立客户端，与 Rinth, I
 
 <a href="https://www.star-history.com/?repos=maoxinhe%2FChronLink">
  <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=maoxinhe/ChronLink&type=date&theme=dark&legend=top-left" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=maoxinhe/ChronLink&type=date&legend=top-left" />
-   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=maoxinhe/ChronLink&type=date&legend=top-left" />
+   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=MaoKeDei/ChronLink&type=date&theme=dark&legend=top-left" />
+   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=MaoKeDei/ChronLink&type=date&legend=top-left" />
+   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=MaoKeDei/ChronLink&type=date&legend=top-left" />
  </picture>
 </a>

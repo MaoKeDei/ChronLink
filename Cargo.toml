@@ -17,7 +17,7 @@ members = [
 [workspace.package]
 edition = "2024"
 rust-version = "1.94.0"
-repository = "https://github.com/maoxinhe/ChronLink"
+repository = "https://github.com/MaoKeDei/ChronLink"
 
 [workspace.dependencies]
 async-minecraft-ping = { path = "packages/async-minecraft-ping" }
