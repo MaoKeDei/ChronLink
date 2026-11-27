@@ -1292,6 +1292,7 @@ fn world_explorer_locate_for<R: Runtime>(
 }
 
 /// Return the detected MC World Explorer executable path, if any.
+#[tracing::instrument(skip_all, level = "info")]
 #[tauri::command]
 pub fn world_explorer_probe<R: Runtime>(
     app: tauri::AppHandle<R>,
@@ -1303,6 +1304,7 @@ pub fn world_explorer_probe<R: Runtime>(
 
 /// Extract the downloaded MC World Explorer archive into the launcher data
 /// directory and return the executable path inside it.
+#[tracing::instrument(skip_all, level = "info")]
 #[tauri::command]
 pub async fn world_explorer_install<R: Runtime>(
     app: tauri::AppHandle<R>,
@@ -1350,6 +1352,7 @@ pub async fn world_explorer_install<R: Runtime>(
 /// Launch MC World Explorer with `saves_dir` as its saves root.
 /// `Some(true)` = launched and the saves root was aligned, `Some(false)` =
 /// launched but the editor keeps its own saves root, `None` = not installed.
+#[tracing::instrument(skip_all, level = "info")]
 #[tauri::command]
 pub async fn world_explorer_open<R: Runtime>(
     app: tauri::AppHandle<R>,
