@@ -185,13 +185,24 @@ async function loadGithubRelease(url) {
     return await response.json()
 }
 
+async function loadLatestOrNull() {
+    try {
+        return await loadGithubRelease(`${githubApiBaseUrl}/releases/latest`)
+    } catch (error) {
+        if (/failed \(404\)/.test(error.message)) return null
+        throw error
+    }
+}
+
 async function getGithubRelease() {
     return await loadGithubRelease(`${githubApiBaseUrl}/releases/tags/${encodeURIComponent(tag)}`)
 }
 
 async function getLatestGithubRelease() {
-    const latest = await loadGithubRelease(`${githubApiBaseUrl}/releases/latest`)
-    if (!isExcludedRelease(latest.tag_name)) return latest
+    // /releases/latest answers 404 when the repository has no stable release
+    // yet (every published tag is a prerelease), so fall back to the list.
+    const latest = await loadLatestOrNull()
+    if (latest && !isExcludedRelease(latest.tag_name)) return latest
 
     for (let page = 1; ; page++) {
         const releases = await loadGithubRelease(
@@ -199,9 +210,9 @@ async function getLatestGithubRelease() {
         )
         const release = selectLatestStableRelease(releases)
         if (release) return release
-        if (releases.length < 100) {
-            throw new Error('No eligible stable GitHub release was found')
-        }
+        // Early in a prerelease-only history there is no stable release yet;
+        // report none instead of failing the mirror.
+        if (releases.length < 100) return null
     }
 }
 
@@ -345,7 +356,8 @@ async function finalizeRelease() {
         getLatestGithubRelease(),
     ])
     verifyRelease(githubRelease, tag, { published: true })
-    const isLatestRelease = githubRelease.tag_name === latestGithubRelease.tag_name
+    const isLatestRelease =
+        latestGithubRelease !== null && githubRelease.tag_name === latestGithubRelease.tag_name
     const release = await ensureRelease(githubRelease)
     const mirroredNames = await mirrorGithubAssets(release, githubRelease)
     const manifest = createCnbManifest(githubManifest, mirroredNames)
