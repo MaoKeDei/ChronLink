@@ -41,6 +41,9 @@ main:
           script: |
             apt-get update -qq
             apt-get install -y -qq nodejs npm >/dev/null
+        - name: rustfmt
+          script: |
+            rustup component add rustfmt
         - name: formatting
           script: |
             cargo fmt --all -- --check
