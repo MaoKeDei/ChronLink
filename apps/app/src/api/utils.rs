@@ -1268,7 +1268,7 @@ fn world_explorer_unescape(value: &str) -> String {
 }
 
 const WORLD_EXPLORER_ARCHIVE_SHA256: &str =
-    "4ca31718e4479c725f53d032a2c3e2404cf9739c093d48037cfcea9f551727f6";
+    "8532b004e69c9ced2e8f0584970b50ad770f53c442f38fc29da2db62f7af7e21";
 
 fn world_explorer_local_dir<R: Runtime>(
     app: &tauri::AppHandle<R>,

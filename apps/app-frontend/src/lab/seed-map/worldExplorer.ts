@@ -7,7 +7,7 @@ const EXECUTABLE_STORAGE_KEY = 'chronlink-world-explorer-executable'
 export const WORLD_EXPLORER_RELEASES_URL =
     'https://github.com/huang3337/MC-World-Explorer/releases/latest'
 export const WORLD_EXPLORER_ARCHIVE_URL =
-    'https://dl.camzy.tech/tools/world-explorer/0.8.1/MC-World-Explorer-0.8.1-windows-x64.zip'
+    'https://dl.camzy.tech/tools/world-explorer/0.8.1/MC-World-Explorer-0.8.1-chronlink-win64.zip'
 const ARCHIVE_NAME = 'mc-world-explorer.zip'
 
 export type WorldExplorerLaunchResult = 'aligned' | 'launched' | 'missing'
