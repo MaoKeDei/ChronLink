@@ -1,0 +1,51 @@
+# CNB 流水线：把「每次提交都要验一遍」的便宜检查放到国内节点跑，
+# GitHub 只负责 PR 校验和打 tag 时的 Windows 打包。
+#
+# 覆盖内容：
+#   check-frontend  前端类型检查 + 格式化 + lint（几分钟，不占 GitHub 额度）
+#   check-rust      Rust 格式 + 调度白名单闸门（不编译，避免拉整套 webkit 依赖）
+#
+# 真正需要编译 Rust 的验证仍留给 GitHub release 或本机 Windows 打包。
+
+main:
+  push:
+    - name: check-frontend
+      docker:
+        image: node:22
+      stages:
+        - name: install
+          script: |
+            corepack enable
+            pnpm install --frozen-lockfile --prefer-offline
+        - name: submodules
+          script: |
+            git submodule update --init --recursive --depth 1 || true
+        - name: typecheck
+          script: |
+            cd apps/app-frontend
+            node_modules/.bin/vue-tsc --noEmit
+        - name: formatting
+          script: |
+            cd apps/app-frontend
+            node_modules/.bin/prettier --check src
+        - name: lint
+          script: |
+            cd apps/app-frontend
+            node_modules/.bin/eslint src
+
+    - name: check-rust
+      docker:
+        image: rust:1
+      stages:
+        - name: install-node
+          script: |
+            apt-get update -qq
+            apt-get install -y -qq nodejs npm >/dev/null
+        - name: formatting
+          script: |
+            cargo fmt --all -- --check
+        - name: scheduler-gates
+          script: |
+            node scripts/chronlink/sched-bare-spawn-check.mjs
+            node scripts/chronlink/sched-tag-check.mjs
+            node scripts/chronlink/sched-unbounded-sender-check.mjs
