@@ -9,6 +9,8 @@ import {
     useRelativeTime,
     useVIntl,
 } from '@modrinth/ui'
+import { open } from '@tauri-apps/plugin-dialog'
+import { openUrl } from '@tauri-apps/plugin-opener'
 import dayjs from 'dayjs'
 import { ref } from 'vue'
 
@@ -22,6 +24,11 @@ import {
     sortWorlds,
 } from '@/helpers/worlds.ts'
 import { readSeedMapLevelDat } from '@/lab/seed-map'
+import {
+    openInWorldExplorer,
+    rememberWorldExplorerPath,
+    WORLD_EXPLORER_RELEASES_URL,
+} from '@/lab/seed-map/worldExplorer'
 
 export type SeedMapWorldImport = {
     seed: string
@@ -34,7 +41,7 @@ const emit = defineEmits<{
     import: [selection: SeedMapWorldImport]
 }>()
 
-const { handleError } = injectNotificationManager()
+const { handleError, addNotification } = injectNotificationManager()
 const { formatMessage } = useVIntl()
 const formatRelativeTime = useRelativeTime()
 
@@ -44,8 +51,34 @@ const worlds = ref<SingleplayerWorld[]>([])
 const selectedInstance = ref<GameInstance | null>(null)
 const loading = ref(false)
 const importingWorldPath = ref<string | null>(null)
+const worldExplorerBusy = ref(false)
+const worldExplorerMissing = ref(false)
 
 const messages = defineMessages({
+    openExternal: {
+        id: 'app.lab.seed-map.import-world.open-external',
+    },
+    openExternalHint: {
+        id: 'app.lab.seed-map.import-world.open-external-hint',
+    },
+    worldExplorerTitle: {
+        id: 'app.lab.seed-map.import-world.world-explorer-title',
+    },
+    worldExplorerAligned: {
+        id: 'app.lab.seed-map.import-world.world-explorer-aligned',
+    },
+    worldExplorerLaunched: {
+        id: 'app.lab.seed-map.import-world.world-explorer-launched',
+    },
+    worldExplorerMissing: {
+        id: 'app.lab.seed-map.import-world.world-explorer-missing',
+    },
+    worldExplorerPick: {
+        id: 'app.lab.seed-map.import-world.world-explorer-pick',
+    },
+    worldExplorerDownload: {
+        id: 'app.lab.seed-map.import-world.world-explorer-download',
+    },
     title: {
         id: 'app.lab.seed-map.import-world.title',
         defaultMessage: 'Load a seed from your instances',
@@ -141,6 +174,47 @@ async function importWorld(world: SingleplayerWorld) {
 }
 
 defineExpose({ show })
+
+async function launchWorldExplorer() {
+    const instance = selectedInstance.value
+    if (!instance || worldExplorerBusy.value) return
+    worldExplorerBusy.value = true
+    try {
+        const instancePath = await get_full_path(instance.id)
+        const result = await openInWorldExplorer(`${instancePath}/saves`)
+        if (result === 'missing') {
+            worldExplorerMissing.value = true
+            return
+        }
+        worldExplorerMissing.value = false
+        addNotification({
+            title: formatMessage(messages.worldExplorerTitle),
+            text: formatMessage(
+                result === 'aligned'
+                    ? messages.worldExplorerAligned
+                    : messages.worldExplorerLaunched,
+            ),
+            type: 'success',
+        })
+    } catch (error) {
+        handleError(error)
+    } finally {
+        worldExplorerBusy.value = false
+    }
+}
+
+async function pickWorldExplorer() {
+    if (worldExplorerBusy.value) return
+    const picked = await open({
+        multiple: false,
+        directory: false,
+        filters: [{ name: 'MC World Explorer', extensions: ['exe'] }],
+    }).catch(() => null)
+    if (typeof picked !== 'string') return
+    rememberWorldExplorerPath(picked)
+    worldExplorerMissing.value = false
+    await launchWorldExplorer()
+}
 </script>
 
 <template>
@@ -224,6 +298,34 @@ defineExpose({ show })
                         />
                         <ChevronRightIcon v-else class="seed-import-row-chevron" />
                     </button>
+                </div>
+                <div class="seed-import-external">
+                    <Button
+                        type="outlined"
+                        size="2xs"
+                        :disabled="worldExplorerBusy || importingWorldPath !== null"
+                        @click="launchWorldExplorer"
+                    >
+                        <SpinnerIcon v-if="worldExplorerBusy" class="animate-spin" />
+                        {{ formatMessage(messages.openExternal) }}
+                    </Button>
+                    <p v-if="worldExplorerMissing" class="seed-import-hint">
+                        {{ formatMessage(messages.worldExplorerMissing) }}
+                        <button class="seed-import-link" type="button" @click="pickWorldExplorer">
+                            {{ formatMessage(messages.worldExplorerPick) }}
+                        </button>
+                        ·
+                        <button
+                            class="seed-import-link"
+                            type="button"
+                            @click="openUrl(WORLD_EXPLORER_RELEASES_URL)"
+                        >
+                            {{ formatMessage(messages.worldExplorerDownload) }}
+                        </button>
+                    </p>
+                    <p v-else class="seed-import-hint">
+                        {{ formatMessage(messages.openExternalHint) }}
+                    </p>
                 </div>
             </div>
         </div>
@@ -336,5 +438,22 @@ defineExpose({ show })
     font-size: 0.85rem;
     text-overflow: ellipsis;
     white-space: nowrap;
+}
+
+.seed-import-external {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    padding-top: 0.15rem;
+}
+
+.seed-import-link {
+    padding: 0;
+    border: none;
+    background: none;
+    color: var(--color-brand);
+    font: inherit;
+    cursor: pointer;
+    text-decoration: underline;
 }
 </style>

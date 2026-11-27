@@ -10985,6 +10985,12 @@
   "app.lab.seed-map.import-world.choose-world": {
     "message": "Choose a singleplayer world"
   },
+  "app.lab.seed-map.import-world.download": {
+    "message": "Download"
+  },
+  "app.lab.seed-map.import-world.missing": {
+    "message": "MC World Explorer was not found."
+  },
   "app.lab.seed-map.import-world.last-played": {
     "message": "Played {ago}"
   },
@@ -10997,8 +11003,32 @@
   "app.lab.seed-map.import-world.no-worlds": {
     "message": "This instance has no singleplayer worlds yet."
   },
+  "app.lab.seed-map.import-world.open-external": {
+    "message": "Open in MC World Explorer"
+  },
+  "app.lab.seed-map.import-world.open-external-hint": {
+    "message": "Launch the external world viewer on this instance's saves folder."
+  },
+  "app.lab.seed-map.import-world.pick": {
+    "message": "Choose the executable"
+  },
   "app.lab.seed-map.import-world.title": {
     "message": "Load a seed from your instances"
+  },
+  "app.lab.seed-map.import-world.world-explorer-aligned": {
+    "message": "Launched and pointed at this instance's saves folder."
+  },
+  "app.lab.seed-map.import-world.world-explorer-launched": {
+    "message": "Launched. Add the saves folder manually if it is not listed."
+  },
+  "app.lab.seed-map.import-world.world-explorer-missing": {
+    "message": "MC World Explorer was not found."
+  },
+  "app.lab.seed-map.import-world.world-explorer-pick": {
+    "message": "Choose the executable"
+  },
+  "app.lab.seed-map.import-world.world-explorer-title": {
+    "message": "MC World Explorer"
   },
   "app.lab.seed-map.invert-selection": {
     "message": "Invert"

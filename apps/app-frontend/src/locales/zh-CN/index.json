@@ -10985,6 +10985,12 @@
   "app.lab.seed-map.import-world.choose-world": {
     "message": "选择一个单人世界"
   },
+  "app.lab.seed-map.import-world.download": {
+    "message": "前往下载"
+  },
+  "app.lab.seed-map.import-world.missing": {
+    "message": "未检测到 MC World Explorer。"
+  },
   "app.lab.seed-map.import-world.last-played": {
     "message": "{ago}游玩过"
   },
@@ -10997,8 +11003,32 @@
   "app.lab.seed-map.import-world.no-worlds": {
     "message": "该实例还没有单人世界。"
   },
+  "app.lab.seed-map.import-world.open-external": {
+    "message": "用 MC World Explorer 打开"
+  },
+  "app.lab.seed-map.import-world.open-external-hint": {
+    "message": "用外部世界查看器打开这个实例的存档目录。"
+  },
+  "app.lab.seed-map.import-world.pick": {
+    "message": "选择程序"
+  },
   "app.lab.seed-map.import-world.title": {
     "message": "从实例世界载入种子"
+  },
+  "app.lab.seed-map.import-world.world-explorer-aligned": {
+    "message": "已启动，并已指向这个实例的存档目录。"
+  },
+  "app.lab.seed-map.import-world.world-explorer-launched": {
+    "message": "已启动。如果没有列出存档，请手动添加存档目录。"
+  },
+  "app.lab.seed-map.import-world.world-explorer-missing": {
+    "message": "未检测到 MC World Explorer。"
+  },
+  "app.lab.seed-map.import-world.world-explorer-pick": {
+    "message": "选择程序"
+  },
+  "app.lab.seed-map.import-world.world-explorer-title": {
+    "message": "MC World Explorer"
   },
   "app.lab.seed-map.invert-selection": {
     "message": "反选"
