@@ -1,4 +1,5 @@
-import { appDataDir, mkdir, writeFile } from '@tauri-apps/plugin-fs'
+import { appDataDir, join } from '@tauri-apps/api/path'
+import { mkdir, writeFile } from '@tauri-apps/plugin-fs'
 
 import { invoke } from '@/helpers/invoke'
 
@@ -50,9 +51,9 @@ export async function installWorldExplorer(): Promise<string | null> {
     }
     const bytes = new Uint8Array(await response.arrayBuffer())
     const dataDir = await appDataDir()
-    const toolsDir = `${dataDir}/tools`
-    await mkdir(`${toolsDir}/MC-World-Explorer`, { recursive: true })
-    const archivePath = `${toolsDir}/${ARCHIVE_NAME}`
+    const toolsDir = await join(dataDir, 'tools')
+    await mkdir(await join(toolsDir, 'MC-World-Explorer'), { recursive: true })
+    const archivePath = await join(toolsDir, ARCHIVE_NAME)
     await writeFile(archivePath, bytes)
     const installed = await invoke<string | null>('plugin:utils|world_explorer_install', {
         archivePath,
