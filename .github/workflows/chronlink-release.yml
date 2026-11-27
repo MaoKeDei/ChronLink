@@ -16,10 +16,7 @@ on:
           - all
           - github
           - update-server
-          - website
           - cnb
-          - gitlink
-          - aliyunoss
           - discord
   push:
     tags:
@@ -70,9 +67,8 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           node --test scripts/chronlink/release-policy.test.mjs scripts/chronlink/windows-package-architecture.test.mjs
-          node --test scripts/chronlink/aliyunoss-release.test.mjs
           node --test scripts/chronlink/set-version.test.mjs
-          node --test scripts/chronlink/update-manifest.test.mjs scripts/chronlink/finalize-github-release.test.mjs scripts/chronlink/publish-update-server.test.mjs scripts/chronlink/cnb-release.test.mjs scripts/chronlink/gitlink-release.test.mjs scripts/chronlink/create-website-release-metadata.test.mjs
+          node --test scripts/chronlink/update-manifest.test.mjs scripts/chronlink/finalize-github-release.test.mjs scripts/chronlink/publish-update-server.test.mjs scripts/chronlink/cnb-release.test.mjs scripts/chronlink/create-website-release-metadata.test.mjs
           node scripts/chronlink/create-update-server-catalog.test.mjs
           node scripts/chronlink/check-migrations.mjs --release
           node scripts/chronlink/brand-guard.mjs
@@ -365,19 +361,6 @@ jobs:
             release-check/release.json \
             "${RELEASE_TAG}"
 
-  sync-website-release-data:
-    name: Sync release data to the website repository
-    needs: [verify-and-publish]
-    if: ${{ !cancelled() && needs.verify-and-publish.result == 'success' && (github.event_name == 'push' || inputs.target == 'all' || inputs.target == 'website') }}
-    uses: ./.github/workflows/sync-website-release-data.yml
-    with:
-      tag: ${{ inputs.tag || github.ref_name }}
-      release-metadata-artifact: published-release-metadata
-      deploy-unchanged: ${{ github.event_name == 'workflow_dispatch' }}
-    secrets:
-      WEBSITE_SYNC_APP_PRIVATE_KEY: ${{ secrets.WEBSITE_SYNC_APP_PRIVATE_KEY }}
-      WEBSITE_SYNC_TOKEN: ${{ secrets.WEBSITE_SYNC_TOKEN }}
-
   mirror-cnb:
     name: Mirror release to CNB
     needs: verify-and-publish
@@ -427,79 +410,3 @@ jobs:
           node scripts/chronlink/verify-update-manifest.mjs \
             cnb-release/final/latest.json "${RELEASE_TAG}" cnb
 
-  mirror-aliyunoss:
-    name: Mirror release to Aliyun OSS
-    needs: verify-and-publish
-    if: ${{ !cancelled() && needs.verify-and-publish.result == 'success' && (github.event_name == 'push' || inputs.target == 'all' || inputs.target == 'aliyunoss') }}
-    runs-on: ubuntu-24.04
-    timeout-minutes: 45
-    permissions:
-      contents: read
-    concurrency:
-      group: aliyunoss-release-mirror
-      cancel-in-progress: false
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          ref: ${{ github.sha }}
-      - name: Setup Node.js
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
-        with:
-          node-version-file: .nvmrc
-      - name: Install OSS SDK
-        run: npm install --prefix "$RUNNER_TEMP/aliyunoss-sdk" --ignore-scripts --no-audit --no-fund ali-oss@6.23.0
-      - name: Download published release metadata
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          name: published-release-metadata
-          path: release-check
-      - name: Upload all release assets and prune expired versions
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          ALIYUN_OSS_SDK_DIR: ${{ runner.temp }}/aliyunoss-sdk
-          ALIYUN_OSS_REGION: ${{ secrets.ALIYUN_OSS_REGION }}
-          ALIYUN_OSS_BUCKET: ${{ secrets.ALIYUN_OSS_BUCKET }}
-          ALIYUN_OSS_ACCESS_KEY_ID: ${{ secrets.ALIYUN_OSS_ACCESS_KEY_ID }}
-          ALIYUN_OSS_ACCESS_KEY_SECRET: ${{ secrets.ALIYUN_OSS_ACCESS_KEY_SECRET }}
-          ALIYUN_OSS_STS_TOKEN: ${{ secrets.ALIYUN_OSS_STS_TOKEN }}
-          RELEASE_RETENTION_COUNT: ${{ vars.RELEASE_RETENTION_COUNT || '3' }}
-          BETA_RETENTION_COUNT: ${{ vars.BETA_RETENTION_COUNT || '3' }}
-        run: node scripts/chronlink/aliyunoss-release.mjs release-check/release.json "${RELEASE_TAG}"
-
-  mirror-gitlink:
-    name: Mirror release to GitLink
-    needs: verify-and-publish
-    if: ${{ !cancelled() && needs.verify-and-publish.result == 'success' && (github.event_name == 'push' || inputs.target == 'all' || inputs.target == 'gitlink') }}
-    runs-on: ubuntu-24.04
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          ref: ${{ github.sha }}
-      - name: Setup Node.js
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
-        with:
-          node-version-file: .nvmrc
-      - name: Download published release metadata
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          name: published-release-metadata
-          path: release-check
-      - name: Mirror published release to GitLink
-        env:
-          GITLINK_TOKEN: ${{ secrets.GITLINK_TOKEN }}
-          GITLINK_REPO_SLUG: ${{ vars.GITLINK_REPO_SLUG }}
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          set -euo pipefail
-          if [[ -z "${GITLINK_TOKEN:-}" ]]; then
-            echo "GITLINK_TOKEN is not configured"
-            exit 1
-          fi
-
-          node scripts/chronlink/gitlink-release.mjs finalize "${RELEASE_TAG}" gitlink-release/final
-      - name: Verify mirrored GitLink release without a token
-        env:
-          GITLINK_REPO_SLUG: ${{ vars.GITLINK_REPO_SLUG }}
-        run: node scripts/chronlink/gitlink-release.mjs verify "${RELEASE_TAG}"
