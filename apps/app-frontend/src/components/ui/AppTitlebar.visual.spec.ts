@@ -296,10 +296,12 @@ it('keeps navigation and all active actions inside the window with long names', 
                 `instance link at ${windowWidth}px / ${fontSize}px`,
             ).toBeGreaterThanOrEqual(2 * fontSize)
             const download = wrapper.get('button[aria-label="Downloads"]').element as HTMLElement
+            // Every length in the pill is an integer at 16px and 20px root font
+            // sizes; one pixel is Chromium's rounding of the scroll box.
             expect(
-                download.scrollWidth,
+                download.scrollWidth - download.clientWidth,
                 `download contents at ${windowWidth}px / ${fontSize}px`,
-            ).toBeLessThanOrEqual(download.clientWidth)
+            ).toBeLessThanOrEqual(1)
             const downloadRect = download.getBoundingClientRect()
             for (const control of download.querySelectorAll(
                 ':scope > svg, :scope > span:last-child',
