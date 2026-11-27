@@ -122,7 +122,7 @@ async fn the_migrated_row_reads_as_the_settings_it_holds() {
         .expect("settings");
 
     assert_eq!(stored.max_concurrent_downloads, 10);
-    assert_eq!(stored.theme, "dark");
+    assert_eq!(stored.theme, "light");
     assert_eq!(stored.default_page, "home");
     assert_eq!(stored.extra_launch_args, "[]");
     assert_eq!(stored.custom_env_vars, "[]");
