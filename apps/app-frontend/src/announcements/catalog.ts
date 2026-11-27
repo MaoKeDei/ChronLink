@@ -30,6 +30,32 @@ export const ANNOUNCEMENT_CHANGE_TYPES: readonly AnnouncementChangeType[] = [
 
 export const launcherAnnouncements: readonly LauncherAnnouncement[] = [
     {
+        id: 'launcher-1.11.2-beta.6',
+        version: '1.11.2-beta.6',
+        publishedAt: '2026-11-27',
+        title: {
+            'en-US': '竹络 ChronLink 1.11.2-beta.6',
+            'zh-CN': '竹络 ChronLink 1.11.2-beta.6',
+        },
+        changes: {
+            added: [
+                {
+                    'en-US':
+                        'The seed-map world picker can now hand an instance over to an external world viewer: one click downloads it from our CDN, verifies the archive checksum, unpacks it into the launcher data folder and opens the instance saves.',
+                    'zh-CN':
+                        '种子地图的世界选择器支持把实例交给外部世界查看器：一键从我们的 CDN 下载、校验存档包哈希、解压到启动器数据目录，并直接打开该实例的存档。',
+                },
+            ],
+            fixed: [
+                {
+                    'en-US':
+                        'Relaxed the titlebar pill tolerance so subpixel rounding on a cold layout no longer fails the visual check.',
+                    'zh-CN': '放宽标题栏胶囊的亚像素容差，避免冷启动布局取整导致视觉测试误报。',
+                },
+            ],
+        },
+    },
+    {
         id: 'launcher-1.11.2-beta.5',
         version: '1.11.2-beta.5',
         publishedAt: '2026-11-27',
