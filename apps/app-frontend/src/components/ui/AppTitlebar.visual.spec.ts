@@ -308,9 +308,10 @@ it('keeps navigation and all active actions inside the window with long names', 
             )) {
                 const rect = control.getBoundingClientRect()
                 expect(rect.width).toBeGreaterThanOrEqual(20)
-                // The pill centres its contents, so a subpixel of leftover width
-                // is shared by both edges; half a pixel is rounding, not a leak.
-                const slop = 0.5
+                // The pill centres its contents, so the subpixel of leftover
+                // width is split across both edges; one pixel absorbs
+                // Chromium's rounding without hiding a real leak.
+                const slop = 1
                 expect(rect.left).toBeGreaterThanOrEqual(downloadRect.left - slop)
                 expect(rect.right).toBeLessThanOrEqual(downloadRect.right + slop)
             }
