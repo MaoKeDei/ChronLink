@@ -25,6 +25,7 @@ import {
 } from '@/helpers/worlds.ts'
 import { readSeedMapLevelDat } from '@/lab/seed-map'
 import {
+    installWorldExplorer,
     openInWorldExplorer,
     rememberWorldExplorerPath,
     WORLD_EXPLORER_RELEASES_URL,
@@ -203,6 +204,24 @@ async function launchWorldExplorer() {
     }
 }
 
+async function downloadWorldExplorer() {
+    if (worldExplorerBusy.value) return
+    worldExplorerBusy.value = true
+    try {
+        const installed = await installWorldExplorer()
+        if (!installed) {
+            await openUrl(WORLD_EXPLORER_RELEASES_URL)
+            return
+        }
+        worldExplorerMissing.value = false
+        await launchWorldExplorer()
+    } catch (error) {
+        handleError(error)
+    } finally {
+        worldExplorerBusy.value = false
+    }
+}
+
 async function pickWorldExplorer() {
     if (worldExplorerBusy.value) return
     const picked = await open({
@@ -318,7 +337,8 @@ async function pickWorldExplorer() {
                         <button
                             class="seed-import-link"
                             type="button"
-                            @click="openUrl(WORLD_EXPLORER_RELEASES_URL)"
+                            :disabled="worldExplorerBusy"
+                            @click="downloadWorldExplorer"
                         >
                             {{ formatMessage(messages.worldExplorerDownload) }}
                         </button>

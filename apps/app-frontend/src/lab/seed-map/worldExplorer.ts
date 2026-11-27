@@ -1,8 +1,13 @@
+import { appDataDir, mkdir, writeFile } from '@tauri-apps/plugin-fs'
+
 import { invoke } from '@/helpers/invoke'
 
 const EXECUTABLE_STORAGE_KEY = 'chronlink-world-explorer-executable'
 export const WORLD_EXPLORER_RELEASES_URL =
     'https://github.com/huang3337/MC-World-Explorer/releases/latest'
+export const WORLD_EXPLORER_ARCHIVE_URL =
+    'https://dl.camzy.tech/tools/world-explorer/0.8.1/MC-World-Explorer-0.8.1-windows-x64.zip'
+const ARCHIVE_NAME = 'mc-world-explorer.zip'
 
 export type WorldExplorerLaunchResult = 'aligned' | 'launched' | 'missing'
 
@@ -30,6 +35,30 @@ export async function probeWorldExplorer(): Promise<string | null> {
     }).catch(() => null)
     if (detected) rememberWorldExplorerPath(detected)
     return detected ?? null
+}
+
+/**
+ * Download our mirrored archive and unpack it into the launcher data folder.
+ * Returns the installed executable path, or null when the download or the
+ * extraction failed.
+ */
+export async function installWorldExplorer(): Promise<string | null> {
+    const { fetch: httpFetch } = await import('@tauri-apps/plugin-http')
+    const response = await httpFetch(WORLD_EXPLORER_ARCHIVE_URL, { method: 'GET' })
+    if (!response.ok) {
+        throw new Error(`MC World Explorer download failed (${response.status})`)
+    }
+    const bytes = new Uint8Array(await response.arrayBuffer())
+    const dataDir = await appDataDir()
+    const toolsDir = `${dataDir}/tools`
+    await mkdir(`${toolsDir}/MC-World-Explorer`, { recursive: true })
+    const archivePath = `${toolsDir}/${ARCHIVE_NAME}`
+    await writeFile(archivePath, bytes)
+    const installed = await invoke<string | null>('plugin:utils|world_explorer_install', {
+        archivePath,
+    })
+    if (installed) rememberWorldExplorerPath(installed)
+    return installed ?? null
 }
 
 /**

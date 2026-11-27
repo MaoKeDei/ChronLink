@@ -10986,7 +10986,7 @@
     "message": "Choose a singleplayer world"
   },
   "app.lab.seed-map.import-world.download": {
-    "message": "Download"
+    "message": "Download and install"
   },
   "app.lab.seed-map.import-world.missing": {
     "message": "MC World Explorer was not found."

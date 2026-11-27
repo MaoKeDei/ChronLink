@@ -1,4 +1,5 @@
 use serde::{Deserialize, Serialize};
+use tauri::Manager;
 use tauri::Runtime;
 use tauri_plugin_opener::OpenerExt;
 use theseus::{
@@ -10,6 +11,8 @@ use crate::api::{Result, TheseusSerializableError};
 use async_zip::tokio::write::ZipFileWriter;
 use async_zip::{Compression, ZipEntryBuilder};
 use dashmap::DashMap;
+use sha2::{Digest, Sha256};
+use std::io::Read;
 use std::path::{Path, PathBuf};
 use theseus::prelude::canonicalize;
 use tokio::io::AsyncWriteExt;
@@ -32,6 +35,7 @@ pub fn init<R: Runtime>() -> tauri::plugin::TauriPlugin<R> {
             get_opening_command,
             get_minecraft_news,
             world_explorer_probe,
+            world_explorer_install,
             world_explorer_open
         ])
         .build()
@@ -1232,24 +1236,94 @@ fn world_explorer_unescape(value: &str) -> String {
     out
 }
 
+const WORLD_EXPLORER_ARCHIVE_SHA256: &str =
+    "4ca31718e4479c725f53d032a2c3e2404cf9739c093d48037cfcea9f551727f6";
+
+fn world_explorer_local_dir<R: Runtime>(app: &tauri::AppHandle<R>) -> Option<PathBuf> {
+    app.path()
+        .app_data_dir()
+        .ok()
+        .map(|dir| dir.join("tools").join("MC-World-Explorer"))
+}
+
+fn world_explorer_locate_for<R: Runtime>(
+    app: &tauri::AppHandle<R>,
+    hint: Option<&str>,
+) -> Option<PathBuf> {
+    if let Some(dir) = world_explorer_local_dir(app) {
+        if let Some(found) = world_explorer_lookup_dir(&dir) {
+            return Some(found);
+        }
+    }
+    world_explorer_locate(hint)
+}
+
 /// Return the detected MC World Explorer executable path, if any.
 #[tauri::command]
-pub fn world_explorer_probe(hint: Option<String>) -> Option<String> {
-    world_explorer_locate(hint.as_deref()).map(|path| path.to_string_lossy().to_string())
+pub fn world_explorer_probe<R: Runtime>(
+    app: tauri::AppHandle<R>,
+    hint: Option<String>,
+) -> Option<String> {
+    world_explorer_locate_for(&app, hint.as_deref())
+        .map(|path| path.to_string_lossy().to_string())
+}
+
+/// Extract the downloaded MC World Explorer archive into the launcher data
+/// directory and return the executable path inside it.
+#[tauri::command]
+pub async fn world_explorer_install<R: Runtime>(
+    app: tauri::AppHandle<R>,
+    archive_path: PathBuf,
+) -> Option<String> {
+    let target = world_explorer_local_dir(&app)?;
+    tauri::async_runtime::spawn_blocking(move || {
+        let bytes = std::fs::read(&archive_path).ok()?;
+        let digest = format!("{:x}", Sha256::digest(&bytes));
+        if digest != WORLD_EXPLORER_ARCHIVE_SHA256 {
+            tracing::error!("MC World Explorer archive checksum mismatch: {}", digest);
+            return None;
+        }
+        let mut cursor = std::io::Cursor::new(&bytes);
+        let mut archive = zip::ZipArchive::new(&mut cursor).ok()?;
+        for index in 0..archive.len() {
+            let mut entry = archive.by_index(index).ok()?;
+            let Some(relative) = entry.enclosed_name() else {
+                continue;
+            };
+            let output = target.join(relative);
+            if entry.is_dir() {
+                std::fs::create_dir_all(&output).ok()?;
+                continue;
+            }
+            if let Some(parent) = output.parent() {
+                std::fs::create_dir_all(parent).ok()?;
+            }
+            let mut created = std::fs::File::create(&output).ok()?;
+            let mut entry_bytes = Vec::new();
+            entry.read_to_end(&mut entry_bytes).ok()?;
+            std::io::Write::write_all(&mut created, &entry_bytes).ok()?;
+        }
+        world_explorer_lookup_dir(&target).map(|path| path.to_string_lossy().to_string())
+    })
+    .await
+    .ok()
+    .flatten()
 }
 
 /// Launch MC World Explorer with `saves_dir` as its saves root.
 /// `Some(true)` = launched and the saves root was aligned, `Some(false)` =
 /// launched but the editor keeps its own saves root, `None` = not installed.
 #[tauri::command]
-pub async fn world_explorer_open(
+pub async fn world_explorer_open<R: Runtime>(
+    app: tauri::AppHandle<R>,
     saves_dir: PathBuf,
     executable: Option<PathBuf>,
 ) -> Option<bool> {
+    let fallback = world_explorer_locate_for(&app, None);
     tauri::async_runtime::spawn_blocking(move || {
         let executable = match executable
             .filter(|path| path.is_file())
-            .or_else(|| world_explorer_locate(None))
+            .or(fallback)
         {
             Some(executable) => executable,
             None => return None,

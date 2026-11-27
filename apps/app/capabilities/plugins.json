@@ -73,6 +73,9 @@
         },
         {
           "url": "https://mod.mcimirror.top/*"
+        },
+        {
+          "url": "https://dl.camzy.tech/*"
         }
       ]
     },
@@ -134,6 +137,12 @@
         },
         {
           "path": "$CONFIG/servers/**"
+        },
+        {
+          "path": "$APPDATA/tools"
+        },
+        {
+          "path": "$APPDATA/tools/**"
         }
       ]
     },

@@ -10986,7 +10986,7 @@
     "message": "选择一个单人世界"
   },
   "app.lab.seed-map.import-world.download": {
-    "message": "前往下载"
+    "message": "一键下载安装"
   },
   "app.lab.seed-map.import-world.missing": {
     "message": "未检测到 MC World Explorer。"
