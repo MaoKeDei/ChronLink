@@ -1,7 +1,118 @@
 {
   "schema": 1,
-  "generated_at": "2026-11-27T11:06:57.774Z",
+  "generated_at": "2026-11-27T12:51:12.848Z",
   "versions": [
+    {
+      "version": "1.11.2-beta.6",
+      "channel": "beta",
+      "pub_date": "2026-11-27T12:51:12.847Z",
+      "notes": "# 竹络 ChronLink 1.11.2-beta.6\n\n发布日期 / Published: 2026-11-27\n\n## 中文\n\n### 新增\n\n- 种子地图的世界选择器支持把实例交给外部世界查看器：一键从我们的 CDN 下载、校验存档包哈希、解压到启动器数据目录，并直接打开该实例的存档。\n\n### Bug 修复\n\n- 放宽标题栏胶囊的亚像素容差，避免冷启动布局取整导致视觉测试误报。\n\n## English\n\n### Added\n\n- The seed-map world picker can now hand an instance over to an external world viewer: one click downloads it from our CDN, verifies the archive checksum, unpacks it into the launcher data folder and opens the instance saves.\n\n### Fixed\n\n- Relaxed the titlebar pill tolerance so subpixel rounding on a cold layout no longer fails the visual check.\n\n",
+      "force_update": false,
+      "platforms": {
+        "windows-aarch64": {
+          "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRY1gzcjZYWVVYTlVkcEZHaUlFMG5sS0hnUHNWSkRRWTI5NHdrdXJxVFZTODU5ZGZ5RFNoWDZCREhhYlJJR1hxbjVOS1A1dVBOL25JTGJUZWRoeUZOdDB4ZHZhc0lYL3drPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk1NzgzMjg2CWZpbGU6Q2hyb25MaW5rXzEuMTEuMi1iZXRhLjZfYXJtNjQtc2V0dXAubnNpcy56aXAKMHlhMmdSK0EyRXc3TGsvaDBIRkZ4UEcrWHdoVWUycXdDVnRVbWFjbUFnVmlIN0lpMDY1Sm9TQnV6RGdiaDlwcmY4c0F1ZnZMU1gzc0o3TUhueFp5Qmc9PQo=",
+          "url": "https://dl.camzy.tech/dist/1.11.2-beta.6/ChronLink_1.11.2-beta.6_arm64-setup.nsis.zip",
+          "sha256": "5cda8964cfb87aac7cd855a026b86da4d114d22aa18d9b54837d246548478c40",
+          "size": 72788460
+        },
+        "windows-x86_64": {
+          "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRY1gzcjZYWVVYTlN2dTA1ajV5bzh5Z2dzT05DOG5LZTNqNnNVNGFSSHN6TWRYS1hBMXV2TE80dnd2bW14dm1yZFFEMHNFbGcvZEhQUFFmemZUWU5GamkzcmhGRkRXbndnPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk1NzgyOTU2CWZpbGU6Q2hyb25MaW5rXzEuMTEuMi1iZXRhLjZfeDY0LXNldHVwLm5zaXMuemlwCjQ5YUVvL1U3cm5meG5BbVBNM3pzdnVnUnBZMTI3Ym1qOTZURW9uVFFVOSt1OUM0dk1KNkRpdUEzb2ZVaThZN1hTRnJoZGpaczR5TWZPazlCVVVxcEFBPT0K",
+          "url": "https://dl.camzy.tech/dist/1.11.2-beta.6/ChronLink_1.11.2-beta.6_x64-setup.nsis.zip",
+          "sha256": "bec0c50002d71a5fc94b56aa6130928cc1daf2e1c3ce675abfe51e557a8f7d3b",
+          "size": 78270902
+        }
+      },
+      "artifacts": [
+        {
+          "kind": "updater",
+          "variant": "tauri",
+          "platform": "windows-aarch64",
+          "architecture": "aarch64",
+          "relative_path": "dist/1.11.2-beta.6/ChronLink_1.11.2-beta.6_arm64-setup.nsis.zip",
+          "download_url": "https://dl.camzy.tech/dist/1.11.2-beta.6/ChronLink_1.11.2-beta.6_arm64-setup.nsis.zip",
+          "sha256": "5cda8964cfb87aac7cd855a026b86da4d114d22aa18d9b54837d246548478c40",
+          "size": 72788460,
+          "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRY1gzcjZYWVVYTlVkcEZHaUlFMG5sS0hnUHNWSkRRWTI5NHdrdXJxVFZTODU5ZGZ5RFNoWDZCREhhYlJJR1hxbjVOS1A1dVBOL25JTGJUZWRoeUZOdDB4ZHZhc0lYL3drPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk1NzgzMjg2CWZpbGU6Q2hyb25MaW5rXzEuMTEuMi1iZXRhLjZfYXJtNjQtc2V0dXAubnNpcy56aXAKMHlhMmdSK0EyRXc3TGsvaDBIRkZ4UEcrWHdoVWUycXdDVnRVbWFjbUFnVmlIN0lpMDY1Sm9TQnV6RGdiaDlwcmY4c0F1ZnZMU1gzc0o3TUhueFp5Qmc9PQo="
+        },
+        {
+          "kind": "installer",
+          "variant": "modern",
+          "platform": "windows",
+          "architecture": "aarch64",
+          "relative_path": "dist/1.11.2-beta.6/ChronLink_1.11.2-beta.6_arm64_modern-setup.exe",
+          "download_url": "https://dl.camzy.tech/dist/1.11.2-beta.6/ChronLink_1.11.2-beta.6_arm64_modern-setup.exe",
+          "sha256": "4196443660d96a9c38f30528473d9a06f056208ba9c3bd10c52f381da3e1f3df",
+          "size": 72788284,
+          "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRY1gzcjZYWVVYTldybGNYaStuSGlpb3RTY2dxVGU5RllBZ1p5UUE2NWwvZU5kQzVySFVtQnVRZlRMRjB0UGhnMHZ5cWN1U3hyS2lucG82UVp0UnFCV1RSQkdReFFsUXc0PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk1NzgzMjg2CWZpbGU6Q2hyb25MaW5rXzEuMTEuMi1iZXRhLjZfYXJtNjQtc2V0dXAuZXhlCkxuNzlMcGkyRW41ZE1jZVZKVW0ybnlxK0JuWlFWY2JrdE11VnI0cTJoNGZnNk9aV1gvOUEzZFY0VCs5WUNRRklMcjVwdVJlZlJoa0ZuRzRtV3dKb0RnPT0K"
+        },
+        {
+          "kind": "installer",
+          "variant": "native",
+          "platform": "windows",
+          "architecture": "aarch64",
+          "relative_path": "dist/1.11.2-beta.6/ChronLink_1.11.2-beta.6_arm64_nsis-setup.exe",
+          "download_url": "https://dl.camzy.tech/dist/1.11.2-beta.6/ChronLink_1.11.2-beta.6_arm64_nsis-setup.exe",
+          "sha256": "888562e4754f10e02495e4386779e1f2f3ee7a11c06e26e1359e0cd04bec5f8b",
+          "size": 72260887,
+          "signature": null
+        },
+        {
+          "kind": "portable",
+          "variant": "portable",
+          "platform": "windows",
+          "architecture": "aarch64",
+          "relative_path": "dist/1.11.2-beta.6/ChronLink_1.11.2-beta.6_arm64_portable.zip",
+          "download_url": "https://dl.camzy.tech/dist/1.11.2-beta.6/ChronLink_1.11.2-beta.6_arm64_portable.zip",
+          "sha256": "a7f59575b6f5ecb25226e33840b637f8c42b4001bfd20e1d447a68635262eb30",
+          "size": 95675032,
+          "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRY1gzcjZYWVVYTmVQVXQyYjhXRHo2U1g1Y290V0xuZUlIK21hOWZ0SGwrU1FmdDE0eFR1STBHMUNDVERvd0hrMElaT2ZIbUxxdFdvbFlLTkw0QkVOVkYzSkhqQStpNmdjPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk1NzgzNDczCWZpbGU6Q2hyb25MaW5rXzEuMTEuMi1iZXRhLjZfYXJtNjRfcG9ydGFibGUuemlwCi84bHNKbTk5N2Zsa2lVTHJCcUNQWEJVYmgzUnlKaERmZkxNdy9DTkFoUC9KSnRrYm1KSDZ6QTBveHRrRnJVeldSWWVVdlFwL3B0Vi9aM2xhV2tweER3PT0K"
+        },
+        {
+          "kind": "updater",
+          "variant": "tauri",
+          "platform": "windows-x86_64",
+          "architecture": "x86_64",
+          "relative_path": "dist/1.11.2-beta.6/ChronLink_1.11.2-beta.6_x64-setup.nsis.zip",
+          "download_url": "https://dl.camzy.tech/dist/1.11.2-beta.6/ChronLink_1.11.2-beta.6_x64-setup.nsis.zip",
+          "sha256": "bec0c50002d71a5fc94b56aa6130928cc1daf2e1c3ce675abfe51e557a8f7d3b",
+          "size": 78270902,
+          "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRY1gzcjZYWVVYTlN2dTA1ajV5bzh5Z2dzT05DOG5LZTNqNnNVNGFSSHN6TWRYS1hBMXV2TE80dnd2bW14dm1yZFFEMHNFbGcvZEhQUFFmemZUWU5GamkzcmhGRkRXbndnPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk1NzgyOTU2CWZpbGU6Q2hyb25MaW5rXzEuMTEuMi1iZXRhLjZfeDY0LXNldHVwLm5zaXMuemlwCjQ5YUVvL1U3cm5meG5BbVBNM3pzdnVnUnBZMTI3Ym1qOTZURW9uVFFVOSt1OUM0dk1KNkRpdUEzb2ZVaThZN1hTRnJoZGpaczR5TWZPazlCVVVxcEFBPT0K"
+        },
+        {
+          "kind": "installer",
+          "variant": "modern",
+          "platform": "windows",
+          "architecture": "x86_64",
+          "relative_path": "dist/1.11.2-beta.6/ChronLink_1.11.2-beta.6_x64_modern-setup.exe",
+          "download_url": "https://dl.camzy.tech/dist/1.11.2-beta.6/ChronLink_1.11.2-beta.6_x64_modern-setup.exe",
+          "sha256": "a31142c4d845571dcf70fc0cbc2ac722d76098bdb8c30ce8b769e1a2a770aa60",
+          "size": 78270730,
+          "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRY1gzcjZYWVVYTmZmS0ZyRUlHbmw5N0lYQjN6NDRkK3VrbnV4ZXJNbkhOTFY5cU9tQXZ6WWRoMHA1OFM5TUNwTUpJSTFvaWZXd1ErcjJTL29UcWlPWnd6SUdndWJ0R1FNPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk1NzgyOTU2CWZpbGU6Q2hyb25MaW5rXzEuMTEuMi1iZXRhLjZfeDY0LXNldHVwLmV4ZQpnRlFzZExGTHNsNlc5NlBzRDlBT1NJRTg5UXJmU1U0ZkptdU5qelRPRXlGaGwrOHE1Q2N0bFFwaXRqMS9FcEtBRi9EK25zcU9KUXk1MzdlZ1pocWNDUT09Cg=="
+        },
+        {
+          "kind": "installer",
+          "variant": "native",
+          "platform": "windows",
+          "architecture": "x86_64",
+          "relative_path": "dist/1.11.2-beta.6/ChronLink_1.11.2-beta.6_x64_nsis-setup.exe",
+          "download_url": "https://dl.camzy.tech/dist/1.11.2-beta.6/ChronLink_1.11.2-beta.6_x64_nsis-setup.exe",
+          "sha256": "c12977c0f24f1fbfcfc6142ac03deb0792d844275dad274ef699c6b972f3c4ce",
+          "size": 77758726,
+          "signature": null
+        },
+        {
+          "kind": "portable",
+          "variant": "portable",
+          "platform": "windows",
+          "architecture": "x86_64",
+          "relative_path": "dist/1.11.2-beta.6/ChronLink_1.11.2-beta.6_x64_portable.zip",
+          "download_url": "https://dl.camzy.tech/dist/1.11.2-beta.6/ChronLink_1.11.2-beta.6_x64_portable.zip",
+          "sha256": "6e6530bcbee97b0a31130f1268ea6720faca8b9f467a338bba7a144133051f61",
+          "size": 99067284,
+          "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRY1gzcjZYWVVYTldoRDBuSERvb0JOTG5yYVlHSjl6TjhyZGJ1V1dzOStIKzZ4ZVl3YXZ4b0svdE1nU0JlTXVYOVJTZ2lLVGNLSjJ1SDNESEdHbk1SNG9ialpadnVzbWdBPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk1NzgzMDcyCWZpbGU6Q2hyb25MaW5rXzEuMTEuMi1iZXRhLjZfeDY0X3BvcnRhYmxlLnppcApGNTVvK0lQK2xGSzVkb2JqUkFCS2ppOHhTUmZBV3pQaHgwVUw4TFZmUlZpVllzWTdrWG8zYTJVTVZrcDJKZVhuVWdqTkhDY0pONDBEU0tCc29ZSXpCQT09Cg=="
+        }
+      ]
+    },
     {
       "version": "1.11.2-beta.5",
       "channel": "beta",
