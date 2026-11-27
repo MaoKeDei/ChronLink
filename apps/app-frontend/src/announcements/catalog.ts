@@ -30,6 +30,37 @@ export const ANNOUNCEMENT_CHANGE_TYPES: readonly AnnouncementChangeType[] = [
 
 export const launcherAnnouncements: readonly LauncherAnnouncement[] = [
     {
+        id: 'launcher-1.11.2-beta.5',
+        version: '1.11.2-beta.5',
+        publishedAt: '2026-11-27',
+        title: {
+            'en-US': '竹络 ChronLink 1.11.2-beta.5',
+            'zh-CN': '竹络 ChronLink 1.11.2-beta.5',
+        },
+        changes: {
+            removed: [
+                {
+                    'en-US':
+                        'Removed macOS builds, packaging, entitlements and update channels. The launcher now ships Windows (x64 and ARM64) and Linux only.',
+                    'zh-CN':
+                        '移除 macOS 构建、打包、签名权限与更新通道，启动器现在只提供 Windows（x64 与 ARM64）和 Linux。',
+                },
+            ],
+            fixed: [
+                {
+                    'en-US':
+                        'Fixed the first run opening in the dark theme instead of the light theme the launcher ships.',
+                    'zh-CN': '修复首次启动进入深色主题的问题，现在按发布配置使用浅色主题。',
+                },
+                {
+                    'en-US':
+                        'Fixed the download pill in the titlebar overflowing its button with long instance names and larger text sizes.',
+                    'zh-CN': '修复实例名较长、字号放大时标题栏下载胶囊内容溢出按钮的问题。',
+                },
+            ],
+        },
+    },
+    {
         id: 'launcher-1.11.2-beta.4',
         version: '1.11.2-beta.4',
         publishedAt: '2026-11-21',
