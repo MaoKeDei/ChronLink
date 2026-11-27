@@ -497,7 +497,7 @@
         "world_explorer_apply_saves_root: if std::fs::create_dir_all(parent).is_err() {",
         "world_explorer_apply_saves_root: let existing = std::fs::read_to_string(&settings).ok();",
         "world_explorer_apply_saves_root: std::fs::write(&settings, updated).is_ok()",
-        "world_explorer_candidates: let Ok(entries) = std::fs::read_dir(&sub) else { continue };",
+        "world_explorer_candidates: let Ok(entries) = std::fs::read_dir(&sub) else {",
         "world_explorer_install: let bytes = std::fs::read(&archive_path).ok()?;",
         "world_explorer_install: let mut created = std::fs::File::create(&output).ok()?;",
         "world_explorer_install: std::fs::create_dir_all(&output).ok()?;",

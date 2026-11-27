@@ -1025,7 +1025,8 @@ fn world_explorer_exe_matches(path: &Path) -> bool {
     path.extension()
         .and_then(|e| e.to_str())
         .is_some_and(|e| e.eq_ignore_ascii_case("exe"))
-        && ((stem.contains("world") && stem.contains("explorer")) || stem == "mcwe")
+        && ((stem.contains("world") && stem.contains("explorer"))
+            || stem == "mcwe")
 }
 
 fn world_explorer_scan_dir(dir: &Path, depth: u8) -> Option<PathBuf> {
@@ -1094,7 +1095,9 @@ fn world_explorer_candidates(hint: Option<&str>) -> Vec<PathBuf> {
             "ProgramFiles(x86)",
         ];
         for env in roots {
-            let Ok(base) = std::env::var(env) else { continue };
+            let Ok(base) = std::env::var(env) else {
+                continue;
+            };
             if base.trim().is_empty() {
                 continue;
             }
@@ -1108,17 +1111,26 @@ fn world_explorer_candidates(hint: Option<&str>) -> Vec<PathBuf> {
                 candidates.push(base.join(name));
             }
             if env == "LOCALAPPDATA" {
-                for name in ["MC World Explorer", "MC-World-Explorer", "mc-world-explorer"] {
+                for name in [
+                    "MC World Explorer",
+                    "MC-World-Explorer",
+                    "mc-world-explorer",
+                ] {
                     candidates.push(base.join("Programs").join(name));
                 }
             }
             if env == "USERPROFILE" {
                 for sub in ["Downloads", "Desktop", "Documents"] {
                     let sub = base.join(sub);
-                    let Ok(entries) = std::fs::read_dir(&sub) else { continue };
+                    let Ok(entries) = std::fs::read_dir(&sub) else {
+                        continue;
+                    };
                     for entry in entries.flatten() {
-                        let name = entry.file_name().to_string_lossy().to_lowercase();
-                        if name.contains("mc-world-explorer") || name.contains("world explorer") {
+                        let name =
+                            entry.file_name().to_string_lossy().to_lowercase();
+                        if name.contains("mc-world-explorer")
+                            || name.contains("world explorer")
+                        {
                             candidates.push(entry.path());
                         }
                     }
@@ -1131,7 +1143,13 @@ fn world_explorer_candidates(hint: Option<&str>) -> Vec<PathBuf> {
     {
         let home = std::env::var("HOME").unwrap_or_default();
         if !home.is_empty() {
-            for sub in ["Downloads", "Desktop", "Documents", ".local/bin", ".local/share"] {
+            for sub in [
+                "Downloads",
+                "Desktop",
+                "Documents",
+                ".local/bin",
+                ".local/share",
+            ] {
                 candidates.push(PathBuf::from(&home).join(sub));
             }
         }
@@ -1149,7 +1167,10 @@ fn world_explorer_locate(hint: Option<&str>) -> Option<PathBuf> {
 }
 
 fn world_explorer_settings_path(executable: &Path) -> PathBuf {
-    let root = executable.parent().map(Path::to_path_buf).unwrap_or_default();
+    let root = executable
+        .parent()
+        .map(Path::to_path_buf)
+        .unwrap_or_default();
     // The portable build keeps its data under `<root>/config`; some layouts use
     // `<root>/app/config` (bundled JRE layout).
     let nested = root.join("app").join("config").join("settings.properties");
@@ -1177,13 +1198,18 @@ fn world_explorer_escape(value: &str) -> String {
 
 /// Point MC World Explorer's saves root at `saves_dir` when the user has not
 /// configured one yet. Returns false when the editor keeps its own root.
-fn world_explorer_apply_saves_root(executable: &Path, saves_dir: &Path) -> bool {
+fn world_explorer_apply_saves_root(
+    executable: &Path,
+    saves_dir: &Path,
+) -> bool {
     let settings = world_explorer_settings_path(executable);
     let target = saves_dir.to_string_lossy().to_string();
     let existing = std::fs::read_to_string(&settings).ok();
     let current = existing.as_ref().and_then(|text| {
         text.lines()
-            .find_map(|line| line.strip_prefix("custom_saves_path=").map(str::trim))
+            .find_map(|line| {
+                line.strip_prefix("custom_saves_path=").map(str::trim)
+            })
             .map(world_explorer_unescape)
             .filter(|value| !value.is_empty())
     });
@@ -1198,15 +1224,20 @@ fn world_explorer_apply_saves_root(executable: &Path, saves_dir: &Path) -> bool 
         .lines()
         .position(|line| line.starts_with("custom_saves_path="))
     {
-        let mut lines: Vec<String> = updated.lines().map(str::to_string).collect();
-        lines[position] = format!("custom_saves_path={}", world_explorer_escape(&target));
+        let mut lines: Vec<String> =
+            updated.lines().map(str::to_string).collect();
+        lines[position] =
+            format!("custom_saves_path={}", world_explorer_escape(&target));
         updated = lines.join("\n");
         updated.push('\n');
     } else {
         if !updated.ends_with('\n') {
             updated.push('\n');
         }
-        updated.push_str(&format!("custom_saves_path={}\n", world_explorer_escape(&target)));
+        updated.push_str(&format!(
+            "custom_saves_path={}\n",
+            world_explorer_escape(&target)
+        ));
     }
 
     if let Some(parent) = settings.parent() {
@@ -1239,7 +1270,9 @@ fn world_explorer_unescape(value: &str) -> String {
 const WORLD_EXPLORER_ARCHIVE_SHA256: &str =
     "4ca31718e4479c725f53d032a2c3e2404cf9739c093d48037cfcea9f551727f6";
 
-fn world_explorer_local_dir<R: Runtime>(app: &tauri::AppHandle<R>) -> Option<PathBuf> {
+fn world_explorer_local_dir<R: Runtime>(
+    app: &tauri::AppHandle<R>,
+) -> Option<PathBuf> {
     app.path()
         .app_data_dir()
         .ok()
@@ -1280,7 +1313,10 @@ pub async fn world_explorer_install<R: Runtime>(
         let bytes = std::fs::read(&archive_path).ok()?;
         let digest = format!("{:x}", Sha256::digest(&bytes));
         if digest != WORLD_EXPLORER_ARCHIVE_SHA256 {
-            tracing::error!("MC World Explorer archive checksum mismatch: {}", digest);
+            tracing::error!(
+                "MC World Explorer archive checksum mismatch: {}",
+                digest
+            );
             return None;
         }
         let mut cursor = std::io::Cursor::new(&bytes);
@@ -1303,7 +1339,8 @@ pub async fn world_explorer_install<R: Runtime>(
             entry.read_to_end(&mut entry_bytes).ok()?;
             std::io::Write::write_all(&mut created, &entry_bytes).ok()?;
         }
-        world_explorer_lookup_dir(&target).map(|path| path.to_string_lossy().to_string())
+        world_explorer_lookup_dir(&target)
+            .map(|path| path.to_string_lossy().to_string())
     })
     .await
     .ok()
@@ -1321,15 +1358,13 @@ pub async fn world_explorer_open<R: Runtime>(
 ) -> Option<bool> {
     let fallback = world_explorer_locate_for(&app, None);
     tauri::async_runtime::spawn_blocking(move || {
-        let executable = match executable
-            .filter(|path| path.is_file())
-            .or(fallback)
-        {
-            Some(executable) => executable,
-            None => return None,
-        };
-        let aligned =
-            saves_dir.is_dir() && world_explorer_apply_saves_root(&executable, &saves_dir);
+        let executable =
+            match executable.filter(|path| path.is_file()).or(fallback) {
+                Some(executable) => executable,
+                None => return None,
+            };
+        let aligned = saves_dir.is_dir()
+            && world_explorer_apply_saves_root(&executable, &saves_dir);
         let mut command = std::process::Command::new(&executable);
         if let Some(parent) = executable.parent() {
             command.current_dir(parent);
@@ -1337,7 +1372,10 @@ pub async fn world_explorer_open<R: Runtime>(
         match command.spawn() {
             Ok(_) => Some(aligned),
             Err(error) => {
-                tracing::error!("Failed to launch MC World Explorer: {}", error);
+                tracing::error!(
+                    "Failed to launch MC World Explorer: {}",
+                    error
+                );
                 None
             }
         }
