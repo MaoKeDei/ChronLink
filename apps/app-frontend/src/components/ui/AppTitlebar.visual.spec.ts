@@ -308,8 +308,11 @@ it('keeps navigation and all active actions inside the window with long names', 
             )) {
                 const rect = control.getBoundingClientRect()
                 expect(rect.width).toBeGreaterThanOrEqual(20)
-                expect(rect.left).toBeGreaterThanOrEqual(downloadRect.left)
-                expect(rect.right).toBeLessThanOrEqual(downloadRect.right)
+                // The pill centres its contents, so a subpixel of leftover width
+                // is shared by both edges; half a pixel is rounding, not a leak.
+                const slop = 0.5
+                expect(rect.left).toBeGreaterThanOrEqual(downloadRect.left - slop)
+                expect(rect.right).toBeLessThanOrEqual(downloadRect.right + slop)
             }
             const headerRect = header.getBoundingClientRect()
             // Only the controls that sit in the titlebar row itself: a popout
