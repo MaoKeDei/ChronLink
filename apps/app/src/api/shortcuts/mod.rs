@@ -321,11 +321,15 @@ mod tests {
 
     #[test]
     fn desktop_shortcut_name_is_safe_on_all_supported_platforms() {
+        let prefix = theseus::brand::SHORT_PRODUCT_NAME;
         assert_eq!(
             desktop_shortcut_name("My: Instance?/ "),
-            "ChronLink - My_ Instance__"
+            format!("{prefix} - My_ Instance__")
         );
-        assert_eq!(desktop_shortcut_name(" ... "), "ChronLink - Instance");
+        assert_eq!(
+            desktop_shortcut_name(" ... "),
+            format!("{prefix} - Instance")
+        );
     }
 
     #[cfg(target_os = "windows")]

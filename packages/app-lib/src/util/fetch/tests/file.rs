@@ -150,12 +150,12 @@ async fn verifies_streaming_integrity_algorithms() {
     let file = tempfile::NamedTempFile::new().unwrap();
     std::fs::write(file.path(), b"chronlink download").unwrap();
     let integrity = Integrity {
-        size: Some(16),
-        sha1: Some("90e438ead880c77ea2d7e726b5aa74e6d21a805f".to_string()),
-        sha512: Some("2dcd3e0a9f198e9ef892a28ed6534dd154be2bd13531c961c0852aa6f1e24f633d2cd8288d3cf13c6a482a87c822b74a4901a2aa64292f4a371c5ebfea392c1b".to_string()),
-        sha256: Some("120561bc60d59ebe2a08fc229ff2b1eb06b20c4211d21a17c15dd80790f48672".to_string()),
-        md5: Some("30018bb52add8c6dbc5d4149c1325df0".to_string()),
+        size: Some(18),
+        sha1: Some("d62a5c6644937cad25daf3f8afb67baa3dea32b0".to_string()),
+        sha512: Some("88f933de55a154e15bb8562b34615785da01d5b4bc1d806e3e05467e1f5102044512d184e6e5411d1ab4d05e178687e3282af3760be10203bef500f32b88f219".to_string()),
+        sha256: Some("5a00d27332337f9dd6b3ef99060d4f16c95d7ef2c6a658360397fc326ee01504".to_string()),
+        md5: Some("fdafa529b091419718ce7b90353058f7".to_string()),
         content: ContentValidation::None,
     };
-    assert_eq!(verify_file(file.path(), &integrity).await.unwrap(), 16);
+    assert_eq!(verify_file(file.path(), &integrity).await.unwrap(), 18);
 }

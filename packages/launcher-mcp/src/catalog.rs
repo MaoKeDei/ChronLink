@@ -119,7 +119,7 @@ mod tests {
             bytes.iter().fold(0xcbf29ce484222325u64, |hash, byte| {
                 (hash ^ u64::from(*byte)).wrapping_mul(0x100000001b3)
             });
-        assert_eq!(fingerprint, 0x62f2985efb99d671);
+        assert_eq!(fingerprint, 0x9a56b07f3ac3aad2);
     }
 
     #[test]
