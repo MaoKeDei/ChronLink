@@ -49,16 +49,21 @@ async function upload(filename) {
     if (!uploadToken) throw new Error('CLOUD_UPLOAD_TOKEN is required when REQUIRE_UPLOAD=1')
     const response = await fetch(asset.downloadUrl, { redirect: 'follow' })
     if (!response.ok) throw new Error(`download ${filename} failed: HTTP ${response.status}`)
+    // undici 在跟随 GitHub 302 后直接透传 response.body 会报
+    // "expected non-null body source"，这里先落成 Buffer 再上传。
+    const payload = Buffer.from(await response.arrayBuffer())
+    if (payload.length !== asset.size)
+        throw new Error(`download ${filename} size mismatch: ${payload.length} != ${asset.size}`)
     const put = await fetch(
         `${cdn}/_upload?key=${encodeURIComponent(`dist/${version}/${filename}`)}`,
         {
             method: 'PUT',
             headers: {
                 'X-Upload-Token': uploadToken,
-                'Content-Length': String(asset.size),
+                'Content-Length': String(payload.length),
                 'Content-Type': 'application/octet-stream',
             },
-            body: response.body,
+            body: payload,
             duplex: 'half',
         },
     )

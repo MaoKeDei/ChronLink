@@ -275,13 +275,9 @@ async function mirrorGithubAssets(release, githubRelease) {
 }
 
 function createCnbManifest(githubManifest, mirroredNames) {
-    const requiredPlatforms = [
-        'linux-aarch64',
-        'linux-x86_64',
-        'windows-x86_64',
-    ]
-    if (Object.hasOwn(githubManifest.platforms ?? {}, 'windows-aarch64'))
-        requiredPlatforms.push('windows-aarch64')
+    // 只镜像本次发行真正构建的平台；不要再强制 linux，当前只出 Windows。
+    const requiredPlatforms = Object.keys(githubManifest.platforms ?? {})
+    if (requiredPlatforms.length === 0) throw new Error('GitHub manifest has no platforms')
     const platforms = {}
     for (const platform of requiredPlatforms) {
         const update = githubManifest.platforms?.[platform]
