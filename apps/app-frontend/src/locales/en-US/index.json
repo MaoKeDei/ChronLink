@@ -15146,7 +15146,7 @@
   "app.settings.about.afdian-description": {
     "message": "Help support continued development"
   },
-  "app.settings.about.attribution": "竹络 ChronLink is an independently maintained fork of the open-source Axolotl launcher, which itself builds on the Modrinth codebase. Upstream copyright and attribution are kept under GPL-3.0.",
+  "app.settings.about.attribution": "竹络 ChronLink is built on the Modrinth codebase. Upstream copyright and attribution are kept under GPL-3.0.",
   "app.settings.about.community-support": {
     "message": "Project & community"
   },
