@@ -30,6 +30,39 @@ export const ANNOUNCEMENT_CHANGE_TYPES: readonly AnnouncementChangeType[] = [
 
 export const launcherAnnouncements: readonly LauncherAnnouncement[] = [
     {
+        id: 'launcher-1.11.3',
+        version: '1.11.3',
+        publishedAt: '2026-11-28',
+        title: {
+            'en-US': '竹络 ChronLink 1.11.3',
+            'zh-CN': '竹络 ChronLink 1.11.3',
+        },
+        changes: {
+            added: [
+                {
+                    'en-US':
+                        'World Explorer is now a standalone tool in Labs, with an install card that detects the local copy, installs the latest build and launches it directly.',
+                    'zh-CN':
+                        '世界查看器在实验室中成为独立工具：新增卡片，可检测本地安装、一键安装最新版本并直接启动。',
+                },
+                {
+                    'en-US':
+                        'World Explorer releases are read from the cloud manifest, so new tool builds ship without a launcher update.',
+                    'zh-CN':
+                        '世界查看器版本改为读取云端清单，工具发版后无需再更新启动器。',
+                },
+            ],
+            changed: [
+                {
+                    'en-US':
+                        'Launcher updates pick the fastest download source: the primary CDN and the GitHub mirror are probed before downloading, and the primary is kept if every probe fails.',
+                    'zh-CN':
+                        '启动器更新会在下载前实测主源与 GitHub 备用源的吞吐，自动选用最快的一个；全部探测失败时仍走主源。',
+                },
+            ],
+        },
+    },
+    {
         id: 'launcher-1.11.2',
         version: '1.11.2',
         publishedAt: '2026-11-28',
