@@ -1,6 +1,6 @@
-# 竹络｜ChronLink 账号与配置同步接口契约 v1
+# 竹络｜ChronLink 账号与配置同步接口契约 v2
 
-状态：草案（P1 待云端实现）
+状态：**已定案**（v1 末章 7 条开放问题由云端于 2026-11-28 全部答复；P1 进入实现）
 对象：`user.camzy.tech` SSO 后端（云端分支）
 客户端：启动器 `apps/app` + `apps/app-lib`（Rust），Windows x64 / arm64
 
@@ -108,6 +108,7 @@ GET /api/v1/me     Authorization: Bearer <access_token>
 - `id`：`settings` 恒为 `default`；`instance*` 用客户端持久化的 `instance_uid`（UUIDv4，**不是**实例名，改名不影响身份）；`server` 用 `host:port` 的 sha256 前 16 位；`hotbar` 用 `instance_uid`。
 - `rev`：服务端单调递增，每次接受写入 +1。客户端提交时带 `base_rev`，用于乐观并发。
 - `updated_at`：**客户端**写入时刻（UTC，毫秒精度），服务端仅在缺失时补 now，不改写客户端值——字段级 LWW 依赖它，服务端时间会掩盖真实先后。
+- **线上格式（已定案）**：`updated_at` 一律为 RFC 3339 UTC 字符串、固定三位毫秒 + `Z`（`2026-11-28T06:20:11.123Z`）；服务端库内以 `bigint` 毫秒存储，只在读写边界转换，不得输出 ISO 无毫秒或本地时区形式。
 - `fields`：扁平键值（值可为 string/number/bool/array/object，单层不做深层 diff）。字段名大小写敏感，`snake_case`。
 - `tombstone`：删除标记，保留 30 天后物理清理。删除必须走 tombstone，不得直接消失（否则其它设备会把它当成「未同步」重新上传）。
 
@@ -368,12 +369,40 @@ access/refresh token 用 Windows DPAPI（`CryptProtectData`，CurrentUser 作用
 
 ---
 
-## 11. 需云端确认的开放问题
+## 11. 定案记录（v1 末章 7 条）
 
-1. 域名与前缀：是否就用 `https://user.camzy.tech/api/v1/sync`，还是单独子域（如 `sync.camzy.tech`）。
-2. 设备码端点的实际路径（本文用 `/oauth/device/code`），以及是否与既有 `msa` 授权路由共用一套 OAuth 服务。
-3. access/refresh 有效期是否接受 15 分钟 / 90 天。
-4. 变更日志保留期能否做到 90 天（低于 90 天则 delta 价值下降，需提高快照频率）。
-5. 单账号 2000 条 / 5 MB 配额是否可接受（P3 的 mod 清单按每条实例一条记录计）。
-6. 是否能提供 `epoch` 重置能力（运维用）。
-7. 是否已有稳定的 `account_id` 主键（用于删除账号时级联清理）。
+云端于 2026-11-28 读 SSO 后端源码并直连远端库核实后全部答复，以下为定案，v1 的开放问题不再成立。
+
+| # | 事项 | 定案 |
+| --- | --- | --- |
+| 1 | 接口前缀 | 同域 `https://user.camzy.tech/api/v1/sync`；P1 不建 `sync.camzy.tech`。后续若隔离流量，客户端只换基址、协议不变 |
+| 2 | 设备码端点 | 路径照契约 `/oauth/device/code`、`/oauth/token`、`/oauth/revoke`；**新建独立设备码子系统**，不复用授权码 + secret 的 `mk_oauth_app`，也不复用 msa；`client_id=chronlink-desktop`，公共客户端、不签发 secret |
+| 3 | 令牌有效期 | access 900s、refresh 7776000s；refresh 一次性轮换，复用旧值 → family 全吊销 + `invalid_grant`；库内只存加盐 SHA-256 |
+| 4 | 变更日志 | 保留 90 天，日志行带 `expires_at`，读写时懒清理（Serv00 无常驻 cron）；tombstone 30 天物理清理 |
+| 5 | 配额 | 2000 条 / 5 MiB（5242880 字节），按账号统计；超限 `413 quota_exceeded` |
+| 6 | `epoch` | 提供；「重置云端」与账号迁移递增 `epoch`，清空记录保留 tombstone；客户端检测到变化回全量 |
+| 7 | `account_id` | 不新建主键，取既有 `mk_user.uid`（`varchar(32)`，数字递增），对外映射 `acct_<uid>`；注销按 `uid` 级联删同步记录、设备登记并吊销全部 token |
+
+### 11.1 两处与契约假设不同的地方
+
+1. **设备码是第四套凭据**，与登录会话（`mk_session`）、开放 API Key（`mk_apikey`）、第三方 OAuth（`mk_oauth_*`）并列且互不复用。同步接口只认设备码 Bearer；设备码确认页需要本站会话，但换得的 Bearer 不依赖 cookie。
+2. **`account_id` 是 `uid` 的映射**，不是新造 ID。`acct_` 仅为对外前缀，内部关联一律用 `uid`。
+
+### 11.2 P1 后端范围与验收
+
+P1 开放：设备码三端点、`GET /api/v1/me`、`GET /api/v1/sync/snapshot`、`GET /api/v1/sync/changes`。`/push`、`/resolve`、设备登记、导出与注销留到 P2 及后续，表结构 P1 预留。
+
+P1 对齐验收用例 1（`authorization_pending` 语义）、2（刷新轮换与 family 吊销）、8（`cursor_expired` 回快照不丢数据）。
+
+### 11.3 待云端再确认的三点（不阻塞 P1 开工）
+
+1. **`acct_<uid>` 的可枚举性**：`uid` 为数字递增，对外暴露会泄露账号规模与注册顺序。建议对外 ID 改为 `acct_` + 随机 22 位 base62（库内另存一列），或至少对 `uid` 加 HMAC 后再拼前缀；若短期内不改，请在 `/me` 与错误体里避免回显连续 `uid`。
+2. **设备列表接口补齐**：目前只定了 `PUT /api/v1/sync/devices/{id}`。启动器要做「已登录设备 + 从某设备撤销」，需要 `GET /api/v1/sync/devices`（返回设备名/平台/最近活跃）与 `DELETE /api/v1/sync/devices/{id}`，撤销后该设备推送返回 `403 device_revoked`。
+3. **限流粒度**：按账号 60 次/分钟对 P3 的批量推送偏紧（一次全量同步就可能几十次请求）。建议读、写分桶（读 120/min、写 60/min），或在 `/push` 上按 ops 数而非请求数计量。
+
+### 11.4 客户端侧对应改动（P1）
+
+- 新增网络层与设备码登录（无 secret、不落 cookie），令牌用 Windows DPAPI 加密后落盘；
+- 新增 `GET /me` 与 `snapshot`/`changes` 的只读拉取，落 `sync_cursor`；
+- 设置页新增「账号与同步」入口，只做「云端有 N 项与本地不同」的 diff 展示，P1 不写入；
+- 全量上线前用 `feature_flags` 灰度，未开启时入口隐藏。
