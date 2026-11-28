@@ -46,6 +46,7 @@ const toolCoverImages: Record<string, string> = {
     'recipe-generator': recipeGeneratorToolCover,
     'schematic-preview': schematicPreviewToolCover,
     'seed-map': seedMapToolCover,
+    'world-explorer': seedMapToolCover,
     'mod-translation': modTranslationCover,
     'skin-editor': skinEditorToolCover,
     'command-generator': commandGeneratorToolCover,
@@ -93,6 +94,15 @@ const messages = defineMessages({
     recipeGeneratorDescription: {
         id: 'app.lab.recipe-generator.description',
         defaultMessage: 'Create Minecraft Java data pack recipes from local item and tag data.',
+    },
+    worldExplorerTitle: {
+        id: 'app.lab.world-explorer.title',
+        defaultMessage: 'World explorer',
+    },
+    worldExplorerDescription: {
+        id: 'app.lab.world-explorer.description',
+        defaultMessage:
+            'Browse your Minecraft worlds outside the game: maps, structures and entity layers.',
     },
     seedMapTitle: { id: 'app.lab.seed-map.title', defaultMessage: 'Seed map' },
     seedMapDescription: {
@@ -192,6 +202,7 @@ function toolTitle(toolId: string, fallback: string) {
     if (toolId === 'skin-editor') return formatMessage(messages.skinEditorTitle)
     if (toolId === 'gradient-text') return formatMessage(messages.gradientTextTitle)
     if (toolId === 'recipe-generator') return formatMessage(messages.recipeGeneratorTitle)
+    if (toolId === 'world-explorer') return formatMessage(messages.worldExplorerTitle)
     if (toolId === 'seed-map') return formatMessage(messages.seedMapTitle)
     if (toolId === 'schematic-preview') return formatMessage(messages.schematicPreviewTitle)
     if (toolId === 'mod-translation') return formatMessage(messages.modTranslationTitle)
@@ -204,6 +215,7 @@ function toolDescription(toolId: string, fallback: string) {
     if (toolId === 'skin-editor') return formatMessage(messages.skinEditorDescription)
     if (toolId === 'gradient-text') return formatMessage(messages.gradientTextDescription)
     if (toolId === 'recipe-generator') return formatMessage(messages.recipeGeneratorDescription)
+    if (toolId === 'world-explorer') return formatMessage(messages.worldExplorerDescription)
     if (toolId === 'seed-map') return formatMessage(messages.seedMapDescription)
     if (toolId === 'schematic-preview') return formatMessage(messages.schematicPreviewDescription)
     if (toolId === 'mod-translation') return formatMessage(messages.modTranslationDescription)
@@ -213,7 +225,8 @@ function toolDescription(toolId: string, fallback: string) {
 }
 
 function toolIconClasses(toolId: string) {
-    if (toolId === 'seed-map') return 'bg-highlight-green text-brand'
+    if (toolId === 'seed-map' || toolId === 'world-explorer')
+        return 'bg-highlight-green text-brand'
     return 'bg-brand-highlight text-brand'
 }
 

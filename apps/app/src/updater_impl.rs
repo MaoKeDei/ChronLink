@@ -31,6 +31,9 @@ const UPDATE_ARTIFACT_BASE: &str = "https://dl.camzy.tech/";
 const UPDATE_NODE_DNS: &str = "dl.camzy.tech";
 const UPDATE_NODE_PROBE_TIMEOUT: Duration = Duration::from_secs(8);
 const UPDATE_NODE_PROBE_BYTES: u64 = 4 * 1024 * 1024;
+/// 多源测速：每个候选源只拉前 2 MB 比较吞吐，避免完整下载后再失败。
+const UPDATE_SOURCE_PROBE_BYTES: u64 = 2 * 1024 * 1024;
+const UPDATE_SOURCE_PROBE_TIMEOUT: Duration = Duration::from_secs(12);
 
 // Bound the whole transfer, including retries and range requests.
 const UPDATE_DOWNLOAD_TIMEOUT: std::time::Duration =
@@ -59,6 +62,8 @@ struct CheckedUpdate {
     update: Update,
     portable: Option<UpdateArtifact>,
     install_method: UpdateMethod,
+    /// 备用下载源，来自发布清单的 `mirrors` 字段（CDN / GitHub 直链）。
+    mirrors: Vec<Url>,
 }
 
 impl tauri::Resource for CheckedUpdate {}
@@ -562,11 +567,26 @@ async fn check_with_updater<R: Runtime>(
     } else {
         None
     };
+    // 清单里的备用下载源（GitHub 直链等），只接受 https，供下载前测速择优。
+    let mirrors: Vec<Url> = update
+        .raw_json
+        .get("mirrors")
+        .and_then(serde_json::Value::as_array)
+        .map(|items| {
+            items
+                .iter()
+                .filter_map(serde_json::Value::as_str)
+                .filter_map(|raw| Url::parse(raw).ok())
+                .filter(|url| url.scheme() == "https")
+                .collect()
+        })
+        .unwrap_or_default();
     let metadata = UpdateMetadata {
         rid: webview.resources_table().add(CheckedUpdate {
             update: update.clone(),
             portable,
             install_method,
+            mirrors,
         }),
         current_version: update.current_version.clone(),
         version: update.version.clone(),
@@ -772,6 +792,93 @@ async fn download_from_update_node(
     Ok(bytes)
 }
 
+/// 在主源与备用源之间按实测吞吐择优，全部失败时保持主源。
+async fn select_fastest_source(
+    asset: UpdateArtifact,
+    mirrors: &[Url],
+) -> UpdateArtifact {
+    if mirrors.is_empty() || asset.size == 0 {
+        return asset;
+    }
+    let sample = asset.size.min(UPDATE_SOURCE_PROBE_BYTES);
+    let mut candidates: Vec<Url> = vec![asset.url.clone()];
+    for mirror in mirrors {
+        if !candidates.iter().any(|candidate| candidate == mirror) {
+            candidates.push(mirror.clone());
+        }
+    }
+    let total = asset.size;
+    let mut probes: FuturesUnordered<_> = candidates
+        .into_iter()
+        .map(|url| async move {
+            let client = theseus::http_client_builder()
+                .user_agent(launcher_user_agent())
+                .timeout(Duration::from_secs(20))
+                .build()
+                .ok()?;
+            let started = Instant::now();
+            let mut response = client
+                .get(url.clone())
+                .header(ACCEPT_ENCODING, "identity")
+                .header(RANGE, format!("bytes=0-{}", sample.checked_sub(1)?))
+                .send()
+                .await
+                .ok()?;
+            if response.status() != reqwest::StatusCode::PARTIAL_CONTENT {
+                return None;
+            }
+            let matches_size = response
+                .headers()
+                .get(CONTENT_RANGE)?
+                .to_str()
+                .ok()?
+                .ends_with(&format!("/{total}"));
+            if !matches_size {
+                return None;
+            }
+            let mut received = 0_u64;
+            while let Some(chunk) = response.chunk().await.ok()? {
+                received += chunk.len() as u64;
+                if received >= sample {
+                    break;
+                }
+            }
+            if received < sample {
+                return None;
+            }
+            let seconds = started.elapsed().as_secs_f64().max(0.05);
+            Some((received as f64 / seconds, url))
+        })
+        .collect();
+
+    let best = tokio::time::timeout(UPDATE_SOURCE_PROBE_TIMEOUT, async {
+        let mut best: Option<(f64, Url)> = None;
+        while let Some(result) = probes.next().await {
+            if let Some((speed, url)) = result
+                && best.as_ref().is_none_or(|(current, _)| speed > *current)
+            {
+                best = Some((speed, url));
+            }
+        }
+        best
+    })
+    .await
+    .ok()
+    .flatten();
+
+    match best {
+        Some((speed, url)) => {
+            tracing::info!(
+                source = %url,
+                speed_mib = speed / 1_048_576.0,
+                "Update source selected by probe"
+            );
+            UpdateArtifact { url, ..asset }
+        }
+        None => asset,
+    }
+}
+
 async fn download_update_artifact(
     asset: &UpdateArtifact,
     progress: &mut FetchProgressFn<'_>,
@@ -865,6 +972,7 @@ pub async fn enqueue_update_for_installation<R: Runtime>(
     } else {
         fetch_update_artifact(&update.version, &update.download_url).await?
     };
+    let asset = select_fastest_source(asset, &checked.mirrors).await;
     let signature = if checked.portable.is_some() {
         artifact_signature(&asset).await?
     } else {

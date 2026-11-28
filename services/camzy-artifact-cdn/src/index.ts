@@ -54,7 +54,7 @@ async function upload(request: Request, env: Env, url: URL): Promise<Response> {
         return new Response('unauthorized', { status: 401 })
 
     const key = decodeURIComponent(url.searchParams.get('key') ?? '')
-    if (!/^dist\/[0-9A-Za-z._-]+\/\S+$/.test(key) || key.includes('..'))
+    if (!/^(dist|tools)\/[0-9A-Za-z._-]+\/\S+$/.test(key) || key.includes('..'))
         return new Response('invalid key', { status: 400 })
     if (!request.body) return new Response('empty body', { status: 400 })
 

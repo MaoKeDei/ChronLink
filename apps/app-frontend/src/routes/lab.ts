@@ -53,6 +53,15 @@ export const labRoutes: RouteRecordRaw[] = [
         },
     },
     {
+        path: '/lab/world-explorer',
+        name: 'WorldExplorer',
+        component: () => import('@/pages/LabWorldExplorer.vue'),
+        meta: {
+            breadcrumb: [{ name: 'Lab', link: '/lab' }, { name: 'World explorer' }],
+            discordActivity: 'Messing with labs...',
+        },
+    },
+    {
         path: '/lab/schematic-preview',
         name: 'SchematicWorkshop',
         component: () => import('@/pages/LabSchematicPreview.vue'),

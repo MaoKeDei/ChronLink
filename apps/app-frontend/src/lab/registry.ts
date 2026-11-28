@@ -45,6 +45,15 @@ export const labTools: readonly LabToolDefinition[] = [
         description: 'Explore a Minecraft seed locally with biomes, structures, and saved markers.',
     },
     {
+        id: 'world-explorer',
+        category: 'world',
+        route: '/lab/world-explorer',
+        icon: WorldIcon,
+        title: 'World explorer',
+        description:
+            'Browse your Minecraft worlds outside the game: maps, structures and entity layers.',
+    },
+    {
         id: 'schematic-preview',
         category: 'creation',
         route: '/lab/schematic-preview',

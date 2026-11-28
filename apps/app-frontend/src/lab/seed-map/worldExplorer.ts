@@ -6,9 +6,58 @@ import { invoke } from '@/helpers/invoke'
 const EXECUTABLE_STORAGE_KEY = 'chronlink-world-explorer-executable'
 export const WORLD_EXPLORER_RELEASES_URL =
     'https://github.com/MaoKeDei/MC-World-Explorer/releases/latest'
-export const WORLD_EXPLORER_ARCHIVE_URL =
-    'https://dl.camzy.tech/tools/world-explorer/0.8.1/ChronLink-World-Explorer-0.8.1-win64.zip'
+/** 云端清单，发布工具新版本时只改这里，启动器不再写死版本号。 */
+export const WORLD_EXPLORER_MANIFEST_URL =
+    'https://dl.camzy.tech/tools/world-explorer/latest.json'
+const WORLD_EXPLORER_FALLBACK_VERSION = '0.8.1'
+export const WORLD_EXPLORER_ARCHIVE_URL = archiveUrl(WORLD_EXPLORER_FALLBACK_VERSION)
 const ARCHIVE_NAME = 'mc-world-explorer.zip'
+
+export interface WorldExplorerRelease {
+    version: string
+    url: string
+    sha256?: string
+}
+
+function archiveUrl(version: string) {
+    return `https://dl.camzy.tech/tools/world-explorer/${version}/ChronLink-World-Explorer-${version}-win64.zip`
+}
+
+let cachedRelease: WorldExplorerRelease | null = null
+
+/** 读取云端 latest.json；失败时回落到当前随包版本。 */
+export async function worldExplorerRelease(): Promise<WorldExplorerRelease> {
+    if (cachedRelease) return cachedRelease
+    const fallback: WorldExplorerRelease = {
+        version: WORLD_EXPLORER_FALLBACK_VERSION,
+        url: WORLD_EXPLORER_ARCHIVE_URL,
+    }
+    try {
+        const { fetch: httpFetch } = await import('@tauri-apps/plugin-http')
+        const response = await httpFetch(WORLD_EXPLORER_MANIFEST_URL, {
+            method: 'GET',
+            connectTimeout: 8000,
+        })
+        if (!response.ok) return fallback
+        const data = (await response.json()) as Partial<WorldExplorerRelease>
+        if (!data.version || !data.url) return fallback
+        cachedRelease = {
+            version: data.version,
+            url: data.url,
+            sha256: data.sha256,
+        }
+        return cachedRelease
+    } catch {
+        return fallback
+    }
+}
+
+/** 直接打开查看器（不指定存档目录），用于实验室卡片。 */
+export async function openWorldExplorerStandalone(
+    executable?: string | null,
+): Promise<WorldExplorerLaunchResult> {
+    return openInWorldExplorer('', executable)
+}
 
 export type WorldExplorerLaunchResult = 'aligned' | 'launched' | 'missing'
 
@@ -45,7 +94,8 @@ export async function probeWorldExplorer(): Promise<string | null> {
  */
 export async function installWorldExplorer(): Promise<string | null> {
     const { fetch: httpFetch } = await import('@tauri-apps/plugin-http')
-    const response = await httpFetch(WORLD_EXPLORER_ARCHIVE_URL, { method: 'GET' })
+    const release = await worldExplorerRelease()
+    const response = await httpFetch(release.url, { method: 'GET' })
     if (!response.ok) {
         throw new Error(`MC World Explorer download failed (${response.status})`)
     }

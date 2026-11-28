@@ -11696,6 +11696,42 @@
   "app.lab.seed-map.terrain": {
     "message": "地形估算"
   },
+  "app.lab.world-explorer.title": {
+    "message": "世界查看器"
+  },
+  "app.lab.world-explorer.description": {
+    "message": "在游戏外浏览你的 Minecraft 世界，查看地图、结构与实体分布。"
+  },
+  "app.lab.world-explorer.subtitle": {
+    "message": "在游戏外浏览你的 Minecraft 世界，包含地图、结构与实体图层。"
+  },
+  "app.lab.world-explorer.installed": {
+    "message": "已安装"
+  },
+  "app.lab.world-explorer.missing": {
+    "message": "尚未安装"
+  },
+  "app.lab.world-explorer.check": {
+    "message": "重新检测"
+  },
+  "app.lab.world-explorer.open": {
+    "message": "打开"
+  },
+  "app.lab.world-explorer.install": {
+    "message": "下载并安装"
+  },
+  "app.lab.world-explorer.installing": {
+    "message": "安装中…"
+  },
+  "app.lab.world-explorer.version": {
+    "message": "最新版本"
+  },
+  "app.lab.world-explorer.path": {
+    "message": "程序路径"
+  },
+  "app.lab.world-explorer.hint": {
+    "message": "该工具与启动器分开分发，也可直接从种子地图中打开。"
+  },
   "app.lab.seed-map.title": {
     "message": "种子地图"
   },
