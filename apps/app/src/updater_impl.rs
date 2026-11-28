@@ -434,9 +434,8 @@ fn update_platform() -> Result<&'static str> {
 
 fn update_endpoints() -> Result<Vec<Url>> {
     let mut urls = Vec::with_capacity(1 + UPDATE_SERVER_LATEST_FALLBACKS.len());
-    for candidate in
-        std::iter::once(UPDATE_SERVER_LATEST_URL)
-            .chain(UPDATE_SERVER_LATEST_FALLBACKS.iter().copied())
+    for candidate in std::iter::once(UPDATE_SERVER_LATEST_URL)
+        .chain(UPDATE_SERVER_LATEST_FALLBACKS.iter().copied())
     {
         urls.push(Url::parse(candidate).map_err(|error| {
             theseus::Error::from(theseus::ErrorKind::OtherError(
@@ -583,12 +582,13 @@ async fn check_with_endpoints<R: Runtime>(
         }
     }
 
-    Err(last_error.unwrap_or_else(|| {
-        theseus::Error::from(theseus::ErrorKind::OtherError(
-            "所有更新端点均不可用".to_string(),
-        ))
-    })
-    .into())
+    Err(last_error
+        .unwrap_or_else(|| {
+            theseus::Error::from(theseus::ErrorKind::OtherError(
+                "所有更新端点均不可用".to_string(),
+            ))
+        })
+        .into())
 }
 
 /// Check the updater manifest through the configured Update Server endpoint.
