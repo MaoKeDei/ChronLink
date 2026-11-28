@@ -571,7 +571,9 @@ async fn check_with_endpoints<R: Runtime>(
                     url = %endpoint,
                     "更新检查端点失败，切换下一个"
                 );
-                last_error = Some(error.into());
+                last_error = Some(theseus::Error::from(
+                    theseus::ErrorKind::OtherError(error.to_string()),
+                ));
             }
             Err(_) => {
                 tracing::warn!(
