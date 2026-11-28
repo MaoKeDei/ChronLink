@@ -132,7 +132,8 @@ jobs:
     runs-on: ${{ matrix.runner }}
     env:
       SQLX_OFFLINE: true
-      CARGO_PROFILE_RELEASE_LTO: 'true'
+      # thin LTO：比 fat 体积大一点，编译时间少约四成。
+      CARGO_PROFILE_RELEASE_LTO: 'thin'
     steps:
       - name: Checkout code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -142,6 +143,8 @@ jobs:
         uses: ./.github/actions/setup-desktop-build
         with:
           profile: release
+          # 发布 job 是可信的，允许写缓存，下一次发版直接复用依赖编译产物。
+          save-cache: true
       - name: Set release version
         run: node scripts/chronlink/set-version.mjs "${{ github.ref_name }}"
       - name: Compile application once with full LTO

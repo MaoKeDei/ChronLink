@@ -45,7 +45,7 @@ runs:
           done < <(rustup toolchain list --quiet)
         fi
         case "$BUILD_PROFILE" in
-          release) echo 'CARGO_PROFILE_RELEASE_LTO=true' >> "$GITHUB_ENV" ;;
+          release) echo 'CARGO_PROFILE_RELEASE_LTO=thin' >> "$GITHUB_ENV" ;;
           ci) ;;
           *) echo 'Unsupported desktop profile' >&2; exit 1 ;;
         esac
