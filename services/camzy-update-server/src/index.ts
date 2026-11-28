@@ -6,6 +6,7 @@
  *   GET /latest            Tauri v2 updater manifest (channel via X-ChronLink-Channel or ?channel)
  *   GET /api/versions      full version catalog for the launcher
  *   GET /api/versions/:v   single version record (publish script reconciliation)
+ *   POST /api/webhook/release  HMAC-signed release webhook (WEBHOOK_SECRET)
  *
  * Catalog source of truth lives in GitHub (raw), R2 or any URL reachable through
  * CATALOG_URL. The catalog is public JSON, so the worker only renders it; no D1.
@@ -15,6 +16,7 @@ interface Env {
     CATALOG_URL: string
     ANNOUNCEMENTS_URL?: string
     CATALOG_TTL_SECONDS?: string
+    WEBHOOK_SECRET?: string
 }
 
 interface PlatformEntry {
@@ -54,7 +56,8 @@ interface Catalog {
 const JSON_CORS: Record<string, string> = {
     'Access-Control-Allow-Origin': '*',
     'Access-Control-Allow-Methods': 'GET,HEAD,OPTIONS',
-    'Access-Control-Allow-Headers': 'Accept,X-ChronLink-Channel,X-ChronLink-Platform,X-ChronLink-Version',
+    'Access-Control-Allow-Headers':
+        'Accept,X-ChronLink-Channel,X-ChronLink-Platform,X-ChronLink-Version,X-Axolotl-Channel,X-Axolotl-Platform,X-Axolotl-Version,Content-Type',
 }
 
 function json(body: unknown, status = 200, extra: Record<string, string> = {}) {
@@ -111,6 +114,7 @@ async function loadCatalog(env: Env): Promise<Catalog> {
 function channelOf(request: Request, url: URL): 'release' | 'beta' {
     const raw = (
         request.headers.get('x-chronlink-channel') ??
+        request.headers.get('x-axolotl-channel') ??
         url.searchParams.get('channel') ??
         'release'
     ).toLowerCase()
@@ -190,12 +194,69 @@ function pickLatest(
     })
 }
 
+async function hmacHex(secret: string, message: string): Promise<string> {
+    const key = await crypto.subtle.importKey(
+        'raw',
+        new TextEncoder().encode(secret),
+        { name: 'HMAC', hash: 'SHA-256' },
+        false,
+        ['sign'],
+    )
+    const sig = await crypto.subtle.sign('HMAC', key, new TextEncoder().encode(message))
+    return [...new Uint8Array(sig)].map((b) => b.toString(16).padStart(2, '0')).join('')
+}
+
+function hexEqual(a: string, b: string): boolean {
+    if (typeof a !== 'string' || typeof b !== 'string' || a.length !== b.length) return false
+    let diff = 0
+    for (let i = 0; i < a.length; i += 1) diff |= a.charCodeAt(i) ^ b.charCodeAt(i)
+    return diff === 0
+}
+
+async function webhook(request: Request, env: Env): Promise<Response> {
+    if (!env.WEBHOOK_SECRET) return error('webhook_not_configured', 503)
+
+    const timestamp = request.headers.get('x-webhook-timestamp')
+    const signature = (request.headers.get('x-webhook-signature') ?? '').replace(/^sha256=/, '')
+    const body = await request.text()
+
+    if (!timestamp || !signature) return error('webhook_signature_missing', 401)
+
+    const nowSeconds = Math.floor(Date.now() / 1000)
+    if (Math.abs(nowSeconds - Number(timestamp)) > 300) return error('webhook_timestamp_out_of_range', 401)
+
+    const expected = await hmacHex(env.WEBHOOK_SECRET, `${timestamp}.${body}`)
+    if (!hexEqual(expected, signature)) return error('webhook_signature_invalid', 401)
+
+    let payload: { catalog?: { version?: string }; version?: string }
+    try {
+        payload = JSON.parse(body) as { catalog?: { version?: string }; version?: string }
+    } catch {
+        return error('invalid_json', 400)
+    }
+
+    const version = payload?.catalog?.version ?? payload?.version
+    if (typeof version !== 'string' || !version) return error('version_missing', 400)
+
+    return json(
+        { ok: true, version, received_at: new Date().toISOString() },
+        202,
+        { 'Cache-Control': 'no-store' },
+    )
+}
+
 export default {
     async fetch(request: Request, env: Env): Promise<Response> {
         const url = new URL(request.url)
         const path = url.pathname.replace(/\/+$/, '') || '/'
 
         if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: JSON_CORS })
+
+        if (path === '/api/webhook/release') {
+            if (request.method !== 'POST') return error('method_not_allowed', 405)
+            return webhook(request, env)
+        }
+
         if (request.method !== 'GET' && request.method !== 'HEAD')
             return error('method_not_allowed', 405)
 
@@ -214,7 +275,9 @@ export default {
 
         if (path === '/latest') {
             const channel = channelOf(request, url)
-            const platform = normalizePlatform(request.headers.get('x-chronlink-platform'))
+            const platform = normalizePlatform(
+                request.headers.get('x-chronlink-platform') ?? request.headers.get('x-axolotl-platform'),
+            )
             const entry = pickLatest(catalog, channel, platform)
             if (!entry) return new Response(null, { status: 204, headers: JSON_CORS })
             const platforms: Record<string, PlatformEntry> = {}
