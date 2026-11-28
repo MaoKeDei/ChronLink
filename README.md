@@ -4,12 +4,6 @@
   <p><strong>跨平台 Minecraft 桌面客户端 · 竹青配色 · 熊猫竹节图标 · 鸿蒙字体</strong></p>
 
   <p>
-    <a href="https://github.com/MaoKeDei/ChronLink-releases/actions">
-      <img src="https://img.shields.io/github/actions/workflow/status/MaoKeDei/ChronLink-releases/chronlink-ci.yml?style=for-the-badge&logo=github" alt="Desktop CI" />
-    </a>
-    <a href="https://github.com/MaoKeDei/ChronLink-releases/releases">
-      <img src="https://img.shields.io/github/downloads/MaoKeDei/ChronLink-releases/total?style=for-the-badge&logo=github" alt="Downloads" />
-    </a>
     <a href="https://github.com/MaoKeDei/ChronLink-releases/stargazers">
       <img src="https://img.shields.io/github/stars/MaoKeDei/ChronLink-releases?style=for-the-badge&logo=github&color=4c8b4f" alt="Stars" />
     </a>
