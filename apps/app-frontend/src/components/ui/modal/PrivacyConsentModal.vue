@@ -141,7 +141,7 @@ defineExpose({ show })
                 <Button
                     type="quiet"
                     :disabled="saving"
-                    @click="openUrl('https://github.com/MaoKeDei/ChronLink')"
+                    @click="openUrl('https://launcher.camzy.tech')"
                     ><ExternalIcon />
                     {{ formatMessage(messages.privacyPolicy) }}
                 </Button>
