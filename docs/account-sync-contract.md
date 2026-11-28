@@ -62,7 +62,7 @@ Content-Type: application/json
   "access_token": "...", "token_type": "Bearer", "expires_in": 900,
   "refresh_token": "...", "refresh_expires_in": 7776000,
   "scope": "account.read sync.read sync.write",
-  "account": { "id": "acct_xxx", "display_name": "喵科大小助手", "avatar_url": null }
+  "account": { "id": "acct_7Qm2xK9vR4tLwZ8pYb3Nc1", "display_name": "喵科大小助手", "avatar_url": null }
 }
 ```
 
@@ -82,7 +82,7 @@ GET /api/v1/me     Authorization: Bearer <access_token>
 ```
 
 ```json
-{ "account_id": "acct_xxx", "display_name": "...", "created_at": "2026-05-01T00:00:00Z",
+{ "account_id": "acct_7Qm2xK9vR4tLwZ8pYb3Nc1", "display_name": "...", "created_at": "2026-05-01T00:00:00Z",
   "quotas": { "bytes_used": 10240, "bytes_limit": 5242880, "docs_limit": 2000 } }
 ```
 
@@ -200,9 +200,43 @@ POST /api/v1/sync/resolve
 
 `choice`：`server`（保留云端，丢弃本地）、`client`（以本地覆盖）、`merge`（只写 `fields` 中列出的键）。服务端对 `merge` 做字段级合并，未列出的键保持云端值。返回更新后的记录。
 
-### 3.5 设备登记（可选但建议）
+### 3.5 设备登记与撤销
 
-`PUT /api/v1/sync/devices/{device_id}`，body `{ "name": "家里的台式机", "platform": "windows-x64", "app_version": "1.11.2" }`，用于「已登录设备」列表与「从某设备撤销」。撤销时该 device_id 后续推送返回 `403 device_revoked`。
+`device_id` 由客户端持久化生成（`d_` 前缀，UUIDv4 去连字符），首次推送前必须先登记。三条端点均按账号隔离，只能操作本人设备。
+
+**登记 / 改名 / 刷新活跃**
+
+```http
+PUT /api/v1/sync/devices/{device_id}
+
+{ "name": "家里的台式机", "platform": "windows-x64", "app_version": "1.11.2" }
+```
+
+服务端刷新 `last_seen_at`，返回 200。
+
+**设备列表（给「已登录设备」UI 用）**
+
+```http
+GET /api/v1/sync/devices
+```
+
+```json
+{ "devices": [
+  { "device_id": "d_9f3a...", "name": "家里的台式机",
+    "platform": "windows-x64", "app_version": "1.11.2",
+    "last_seen_at": "2026-11-28T06:20:11.123Z", "current": true }
+] }
+```
+
+`current` 表示该设备就是发起本次请求的设备。按 `last_seen_at` 倒序，最多 20 台。
+
+**撤销**
+
+```http
+DELETE /api/v1/sync/devices/{device_id}
+```
+
+返回 200，软撤销记 `revoked_at`，同时吊销该设备全部 access / refresh。此后该设备任一同步请求返回 `403 device_revoked`；要重新接入必须重走设备码登录。`device_id` 不得复用。
 
 ### 3.6 数据删除
 
@@ -336,7 +370,7 @@ access/refresh token 用 Windows DPAPI（`CryptProtectData`，CurrentUser 作用
 3. 账号数据最小化：只存 `account_id`/显示名/同步记录；不采 IP 归属地、不采设备指纹。
 4. 提供 `GET /api/v1/sync/export`（导出全量 JSON，给用户带走）与 `DELETE /api/v1/sync/all`。
 5. 日志脱敏：`fields` 内容不得进服务端访问日志。
-6. 限流：按账号 60 次/分钟、按 IP 200 次/分钟；设备码轮询独立计数。
+6. 限流：按账号读写分桶 —— 读桶 120 次/分钟（`GET /me`、`/snapshot`、`/changes`、`/devices`、`/export`），写桶 60 次/分钟（`/push`、`/resolve`、`PUT|DELETE /devices`、`/oauth/revoke`）；`/push` 额外按 `ceil(ops/20)` 加权计入写桶，单批 ≤100 ops 不变。IP 桶 200 次/分钟保留，设备码轮询独立计数、不占同步桶。超限 `429 rate_limited` 带 `Retry-After`。
 7. 合规：境内用户数据留境内，隐私政策新增「账号与同步」章节并在首次登录前弹窗告知，与既有的「保存并继续」逻辑一致。
 
 ---
@@ -381,12 +415,12 @@ access/refresh token 用 Windows DPAPI（`CryptProtectData`，CurrentUser 作用
 | 4 | 变更日志 | 保留 90 天，日志行带 `expires_at`，读写时懒清理（Serv00 无常驻 cron）；tombstone 30 天物理清理 |
 | 5 | 配额 | 2000 条 / 5 MiB（5242880 字节），按账号统计；超限 `413 quota_exceeded` |
 | 6 | `epoch` | 提供；「重置云端」与账号迁移递增 `epoch`，清空记录保留 tombstone；客户端检测到变化回全量 |
-| 7 | `account_id` | 不新建主键，取既有 `mk_user.uid`（`varchar(32)`，数字递增），对外映射 `acct_<uid>`；注销按 `uid` 级联删同步记录、设备登记并吊销全部 token |
+| 7 | `account_id` | `mk_user` 新增 `public_id`（唯一索引）= `acct_` + 22 位 base62（≈131 bit 熵），对外只暴露 `public_id`；`uid` 退回纯内部主键。注销按 `uid` 级联删同步记录、设备登记并吊销全部 token；现存账号 P1 前回填 |
 
 ### 11.1 两处与契约假设不同的地方
 
 1. **设备码是第四套凭据**，与登录会话（`mk_session`）、开放 API Key（`mk_apikey`）、第三方 OAuth（`mk_oauth_*`）并列且互不复用。同步接口只认设备码 Bearer；设备码确认页需要本站会话，但换得的 Bearer 不依赖 cookie。
-2. **`account_id` 是 `uid` 的映射**，不是新造 ID。`acct_` 仅为对外前缀，内部关联一律用 `uid`。
+2. **`account_id` 是对外随机 `public_id`，不是 `uid`**。`acct_` + 22 位 base62 存于独立列，与内部主键解耦；`uid` 不出现在 `/me`、设备列表、错误体与访问日志。客户端 SQLite 存的 `account_id` 一律用这个对外值。
 
 ### 11.2 P1 后端范围与验收
 
@@ -394,11 +428,12 @@ P1 开放：设备码三端点、`GET /api/v1/me`、`GET /api/v1/sync/snapshot`�
 
 P1 对齐验收用例 1（`authorization_pending` 语义）、2（刷新轮换与 family 吊销）、8（`cursor_expired` 回快照不丢数据）。
 
-### 11.3 待云端再确认的三点（不阻塞 P1 开工）
+### 11.3 三点补充的定案（2026-11-28）
 
-1. **`acct_<uid>` 的可枚举性**：`uid` 为数字递增，对外暴露会泄露账号规模与注册顺序。建议对外 ID 改为 `acct_` + 随机 22 位 base62（库内另存一列），或至少对 `uid` 加 HMAC 后再拼前缀；若短期内不改，请在 `/me` 与错误体里避免回显连续 `uid`。
-2. **设备列表接口补齐**：目前只定了 `PUT /api/v1/sync/devices/{id}`。启动器要做「已登录设备 + 从某设备撤销」，需要 `GET /api/v1/sync/devices`（返回设备名/平台/最近活跃）与 `DELETE /api/v1/sync/devices/{id}`，撤销后该设备推送返回 `403 device_revoked`。
-3. **限流粒度**：按账号 60 次/分钟对 P3 的批量推送偏紧（一次全量同步就可能几十次请求）。建议读、写分桶（读 120/min、写 60/min），或在 `/push` 上按 ops 数而非请求数计量。
+1. **防枚举**：采用随机列方案，不用 HMAC。`mk_user` 新增 `public_id`（唯一索引）= `acct_` + 22 位 base62；不选 HMAC 是因为它依赖共享密钥、密钥泄露即可反推，且轮换要重算全部对外 ID；随机列与内部主键解耦。现存 9 个账号在 P1 上线前回填。`/me`、设备列表、错误体、访问日志一律不出现连续 `uid`。
+2. **设备三端点**：补 `GET /api/v1/sync/devices` 与 `DELETE /api/v1/sync/devices/{device_id}`，见 3.5。撤销为软删除 + 该设备令牌全部吊销，重连须重走设备码。`device_id` 客户端生成、不得复用。
+3. **限流**：读写分桶（读 120 / 写 60 每账号每分钟），`/push` 按 `ceil(ops/20)` 加权，IP 桶 200 保留，设备码轮询独立计数，见 8.6。
+4. **`updated_at`**：确认 v2 已定案的 RFC 3339 + 三位毫秒 + `Z`，库内 `bigint` 毫秒，只在读写边界转换，服务端不改写客户端值。
 
 ### 11.4 客户端侧对应改动（P1）
 
