@@ -100,21 +100,54 @@ test('sendViaOneBot posts an empty-string-segment-free text message', async () =
     assert.deepEqual(JSON.parse(calls[0].init.body).message, [{ type: 'text', data: { text: 'hello' } }])
 })
 
-test('sendViaOfficial exchanges credentials for a token and posts to the group', async () => {
-    const urls = []
-    const fetchImpl = async (url) => {
-        urls.push(url)
+test('sendViaOfficial follows the documented v2 request shape', async () => {
+    const calls = []
+    const fetchImpl = async (url, init) => {
+        calls.push({ url, init })
         if (url.includes('getAppAccessToken'))
             return new Response(JSON.stringify({ access_token: 'acc', expires_in: 7200 }), { status: 200 })
-        return new Response(JSON.stringify({ id: 'msg-1' }), { status: 200 })
+        return new Response(JSON.stringify({ id: 'msg-1', timestamp: '2026-11-28T16:00:00+08:00' }), { status: 200 })
     }
     const result = await sendViaOfficial(
-        { appId: 'app', clientSecret: 'secret', groupOpenId: 'openid-1', message: 'hi' },
+        { appId: 'app', clientSecret: 'secret', groupOpenId: 'openid-1', message: 'hi', msgId: 'ROBOT1.0_x' },
         fetchImpl,
     )
     assert.equal(result.messageId, 'msg-1')
-    assert.deepEqual(urls, [
-        'https://bots.qq.com/app/getAppAccessToken',
-        'https://api.sgroup.qq.com/v2/groups/openid-1/messages',
-    ])
+    assert.equal(result.passive, true)
+    assert.deepEqual(
+        calls.map((call) => call.url),
+        [
+            'https://bots.qq.com/app/getAppAccessToken',
+            'https://api.bot.qq.com/v2/groups/openid-1/messages',
+        ],
+    )
+    const sent = JSON.parse(calls[1].init.body)
+    assert.equal(sent.msg_type, 0)
+    assert.equal(sent.content, 'hi')
+    assert.equal(sent.msg_id, 'ROBOT1.0_x')
+    assert.ok(Number.isInteger(sent.msg_seq) && sent.msg_seq > 0)
+    assert.equal(calls[1].init.headers.Authorization, 'QQBot acc')
+    assert.match(calls[1].init.headers['Content-Type'], /charset=utf-8/)
+})
+
+test('sendViaOfficial retries without URLs when the group forbids them', async () => {
+    const contents = []
+    let sent = 0
+    const fetchImpl = async (url, init) => {
+        if (url.includes('getAppAccessToken'))
+            return new Response(JSON.stringify({ access_token: 'acc' }), { status: 200 })
+        const body = JSON.parse(init.body)
+        contents.push(body.content)
+        sent++
+        if (sent === 1)
+            return new Response(JSON.stringify({ code: 40054010, message: '不允许发送URL' }), { status: 400 })
+        return new Response(JSON.stringify({ id: 'msg-2' }), { status: 200 })
+    }
+    const result = await sendViaOfficial(
+        { appId: 'app', clientSecret: 'secret', groupOpenId: 'group-1', message: '下载 https://example.com/a.exe' },
+        fetchImpl,
+    )
+    assert.equal(result.stripped, true)
+    assert.ok(contents[1].includes('下载'))
+    assert.ok(!contents[1].includes('https://'))
 })
