@@ -180,7 +180,13 @@ function publishedReleases() {
         .filter(
             (release) => release.version && compareVersions(release.version, bootstrapVersion) >= 0,
         )
-        .sort((left, right) => Date.parse(left.publishedAt) - Date.parse(right.publishedAt))
+        // 按语义版本排序而非发布时间：历史上有旧版本标签晚发布的情况，
+        // 按发布时间排会误判「旧版本缺少后加迁移」为 PUBLISHED DELETE。
+        .sort(
+            (left, right) =>
+                compareVersions(left.version, right.version) ||
+                Date.parse(left.publishedAt) - Date.parse(right.publishedAt),
+        )
 }
 
 function auditPublishedReleases(currentRef) {
