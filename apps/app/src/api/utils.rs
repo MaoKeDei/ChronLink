@@ -1080,7 +1080,9 @@ fn world_explorer_candidates(hint: Option<&str>) -> Vec<PathBuf> {
     // machine-wide installs below.
     if let Ok(exe) = std::env::current_exe() {
         if let Some(dir) = exe.parent() {
+            candidates.push(dir.join("tools").join("ChronLink-World-Explorer"));
             candidates.push(dir.join("tools").join("MC-World-Explorer"));
+            candidates.push(dir.join("ChronLink-World-Explorer"));
             candidates.push(dir.join("MC-World-Explorer"));
         }
     }
@@ -1268,7 +1270,7 @@ fn world_explorer_unescape(value: &str) -> String {
 }
 
 const WORLD_EXPLORER_ARCHIVE_SHA256: &str =
-    "c38aa49765cc936ff83cebdeee889e5ca8770a1c7e6cd7a7a48cf4a8aa6fc74a";
+    "51b22e29598b136110f893146a1bd1f54e30d3626e6723fb396d49e98190eb77";
 
 fn world_explorer_local_dir<R: Runtime>(
     app: &tauri::AppHandle<R>,
@@ -1276,7 +1278,7 @@ fn world_explorer_local_dir<R: Runtime>(
     app.path()
         .app_data_dir()
         .ok()
-        .map(|dir| dir.join("tools").join("MC-World-Explorer"))
+        .map(|dir| dir.join("tools").join("ChronLink-World-Explorer"))
 }
 
 fn world_explorer_locate_for<R: Runtime>(

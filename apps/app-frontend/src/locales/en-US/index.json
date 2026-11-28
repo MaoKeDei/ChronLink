@@ -10989,7 +10989,7 @@
     "message": "Download and install"
   },
   "app.lab.seed-map.import-world.missing": {
-    "message": "MC World Explorer was not found."
+    "message": "ChronLink World Explorer was not found."
   },
   "app.lab.seed-map.import-world.last-played": {
     "message": "Played {ago}"
@@ -11004,7 +11004,7 @@
     "message": "This instance has no singleplayer worlds yet."
   },
   "app.lab.seed-map.import-world.open-external": {
-    "message": "Open in MC World Explorer"
+    "message": "Open in ChronLink World Explorer"
   },
   "app.lab.seed-map.import-world.open-external-hint": {
     "message": "Launch the external world viewer on this instance's saves folder."
@@ -11022,13 +11022,13 @@
     "message": "Launched. Add the saves folder manually if it is not listed."
   },
   "app.lab.seed-map.import-world.world-explorer-missing": {
-    "message": "MC World Explorer was not found."
+    "message": "ChronLink World Explorer was not found."
   },
   "app.lab.seed-map.import-world.world-explorer-pick": {
     "message": "Choose the executable"
   },
   "app.lab.seed-map.import-world.world-explorer-title": {
-    "message": "MC World Explorer"
+    "message": "ChronLink World Explorer"
   },
   "app.lab.seed-map.invert-selection": {
     "message": "Invert"

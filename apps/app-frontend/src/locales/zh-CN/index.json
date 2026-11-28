@@ -10989,7 +10989,7 @@
     "message": "一键下载安装"
   },
   "app.lab.seed-map.import-world.missing": {
-    "message": "未检测到 MC World Explorer。"
+    "message": "未检测到「竹络｜世界查看器」。"
   },
   "app.lab.seed-map.import-world.last-played": {
     "message": "{ago}游玩过"
@@ -11004,7 +11004,7 @@
     "message": "该实例还没有单人世界。"
   },
   "app.lab.seed-map.import-world.open-external": {
-    "message": "用 MC World Explorer 打开"
+    "message": "用「竹络｜世界查看器」打开"
   },
   "app.lab.seed-map.import-world.open-external-hint": {
     "message": "用外部世界查看器打开这个实例的存档目录。"
@@ -11022,7 +11022,7 @@
     "message": "已启动。如果没有列出存档，请手动添加存档目录。"
   },
   "app.lab.seed-map.import-world.world-explorer-missing": {
-    "message": "未检测到 MC World Explorer。"
+    "message": "未检测到「竹络｜世界查看器」。"
   },
   "app.lab.seed-map.import-world.world-explorer-pick": {
     "message": "选择程序"

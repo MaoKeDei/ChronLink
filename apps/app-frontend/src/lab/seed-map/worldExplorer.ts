@@ -5,9 +5,9 @@ import { invoke } from '@/helpers/invoke'
 
 const EXECUTABLE_STORAGE_KEY = 'chronlink-world-explorer-executable'
 export const WORLD_EXPLORER_RELEASES_URL =
-    'https://github.com/huang3337/MC-World-Explorer/releases/latest'
+    'https://github.com/MaoKeDei/MC-World-Explorer/releases/latest'
 export const WORLD_EXPLORER_ARCHIVE_URL =
-    'https://dl.camzy.tech/tools/world-explorer/0.8.1/MC-World-Explorer-0.8.1-chronlink-win64.zip'
+    'https://dl.camzy.tech/tools/world-explorer/0.8.1/ChronLink-World-Explorer-0.8.1-win64.zip'
 const ARCHIVE_NAME = 'mc-world-explorer.zip'
 
 export type WorldExplorerLaunchResult = 'aligned' | 'launched' | 'missing'
@@ -52,7 +52,7 @@ export async function installWorldExplorer(): Promise<string | null> {
     const bytes = new Uint8Array(await response.arrayBuffer())
     const dataDir = await appDataDir()
     const toolsDir = await join(dataDir, 'tools')
-    await mkdir(await join(toolsDir, 'MC-World-Explorer'), { recursive: true })
+    await mkdir(await join(toolsDir, 'ChronLink-World-Explorer'), { recursive: true })
     const archivePath = await join(toolsDir, ARCHIVE_NAME)
     await writeFile(archivePath, bytes)
     const installed = await invoke<string | null>('plugin:utils|world_explorer_install', {
