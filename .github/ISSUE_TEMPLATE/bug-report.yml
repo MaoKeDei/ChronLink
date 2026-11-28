@@ -14,7 +14,7 @@ body:
     attributes:
       label: 提交前确认
       options:
-        - label: 我已搜索[现有 Issues](https://github.com/MaoKeDei/ChronLink/issues)，没有发现相同问题
+        - label: 我已搜索[现有 Issues](https://github.com/MaoKeDei/ChronLink-releases/issues)，没有发现相同问题
           required: true
         - label: 我正在使用最新版本的 竹络 ChronLink，或已确认该问题在最新版本中仍然存在
           required: true
