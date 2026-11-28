@@ -47,7 +47,7 @@ const messages = defineMessages({
     previewContent: {
         id: 'app.remote-announcements.preview-content',
         defaultMessage:
-            '## Announcement preview\n\nThis is **sample content**, not a published announcement.\n\n- Supports headings, lists, and links\n- Close buttons are always available\n\n> Previewing does not change real announcement read status.\n\n| Type | Display |\n| --- | --- |\n| Modal | Full Markdown content |\n| Popup | Summary, then full content |\n\n[Visit the website](https://github.com/MaoKeDei/ChronLink)',
+            '## Announcement preview\n\nThis is **sample content**, not a published announcement.\n\n- Supports headings, lists, and links\n- Close buttons are always available\n\n> Previewing does not change real announcement read status.\n\n| Type | Display |\n| --- | --- |\n| Modal | Full Markdown content |\n| Popup | Summary, then full content |\n\n[Visit the website](https://launcher.camzy.tech)',
     },
     previewAction: {
         id: 'app.remote-announcements.preview-action',
@@ -286,7 +286,7 @@ function preview(type: RemoteAnnouncement['type'], withAction = false) {
         ends_at: null,
         published_at: now,
         action_label: withAction ? formatMessage(messages.previewAction) : null,
-        action_url: withAction ? 'https://github.com/MaoKeDei/ChronLink' : null,
+        action_url: withAction ? 'https://launcher.camzy.tech' : null,
     }
     read.clear()
     queuedThisSession.clear()
