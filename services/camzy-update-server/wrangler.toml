@@ -8,6 +8,6 @@ workers_dev = true
 
 [vars]
 # Public JSON, served from GitHub raw (main branch of the release-catalog repo).
-CATALOG_URL = "https://raw.githubusercontent.com/MaoKeDei/ChronLink/main/cloud/catalog.json"
-ANNOUNCEMENTS_URL = "https://raw.githubusercontent.com/MaoKeDei/ChronLink/main/cloud/announcements.json"
+CATALOG_URL = "https://raw.githubusercontent.com/MaoKeDei/ChronLink-releases/main/cloud/catalog.json"
+ANNOUNCEMENTS_URL = "https://raw.githubusercontent.com/MaoKeDei/ChronLink-releases/main/cloud/announcements.json"
 CATALOG_TTL_SECONDS = "60"
