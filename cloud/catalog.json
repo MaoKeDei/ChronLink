@@ -1,7 +1,68 @@
 {
   "schema": 1,
-  "generated_at": "2026-11-28T13:06:44.829Z",
+  "generated_at": "2026-11-28T16:03:01.497Z",
   "versions": [
+    {
+      "version": "1.11.4",
+      "channel": "release",
+      "pub_date": "2026-11-28T16:03:01.496Z",
+      "notes": "# 竹络 ChronLink 1.11.4\n\n发布日期 / Published: 2026-11-28\n\n## 中文\n\n### Bug 修复\n\n- 主更新服务器不可达时，更新检查会自动回落到 Cloudflare 镜像，单个边缘节点被阻断不会再导致检查更新直接失败。\n\n### 说明\n\n每个端点最多等待 12 秒，失败的端点会写进日志，排查时能直接看到是哪个地址不通。\n\n## English\n\n### Fixed\n\n- Update checks fall through to Cloudflare mirrors when the primary update server is unreachable, so a blocked edge node no longer breaks version detection.\n\n### Notes\n\nEach endpoint gets 12 seconds; the launcher logs every failed endpoint so the cause is visible in the update log.\n\n",
+      "force_update": false,
+      "platforms": {
+        "windows-x86_64": {
+          "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUR0U3WjFzbXBUbGFGTERFbW0yRms1eXpXeEI1U2FLbHFnU2tramNuQnBrbFpTSjRJUVFyYkNDRldoWEZ0SXdLUmNyS3BpUEhKYks0Sm1oTzd4Y3NVMVlERzRSeXJ3ZHdnPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk1ODgxNTIwCWZpbGU6Q2hyb25MaW5rXzEuMTEuNF94NjQtc2V0dXAubnNpcy56aXAKVWNNUWh6M3QzaVhuajhEdXRLdDkzVWNnVDlQdW1QdnBoYzdzajN1a0YyNlRJTFBCSVhrcUlrUmJXSUpVT1BKL0J4SlhYWVVWS1UvakZqdTlHNUlKREE9PQo=",
+          "url": "https://dl.camzy.tech/dist/1.11.4/ChronLink_1.11.4_x64-setup.nsis.zip",
+          "sha256": "6e4de6c1a61863e62cb693ad756eca539d797f3b440b1150b1f93cc41d236491",
+          "size": 80487199
+        }
+      },
+      "artifacts": [
+        {
+          "kind": "updater",
+          "variant": "tauri",
+          "platform": "windows-x86_64",
+          "architecture": "x86_64",
+          "relative_path": "dist/1.11.4/ChronLink_1.11.4_x64-setup.nsis.zip",
+          "download_url": "https://dl.camzy.tech/dist/1.11.4/ChronLink_1.11.4_x64-setup.nsis.zip",
+          "sha256": "6e4de6c1a61863e62cb693ad756eca539d797f3b440b1150b1f93cc41d236491",
+          "size": 80487199,
+          "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUR0U3WjFzbXBUbGFGTERFbW0yRms1eXpXeEI1U2FLbHFnU2tramNuQnBrbFpTSjRJUVFyYkNDRldoWEZ0SXdLUmNyS3BpUEhKYks0Sm1oTzd4Y3NVMVlERzRSeXJ3ZHdnPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk1ODgxNTIwCWZpbGU6Q2hyb25MaW5rXzEuMTEuNF94NjQtc2V0dXAubnNpcy56aXAKVWNNUWh6M3QzaVhuajhEdXRLdDkzVWNnVDlQdW1QdnBoYzdzajN1a0YyNlRJTFBCSVhrcUlrUmJXSUpVT1BKL0J4SlhYWVVWS1UvakZqdTlHNUlKREE9PQo="
+        },
+        {
+          "kind": "installer",
+          "variant": "modern",
+          "platform": "windows",
+          "architecture": "x86_64",
+          "relative_path": "dist/1.11.4/ChronLink_1.11.4_x64_modern-setup.exe",
+          "download_url": "https://dl.camzy.tech/dist/1.11.4/ChronLink_1.11.4_x64_modern-setup.exe",
+          "sha256": "6a352f8eb5c3199102358037418d44f8fefe5d457243e3eb05459286efa8de79",
+          "size": 80487041,
+          "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUR0U3WjFzbXBUbFIxWENiR2RCM3o1T01CRi9xbURKNzR0cUk5UG5ZYUl6eVRVa2wzWXpGMGxONmZ4K3FMWUpiT2twT25GT29KdkFtbFpqV2FzTGRGbXFLZDVNNllsL2dRPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk1ODgxNTIwCWZpbGU6Q2hyb25MaW5rXzEuMTEuNF94NjQtc2V0dXAuZXhlCmREcWt3UlRLM1VZZkp3eEQ4T1hBVFIwa2tvVHJtZ0E4UFlDQzk0VFhKVzFHWmNhTUdiY21SRWZpRmYybERVQloxNWNJV1ZRS0x3NXliZTlyck1FM0J3PT0K"
+        },
+        {
+          "kind": "installer",
+          "variant": "native",
+          "platform": "windows",
+          "architecture": "x86_64",
+          "relative_path": "dist/1.11.4/ChronLink_1.11.4_x64_nsis-setup.exe",
+          "download_url": "https://dl.camzy.tech/dist/1.11.4/ChronLink_1.11.4_x64_nsis-setup.exe",
+          "sha256": "1d6b181d6b80ab529527f4206c129a98ae79a897bbe6f14dbeec2796c46fde9d",
+          "size": 79978080,
+          "signature": null
+        },
+        {
+          "kind": "portable",
+          "variant": "portable",
+          "platform": "windows",
+          "architecture": "x86_64",
+          "relative_path": "dist/1.11.4/ChronLink_1.11.4_x64_portable.zip",
+          "download_url": "https://github.com/MaoKeDei/ChronLink/releases/download/v1.11.4/ChronLink_1.11.4_x64_portable.zip",
+          "sha256": "1b33fe1affa2c7433f5072fbb73d0a37675870e696cdbd846c17954f13c952c9",
+          "size": 106554169,
+          "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUR0U3WjFzbXBUbFNMUDloSmlxMTFod2hlZEVUU2ZlblRpV28wTWd4eStDWEZ5bE0wdFk5U1RLSHFvL08xMGZ1MWtVT2VYc3BnTCtzcHVGdkR6cGZxS1Jmb2J4NjdnSkFnPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk1ODgxNjMyCWZpbGU6Q2hyb25MaW5rXzEuMTEuNF94NjRfcG9ydGFibGUuemlwCkRVMnVqMjFCZHJNN3JYS1MvbFZmNHNJTERoWlNuUFFZQkFmVWsvUURUZ0ZWTVQ4TUQ1VHExa3I5MjlhcXl1dVQzdHFHcVpRNmQ4Vjg2TTUxM2ZYckF3PT0K"
+        }
+      ]
+    },
     {
       "version": "1.11.3",
       "channel": "release",
