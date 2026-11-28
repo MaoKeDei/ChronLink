@@ -630,7 +630,7 @@ async fn google_translate(
         match send_with_retry(|| {
             http.post(GOOGLE_TRANSLATE_URL)
                 .header("Content-Type", "application/json+protobuf")
-                .header("X-Goog-API-Key", api_key)
+                .header("X-Goog-API-Key", api_key.clone())
                 .json(&body)
         })
         .await
