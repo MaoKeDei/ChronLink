@@ -17,7 +17,7 @@ on:
           - github
           - update-server
           - cnb
-          - discord
+          - qq
   push:
     tags:
       - 'v*'
@@ -74,7 +74,7 @@ jobs:
           node scripts/chronlink/brand-guard.mjs
           node scripts/chronlink/i18n-check.mjs
           node --test scripts/chronlink/create-release-notes.test.mjs
-          node --test scripts/chronlink/publish-discord-release.test.mjs
+          node --test scripts/chronlink/publish-qq-release.test.mjs
           cargo fmt --all --check
 
       - name: Prepare draft release
@@ -267,17 +267,16 @@ jobs:
           retention-days: 7
           if-no-files-found: error
 
-  notify-discord:
-    name: Notify Discord
+  notify-qq:
+    name: Notify QQ
     needs: [verify-and-publish, notify-update-server]
-    if: ${{ !cancelled() && needs.verify-and-publish.result == 'success' && (github.event_name == 'push' || inputs.target == 'all' || inputs.target == 'discord') }}
+    if: ${{ !cancelled() && needs.verify-and-publish.result == 'success' && (github.event_name == 'push' || inputs.target == 'all' || inputs.target == 'qq') }}
     permissions:
       contents: read
-    uses: ./.github/workflows/discord-release.yml
+    uses: ./.github/workflows/qq-release.yml
     with:
       tag: ${{ inputs.tag || github.ref_name }}
-    secrets:
-      DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
+    secrets: inherit
 
   publish-cloud-release:
     name: Publish to Camzy Cloud (R2 + catalog)

@@ -102,8 +102,8 @@ jobs:
         run: node scripts/chronlink/check-db-test-isolation.mjs
       - name: Check release notes
         run: node --test scripts/chronlink/create-release-notes.test.mjs
-      - name: Check Discord release notifications
-        run: node --test scripts/chronlink/publish-discord-release.test.mjs
+      - name: Check QQ release notifications
+        run: node --test scripts/chronlink/publish-qq-release.test.mjs
       - name: Check scheduler resource gates
         # Blocking since the scheduler policy is part of the tree: a new lock,
         # spawn or std::fs site fails until its policy entry lands, and a stale
