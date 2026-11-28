@@ -1,7 +1,68 @@
 {
   "schema": 1,
-  "generated_at": "2026-11-27T12:51:12.848Z",
+  "generated_at": "2026-11-28T11:07:08.255Z",
   "versions": [
+    {
+      "version": "1.11.2",
+      "channel": "release",
+      "pub_date": "2026-11-28T11:07:08.255Z",
+      "notes": "# 竹络 ChronLink 1.11.2\n\n发布日期 / Published: 2026-11-28\n\n## 中文\n\n### 新增\n\n- 内置世界查看器更名为「ChronLink World Explorer」：可执行文件与目录同名、换用本站贴纸图标，一键安装会下载并校验新包。\n\n### Bug 修复\n\n- 内置品牌图此前是 Base64 文本而非真 PNG，导致启动器所有图标加载失败；现已换成真实 PNG，图标恢复正常。\n- 关于页不再写成上游维护分支，改为「竹络 ChronLink 是基于 Modrinth 代码库开发。上游版权与署名依据 GPL-3.0 予以保留。」\n- 源码、Issues、Star 等链接统一指向 MaoKeDei/ChronLink，不再指向已归档的上游仓库。\n\n## English\n\n### Added\n\n- The bundled world viewer is now ChronLink World Explorer: renamed executable and folder, our sticker icon, and a one-click install that downloads and checksum-verifies the new package.\n\n### Fixed\n\n- The bundled brand image was a Base64 text file rather than a PNG, so every launcher icon failed to load. It is now a real PNG and all icons render again.\n- The About page no longer claims an upstream maintainer fork; it states that 竹络 ChronLink is built on the Modrinth codebase with GPL-3.0 attribution kept intact.\n- Source, issue and star links now point at MaoKeDei/ChronLink instead of the retired upstream repository.\n\n",
+      "force_update": false,
+      "platforms": {
+        "windows-x86_64": {
+          "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUR0U3WjFzbXBUbGV3RDRKZ3hsdTNJRm5VTDZvVEtKQndsQnU2bTl1NkZ2L3JzL3VHcEF2dE8xRU9ZRHVVMXNhTjI4Qk9zcTJHb3lNYlc0TnB3NkJNVTBlRUpEWGVWV0E0PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk1ODYwMzQ5CWZpbGU6Q2hyb25MaW5rXzEuMTEuMl94NjQtc2V0dXAubnNpcy56aXAKVkdNVDRWdzhscEVSRVRLUjFZWjUwRlIwVENkdlRnR3k3TFJzeHZNRGpCSkVXWjRCTDJ3ODJZMXI5bWZUUWE2NjRnS1l0ZWdKbURPL2tXUnIzMXBsQ1E9PQo=",
+          "url": "https://dl.camzy.tech/dist/1.11.2/ChronLink_1.11.2_x64-setup.nsis.zip",
+          "sha256": "a3db5ccb50b94790b8a29094fff8695aba4d0de7f960bc6fd9e7ad90dedd0810",
+          "size": 79722846
+        }
+      },
+      "artifacts": [
+        {
+          "kind": "updater",
+          "variant": "tauri",
+          "platform": "windows-x86_64",
+          "architecture": "x86_64",
+          "relative_path": "dist/1.11.2/ChronLink_1.11.2_x64-setup.nsis.zip",
+          "download_url": "https://dl.camzy.tech/dist/1.11.2/ChronLink_1.11.2_x64-setup.nsis.zip",
+          "sha256": "a3db5ccb50b94790b8a29094fff8695aba4d0de7f960bc6fd9e7ad90dedd0810",
+          "size": 79722846,
+          "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUR0U3WjFzbXBUbGV3RDRKZ3hsdTNJRm5VTDZvVEtKQndsQnU2bTl1NkZ2L3JzL3VHcEF2dE8xRU9ZRHVVMXNhTjI4Qk9zcTJHb3lNYlc0TnB3NkJNVTBlRUpEWGVWV0E0PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk1ODYwMzQ5CWZpbGU6Q2hyb25MaW5rXzEuMTEuMl94NjQtc2V0dXAubnNpcy56aXAKVkdNVDRWdzhscEVSRVRLUjFZWjUwRlIwVENkdlRnR3k3TFJzeHZNRGpCSkVXWjRCTDJ3ODJZMXI5bWZUUWE2NjRnS1l0ZWdKbURPL2tXUnIzMXBsQ1E9PQo="
+        },
+        {
+          "kind": "installer",
+          "variant": "modern",
+          "platform": "windows",
+          "architecture": "x86_64",
+          "relative_path": "dist/1.11.2/ChronLink_1.11.2_x64_modern-setup.exe",
+          "download_url": "https://dl.camzy.tech/dist/1.11.2/ChronLink_1.11.2_x64_modern-setup.exe",
+          "sha256": "2c1afb14b2993998985db8a41ff432c6c7222de644273659e2cf38652b88e98a",
+          "size": 79722688,
+          "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUR0U3WjFzbXBUbGRvSTFyYTkzQjRFemp1SytLTmNxakJmc3RQM2ZlajJQMlZBekE1MTQvYjVtWHBrMDBKRFBNbHNibmRLRTIxNDdqWklaMmp5UjRqa1ZqaXNPWDY4bHcwPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk1ODYwMzQ5CWZpbGU6Q2hyb25MaW5rXzEuMTEuMl94NjQtc2V0dXAuZXhlCnpKTEFTdnNZeWhhNG82a2diWnhjajQ2RnJzSVpnYlVBMGtxVStpdzB1UForb0ZqRnJVaTY3NTIzNldQb0hqZVdrdlpCOVNGb1l0TEZhRVRrYjJmTUJnPT0K"
+        },
+        {
+          "kind": "installer",
+          "variant": "native",
+          "platform": "windows",
+          "architecture": "x86_64",
+          "relative_path": "dist/1.11.2/ChronLink_1.11.2_x64_nsis-setup.exe",
+          "download_url": "https://dl.camzy.tech/dist/1.11.2/ChronLink_1.11.2_x64_nsis-setup.exe",
+          "sha256": "f76399e2d1bed234e91228efbb9f2577b63cd6f2b50a01abd614515953b9b708",
+          "size": 79282399,
+          "signature": null
+        },
+        {
+          "kind": "portable",
+          "variant": "portable",
+          "platform": "windows",
+          "architecture": "x86_64",
+          "relative_path": "dist/1.11.2/ChronLink_1.11.2_x64_portable.zip",
+          "download_url": "https://github.com/MaoKeDei/ChronLink/releases/download/v1.11.2/ChronLink_1.11.2_x64_portable.zip",
+          "sha256": "c3e392bd49b53c585ab02e05d481d433c1e6de16b5b1eaa38a8f5ed520d60408",
+          "size": 106505051,
+          "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUR0U3WjFzbXBUbFVhOUl1ZFdpL0dBdWVjNGFteTNjQVcvVjVwU1N1V0lWTk53ZWxrZFdENTVVWHEvblN1RjRjeVBDUWRIZFlnSTN0dmJXdUZJOGVsTmNYZ08wSTgraGdBPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk1ODYwNDcxCWZpbGU6Q2hyb25MaW5rXzEuMTEuMl94NjRfcG9ydGFibGUuemlwCnRGSUpXbmQ0U3VOVVIwQlRsRS9XYitLZ093N1RiaE10MkI1UE9sb1dCNEpzanNJQUhHeENKRFFid25IbThzdTJmR2VWOG16QmQyM25SRDY1Yk5BM0RnPT0K"
+        }
+      ]
+    },
     {
       "version": "1.11.2-beta.6",
       "channel": "beta",
