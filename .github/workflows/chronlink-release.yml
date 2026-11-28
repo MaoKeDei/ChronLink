@@ -123,11 +123,11 @@ jobs:
       fail-fast: true
       matrix:
         include:
+          # 正式版只构建 x64：arm64 设备占比极低，每次发布多跑一遍
+          # 全量 LTO 编译要多花近一小时 runner 时间。arm64 产物后续改由
+          # CNB 的 Linux 交叉编译补充，不再放在 GitHub 发布流水线里。
           - name: Windows x64
             runner: windows-2025
-            platform: windows
-          - name: Windows arm64
-            runner: windows-11-arm
             platform: windows
     runs-on: ${{ matrix.runner }}
     env:
@@ -142,21 +142,6 @@ jobs:
         uses: ./.github/actions/setup-desktop-build
         with:
           profile: release
-      - name: Reserve Linux ARM64 swap for full LTO
-        if: matrix.runner == 'ubuntu-24.04-arm'
-        shell: bash
-        run: |
-          available=$(df --output=avail -B1 "$RUNNER_TEMP" | awk 'NR == 2 { print $1 }')
-          required=$((14 * 1024 * 1024 * 1024))
-          if [ "$available" -lt "$required" ]; then
-            echo 'Insufficient disk space for ARM64 release swap' >&2
-            exit 1
-          fi
-          swap_file="$RUNNER_TEMP/chronlink-release.swap"
-          sudo fallocate -l 12G "$swap_file"
-          sudo chmod 600 "$swap_file"
-          sudo mkswap "$swap_file"
-          sudo swapon "$swap_file"
       - name: Set release version
         run: node scripts/chronlink/set-version.mjs "${{ github.ref_name }}"
       - name: Compile application once with full LTO
@@ -251,7 +236,8 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           RELEASE_TARGET: ${{ inputs.target || 'all' }}
-          CHRONLINK_REQUIRE_WINDOWS_ARM64: ${{ github.event_name == 'push' }}
+          # arm64 已移出发布构建：缺失 arm64 产物不算失败。
+          CHRONLINK_REQUIRE_WINDOWS_ARM64: 'false'
         run: |
           args=()
           if [[ "$RELEASE_TARGET" != all && "$RELEASE_TARGET" != github ]]; then
