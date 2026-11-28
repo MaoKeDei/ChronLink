@@ -3,9 +3,9 @@ const trimTrailingSlash = (url: string) => url.replace(/\/$/, '')
 export const ChronLinkBrandConfig = Object.freeze({
     productName: '竹络 ChronLink',
     shortProductName: '竹络',
-    website: 'https://github.com/MaoKeDei/ChronLink',
-    repositoryUrl: 'https://github.com/MaoKeDei/ChronLink',
-    supportUrl: 'https://github.com/MaoKeDei/ChronLink/issues',
+    website: 'https://launcher.camzy.tech',
+    repositoryUrl: 'https://github.com/MaoKeDei/ChronLink-releases',
+    supportUrl: 'https://user.camzy.tech/feedback',
     bundleIdentifier: 'tech.camzy.chronlink',
     deepLinkScheme: 'chronlink',
     userAgent: (version: string, os: string) => `ChronLink/${version} (${os})`,
