@@ -30,6 +30,45 @@ export const ANNOUNCEMENT_CHANGE_TYPES: readonly AnnouncementChangeType[] = [
 
 export const launcherAnnouncements: readonly LauncherAnnouncement[] = [
     {
+        id: 'launcher-1.11.2',
+        version: '1.11.2',
+        publishedAt: '2026-11-28',
+        title: {
+            'en-US': '竹络 ChronLink 1.11.2',
+            'zh-CN': '竹络 ChronLink 1.11.2',
+        },
+        changes: {
+            added: [
+                {
+                    'en-US':
+                        'The bundled world viewer is now ChronLink World Explorer: renamed executable and folder, our sticker icon, and a one-click install that downloads and checksum-verifies the new package.',
+                    'zh-CN':
+                        '内置世界查看器更名为「ChronLink World Explorer」：可执行文件与目录同名、换用本站贴纸图标，一键安装会下载并校验新包。',
+                },
+            ],
+            fixed: [
+                {
+                    'en-US':
+                        'The bundled brand image was a Base64 text file rather than a PNG, so every launcher icon failed to load. It is now a real PNG and all icons render again.',
+                    'zh-CN':
+                        '内置品牌图此前是 Base64 文本而非真 PNG，导致启动器所有图标加载失败；现已换成真实 PNG，图标恢复正常。',
+                },
+                {
+                    'en-US':
+                        'The About page no longer claims an upstream maintainer fork; it states that 竹络 ChronLink is built on the Modrinth codebase with GPL-3.0 attribution kept intact.',
+                    'zh-CN':
+                        '关于页不再写成上游维护分支，改为「竹络 ChronLink 是基于 Modrinth 代码库开发。上游版权与署名依据 GPL-3.0 予以保留。」',
+                },
+                {
+                    'en-US':
+                        'Source, issue and star links now point at MaoKeDei/ChronLink instead of the retired upstream repository.',
+                    'zh-CN':
+                        '源码、Issues、Star 等链接统一指向 MaoKeDei/ChronLink，不再指向已归档的上游仓库。',
+                },
+            ],
+        },
+    },
+    {
         id: 'launcher-1.11.2-beta.6',
         version: '1.11.2-beta.6',
         publishedAt: '2026-11-27',
