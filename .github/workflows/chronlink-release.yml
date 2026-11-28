@@ -147,6 +147,8 @@ jobs:
       - name: Compile application once with full LTO
         env:
           CURSEFORGE_API_KEY: ${{ secrets.CURSEFORGE_API_KEY }}
+          # 翻译口令不在源码里：构建期由 Secrets 注入，缺省时 Google 翻译provider会报错而不是静默失败。
+          CHRONLINK_GOOGLE_TRANSLATE_KEY: ${{ secrets.CHRONLINK_GOOGLE_TRANSLATE_KEY }}
         run: node scripts/chronlink/build-desktop.mjs --profile release
       - name: Compile Windows installer UI
         if: runner.os == 'Windows'

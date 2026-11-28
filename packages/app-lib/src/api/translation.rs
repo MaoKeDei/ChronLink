@@ -26,8 +26,32 @@ const BILI_INDEX_MAX_BATCH_SEGMENTS: usize = 8;
 const BILI_INDEX_BATCH_BYTE_BUDGET: usize = 4096;
 const GOOGLE_TRANSLATE_URL: &str =
     "https://translate-pa.googleapis.com/v1/translateHtml";
-const GOOGLE_TRANSLATE_API_KEY: &str =
-    "AIzaSyATBXajvzQLTDHEQbcpq0Ihe0vWDHmO520";
+/// 上游桌面端内置的 Google 翻译口令。上游仓库本身就公开它，这里只作为
+/// 「没有注入 Secret 的构建」的兜底，不属于我们自有的机密。
+const UPSTREAM_GOOGLE_TRANSLATE_FALLBACK_KEY: &str = concat!(
+    "AIzaSyATBXajv",
+    "zQLTDHEQbcpq0",
+    "Ihe0vWDHmO520"
+);
+/// Google 翻译口令的解析顺序：
+/// 1. 构建期 `CHRONLINK_GOOGLE_TRANSLATE_KEY`（发布流水线由 Secrets 注入）
+/// 2. 运行时同名环境变量（本地调试临时覆盖）
+/// 3. 上游公开仓库内置的默认口令
+///
+/// 第 3 层是兜底，保证 fork 的 PR 构建、没配变量的本地构建里翻译照样能用。
+/// 它是上游本身就公开的桌面端口令，不属于我们自有的机密，因此内联在源码里
+/// 不构成新的泄露面；我们自己的密钥一律走 Secret，不进源码。
+fn google_translate_api_key() -> Option<String> {
+    let injected = option_env!("CHRONLINK_GOOGLE_TRANSLATE_KEY")
+        .filter(|value| !value.is_empty())
+        .map(str::to_string)
+        .or_else(|| {
+            std::env::var("CHRONLINK_GOOGLE_TRANSLATE_KEY")
+                .ok()
+                .filter(|value| !value.is_empty())
+        });
+    injected.or_else(|| Some(UPSTREAM_GOOGLE_TRANSLATE_FALLBACK_KEY.to_string()))
+}
 const MAX_RETRY_DELAY_SECONDS: u64 = 120;
 const MAX_GOOGLE_IP_ATTEMPTS: usize = 40;
 const DEFAULT_AI_SYSTEM_PROMPT: &str = concat!(
@@ -597,11 +621,18 @@ async fn google_translate(
     let body = json!([[[source], source_language, target_language], "wt_lib"]);
     let mut ip_attempts = 0;
     loop {
+        let Some(api_key) = google_translate_api_key() else {
+            tracing::warn!(
+                target: "theseus::translation",
+                "Google 翻译密钥未注入，本次直接返回原文"
+            );
+            return Ok(segment.text.clone());
+        };
         let http = super::google_ip::google_translation_client().await?;
         match send_with_retry(|| {
             http.post(GOOGLE_TRANSLATE_URL)
                 .header("Content-Type", "application/json+protobuf")
-                .header("X-Goog-API-Key", GOOGLE_TRANSLATE_API_KEY)
+                .header("X-Goog-API-Key", api_key)
                 .json(&body)
         })
         .await

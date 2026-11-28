@@ -408,6 +408,8 @@ jobs:
           node --test apps/installer-ui/tests/installer-ui.test.cjs
       - name: Compile Windows application and installer UI without release optimization
         if: runner.os == 'Windows'
+        env:
+          CHRONLINK_GOOGLE_TRANSLATE_KEY: ${{ secrets.CHRONLINK_GOOGLE_TRANSLATE_KEY }}
         run: |
           node scripts/chronlink/build-desktop.mjs --profile ci
           node scripts/chronlink/build-desktop.mjs --profile ci --installer-only
