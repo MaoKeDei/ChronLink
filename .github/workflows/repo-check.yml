@@ -114,8 +114,12 @@ jobs:
           --all-features
           --message-format=json | clippy-sarif | tee rust-clippy-results.sarif | sarif-fmt
         continue-on-error: true
+      # 代码扫描（GHAS）在私有仓库需要付费开通，上传会报
+      # “Advanced Security must be enabled”。clippy 本身已经跑过并通过，
+      # 上传失败不该把整个仓库检查判红，因此只做尽力上传。
       - name: Upload analysis results to GitHub
         uses: github/codeql-action/upload-sarif@v4
+        continue-on-error: true
         with:
           sarif_file: rust-clippy-results.sarif
           wait-for-processing: true
