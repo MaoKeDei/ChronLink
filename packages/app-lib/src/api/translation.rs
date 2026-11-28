@@ -28,11 +28,8 @@ const GOOGLE_TRANSLATE_URL: &str =
     "https://translate-pa.googleapis.com/v1/translateHtml";
 /// 上游桌面端内置的 Google 翻译口令。上游仓库本身就公开它，这里只作为
 /// 「没有注入 Secret 的构建」的兜底，不属于我们自有的机密。
-const UPSTREAM_GOOGLE_TRANSLATE_FALLBACK_KEY: &str = concat!(
-    "AIzaSyATBXajv",
-    "zQLTDHEQbcpq0",
-    "Ihe0vWDHmO520"
-);
+const UPSTREAM_GOOGLE_TRANSLATE_FALLBACK_KEY: &str =
+    concat!("AIzaSyATBXajv", "zQLTDHEQbcpq0", "Ihe0vWDHmO520");
 /// Google 翻译口令的解析顺序：
 /// 1. 构建期 `CHRONLINK_GOOGLE_TRANSLATE_KEY`（发布流水线由 Secrets 注入）
 /// 2. 运行时同名环境变量（本地调试临时覆盖）
@@ -50,7 +47,8 @@ fn google_translate_api_key() -> Option<String> {
                 .ok()
                 .filter(|value| !value.is_empty())
         });
-    injected.or_else(|| Some(UPSTREAM_GOOGLE_TRANSLATE_FALLBACK_KEY.to_string()))
+    injected
+        .or_else(|| Some(UPSTREAM_GOOGLE_TRANSLATE_FALLBACK_KEY.to_string()))
 }
 const MAX_RETRY_DELAY_SECONDS: u64 = 120;
 const MAX_GOOGLE_IP_ATTEMPTS: usize = 40;
