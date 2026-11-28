@@ -25,6 +25,15 @@ use url::Url;
 
 const UPDATE_SERVER_LATEST_URL: &str =
     "https://user.camzy.tech/launcher/v2/latest";
+/// Cloudflare-fronted mirrors of the same manifest. The EdgeOne edge node that
+/// serves user.camzy.tech is unreachable from some networks, so the check must
+/// fall through to these instead of failing outright.
+const UPDATE_SERVER_LATEST_FALLBACKS: &[&str] = &[
+    "https://chronlink-dl.camzy.uno/api/latest",
+    "https://dl.camzy.tech/api/latest",
+];
+/// One endpoint gets 12 s to answer before the next one is tried.
+const UPDATE_CHECK_ENDPOINT_TIMEOUT: Duration = Duration::from_secs(12);
 const UPDATE_SERVER_API: &str =
     "https://user.camzy.tech/launcher/v2/api/versions";
 const UPDATE_ARTIFACT_BASE: &str = "https://dl.camzy.tech/";
@@ -423,6 +432,21 @@ fn update_platform() -> Result<&'static str> {
     }
 }
 
+fn update_endpoints() -> Result<Vec<Url>> {
+    let mut urls = Vec::with_capacity(1 + UPDATE_SERVER_LATEST_FALLBACKS.len());
+    for candidate in
+        std::iter::once(UPDATE_SERVER_LATEST_URL)
+            .chain(UPDATE_SERVER_LATEST_FALLBACKS.iter().copied())
+    {
+        urls.push(Url::parse(candidate).map_err(|error| {
+            theseus::Error::from(theseus::ErrorKind::OtherError(
+                error.to_string(),
+            ))
+        })?);
+    }
+    Ok(urls)
+}
+
 fn update_endpoint() -> Result<Url> {
     Url::parse(UPDATE_SERVER_LATEST_URL).map_err(|error| {
         theseus::Error::from(theseus::ErrorKind::OtherError(error.to_string()))
@@ -479,51 +503,92 @@ async fn check_with_endpoints<R: Runtime>(
     let platform = update_platform()?;
     let current_version =
         webview.app_handle().package_info().version.to_string();
-    let app_handle = webview.app_handle().clone();
-    let mut updater = webview
-        .updater_builder()
-        .endpoints(vec![update_endpoint()?])?
-        .header("Accept", "application/json")?
-        .header("X-ChronLink-Channel", channel)?
-        .header("X-ChronLink-Platform", platform)?
-        .header("X-ChronLink-Version", current_version)?
-        .on_before_exit(move || {
-            close_database_before_installer();
-            // The plugin's default hook clears Tauri's resource tables before
-            // the installer takes over. Replacing it to close the database
-            // would drop that cleanup; run it last, after which no Tauri API
-            // may be used.
-            app_handle.cleanup_before_exit();
-        });
 
     #[cfg(target_os = "windows")]
-    {
-        let install_dir = std::env::current_exe()
-            .map_err(|error| {
-                theseus::Error::from(theseus::ErrorKind::OtherError(format!(
-                    "Failed to resolve current executable: {error}"
-                )))
-            })?
-            .parent()
-            .ok_or_else(|| {
-                theseus::Error::from(theseus::ErrorKind::OtherError(
-                    "Current executable has no parent directory".to_string(),
-                ))
-            })?
-            .to_path_buf();
+    let install_dir = std::env::current_exe()
+        .map_err(|error| {
+            theseus::Error::from(theseus::ErrorKind::OtherError(format!(
+                "Failed to resolve current executable: {error}"
+            )))
+        })?
+        .parent()
+        .ok_or_else(|| {
+            theseus::Error::from(theseus::ErrorKind::OtherError(
+                "Current executable has no parent directory".to_string(),
+            ))
+        })?
+        .to_path_buf();
 
-        tracing::debug!(
-            install_dir = %install_dir.display(),
-            "Using current executable directory for Windows app updates"
-        );
-        updater = updater.installer_arg(format!(
-            "/INSTALL_DIR=\"{}\"",
-            install_dir.display()
-        ));
+    let mut last_error: Option<theseus::Error> = None;
+    for endpoint in update_endpoints()? {
+        let app_handle = webview.app_handle().clone();
+        let mut updater = webview
+            .updater_builder()
+            .endpoints(vec![endpoint.clone()])?
+            .header("Accept", "application/json")?
+            .header("X-ChronLink-Channel", channel)?
+            .header("X-ChronLink-Platform", platform)?
+            .header("X-ChronLink-Version", current_version.clone())?
+            .on_before_exit(move || {
+                close_database_before_installer();
+                // The plugin's default hook clears Tauri's resource tables
+                // before the installer takes over. Replacing it to close the
+                // database would drop that cleanup; run it last, after which no
+                // Tauri API may be used.
+                app_handle.cleanup_before_exit();
+            });
+
+        #[cfg(target_os = "windows")]
+        {
+            tracing::debug!(
+                install_dir = %install_dir.display(),
+                "Using current executable directory for Windows app updates"
+            );
+            updater = updater.installer_arg(format!(
+                "/INSTALL_DIR=\"{}\"",
+                install_dir.display()
+            ));
+        }
+
+        let updater = updater.build()?;
+        match tokio::time::timeout(
+            UPDATE_CHECK_ENDPOINT_TIMEOUT,
+            updater.check(),
+        )
+        .await
+        {
+            Ok(Ok(result)) => {
+                if endpoint.as_str() != UPDATE_SERVER_LATEST_URL {
+                    tracing::warn!(
+                        url = %endpoint,
+                        "主更新端点不可用，已回落到备用端点"
+                    );
+                }
+                return Ok(result);
+            }
+            Ok(Err(error)) => {
+                tracing::warn!(
+                    %error,
+                    url = %endpoint,
+                    "更新检查端点失败，切换下一个"
+                );
+                last_error = Some(error.into());
+            }
+            Err(_) => {
+                tracing::warn!(
+                    url = %endpoint,
+                    "更新检查端点超时，切换下一个"
+                );
+            }
+        }
     }
 
-    let updater = updater.build()?;
-    updater.check().await.map_err(Into::into)
+    Err(last_error.unwrap_or_else(|| {
+        theseus::Error::from(theseus::ErrorKind::OtherError(
+            "所有更新端点均不可用".to_string(),
+        ))
+    })
+    .into())
 }
 
 /// Check the updater manifest through the configured Update Server endpoint.

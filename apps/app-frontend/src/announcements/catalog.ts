@@ -30,6 +30,27 @@ export const ANNOUNCEMENT_CHANGE_TYPES: readonly AnnouncementChangeType[] = [
 
 export const launcherAnnouncements: readonly LauncherAnnouncement[] = [
     {
+        id: 'launcher-1.11.4',
+        version: '1.11.4',
+        publishedAt: '2026-11-28',
+        title: {
+            'en-US': '竹络 ChronLink 1.11.4',
+            'zh-CN': '竹络 ChronLink 1.11.4',
+        },
+        changes: {
+            fixed: [
+                {
+                    'en-US': 'Update checks fall through to Cloudflare mirrors when the primary update server is unreachable, so a blocked edge node no longer breaks version detection.',
+                    'zh-CN': '主更新服务器不可达时，更新检查会自动回落到 Cloudflare 镜像，单个边缘节点被阻断不会再导致检查更新直接失败。',
+                },
+            ],
+        },
+        notes: {
+            'en-US': 'Each endpoint gets 12 seconds; the launcher logs every failed endpoint so the cause is visible in the update log.',
+            'zh-CN': '每个端点最多等待 12 秒，失败的端点会写进日志，排查时能直接看到是哪个地址不通。',
+        },
+    },
+    {
         id: 'launcher-1.11.3',
         version: '1.11.3',
         publishedAt: '2026-11-28',

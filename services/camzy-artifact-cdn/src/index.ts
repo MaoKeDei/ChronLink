@@ -10,6 +10,40 @@ interface Env {
     RELEASES: R2Bucket
     PUBLIC_HOST?: string
     UPLOAD_TOKEN?: string
+    /// Update metadata origin (Serv00). Mirrored here because the EdgeOne edge
+    /// node in front of user.camzy.tech is unreachable from some networks.
+    UPDATE_ORIGIN?: string
+}
+
+const DEFAULT_UPDATE_ORIGIN = 'https://user.camzy.tech'
+
+/** Same-origin mirror of the launcher metadata endpoints. */
+async function proxyMetadata(request: Request, env: Env, url: URL): Promise<Response> {
+    const origin = (env.UPDATE_ORIGIN ?? DEFAULT_UPDATE_ORIGIN).replace(/\/+$/, '')
+    const suffix = url.pathname === '/api/versions' ? '/launcher/v2/api/versions' : '/launcher/v2/latest'
+    const headers = new Headers()
+    for (const name of ['accept', 'x-chronlink-channel', 'x-chronlink-platform', 'x-chronlink-version']) {
+        const value = request.headers.get(name)
+        if (value) headers.set(name, value)
+    }
+    let upstream: Response
+    try {
+        upstream = await fetch(`${origin}${suffix}${url.search}`, {
+            method: request.method === 'HEAD' ? 'HEAD' : 'GET',
+            headers,
+            cf: { cacheTtl: 0 },
+        })
+    } catch {
+        return new Response('metadata origin unreachable', { status: 502, headers: corsHeaders() })
+    }
+    const responseHeaders = new Headers(corsHeaders())
+    responseHeaders.set('Content-Type', upstream.headers.get('content-type') ?? 'application/json')
+    responseHeaders.set('Cache-Control', 'no-store')
+    return new Response(upstream.body, {
+        status: upstream.status,
+        statusText: upstream.statusText,
+        headers: responseHeaders,
+    })
 }
 
 function corsHeaders(): Record<string, string> {
@@ -78,6 +112,8 @@ export default {
         const url = new URL(request.url)
 
         if (url.pathname.startsWith('/_upload')) return upload(request, env, url)
+        if (url.pathname === '/api/latest' || url.pathname === '/api/versions')
+            return proxyMetadata(request, env, url)
 
         if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: corsHeaders() })
         if (request.method !== 'GET' && request.method !== 'HEAD')
