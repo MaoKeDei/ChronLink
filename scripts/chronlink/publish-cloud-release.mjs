@@ -39,9 +39,18 @@ if (versionBase && versionBase !== version) {
 const files = versionCatalog.files ?? []
 const byName = new Map(files.map((file) => [file.filename, file]))
 
+// Cloudflare Worker 单请求体上限 100 MB（免费版），超过就跳过 R2，目录回落到 GitHub 直链。
+const MAX_CLOUD_PAYLOAD = 100 * 1024 * 1024
+const skipped = new Set()
+
 async function upload(filename) {
     const asset = byName.get(filename)
     if (!asset) throw new Error(`asset missing from release catalog: ${filename}`)
+    if (asset.size > MAX_CLOUD_PAYLOAD) {
+        console.log(`skip upload ${filename}: ${asset.size} bytes exceeds Cloudflare 100 MB body limit, using GitHub link`)
+        skipped.add(filename)
+        return
+    }
     if (!requireUpload) {
         console.log(`skip upload ${filename} (REQUIRE_UPLOAD unset)`)
         return
@@ -100,6 +109,7 @@ for (const artifact of versionCatalog.artifacts) {
     }
 
     await upload(artifact.filename)
+    if (skipped.has(artifact.filename)) entry.download_url = artifact.downloadUrl
 
     const signatureFilename = artifact.signatureFilename ?? null
     if (signatureFilename) {
