@@ -30,6 +30,46 @@ export const ANNOUNCEMENT_CHANGE_TYPES: readonly AnnouncementChangeType[] = [
 
 export const launcherAnnouncements: readonly LauncherAnnouncement[] = [
     {
+        id: 'launcher-1.11.5',
+        version: '1.11.5',
+        publishedAt: '2026-11-29',
+        title: {
+            'en-US': '竹络 ChronLink 1.11.5',
+            'zh-CN': '竹络 ChronLink 1.11.5',
+        },
+        changes: {
+            added: [
+                {
+                    'en-US':
+                        'Settings → Updates now measures every download source (latency and throughput) and shows which one is fastest, so a broken mirror is visible before an update needs it.',
+                    'zh-CN':
+                        '设置 → 更新新增「下载源健康」：实测每个下载源的延迟与吞吐，直接标出当前最快的一条，镜像出问题在更新之前就能看见。',
+                },
+                {
+                    'en-US':
+                        'The instance log page has a crash diagnosis card: it reads the newest crash report and launch log, names the likely cause, the mods mentioned in the error, and what changed since the last successful launch.',
+                    'zh-CN':
+                        '实例日志页新增崩溃诊断卡片：读取最新崩溃报告和启动日志，给出最可能的原因、报错点名的模组，以及上次成功启动后的文件变更。',
+                },
+                {
+                    'en-US':
+                        'Worlds can be backed up from the Worlds tab. Backups are listed with time and size, can be deleted individually, and the newest 10 per world are kept automatically.',
+                    'zh-CN':
+                        '存档页可以直接备份世界：备份列表显示时间和体积、支持单条删除，每个存档自动保留最近 10 份。',
+                },
+                {
+                    'en-US':
+                        'Backups older than 30 days can be cleared in one action, with the total count and size shown above the list.',
+                    'zh-CN': '可一键清理 30 天前的备份，列表上方显示总份数与总占用。',
+                },
+            ],
+        },
+        notes: {
+            'en-US': 'The download-source probe requests at most 256 KiB per source.',
+            'zh-CN': '下载源测速每个源最多拉取 256 KiB 样本。',
+        },
+    },
+    {
         id: 'launcher-1.11.4',
         version: '1.11.4',
         publishedAt: '2026-11-28',
@@ -40,14 +80,18 @@ export const launcherAnnouncements: readonly LauncherAnnouncement[] = [
         changes: {
             fixed: [
                 {
-                    'en-US': 'Update checks fall through to Cloudflare mirrors when the primary update server is unreachable, so a blocked edge node no longer breaks version detection.',
-                    'zh-CN': '主更新服务器不可达时，更新检查会自动回落到 Cloudflare 镜像，单个边缘节点被阻断不会再导致检查更新直接失败。',
+                    'en-US':
+                        'Update checks fall through to Cloudflare mirrors when the primary update server is unreachable, so a blocked edge node no longer breaks version detection.',
+                    'zh-CN':
+                        '主更新服务器不可达时，更新检查会自动回落到 Cloudflare 镜像，单个边缘节点被阻断不会再导致检查更新直接失败。',
                 },
             ],
         },
         notes: {
-            'en-US': 'Each endpoint gets 12 seconds; the launcher logs every failed endpoint so the cause is visible in the update log.',
-            'zh-CN': '每个端点最多等待 12 秒，失败的端点会写进日志，排查时能直接看到是哪个地址不通。',
+            'en-US':
+                'Each endpoint gets 12 seconds; the launcher logs every failed endpoint so the cause is visible in the update log.',
+            'zh-CN':
+                '每个端点最多等待 12 秒，失败的端点会写进日志，排查时能直接看到是哪个地址不通。',
         },
     },
     {
@@ -69,8 +113,7 @@ export const launcherAnnouncements: readonly LauncherAnnouncement[] = [
                 {
                     'en-US':
                         'World Explorer releases are read from the cloud manifest, so new tool builds ship without a launcher update.',
-                    'zh-CN':
-                        '世界查看器版本改为读取云端清单，工具发版后无需再更新启动器。',
+                    'zh-CN': '世界查看器版本改为读取云端清单，工具发版后无需再更新启动器。',
                 },
             ],
             changed: [
