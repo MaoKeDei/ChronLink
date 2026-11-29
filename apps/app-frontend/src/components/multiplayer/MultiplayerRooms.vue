@@ -261,8 +261,7 @@ const messages = defineMessages({
     },
     poweredByTerracotta: {
         id: 'app.multiplayer.powered-by-terracotta',
-        defaultMessage:
-            'Terracotta | 陶瓦联机 by Burning_TNT · AGPL-3.0 · 源码',
+        defaultMessage: 'Terracotta | 陶瓦联机 by Burning_TNT · AGPL-3.0 · 源码',
     },
     startTerracotta: {
         id: 'app.multiplayer.start-terracotta',
