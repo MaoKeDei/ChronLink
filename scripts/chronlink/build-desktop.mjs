@@ -23,7 +23,35 @@ const { values } = parseArgs({
 const profile = values.profile
 if (!values['installer-only'] || process.env.CI) requireProfile(profile)
 if (values['installer-only']) {
-    run('cargo', ['build', '--locked', '--profile', profile, '--package', 'chronlink-installer-ui'])
+    // 安装器 UI 是从 NSIS 里释放到 $PLUGINSDIR 再直接执行的独立 exe，
+    // 动态链接 MSVC 运行库时，没装 VC++ 运行库的机器会以
+    // "找不到 VCRUNTIME140_1.dll" 崩掉，安装流程随即中止。
+    // 静态链接 CRT 后该 exe 只依赖系统 DLL，不再需要用户预装运行库。
+    // 环境变量 RUSTFLAGS 会覆盖 .cargo/config.toml 的 rustflags，
+    // 因此这里要显式带上 Windows 的栈参数。
+    const rustflags =
+        process.platform === 'win32'
+            ? '-C link-args=/STACK:16777220 -C target-feature=+crt-static'
+            : undefined
+    run(
+        'cargo',
+        ['build', '--locked', '--profile', profile, '--package', 'chronlink-installer-ui'],
+        {
+            env: rustflags ? { ...process.env, RUSTFLAGS: rustflags } : process.env,
+        },
+    )
+    // 静态链接是否真的生效，直接看 PE 导入表里的 DLL 名：
+    // 只要还留着 VCRUNTIME140 字样，就说明仍旧依赖用户预装运行库。
+    if (process.platform === 'win32' && rustflags) {
+        const uiBinary = path.join(root, 'target', profile, 'chronlink-installer-ui.exe')
+        requireFile(uiBinary)
+        const imports = fs.readFileSync(uiBinary, 'latin1')
+        if (/VCRUNTIME140|MSVCP140/.test(imports)) {
+            throw new Error(
+                'installer UI still imports the MSVC runtime; static CRT linking did not take effect',
+            )
+        }
+    }
 } else {
     const resources = process.env.CHRONLINK_BUILD_RESOURCES
     if (!resources)
