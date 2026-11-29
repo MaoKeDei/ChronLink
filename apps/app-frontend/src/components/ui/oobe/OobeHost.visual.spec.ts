@@ -304,11 +304,21 @@ it('walks the whole flow and records each step as the user moves past it', async
     await shot('oobe-language')
 
     button('Next')!.click()
+    await waitFor(() => heading() === 'How familiar are you with launchers?', {
+        label: 'experience step',
+    })
+    await waitFor(() => !!button('I know my way around'), { label: 'experience choices' })
+    expectInsideCard()
+    await shot('oobe-experience')
+    button('I know my way around')!.click()
+    await flushPromises()
+
+    button('Next')!.click()
     await waitFor(() => heading() === 'Who is using the launcher?', { label: 'account step' })
     await waitFor(() => document.body.textContent!.includes('Microsoft account'), {
         label: 'account options',
     })
-    expect(events.complete).toEqual(['language_v1'])
+    expect(events.complete).toEqual(['language_v1', 'experience_v1'])
     // No account changes yet; the single forward action skips the step.
     expect(button('Next')).toBeUndefined()
     expect(button('Skip')!.disabled).toBe(false)
@@ -370,6 +380,7 @@ it('walks the whole flow and records each step as the user moves past it', async
     button('Get started')!.click()
     expect(events.complete).toEqual([
         'language_v1',
+        'experience_v1',
         'account_v1',
         'migration_v1',
         'java_v1',

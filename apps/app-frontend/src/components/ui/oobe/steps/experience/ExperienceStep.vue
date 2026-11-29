@@ -67,11 +67,9 @@ import { ref } from 'vue'
 
 import { type CompanionMode, getCompanionMode, setCompanionMode } from '@/helpers/companion'
 
-import { useOobeStep } from '../../context'
 import OobeChoice from '../../parts/OobeChoice.vue'
 
 const { formatMessage } = useVIntl()
-const step = useOobeStep()
 
 const messages = defineMessages({
     noviceLabel: { id: 'app.oobe.experience.novice.label', defaultMessage: 'I am new here' },
@@ -106,6 +104,5 @@ const selected = ref<CompanionMode | null>(getCompanionMode())
 function choose(mode: CompanionMode) {
     selected.value = mode
     setCompanionMode(mode)
-    step.markChanged()
 }
 </script>
