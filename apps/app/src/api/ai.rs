@@ -1,4 +1,5 @@
 use crate::api::Result;
+use theseus::ai::companion::{self, CompanionMessage, CompanionModel};
 use theseus::ai::{
     self, AiModelUpdate, AiProviderConfigUpdate, AiProviderDefinition,
     AiProviderModel, AiSettings, AiState, OAuthDeviceCode, OAuthPollStatus,
