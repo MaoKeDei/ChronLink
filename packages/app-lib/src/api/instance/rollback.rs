@@ -85,7 +85,7 @@ async fn instance_game_dir(
             .as_error()
         })?;
     let path = state.directories.instance_game_dir(&context.instance);
-    Ok((path, context.instance.game_version.clone()))
+    Ok((path, context.applied_content_set.game_version.clone()))
 }
 
 async fn mods_manifest(game_dir: &Path) -> Vec<ModEntry> {
