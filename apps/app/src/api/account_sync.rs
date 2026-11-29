@@ -38,7 +38,8 @@ pub fn sync_endpoints() -> sync::Endpoints {
 
 #[tauri::command]
 pub async fn sync_status() -> Result<sync::SyncStatus, sync::SyncError> {
-    sync::status(&state().await?).await
+    let state = state().await?;
+    sync::status(&state).await
 }
 
 #[tauri::command]
@@ -51,12 +52,14 @@ pub async fn sync_device_code_start()
 pub async fn sync_device_code_poll(
     device_code: String,
 ) -> Result<sync::PollOutcome, sync::SyncError> {
-    sync::device_code_poll(&state().await?, &device_code).await
+    let state = state().await?;
+    sync::device_code_poll(&state, &device_code).await
 }
 
 #[tauri::command]
 pub async fn sync_me() -> Result<serde_json::Value, sync::SyncError> {
-    sync::me(&state().await?).await
+    let state = state().await?;
+    sync::me(&state).await
 }
 
 #[tauri::command]
@@ -64,7 +67,8 @@ pub async fn sync_snapshot(
     ns: String,
     page_token: Option<String>,
 ) -> Result<serde_json::Value, sync::SyncError> {
-    sync::snapshot(&state().await?, &ns, page_token.as_deref()).await
+    let state = state().await?;
+    sync::snapshot(&state, &ns, page_token.as_deref()).await
 }
 
 #[tauri::command]
@@ -72,10 +76,12 @@ pub async fn sync_changes(
     since: String,
     page_token: Option<String>,
 ) -> Result<serde_json::Value, sync::SyncError> {
-    sync::changes(&state().await?, &since, page_token.as_deref()).await
+    let state = state().await?;
+    sync::changes(&state, &since, page_token.as_deref()).await
 }
 
 #[tauri::command]
 pub async fn sync_logout() -> Result<(), sync::SyncError> {
-    sync::logout(&state().await?).await
+    let state = state().await?;
+    sync::logout(&state).await
 }
