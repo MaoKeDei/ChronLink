@@ -54,6 +54,39 @@ mod updater_impl;
 mod updater_impl_noop;
 
 const BLOCKBENCH_SKIN_RESOURCE_DIR: &str = "resources/blockbench-skin";
+/// 随包内置的陶瓦联机二进制目录（Terracotta，AGPL-3.0，见同目录 THIRD-PARTY 说明）。
+const TERRACOTTA_RESOURCE_DIR: &str = "resources/terracotta";
+
+/// 把内置的陶瓦联机二进制暴露给 app-lib：装好启动器就能直接开房间，
+/// 不需要用户再联网下载一份。文件缺失时静默跳过，退回原有的下载链路。
+fn configure_bundled_terracotta(app: &tauri::AppHandle) {
+    let Ok(resource_dir) = app.path().resource_dir() else {
+        return;
+    };
+    let directory = resource_dir.join(TERRACOTTA_RESOURCE_DIR);
+    let binary = directory.join(if cfg!(target_os = "windows") {
+        "terracotta.exe"
+    } else {
+        "terracotta"
+    });
+    if !binary.is_file() {
+        return;
+    }
+    // SAFETY: setup 阶段在主线程、任何后台任务读取这两个变量之前执行。
+    unsafe {
+        std::env::set_var("CHRONLINK_TERRACOTTA_BUNDLED", &binary);
+        if let Ok(version) =
+            std::fs::read_to_string(directory.join("version.txt"))
+            && !version.trim().is_empty()
+        {
+            std::env::set_var(
+                "CHRONLINK_TERRACOTTA_BUNDLED_VERSION",
+                version.trim(),
+            );
+        }
+    }
+    tracing::info!(binary = %binary.display(), "using bundled terracotta binary");
+}
 
 static PROCESS_STARTED: OnceLock<Instant> = OnceLock::new();
 
@@ -1020,6 +1053,7 @@ fn main() {
             // Tauri creates the configured windows before calling setup.
             startup_phase("configured_windows_created");
             lightweight_mode::init(app.handle());
+            configure_bundled_terracotta(app.handle());
             #[cfg(target_os = "macos")]
             if let Some(window) = app.get_webview_window("main") {
                 macos::traffic_lights::install(&window)?;

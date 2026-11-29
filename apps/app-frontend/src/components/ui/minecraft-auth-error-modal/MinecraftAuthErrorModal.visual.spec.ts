@@ -118,7 +118,11 @@ it('keeps both sign-in recovery actions compact and inside the modal at normal a
     await waitFor(() => !!document.querySelector('.modal-container.shown'))
     await waitFor(() => getComputedStyle(document.querySelector('.modal-body')!).opacity === '1')
     const body = document.querySelector<HTMLElement>('.modal-body')!
-    const support = body.querySelector<HTMLElement>('a[href*="/issues"]')!
+    // 支持链接的地址由 ChronLinkBrandConfig.supportUrl 决定（已从上游的
+    // /issues 改成本站的反馈页），所以按文案定位，别再依赖具体 URL 片段。
+    const support = [...body.querySelectorAll<HTMLElement>('a')].find((anchor) =>
+        anchor.textContent?.includes('Contact support'),
+    )!
     const retry = [...body.querySelectorAll<HTMLElement>('button')].find((button) =>
         button.textContent?.includes('Sign in again'),
     )!

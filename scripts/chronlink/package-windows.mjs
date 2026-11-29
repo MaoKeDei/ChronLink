@@ -18,6 +18,8 @@ import {
     verifyWindowsBundleArchitecture,
     windowsPackageArchitecture,
 } from './windows-package-architecture.mjs'
+import { findMsvcRuntimeDir, readRuntimeDlls } from './msvc-runtime.mjs'
+import { ensureTerracottaResource } from './prepare-terracotta.mjs'
 
 const { values } = parseArgs({
     options: {
@@ -33,7 +35,9 @@ const binary = requireFile(path.join(source, 'ChronLink.exe'))
 const host = output('rustc', ['-vV']).match(/^host: (.+)$/m)?.[1]
 const architecture = windowsPackageArchitecture(host)
 const initialHash = sha256(binary)
-process.env.CHRONLINK_INSTALLER_UI_PATH = requireFile(path.join(source, 'chronlink-installer-ui.exe'))
+process.env.CHRONLINK_INSTALLER_UI_PATH = requireFile(
+    path.join(source, 'chronlink-installer-ui.exe'),
+)
 for (const file of [
     binary,
     process.env.CHRONLINK_INSTALLER_UI_PATH,
@@ -41,6 +45,28 @@ for (const file of [
 ]) {
     verifyWindowsBinaryArchitecture(fs.readFileSync(file), architecture, file)
 }
+// MSVC 运行库兜底：把 vcruntime140(_1) / msvcp140 交给 NSIS 一起塞进 $PLUGINSDIR，
+// 避免 installer-ui 在没装 VC++ 运行库的机器上直接弹「找不到 DLL」而中断安装。
+const msvcRuntime = findMsvcRuntimeDir()
+if (msvcRuntime) {
+    process.env.CHRONLINK_CRT_DLL_DIR = msvcRuntime.dir
+    for (const dll of readRuntimeDlls(msvcRuntime.dir)) {
+        verifyWindowsBinaryArchitecture(dll.bytes, architecture, dll.path)
+    }
+    console.log(
+        `[package-windows] msvc runtime staged from ${msvcRuntime.dir}: ${msvcRuntime.found.join(', ')}`,
+    )
+} else {
+    delete process.env.CHRONLINK_CRT_DLL_DIR
+    console.warn(
+        '[package-windows] 未找到 MSVC 运行库目录，安装器将不带 DLL 兜底；请确认 +crt-static 已生效',
+    )
+}
+
+// 内置陶瓦联机：把官方 terracotta.exe 拉进 apps/app/resources/terracotta，
+// 随后由 tauri bundle 一起打进安装包（AGPL 许可与源码地址见同目录 NOTICES）。
+await ensureTerracottaResource()
+
 const destination = path.resolve(values.output)
 fs.mkdirSync(destination, { recursive: true })
 const target =
@@ -106,7 +132,10 @@ const portable = path.join(
 )
 fs.mkdirSync(path.join(portable, '.ChronLink'), { recursive: true })
 fs.copyFileSync(binary, path.join(portable, 'ChronLink.exe'))
-fs.copyFileSync(process.env.CHRONLINK_INSTALLER_UI_PATH, path.join(portable, 'chronlink-updater.exe'))
+fs.copyFileSync(
+    process.env.CHRONLINK_INSTALLER_UI_PATH,
+    path.join(portable, 'chronlink-updater.exe'),
+)
 requireFile(path.join(app, 'resources/seed-map/chronlink-cubiomes.dll'))
 fs.cpSync(path.join(app, 'resources/seed-map'), path.join(portable, 'resources/seed-map'), {
     recursive: true,
@@ -138,10 +167,7 @@ run(
     },
 )
 if (profile === 'release') {
-    const archive = path.join(
-        destination,
-        `ChronLink_${version()}_${architecture}_portable.zip`,
-    )
+    const archive = path.join(destination, `ChronLink_${version()}_${architecture}_portable.zip`)
     run('pnpm', ['tauri', 'signer', 'sign', archive], { cwd: app })
     requireFile(`${archive}.sig`)
 }

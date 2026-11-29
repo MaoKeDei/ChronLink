@@ -505,27 +505,25 @@ import {
     PlusIcon,
     StarIcon,
 } from '@modrinth/assets'
-import {
-    AutoLink,
-    Pagination,
-    SmartClickable,
-    Table,
-    type TableColumn,
-    TagItem,
-    useCompactNumber,
-    useFormatBytes,
-    useFormatDateTime,
-    VersionChannelIndicator,
-    VersionFilterControl,
-} from '@modrinth/ui'
 import { formatVersionsForDisplay, type GameVersionTag, type Version } from '@modrinth/utils'
 import { computed, type Ref, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
+
+import AutoLink from '#ui/components/base/AutoLink.vue'
+import Pagination from '#ui/components/base/Pagination.vue'
+import SmartClickable from '#ui/components/base/SmartClickable.vue'
+import Table, { type TableColumn } from '#ui/components/base/Table.vue'
+import TagItem from '#ui/components/base/TagItem.vue'
+import VersionChannelIndicator from '#ui/components/version/VersionChannelIndicator.vue'
+import { useFormatBytes } from '#ui/composables/format-bytes'
+import { useFormatDateTime } from '#ui/composables/format-date-time'
+import { useCompactNumber } from '#ui/composables/format-number'
 
 import { useRelativeTime } from '../../composables'
 import { defineMessages, useVIntl } from '../../composables/i18n'
 import { formatTag } from '../../utils/tag-messages'
 import Button from '../base/buttons/Button.vue'
+import VersionFilterControl from '../version/VersionFilterControl.vue'
 import { getEnvironmentTags } from './environments'
 import TagOverflowPopover from './TagOverflowPopover.vue'
 

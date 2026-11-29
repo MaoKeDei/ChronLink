@@ -121,10 +121,13 @@ import {
     ServerIcon,
     UserIcon,
 } from '@modrinth/assets'
-import { FormattedTag, projectCompatibilityMessages, TagItem } from '@modrinth/ui'
 import type { GameVersionTag, PlatformTag } from '@modrinth/utils'
 import { getVersionsToDisplay } from '@modrinth/utils'
 import { computed } from 'vue'
+
+import FormattedTag from '#ui/components/base/FormattedTag.vue'
+import TagItem from '#ui/components/base/TagItem.vue'
+import { projectCompatibilityMessages } from '#ui/utils/common-messages'
 
 import { useVIntl } from '../../composables/i18n'
 import EnvironmentTags from './EnvironmentTags.vue'

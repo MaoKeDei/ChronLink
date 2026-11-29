@@ -25,8 +25,9 @@
 
 <script setup lang="ts">
 import { FileIcon, FolderIcon } from '@modrinth/assets'
-import { BigOptionButton, defineMessages, useVIntl } from '@modrinth/ui'
 
+import BigOptionButton from '#ui/components/base/BigOptionButton.vue'
+import { defineMessages, useVIntl } from '#ui/composables/i18n'
 import { injectFilePicker } from '#ui/providers/file-picker'
 
 import { injectCreationFlowContext } from '../creation-flow-context'

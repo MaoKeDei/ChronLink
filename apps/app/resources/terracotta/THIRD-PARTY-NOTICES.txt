@@ -1,0 +1,8 @@
+Terracotta | 陶瓦联机
+版本：0.4.2（linux-x86_64，官方未修改二进制）
+作者：Burning_TNT
+源码：https://github.com/burningtnt/Terracotta
+许可：GNU Affero General Public License v3.0 or later（见同目录 LICENSE.txt）
+
+本程序以「打包包含未经修改的二进制形式、不与本项目链接」的方式分发，
+依据 Terracotta 的 AGPL 例外条款；相关版权归原作者所有。

@@ -144,20 +144,18 @@
 
 <script setup lang="ts">
 import { ChevronLeftIcon, FilterIcon, XCircleIcon, XIcon } from '@modrinth/assets'
-import type { MultiSelectOption } from '@modrinth/ui'
-import {
-    Checkbox,
-    defineMessages,
-    formatLoader,
-    FormattedTag,
-    MultiSelect,
-    TagItem,
-    useVIntl,
-} from '@modrinth/ui'
 import type { GameVersionTag, Version } from '@modrinth/utils'
 import { computed, ref, watch } from 'vue'
 import type { LocationQueryValue } from 'vue-router'
 import { useRoute } from 'vue-router'
+
+import { defineMessages, useVIntl } from '../../composables/i18n'
+import { formatLoader } from '../../utils/tag-messages'
+import Checkbox from '../base/Checkbox.vue'
+import FormattedTag from '../base/FormattedTag.vue'
+import type { MultiSelectOption } from '../base/MultiSelect.vue'
+import MultiSelect from '../base/MultiSelect.vue'
+import TagItem from '../base/TagItem.vue'
 
 const props = defineProps<{
     versions: Version[]

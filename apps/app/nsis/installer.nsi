@@ -1072,6 +1072,7 @@ Function StopForInstallerWebView2
   ${IfNot} ${Silent}
   ${AndIf} $PassiveMode <> 1
     InitPluginsDir
+    !insertmacro AxlStageRuntimeDlls
     File "/oname=$PLUGINSDIR\ChronLinkInstallerUI.exe" "${AXL_INSTALLER_UI_PATH}"
     StrCpy $0 2
     ExecWait '"$PLUGINSDIR\ChronLinkInstallerUI.exe" --webview2-required --$WebView2Status --language "$LANGUAGE"' $0
@@ -1231,6 +1232,7 @@ Function .onInit
     ${EndIf}
     InitPluginsDir
     SetOutPath "$PLUGINSDIR"
+    !insertmacro AxlStageRuntimeDlls
     File "/oname=$PLUGINSDIR\ChronLinkInstallerUI.exe" "${AXL_INSTALLER_UI_PATH}"
     StrCpy $0 2
     ClearErrors
@@ -1612,6 +1614,7 @@ Function un.onInit
   ${AndIfNot} ${Silent}
     InitPluginsDir
     SetOutPath "$PLUGINSDIR"
+    !insertmacro AxlStageRuntimeDlls
     File "/oname=$PLUGINSDIR\ChronLinkInstallerUI.exe" "${AXL_INSTALLER_UI_PATH}"
     ExecWait '"$PLUGINSDIR\ChronLinkInstallerUI.exe" --uninstaller "$EXEPATH" --install-dir "$INSTDIR" --version "${VERSION}" --language "$LANGUAGE"' $0
     SetErrorLevel $0

@@ -366,6 +366,17 @@ fn installed_terracotta_version() -> Option<String> {
         return None;
     }
 
+    // 随包内置的二进制没有下载时写下的版本文件，版本号由安装资源目录里的
+    // version.txt 提供，apps/app 在 setup 阶段读出来放进环境变量。
+    if !terracotta_version_file().exists()
+        && let Some(version) =
+            std::env::var("CHRONLINK_TERRACOTTA_BUNDLED_VERSION")
+                .ok()
+                .filter(|version| !version.trim().is_empty())
+    {
+        return Some(version);
+    }
+
     let bytes = std::fs::read(terracotta_version_file()).ok()?;
     let info =
         serde_json::from_slice::<InstalledTerracottaInfo>(&bytes).ok()?;

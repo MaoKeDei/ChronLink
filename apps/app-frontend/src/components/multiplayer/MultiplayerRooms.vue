@@ -261,7 +261,8 @@ const messages = defineMessages({
     },
     poweredByTerracotta: {
         id: 'app.multiplayer.powered-by-terracotta',
-        defaultMessage: 'Powered by Terracotta',
+        defaultMessage:
+            'Terracotta | 陶瓦联机 by Burning_TNT · AGPL-3.0 · 源码',
     },
     startTerracotta: {
         id: 'app.multiplayer.start-terracotta',
@@ -1118,6 +1119,13 @@ function submitJoin() {
 
             <div class="mt-auto pt-6 text-center text-xs text-[var(--color-text-tertiary)]">
                 {{ formatMessage(messages.poweredByTerracotta) }}
+                <a
+                    class="text-[var(--color-text-tertiary)] underline decoration-dotted underline-offset-2 hover:text-[var(--color-text-primary)]"
+                    href="https://github.com/burningtnt/Terracotta"
+                    rel="noreferrer"
+                    target="_blank"
+                    >github.com/burningtnt/Terracotta</a
+                >
             </div>
         </template>
 

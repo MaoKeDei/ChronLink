@@ -213,10 +213,11 @@
 <script setup lang="ts">
 import type { Paper } from '@modrinth/api-client'
 import { UploadIcon, XIcon } from '@modrinth/assets'
-import { commonMessages, defineMessages, useVIntl } from '@modrinth/ui'
 import { computed, onMounted, ref, watch } from 'vue'
 
 import { useDebugLogger } from '#ui/composables/debug-logger'
+import { defineMessages, useVIntl } from '#ui/composables/i18n'
+import { commonMessages } from '#ui/utils/common-messages'
 import { BUILTIN_GAME_DIRECTORY, loadMinecraftDirectories } from '#ui/utils/minecraft-directories'
 
 import { injectFilePicker, injectModrinthClient, injectTags } from '../../../../providers'

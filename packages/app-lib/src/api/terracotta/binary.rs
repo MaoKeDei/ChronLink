@@ -227,10 +227,24 @@ pub(super) fn resolve_installed_terracotta_binary_path() -> PathBuf {
     )
 }
 
+/// 随安装包一起下发的陶瓦二进制。
+///
+/// 安装器把 `terracotta/terracotta.exe` 放进应用资源目录，启动时由 apps/app 的
+/// setup 钩子把绝对路径写进环境变量，这里优先使用它：装好启动器就能直接开房，
+/// 不需要用户再联网下载一份。文件缺失或损坏时自动忽略，退回旧的下载链路。
+pub(super) fn bundled_terracotta_binary_path() -> Option<PathBuf> {
+    let configured = std::env::var_os("CHRONLINK_TERRACOTTA_BUNDLED")?;
+    let candidate = resolve_terracotta_binary_path(&PathBuf::from(configured));
+    is_terracotta_executable(&candidate).then_some(candidate)
+}
+
 pub(super) fn resolve_installed_terracotta_binary_path_from(
     installed_path: &Path,
     legacy_path: &Path,
 ) -> PathBuf {
+    if let Some(bundled) = bundled_terracotta_binary_path() {
+        return bundled;
+    }
     let installed_path = resolve_terracotta_binary_path(installed_path);
     if is_terracotta_executable(&installed_path) {
         return installed_path;

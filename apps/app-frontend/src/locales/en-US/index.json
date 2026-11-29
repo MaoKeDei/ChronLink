@@ -12929,9 +12929,7 @@
   "app.multiplayer.players-in-room": {
     "message": "{count} player(s) in room"
   },
-  "app.multiplayer.powered-by-terracotta": {
-    "message": "Powered by Terracotta"
-  },
+  "app.multiplayer.powered-by-terracotta": {"message": "Terracotta | 陶瓦联机 by Burning_TNT · AGPL-3.0 · source"},
   "app.multiplayer.provider.hongshi": {
     "message": "RedStone Online 2"
   },

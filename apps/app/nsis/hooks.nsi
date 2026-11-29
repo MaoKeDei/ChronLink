@@ -9,6 +9,38 @@
 
 !include "${__FILEDIR__}\executable-install.nsh"
 
+; --------------------------------------------------------------------------------
+; MSVC 运行库兜底层（第二层防线）
+;
+; installer-ui 是独立进程（NSIS 把它 File 到 $PLUGINSDIR 再 ExecWait）。哪怕构建时
+; 加了 +crt-static，只要有一台机器的编译产物仍动态链接，就会在没装 VC++ 运行库的
+; 系统上直接弹「找不到 VCRUNTIME140_1.dll」并中止安装。
+; 这里把运行库 DLL 一起放进 $PLUGINSDIR，与 ChronLinkInstallerUI.exe 同目录，
+; Windows 的 DLL 搜索会先看 exe 所在目录，因此即使系统没有也能跑起来。
+; 目录由 scripts/chronlink/package-windows.mjs 通过 CHRONLINK_CRT_DLL_DIR 传入；
+; 找不到时该宏整体为空，安装器行为不变（不会因为少了兜底就构建失败）。
+!ifndef AXL_CRT_DLL_DIR
+  !if /FileExists "$%CHRONLINK_CRT_DLL_DIR%"
+    !define AXL_CRT_DLL_DIR "$%CHRONLINK_CRT_DLL_DIR%"
+  !else
+    !define AXL_CRT_DLL_DIR ""
+  !endif
+!endif
+
+!macro AxlStageRuntimeDlls
+  !if "${AXL_CRT_DLL_DIR}" != ""
+    !if /FileExists "${AXL_CRT_DLL_DIR}\vcruntime140.dll"
+      File "/oname=$PLUGINSDIR\vcruntime140.dll" "${AXL_CRT_DLL_DIR}\vcruntime140.dll"
+    !endif
+    !if /FileExists "${AXL_CRT_DLL_DIR}\vcruntime140_1.dll"
+      File "/oname=$PLUGINSDIR\vcruntime140_1.dll" "${AXL_CRT_DLL_DIR}\vcruntime140_1.dll"
+    !endif
+    !if /FileExists "${AXL_CRT_DLL_DIR}\msvcp140.dll"
+      File "/oname=$PLUGINSDIR\msvcp140.dll" "${AXL_CRT_DLL_DIR}\msvcp140.dll"
+    !endif
+  !endif
+!macroend
+
 !macro AxlCheckReparseRemoved PATH
     System::Call 'kernel32::GetFileAttributes(t "${PATH}") i.r5'
     ${If} $5 != -1

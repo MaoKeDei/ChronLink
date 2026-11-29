@@ -124,11 +124,11 @@
 
 <script setup lang="ts">
 import { CheckIcon, DownloadIcon, XIcon } from '@modrinth/assets'
-import { commonMessages } from '@modrinth/ui'
 import { computed, nextTick, onUnmounted, ref } from 'vue'
 
 import Button from '#ui/components/base/buttons/Button.vue'
 import ButtonLink from '#ui/components/base/buttons/ButtonLink.vue'
+import { commonMessages } from '#ui/utils/common-messages'
 
 import { useBodyScrollLock } from '../../composables/body-scroll-lock'
 import { defineMessages, useVIntl } from '../../composables/i18n'

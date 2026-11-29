@@ -30,12 +30,12 @@ export const ANNOUNCEMENT_CHANGE_TYPES: readonly AnnouncementChangeType[] = [
 
 export const launcherAnnouncements: readonly LauncherAnnouncement[] = [
     {
-        id: 'launcher-1.11.6',
-        version: '1.11.6',
+        id: 'launcher-1.12.0',
+        version: '1.12.0',
         publishedAt: '2026-11-29',
         title: {
-            'en-US': '竹络 ChronLink 1.11.6',
-            'zh-CN': '竹络 ChronLink 1.11.6',
+            'en-US': '竹络 ChronLink 1.12.0',
+            'zh-CN': '竹络 ChronLink 1.12.0',
         },
         changes: {
             fixed: [
@@ -70,6 +70,18 @@ export const launcherAnnouncements: readonly LauncherAnnouncement[] = [
                         'Settings → Updates shows the release notes for every version between yours and the newest one, and says how many versions you are behind.',
                     'zh-CN':
                         '设置 → 更新新增「版本更新说明」：列出你的版本到最新版本之间每一版的改动，并直接告诉你落后了几个版本。',
+                },
+                {
+                    'en-US':
+                        'Terracotta multiplayer is built in. Open the Player → Multiplayer page, host by starting your world and opening it to LAN, then share the room code; guests type the code and the room appears in their server list. The official binary ships with the installer, so no extra download is needed.',
+                    'zh-CN':
+                        '内置陶瓦联机（Terracotta）。打开「玩家 → 多人联机」页：房主进入存档并「对局域网开放」后点创建房间拿到邀请码；加入方输入邀请码即可。官方二进制已随安装包一起发布，不用再额外下载。',
+                },
+                {
+                    'en-US':
+                        'Terracotta is bundled as the unmodified official binary (AGPL-3.0, by Burning_TNT); the licence text, the version we ship and the source link sit in the app resources and the multiplayer page names the author.',
+                    'zh-CN':
+                        '陶瓦联机以官方未经修改的二进制形式随包分发（AGPL-3.0，作者 Burning_TNT）；许可证全文、随包版本号与源码地址放在应用资源目录，联机页也会标出作者与源码链接。',
                 },
             ],
         },

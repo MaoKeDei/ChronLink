@@ -97,9 +97,10 @@
 <script setup lang="ts">
 import type { Labrinth } from '@modrinth/api-client'
 import { CopyIcon, getLoaderIcon } from '@modrinth/assets'
-import { SERVER_LANGUAGES } from '@modrinth/ui'
 import { formatVersionsForDisplay, type GameVersionTag, type PlatformTag } from '@modrinth/utils'
 import { computed } from 'vue'
+
+import { SERVER_LANGUAGES } from '#ui/utils/server-search'
 
 import { defineMessages, type MessageDescriptor, useVIntl } from '../../composables'
 import { injectNotificationManager } from '../../providers'

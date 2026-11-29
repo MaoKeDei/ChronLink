@@ -12965,9 +12965,7 @@
   "app.multiplayer.players-in-room": {
     "message": "{count} 位玩家在房间中"
   },
-  "app.multiplayer.powered-by-terracotta": {
-    "message": "由 Terracotta | 陶瓦联机 强力驱动"
-  },
+  "app.multiplayer.powered-by-terracotta": {"message": "Terracotta | 陶瓦联机 · 作者 Burning_TNT · AGPL-3.0 · 源码"},
   "app.multiplayer.provider.hongshi": {
     "message": "红石联机 2"
   },
