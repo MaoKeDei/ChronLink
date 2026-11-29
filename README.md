@@ -68,15 +68,3 @@ _(注：本项目是调用 Modrinth 公开 API 的独立客户端，与 Rinth, I
 竹络 ChronLink 的进步离不开社区的反馈与贡献。
 如果遇到 Bug 或有新的功能点子，欢迎提交 Issue。如需搭建本地开发环境或查阅打包发布规范，请阅读详细的 [贡献指南 (CONTRIBUTING.md)](CONTRIBUTING.md)。
 参与社区和贡献代码前，也请先阅读[行为准则 (CODE_OF_CONDUCT.md)](CODE_OF_CONDUCT.md)。
-
----
-
-## Star History
-
-<a href="https://www.star-history.com/?repos=MaoKeDei%2FChronLink-releases">
- <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=MaoKeDei/ChronLink-releases&type=date&theme=dark&legend=top-left" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=MaoKeDei/ChronLink-releases&type=date&legend=top-left" />
-   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=MaoKeDei/ChronLink-releases&type=date&legend=top-left" />
- </picture>
-</a>
