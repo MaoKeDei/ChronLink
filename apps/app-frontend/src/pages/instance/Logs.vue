@@ -30,8 +30,9 @@ import {
     export_log_file,
     get_output_by_filename,
 } from '@/helpers/logs.js'
-import CrashDiagnosisCard from './components/CrashDiagnosisCard.vue'
 import { createRequestGeneration } from '@/helpers/request-generation'
+
+import CrashDiagnosisCard from './components/CrashDiagnosisCard.vue'
 
 const { handleError } = injectNotificationManager()
 const route = useRoute()

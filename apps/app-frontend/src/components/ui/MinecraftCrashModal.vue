@@ -40,9 +40,18 @@ import {
 import { useLogAgent } from '@/composables/useLogAgent'
 import type { MinecraftLaunchErrorPayload } from '@/composables/useMinecraftLaunchError'
 import { getAIState } from '@/helpers/ai'
+import { crashDiagnosisMap } from '@/helpers/crash-diagnosis'
 import { errorText } from '@/helpers/error-text'
 import { process_listener } from '@/helpers/events.js'
 import { get as getInstance } from '@/helpers/instance'
+import {
+    formatSnapshotSize,
+    formatSnapshotTime,
+    type LaunchSnapshot,
+    listLaunchSnapshots,
+    restoreLaunchSnapshot,
+    type RestoreReport,
+} from '@/helpers/instance-rollback'
 import {
     export_crash_context,
     get_crash_analysis_ai_settings,
@@ -53,7 +62,6 @@ import {
     logshare_upload_crash,
     record_shared_log,
 } from '@/helpers/logs'
-import { crashDiagnosisMap } from '@/helpers/crash-diagnosis'
 import { shouldShowMinecraftCrash } from '@/helpers/process.js'
 import { highlightInFolder } from '@/helpers/utils'
 import { availableAnalysisSource, CLOUD_LOGAGENT_ENABLED } from '@/logagent/availability'
@@ -118,6 +126,11 @@ const localSetupSaving = ref(false)
 let resumeAfterProviderSettings = false
 const { addNotification, handleError } = injectNotificationManager()
 const modal = ref<InstanceType<typeof NewModal>>()
+const rollbackSnapshots = ref<LaunchSnapshot[]>([])
+const rollbackBusy = ref(false)
+const rollbackResult = ref<RestoreReport | null>(null)
+const rollbackError = ref('')
+const rollbackPoints = computed(() => rollbackSnapshots.value.slice(0, 3))
 const modChangesModal = ref<InstanceType<typeof CrashModChangesModal>>()
 const payload = ref<Partial<CrashModalPayload>>({})
 let lastAnalysis: CrashAnalysisResult | null = null
@@ -262,6 +275,44 @@ const messages = defineMessages({
         id: 'app.minecraft-crash.support-hint',
         defaultMessage:
             'Share the diagnostic link or exported package instead of only a screenshot.',
+    },
+    rollbackTitle: {
+        id: 'app.minecraft-crash.rollback.title',
+        defaultMessage: 'Roll back to a state that launched',
+    },
+    rollbackDescription: {
+        id: 'app.minecraft-crash.rollback.description',
+        defaultMessage:
+            'A rollback point is captured before every launch: config files plus the mod list at that moment.',
+    },
+    rollbackApply: {
+        id: 'app.minecraft-crash.rollback.apply',
+        defaultMessage: 'Restore',
+    },
+    rollbackApplying: {
+        id: 'app.minecraft-crash.rollback.applying',
+        defaultMessage: 'Restoring…',
+    },
+    rollbackDone: {
+        id: 'app.minecraft-crash.rollback.done',
+        defaultMessage:
+            'Restored {configs} config files. {mods} mods added since then were moved to quarantine.',
+    },
+    rollbackDoneNoMods: {
+        id: 'app.minecraft-crash.rollback.done-no-mods',
+        defaultMessage: 'Restored {configs} config files. No extra mods to move aside.',
+    },
+    rollbackModsMissing: {
+        id: 'app.minecraft-crash.rollback.mods-missing',
+        defaultMessage: '{count} mods from that point are missing now: {names}',
+    },
+    rollbackPointMeta: {
+        id: 'app.minecraft-crash.rollback.point-meta',
+        defaultMessage: '{configs} config files · {mods} mods · {size}',
+    },
+    rollbackFailed: {
+        id: 'app.minecraft-crash.rollback.failed',
+        defaultMessage: 'Rollback failed: {message}',
     },
     previewInstance: {
         id: 'app.minecraft-crash.preview-instance',
@@ -659,7 +710,12 @@ function show(modalPayload: CrashModalPayload, isPreview = false): boolean {
     selectedLogLoading.value = false
     activeTab.value = ''
     aiTabVisible.value = false
+    rollbackSnapshots.value = []
+    rollbackBusy.value = false
+    rollbackResult.value = null
+    rollbackError.value = ''
     modal.value?.show()
+    if (!isPreview) void loadRollbackPoints(modalPayload.instance_id)
     crashLogsPromise = isPreview ? null : loadCrashLogs(modalPayload.instance_id)
     return true
 }
@@ -813,6 +869,39 @@ async function analyzeAndUpdate(
     }
     void loadLogShareSummary(modalPayload.instance_id)
     return analysis
+}
+
+async function loadRollbackPoints(instanceId: string): Promise<void> {
+    try {
+        rollbackSnapshots.value = await listLaunchSnapshots(instanceId)
+    } catch (error) {
+        console.warn('Could not read rollback points', error)
+        rollbackSnapshots.value = []
+    }
+}
+
+async function applyRollback(snapshot: LaunchSnapshot): Promise<void> {
+    if (rollbackBusy.value) return
+    const instanceId = payload.value.instance_id
+    if (!instanceId) return
+    rollbackBusy.value = true
+    rollbackError.value = ''
+    rollbackResult.value = null
+    try {
+        const report = await restoreLaunchSnapshot(instanceId, snapshot.id)
+        rollbackResult.value = report
+        addNotification({
+            title: formatMessage(messages.rollbackDone, {
+                configs: report.restoredConfigFiles,
+                mods: report.quarantinedMods.length,
+            }),
+            type: 'success',
+        })
+    } catch (error) {
+        rollbackError.value = errorMessage(error)
+    } finally {
+        rollbackBusy.value = false
+    }
 }
 
 async function handleLaunchError(
@@ -1264,6 +1353,93 @@ defineExpose({
                         >
                             {{ formatMessage(messages.supportHint) }}
                         </p>
+
+                        <div
+                            v-if="rollbackPoints.length"
+                            class="flex flex-col gap-2 rounded-lg bg-surface-2 p-3"
+                            data-testid="crash-rollback"
+                        >
+                            <span class="text-sm font-semibold text-[var(--color-text-primary)]">
+                                {{ formatMessage(messages.rollbackTitle) }}
+                            </span>
+                            <p
+                                class="m-0 text-xs leading-relaxed text-[var(--color-text-tertiary)]"
+                            >
+                                {{ formatMessage(messages.rollbackDescription) }}
+                            </p>
+                            <ul class="m-0 flex list-none flex-col gap-2 p-0">
+                                <li
+                                    v-for="snapshot in rollbackPoints"
+                                    :key="snapshot.id"
+                                    class="flex items-center justify-between gap-2 rounded-md border border-solid border-surface-4 bg-surface-1 px-2 py-1.5"
+                                >
+                                    <div class="flex min-w-0 flex-col">
+                                        <span
+                                            class="text-xs font-medium text-[var(--color-text-primary)]"
+                                        >
+                                            {{ formatSnapshotTime(snapshot.createdAt) }} · Minecraft
+                                            {{ snapshot.gameVersion }}
+                                        </span>
+                                        <span class="text-xs text-[var(--color-text-tertiary)]">
+                                            {{
+                                                formatMessage(messages.rollbackPointMeta, {
+                                                    configs: snapshot.configFiles,
+                                                    mods: snapshot.mods,
+                                                    size: formatSnapshotSize(
+                                                        snapshot.configBytes + snapshot.modBytes,
+                                                    ),
+                                                })
+                                            }}
+                                        </span>
+                                    </div>
+                                    <Button
+                                        type="outlined"
+                                        native-type="button"
+                                        :disabled="rollbackBusy"
+                                        @click="applyRollback(snapshot)"
+                                    >
+                                        {{
+                                            formatMessage(
+                                                rollbackBusy
+                                                    ? messages.rollbackApplying
+                                                    : messages.rollbackApply,
+                                            )
+                                        }}
+                                    </Button>
+                                </li>
+                            </ul>
+                            <p v-if="rollbackResult" class="m-0 text-xs text-green">
+                                {{
+                                    formatMessage(
+                                        rollbackResult.quarantinedMods.length
+                                            ? messages.rollbackDone
+                                            : messages.rollbackDoneNoMods,
+                                        {
+                                            configs: rollbackResult.restoredConfigFiles,
+                                            mods: rollbackResult.quarantinedMods.length,
+                                        },
+                                    )
+                                }}
+                            </p>
+                            <p
+                                v-if="rollbackResult?.missingMods.length"
+                                class="m-0 text-xs text-orange"
+                            >
+                                {{
+                                    formatMessage(messages.rollbackModsMissing, {
+                                        count: rollbackResult.missingMods.length,
+                                        names: rollbackResult.missingMods.slice(0, 5).join(', '),
+                                    })
+                                }}
+                            </p>
+                            <p v-if="rollbackError" class="m-0 text-xs text-red">
+                                {{
+                                    formatMessage(messages.rollbackFailed, {
+                                        message: rollbackError,
+                                    })
+                                }}
+                            </p>
+                        </div>
                     </div>
                     <!--
                         The modal has no header of its own, so the close control lives with the

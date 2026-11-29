@@ -6,8 +6,8 @@ import {
     installWorldExplorer,
     openWorldExplorerStandalone,
     probeWorldExplorer,
-    worldExplorerRelease,
     type WorldExplorerRelease,
+    worldExplorerRelease,
 } from '@/lab/seed-map/worldExplorer'
 
 const { formatMessage } = useVIntl()

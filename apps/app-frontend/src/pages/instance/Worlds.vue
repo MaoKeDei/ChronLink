@@ -231,10 +231,10 @@ import { useMinecraftLaunchError } from '@/composables/useMinecraftLaunchError'
 import { trackEvent } from '@/helpers/analytics'
 import { get_project, get_project_v3 } from '@/helpers/cache.js'
 import { instance_listener } from '@/helpers/events'
+import { get_full_path } from '@/helpers/instance'
 import { instanceServerProjectId } from '@/helpers/instance-project'
 import { get_game_versions } from '@/helpers/tags'
 import type { GameInstance } from '@/helpers/types'
-import { get_full_path } from '@/helpers/instance'
 import {
     ensureManagedServerWorldExists,
     getServerAddress,
