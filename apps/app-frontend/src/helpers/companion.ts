@@ -10,7 +10,18 @@ import { invoke } from '@/helpers/invoke'
 import { get_java_versions } from '@/helpers/jre'
 
 const STORAGE_KEY = 'chronlink-companion-v1'
+
+/** 引导宿主广播当前步骤，伙伴据此显示对应的提示。 */
+export const COMPANION_OOBE_EVENT = 'chronlink-oobe-step'
+
+export interface CompanionOobeContext {
+    /** 当前引导步骤 id；null 表示引导界面已关闭。 */
+    stepId: string | null
+}
 const MAX_AUTO_OPEN_LAUNCHES = 3
+
+/** 新手模式全程带教；熟练模式不弹任何提示，但入口还在。 */
+export type CompanionMode = 'novice' | 'pro'
 
 export interface CompanionPrefs {
     /** 记录到过多少“不同一次”的启动（同一会话只加一次）。 */
@@ -21,6 +32,8 @@ export interface CompanionPrefs {
     completedSteps: string[]
     /** 自动弹出过的次数，用来保证只打扰一次。 */
     autoOpened: number
+    /** 引导流程里选定的模式；null 表示还没问过。 */
+    mode: CompanionMode | null
 }
 
 export interface CompanionModelInfo {
@@ -78,7 +91,13 @@ export const COMPANION_TOPICS: CompanionTopic[] = [
 ]
 
 function emptyPrefs(): CompanionPrefs {
-    return { launches: 0, autoOpenDisabled: false, completedSteps: [], autoOpened: 0 }
+    return {
+        launches: 0,
+        autoOpenDisabled: false,
+        completedSteps: [],
+        autoOpened: 0,
+        mode: null,
+    }
 }
 
 function parsePrefs(raw: string | null): CompanionPrefs {
@@ -92,6 +111,7 @@ function parsePrefs(raw: string | null): CompanionPrefs {
                 ? value.completedSteps.filter((id): id is string => typeof id === 'string')
                 : [],
             autoOpened: Number.isFinite(value.autoOpened) ? Number(value.autoOpened) : 0,
+            mode: value.mode === 'novice' || value.mode === 'pro' ? value.mode : null,
         }
     } catch {
         return emptyPrefs()
@@ -116,6 +136,22 @@ export function saveCompanionPrefs(prefs: CompanionPrefs): void {
     } catch {
         // 存不下就算了，伙伴本身的可用性不依赖这条记录。
     }
+}
+
+export function getCompanionMode(): CompanionMode | null {
+    return loadCompanionPrefs().mode
+}
+
+/**
+ * 引导流程记录的答案。选熟练模式就是“别来打扰我”，直接关掉自动弹出；
+ * 选新手模式会让伙伴在引导过程中一路跟随。
+ */
+export function setCompanionMode(mode: CompanionMode): CompanionPrefs {
+    const prefs = loadCompanionPrefs()
+    prefs.mode = mode
+    if (mode === 'pro') prefs.autoOpenDisabled = true
+    saveCompanionPrefs(prefs)
+    return prefs
 }
 
 export function recordCompanionLaunch(): CompanionPrefs {
@@ -153,6 +189,7 @@ export function markCompanionStepDone(id: string): CompanionPrefs {
 
 /** 是否应该主动弹出：用户明确关过就永远不弹，且只弹一次。 */
 export function shouldAutoOpenCompanion(prefs: CompanionPrefs, instanceCount: number): boolean {
+    if (prefs.mode === 'pro') return false
     if (prefs.autoOpenDisabled || prefs.completedSteps.length > 0) return false
     if (prefs.autoOpened >= 1) return false
     return instanceCount === 0 || prefs.launches <= MAX_AUTO_OPEN_LAUNCHES

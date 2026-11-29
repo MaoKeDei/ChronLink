@@ -7,10 +7,11 @@ import {
     provideNotificationManager,
     useVIntl,
 } from '@modrinth/ui'
-import { computed, onMounted, reactive, ref } from 'vue'
+import { computed, onMounted, onUnmounted, reactive, ref, watch } from 'vue'
 
 import ChronLinkLogo from '@/components/ui/ChronLinkLogo.vue'
 import WindowControls from '@/components/ui/WindowControls.vue'
+import { COMPANION_OOBE_EVENT, type CompanionOobeContext } from '@/helpers/companion'
 import { AppNotificationManager } from '@/providers/app-notifications'
 
 import OobeStepScope from './OobeStepScope.vue'
@@ -107,7 +108,20 @@ function focusHeading() {
     heading.value?.focus({ preventScroll: true })
 }
 
-onMounted(focusHeading)
+function announceStep(stepId: string | null) {
+    window.dispatchEvent(
+        new CustomEvent<CompanionOobeContext>(COMPANION_OOBE_EVENT, { detail: { stepId } }),
+    )
+}
+
+// The AI companion follows the setup: one event on entry, one per step, one when it closes.
+watch(step, (entry) => announceStep(entry.id))
+onUnmounted(() => announceStep(null))
+
+onMounted(() => {
+    focusHeading()
+    announceStep(step.value.id)
+})
 </script>
 
 <template>

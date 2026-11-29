@@ -22115,5 +22115,53 @@
   },
   "companion.topic.update.answer": {
     "message": "1. The launcher checks the cloud version on startup and shows a notice in the title bar.\\n2. Click the download button in that notice to update.\\n3. To check manually: Settings → About → Check for updates."
+  },
+  "companion.oobe.tip-label": {
+    "message": "While setting up"
+  },
+  "companion.oobe.language": {
+    "message": "Pick the language you want to read everything else in. It switches right away."
+  },
+  "companion.oobe.experience": {
+    "message": "This decides whether I stay by your side. New here? Choose the first one and I will explain each step as it comes."
+  },
+  "companion.oobe.account": {
+    "message": "Sign in with the Microsoft account you play Minecraft with. Offline mode also works for single player and LAN worlds."
+  },
+  "companion.oobe.migration": {
+    "message": "Coming from another launcher? Import its instances and .minecraft here; an empty install can skip it."
+  },
+  "companion.oobe.java": {
+    "message": "Minecraft needs Java. If you have none, let the launcher download one: it picks a version that matches the game you will play."
+  },
+  "companion.oobe.appearance": {
+    "message": "Only looks: colour theme and how busy the home page is. Both can be changed later in Settings."
+  },
+  "companion.oobe.welcome": {
+    "message": "Done. Create an instance on the home page next, then add me to your questions whenever something breaks."
+  },
+  "app.oobe.experience.label": {
+    "message": "Guide"
+  },
+  "app.oobe.experience.title": {
+    "message": "How familiar are you with launchers?"
+  },
+  "app.oobe.experience.description": {
+    "message": "Newcomers get an AI companion that explains every step; experienced players keep a clean window."
+  },
+  "app.oobe.experience.novice.label": {
+    "message": "I am new here"
+  },
+  "app.oobe.experience.novice.detail": {
+    "message": "The AI companion walks you through this setup and stays one click away afterwards: how to install Java, create an instance, grab a modpack and play with friends."
+  },
+  "app.oobe.experience.pro.label": {
+    "message": "I know my way around"
+  },
+  "app.oobe.experience.pro.detail": {
+    "message": "No helper panels, no tips. The launcher stays exactly as it is, and you can still open the AI companion from the bottom-right corner whenever you want."
+  },
+  "app.oobe.experience.later": {
+    "message": "Switch any time: Settings → About → Replay the onboarding asks this again."
   }
 }

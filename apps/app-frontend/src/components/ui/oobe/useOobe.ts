@@ -27,7 +27,9 @@ export function createOobeController(
     function prepare(record: readonly string[] | null | undefined): boolean {
         persisted = [...(record ?? [])]
         reported.clear()
-        steps.value = pendingOobeSteps(OOBE_STEPS, persisted)
+        steps.value = pendingOobeSteps(OOBE_STEPS, persisted).filter(
+            (step) => !step.onlyForFreshInstall || persisted.length === 0,
+        )
         return steps.value.length > 0
     }
 

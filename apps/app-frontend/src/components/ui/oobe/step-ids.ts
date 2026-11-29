@@ -6,6 +6,7 @@
  */
 export const OOBE_STEP_IDS = [
     'language_v1',
+    'experience_v1',
     'account_v1',
     'migration_v1',
     'java_v1',

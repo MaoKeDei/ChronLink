@@ -22151,5 +22151,53 @@
   },
   "companion.topic.update.answer": {
     "message": "1. 启动器启动时会检查云端版本，有新版会在标题栏提示。\n2. 点提示里的下载按钮就能更新。\n3. 想手动确认：设置 → 关于 → 检查更新。"
+  },
+  "companion.oobe.tip-label": {
+    "message": "正在设置"
+  },
+  "companion.oobe.language": {
+    "message": "挑一个你读起来最舒服的语言，选完界面立刻切换。"
+  },
+  "companion.oobe.experience": {
+    "message": "这一步决定我要不要一路跟着你。第一次玩就选第一个，我会按步骤解释。"
+  },
+  "companion.oobe.account": {
+    "message": "用你平时玩 Minecraft 的微软账号登录。离线模式也能玩单人存档和局域网联机。"
+  },
+  "companion.oobe.migration": {
+    "message": "从别的启动器过来？这里可以导入它的实例和 .minecraft；全新安装直接跳过。"
+  },
+  "companion.oobe.java": {
+    "message": "Minecraft 需要 Java。自己没装就让启动器下一个，它会按你要玩的版本挑合适的。"
+  },
+  "companion.oobe.appearance": {
+    "message": "这里只管外观：配色主题和首页信息量，之后都能在设置里改。"
+  },
+  "companion.oobe.welcome": {
+    "message": "设置完了。接下来去首页创建一个实例，遇到问题再问我。"
+  },
+  "app.oobe.experience.label": {
+    "message": "引导"
+  },
+  "app.oobe.experience.title": {
+    "message": "你对启动器熟吗？"
+  },
+  "app.oobe.experience.description": {
+    "message": "新手会得到一个 AI 伙伴逐步讲解；老玩家保持一个干净的界面。"
+  },
+  "app.oobe.experience.novice.label": {
+    "message": "我是新手"
+  },
+  "app.oobe.experience.novice.detail": {
+    "message": "AI 伙伴会带你走完这次设置，之后也随时能问：怎么装 Java、建实例、拿整合包、和朋友联机。"
+  },
+  "app.oobe.experience.pro.label": {
+    "message": "我熟悉这套"
+  },
+  "app.oobe.experience.pro.detail": {
+    "message": "不要助手面板、不要提示，启动器保持原样；想用时仍可点右下角打开 AI 伙伴。"
+  },
+  "app.oobe.experience.later": {
+    "message": "随时可以改：设置 → 关于 → 重看引导 会再问你一次。"
   }
 }

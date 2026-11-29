@@ -3,11 +3,13 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import {
     COMPANION_TOPICS,
     disableCompanionAutoOpen,
+    getCompanionMode,
     loadCompanionPrefs,
     markCompanionStepDone,
     matchCompanionTopic,
     noteCompanionAutoOpened,
     recordCompanionLaunch,
+    setCompanionMode,
     shouldAutoOpenCompanion,
     toggleCompanionStep,
 } from './companion'
@@ -48,6 +50,7 @@ describe('companion prefs', () => {
             autoOpenDisabled: false,
             completedSteps: [],
             autoOpened: 0,
+            mode: null,
         })
     })
 })
@@ -90,6 +93,23 @@ describe('companion steps', () => {
     it('toggles a step on and off', () => {
         expect(toggleCompanionStep('instance').completedSteps).toEqual(['instance'])
         expect(toggleCompanionStep('instance').completedSteps).toEqual([])
+    })
+})
+
+describe('companion mode', () => {
+    beforeEach(() => {
+        stubStorage()
+    })
+
+    it('records the answer from the setup step', () => {
+        expect(getCompanionMode()).toBeNull()
+        setCompanionMode('novice')
+        expect(getCompanionMode()).toBe('novice')
+    })
+
+    it('never auto opens after the user picked pro', () => {
+        setCompanionMode('pro')
+        expect(shouldAutoOpenCompanion(loadCompanionPrefs(), 0)).toBe(false)
     })
 })
 

@@ -85,6 +85,12 @@ export const launcherAnnouncements: readonly LauncherAnnouncement[] = [
                 },
                 {
                     'en-US':
+                        'Setup now opens with one question: new here, or know your way around? Newcomers pick the guided mode, and the AI companion follows the whole setup, explaining account, import, Java and appearance step by step, then stays in the bottom-right corner for later problems. Experienced players pick the familiar mode and the companion never appears unless they open it themselves.',
+                    'zh-CN':
+                        '引导流程一开始会先问一句：新手还是老玩家？选「我是新手」，AI 伙伴会跟着整段设置，把账户、导入、Java、外观每一步解释清楚，之后常驻右下角随时答疑；选「我熟悉这套」则完全不出现，除非自己点开。之后想改，设置 → 关于 → 重看引导 会再问一次。',
+                },
+                {
+                    'en-US':
                         'Terracotta is bundled as the unmodified official binary (AGPL-3.0, by Burning_TNT); the licence text, the version we ship and the source link sit in the app resources and the multiplayer page names the author.',
                     'zh-CN':
                         '陶瓦联机以官方未经修改的二进制形式随包分发（AGPL-3.0，作者 Burning_TNT）；许可证全文、随包版本号与源码地址放在应用资源目录，联机页也会标出作者与源码链接。',

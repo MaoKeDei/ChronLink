@@ -1,5 +1,5 @@
 <template>
-    <div class="companion-root">
+    <div v-if="!hidden" class="companion-root" :class="{ 'is-oobe': oobeStepId !== null }">
         <Transition name="companion-fade">
             <section
                 v-if="open"
@@ -51,6 +51,12 @@
                 </header>
 
                 <div ref="scrollArea" class="companion-body">
+                    <div v-if="oobeTip" class="companion-tip">
+                        <span class="companion-tip-label">{{
+                            formatMessage(messages.oobeTipLabel)
+                        }}</span>
+                        <p class="companion-tip-text">{{ oobeTip }}</p>
+                    </div>
                     <div v-if="!hasConversation" class="companion-intro">
                         <p class="companion-intro-text">{{ formatMessage(messages.intro) }}</p>
                         <ol class="companion-steps">
@@ -216,7 +222,7 @@
 
 <script setup lang="ts">
 import { defineMessages, useVIntl } from '@modrinth/ui'
-import { computed, nextTick, onMounted, ref } from 'vue'
+import { computed, nextTick, onMounted, onUnmounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
 
 import {
@@ -227,11 +233,15 @@ import {
 import {
     askCompanion,
     buildCompanionContext,
+    COMPANION_OOBE_EVENT,
     COMPANION_TOPICS,
     type CompanionChatMessage,
+    type CompanionMode,
     type CompanionModelInfo,
+    type CompanionOobeContext,
     type CompanionTopicId,
     disableCompanionAutoOpen,
+    getCompanionMode,
     getCompanionModel,
     loadCompanionPrefs,
     matchCompanionTopic,
@@ -268,6 +278,7 @@ const messages = defineMessages({
         defaultMessage: 'I know my way around, stop opening this',
     },
     newbieBadge: { id: 'companion.newbie-badge', defaultMessage: 'Getting started' },
+    oobeTipLabel: { id: 'companion.oobe.tip-label', defaultMessage: 'While setting up' },
     offline: {
         id: 'companion.offline',
         defaultMessage:
@@ -306,6 +317,44 @@ const topics = COMPANION_TOPICS
 
 function topicTitle(id: CompanionTopicId) {
     return companionTopicMessages[companionTopicTitleIds[id]]
+}
+
+const oobeTips: Record<string, { id: string; defaultMessage: string }> = {
+    language_v1: {
+        id: 'companion.oobe.language',
+        defaultMessage:
+            'Pick the language you want to read everything else in. It switches right away.',
+    },
+    experience_v1: {
+        id: 'companion.oobe.experience',
+        defaultMessage:
+            'This decides whether I stay by your side. New here? Choose the first one and I will explain each step as it comes.',
+    },
+    account_v1: {
+        id: 'companion.oobe.account',
+        defaultMessage:
+            'Sign in with the Microsoft account you play Minecraft with. Offline mode also works for single player and LAN worlds.',
+    },
+    migration_v1: {
+        id: 'companion.oobe.migration',
+        defaultMessage:
+            'Coming from another launcher? Import its instances and .minecraft here; an empty install can skip it.',
+    },
+    java_v1: {
+        id: 'companion.oobe.java',
+        defaultMessage:
+            'Minecraft needs Java. If you have none, let the launcher download one: it picks a version that matches the game you will play.',
+    },
+    appearance_v1: {
+        id: 'companion.oobe.appearance',
+        defaultMessage:
+            'Only looks: colour theme and how busy the home page is. Both can be changed later in Settings.',
+    },
+    welcome_v1: {
+        id: 'companion.oobe.welcome',
+        defaultMessage:
+            'Done. Create an instance on the home page next, then add me to your questions whenever something breaks.',
+    },
 }
 
 const steps = computed(() => [
@@ -347,6 +396,14 @@ const model = ref<CompanionModelInfo | null>(null)
 const completedSteps = ref<string[]>([])
 const showNewbieBadge = ref(false)
 const scrollArea = ref<HTMLElement | null>(null)
+const mode = ref<CompanionMode | null>(null)
+const hidden = ref(false)
+const oobeStepId = ref<string | null>(null)
+
+const oobeTip = computed(() => {
+    const tip = oobeStepId.value ? oobeTips[oobeStepId.value] : undefined
+    return tip ? formatMessage(tip) : ''
+})
 
 const hasConversation = computed(() => conversation.value.length > 0)
 const lang = computed(() => (locale.value.toLowerCase().startsWith('zh') ? 'zh' : 'en'))
@@ -426,7 +483,22 @@ function dismissAutoOpen() {
 
 let launchRecorded = false
 
+function handleOobeStep(event: Event) {
+    const detail = (event as CustomEvent<CompanionOobeContext>).detail
+    oobeStepId.value = detail?.stepId ?? null
+    if (oobeStepId.value && mode.value === 'novice') {
+        open.value = true
+        void prepare()
+    }
+}
+
 onMounted(async () => {
+    mode.value = getCompanionMode()
+    window.addEventListener(COMPANION_OOBE_EVENT, handleOobeStep)
+    if (mode.value === 'pro') {
+        hidden.value = true
+        return
+    }
     if (!isTauri() || launchRecorded) return
     launchRecorded = true
     const prefs = recordCompanionLaunch()
@@ -441,6 +513,10 @@ onMounted(async () => {
         noteCompanionAutoOpened()
         open.value = true
     }
+})
+
+onUnmounted(() => {
+    window.removeEventListener(COMPANION_OOBE_EVENT, handleOobeStep)
 })
 </script>
 
@@ -459,6 +535,14 @@ onMounted(async () => {
 
 .companion-root > * {
     pointer-events: auto;
+}
+
+/* 引导界面在最上层（z-95），此时伙伴挪到左下角并抬到它上面，避免盖住卡片底部的按钮。 */
+.companion-root.is-oobe {
+    z-index: 100;
+    right: auto;
+    left: 1rem;
+    bottom: 1rem;
 }
 
 .companion-panel {
@@ -536,6 +620,31 @@ onMounted(async () => {
     display: flex;
     flex-direction: column;
     gap: 0.75rem;
+}
+
+.companion-tip {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    padding: 0.55rem 0.65rem;
+    border-radius: 0.7rem;
+    border: 1px solid var(--color-brand);
+    background: var(--color-brand-highlight);
+}
+
+.companion-tip-label {
+    font-size: 0.66rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--color-brand);
+}
+
+.companion-tip-text {
+    margin: 0;
+    font-size: 0.78rem;
+    line-height: 1.55;
+    color: var(--color-text-primary);
 }
 
 .companion-intro {

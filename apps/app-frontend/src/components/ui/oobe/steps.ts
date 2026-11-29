@@ -15,6 +15,11 @@ export interface OobeStepDefinition {
     skippable: boolean
     component: Component
     art?: Component
+    /**
+     * Only shown to installs with no earlier OOBE record, so a new question never
+     * interrupts someone who already finished setup.
+     */
+    onlyForFreshInstall?: boolean
 }
 
 const messages = defineMessages({
@@ -61,6 +66,19 @@ const messages = defineMessages({
     },
     welcomeLabel: { id: 'app.oobe.welcome.label', defaultMessage: 'Welcome' },
     welcomeTitle: { id: 'app.oobe.welcome.title', defaultMessage: 'Welcome!' },
+    experienceLabel: {
+        id: 'app.oobe.experience.label',
+        defaultMessage: 'Guide',
+    },
+    experienceTitle: {
+        id: 'app.oobe.experience.title',
+        defaultMessage: 'How familiar are you with launchers?',
+    },
+    experienceDescription: {
+        id: 'app.oobe.experience.description',
+        defaultMessage:
+            'Newcomers get an AI companion that explains every step; experienced players keep a clean window.',
+    },
 })
 
 /**
@@ -77,6 +95,17 @@ export const OOBE_STEPS: readonly OobeStepDefinition[] = [
         skippable: false,
         component: defineAsyncComponent(() => import('./steps/language/LanguageStep.vue')),
         art: defineAsyncComponent(() => import('./steps/language/LanguageArt.vue')),
+    },
+    {
+        id: 'experience_v1',
+        label: messages.experienceLabel,
+        title: messages.experienceTitle,
+        description: messages.experienceDescription,
+        layout: 'card',
+        skippable: false,
+        onlyForFreshInstall: true,
+        component: defineAsyncComponent(() => import('./steps/experience/ExperienceStep.vue')),
+        art: defineAsyncComponent(() => import('./steps/experience/ExperienceArt.vue')),
     },
     {
         id: 'account_v1',
