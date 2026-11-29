@@ -18307,6 +18307,15 @@
   "app.settings.updates.sources.title": {
     "message": "Download sources"
   },
+  "app.settings.updates.sources.version-current": {
+    "message": "Current {current} · latest {latest}"
+  },
+  "app.settings.updates.sources.version-gap": {
+    "message": "· {count} versions behind"
+  },
+  "app.settings.updates.sources.version-up-to-date": {
+    "message": "· up to date"
+  },
   "app.settings.updates.sources.version": {
     "message": "Latest version: {version}"
   },

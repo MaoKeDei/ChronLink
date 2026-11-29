@@ -1,8 +1,10 @@
 <script setup lang="ts">
 import { RefreshCwIcon } from '@modrinth/assets'
 import { Button, defineMessages, useVIntl } from '@modrinth/ui'
-import { onMounted, ref, watch } from 'vue'
+import { getVersion } from '@tauri-apps/api/app'
+import { computed, onMounted, ref, watch } from 'vue'
 
+import { launcherAnnouncements } from '@/announcements/catalog'
 import {
     fastestProbe,
     loadUpdateSources,
@@ -73,9 +75,22 @@ const messages = defineMessages({
         id: 'app.settings.updates.sources.version',
         defaultMessage: 'Latest version: {version}',
     },
+    versionCurrent: {
+        id: 'app.settings.updates.sources.version-current',
+        defaultMessage: 'Current {current} · latest {latest}',
+    },
+    versionGap: {
+        id: 'app.settings.updates.sources.version-gap',
+        defaultMessage: '· {count} versions behind',
+    },
+    versionUpToDate: {
+        id: 'app.settings.updates.sources.version-up-to-date',
+        defaultMessage: '· up to date',
+    },
 })
 
 const probing = ref(false)
+const currentVersion = ref('')
 const probes = ref<UpdateSourceProbe[]>([])
 const loadError = ref<string | null>(null)
 const latestVersion = ref<string | null>(null)
@@ -105,6 +120,35 @@ async function measure(preferredChannel?: string) {
     }
 }
 
+function versionParts(version: string): number[] {
+    return version
+        .split(/[^0-9]+/)
+        .filter(Boolean)
+        .map((part) => Number(part))
+}
+
+function isNewer(candidate: string, base: string): boolean {
+    const left = versionParts(candidate)
+    const right = versionParts(base)
+    for (let index = 0; index < Math.max(left.length, right.length); index += 1) {
+        const a = left[index] ?? 0
+        const b = right[index] ?? 0
+        if (a !== b) return a > b
+    }
+    return false
+}
+
+const versionGap = computed(() => {
+    const latest = latestVersion.value
+    const current = currentVersion.value
+    if (!latest || !current) return null
+    if (!isNewer(latest, current)) return 0
+    return launcherAnnouncements.filter(
+        (announcement) =>
+            isNewer(announcement.version, current) && !isNewer(announcement.version, latest),
+    ).length
+})
+
 function formatSpeed(probe: UpdateSourceProbe): string {
     if (!probe.speedKib) return '—'
     if (probe.speedKib >= 1024) return `${(probe.speedKib / 1024).toFixed(1)} MB/s`
@@ -124,8 +168,13 @@ function shortUrl(url: string): string {
     }
 }
 
-onMounted(() => {
+onMounted(async () => {
     void measure(props.channel)
+    try {
+        currentVersion.value = await getVersion()
+    } catch {
+        currentVersion.value = ''
+    }
 })
 
 watch(
@@ -145,7 +194,24 @@ watch(
             <div class="source-health-heading">
                 <div class="flex min-w-0 flex-col gap-1">
                     <p v-if="latestVersion" class="m-0 text-sm text-[var(--color-text-tertiary)]">
-                        {{ formatMessage(messages.version, { version: latestVersion }) }}
+                        <template v-if="currentVersion && versionGap !== null">
+                            {{
+                                formatMessage(messages.versionCurrent, {
+                                    current: currentVersion,
+                                    latest: latestVersion,
+                                })
+                            }}
+                            {{
+                                versionGap > 0
+                                    ? formatMessage(messages.versionGap, {
+                                          count: String(versionGap),
+                                      })
+                                    : formatMessage(messages.versionUpToDate)
+                            }}
+                        </template>
+                        <template v-else>
+                            {{ formatMessage(messages.version, { version: latestVersion }) }}
+                        </template>
                     </p>
                     <p class="m-0 text-sm text-[var(--color-text-tertiary)]">
                         {{

@@ -18343,6 +18343,15 @@
   "app.settings.updates.sources.title": {
     "message": "下载源健康"
   },
+  "app.settings.updates.sources.version-current": {
+    "message": "当前 {current} · 最新 {latest}"
+  },
+  "app.settings.updates.sources.version-gap": {
+    "message": "· 落后 {count} 个版本"
+  },
+  "app.settings.updates.sources.version-up-to-date": {
+    "message": "· 已是最新"
+  },
   "app.settings.updates.sources.version": {
     "message": "最新版本：{version}"
   },
