@@ -1,7 +1,68 @@
 {
   "schema": 1,
-  "generated_at": "2026-11-28T16:03:01.497Z",
+  "generated_at": "2026-11-29T05:17:17.218Z",
   "versions": [
+    {
+      "version": "1.11.5",
+      "channel": "release",
+      "pub_date": "2026-11-29T05:17:17.218Z",
+      "notes": "# 竹络 ChronLink 1.11.5\n\n发布日期 / Published: 2026-11-29\n\n## 中文\n\n### 新增\n\n- 设置 → 更新新增「下载源健康」：实测每个下载源的延迟与吞吐，直接标出当前最快的一条，镜像出问题在更新之前就能看见。\n- 实例日志页新增崩溃诊断卡片：读取最新崩溃报告和启动日志，给出最可能的原因、报错点名的模组，以及上次成功启动后的文件变更。\n- 存档页可以直接备份世界：备份列表显示时间和体积、支持单条删除，每个存档自动保留最近 10 份。\n- 可一键清理 30 天前的备份，列表上方显示总份数与总占用。\n\n### 说明\n\n下载源测速每个源最多拉取 256 KiB 样本。\n\n## English\n\n### Added\n\n- Settings → Updates now measures every download source (latency and throughput) and shows which one is fastest, so a broken mirror is visible before an update needs it.\n- The instance log page has a crash diagnosis card: it reads the newest crash report and launch log, names the likely cause, the mods mentioned in the error, and what changed since the last successful launch.\n- Worlds can be backed up from the Worlds tab. Backups are listed with time and size, can be deleted individually, and the newest 10 per world are kept automatically.\n- Backups older than 30 days can be cleared in one action, with the total count and size shown above the list.\n\n### Notes\n\nThe download-source probe requests at most 256 KiB per source.\n\n",
+      "force_update": false,
+      "platforms": {
+        "windows-x86_64": {
+          "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUR0U3WjFzbXBUbGVadTlqaTQ0QUc1bUYvNjVtNUMxMjVMKzFYdTkwWEtra2NWNXAxREw3L1BmeitxbkVzMUtzaFNCVm13Nzk0dWEvRlMvcEtxOWEycTdFTEhUS0ZiSmdZPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk1OTI5MjEyCWZpbGU6Q2hyb25MaW5rXzEuMTEuNV94NjQtc2V0dXAubnNpcy56aXAKRzlQV2tKOW02Q2xJUHBSQ0Vrem0vcjFGVWNBT2k4RUxyQ1hOTGRsTk5qSlRxK2o3SGMweXN0QkNxazI3ZWFXQnk0VnRhWEl6b2xrYloza0YyQndsQ0E9PQo=",
+          "url": "https://dl.camzy.tech/dist/1.11.5/ChronLink_1.11.5_x64-setup.nsis.zip",
+          "sha256": "d526da9d9a4751846ff888a20123c510873293b12bf0ebbbb3ddd3649d96c3c2",
+          "size": 80457418
+        }
+      },
+      "artifacts": [
+        {
+          "kind": "updater",
+          "variant": "tauri",
+          "platform": "windows-x86_64",
+          "architecture": "x86_64",
+          "relative_path": "dist/1.11.5/ChronLink_1.11.5_x64-setup.nsis.zip",
+          "download_url": "https://dl.camzy.tech/dist/1.11.5/ChronLink_1.11.5_x64-setup.nsis.zip",
+          "sha256": "d526da9d9a4751846ff888a20123c510873293b12bf0ebbbb3ddd3649d96c3c2",
+          "size": 80457418,
+          "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUR0U3WjFzbXBUbGVadTlqaTQ0QUc1bUYvNjVtNUMxMjVMKzFYdTkwWEtra2NWNXAxREw3L1BmeitxbkVzMUtzaFNCVm13Nzk0dWEvRlMvcEtxOWEycTdFTEhUS0ZiSmdZPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk1OTI5MjEyCWZpbGU6Q2hyb25MaW5rXzEuMTEuNV94NjQtc2V0dXAubnNpcy56aXAKRzlQV2tKOW02Q2xJUHBSQ0Vrem0vcjFGVWNBT2k4RUxyQ1hOTGRsTk5qSlRxK2o3SGMweXN0QkNxazI3ZWFXQnk0VnRhWEl6b2xrYloza0YyQndsQ0E9PQo="
+        },
+        {
+          "kind": "installer",
+          "variant": "modern",
+          "platform": "windows",
+          "architecture": "x86_64",
+          "relative_path": "dist/1.11.5/ChronLink_1.11.5_x64_modern-setup.exe",
+          "download_url": "https://dl.camzy.tech/dist/1.11.5/ChronLink_1.11.5_x64_modern-setup.exe",
+          "sha256": "4be0f46055132a6ecafba956fa54353c3dfd27f3fd0f507a89189dc54d674afc",
+          "size": 80457260,
+          "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUR0U3WjFzbXBUbGZOT1FQSUt5cllkYWg3RDNXeFdMdVZBSG1EZ1dOVHpnbVlkclRCZVRSSXlQMDhoakpFUzU3NzBYUGdjRjBQRFVJQm1JMWdJUzQ1d0IrNU8wRm5mMVFzPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk1OTI5MjEyCWZpbGU6Q2hyb25MaW5rXzEuMTEuNV94NjQtc2V0dXAuZXhlClNLUWN1OFB5QlFIVXNPSE4yakhRTzJKM2doWW5ra2JqTlVKcmdkaHFkVmU3ZXpJbmltWnVlT2FYTTNSMFh3OXZSemtkRTdwK3d5dWxaM1BTOVVRUUJ3PT0K"
+        },
+        {
+          "kind": "installer",
+          "variant": "native",
+          "platform": "windows",
+          "architecture": "x86_64",
+          "relative_path": "dist/1.11.5/ChronLink_1.11.5_x64_nsis-setup.exe",
+          "download_url": "https://dl.camzy.tech/dist/1.11.5/ChronLink_1.11.5_x64_nsis-setup.exe",
+          "sha256": "2315697b6db62bfff910145f17e2698191f4d96eb8c2ea9e82564961617073c8",
+          "size": 79827394,
+          "signature": null
+        },
+        {
+          "kind": "portable",
+          "variant": "portable",
+          "platform": "windows",
+          "architecture": "x86_64",
+          "relative_path": "dist/1.11.5/ChronLink_1.11.5_x64_portable.zip",
+          "download_url": "https://github.com/MaoKeDei/ChronLink/releases/download/v1.11.5/ChronLink_1.11.5_x64_portable.zip",
+          "sha256": "39250ad5749b7061e5d45b8e612b65c27f175e245ea85bc6952b15985ddb10eb",
+          "size": 106559997,
+          "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUR0U3WjFzbXBUbFlndHY1cHlGMDVlMEtCd2JNclJGT0tPS2ltSHFoY2JwNElKRk9WZHFSbWlZWXJHaWhkaHd5QS8xdHFJZ1R3TFVxV1VpWVdwcHh1OGtCdmVlc2prdmdFPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk1OTI5MzI1CWZpbGU6Q2hyb25MaW5rXzEuMTEuNV94NjRfcG9ydGFibGUuemlwCmpPKzVidDUzTTY4YzQvaFM1aUpFN2ZSNndmQmlWM2NOa1BmSDlTMnpZblBPSEdxN3hieTNoNHdoQkUyeFVVeWh3eFZ6UGV1ZmxJbmU5YXVwN3RYWkN3PT0K"
+        }
+      ]
+    },
     {
       "version": "1.11.4",
       "channel": "release",
