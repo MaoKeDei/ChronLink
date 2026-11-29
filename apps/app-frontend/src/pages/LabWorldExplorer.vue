@@ -110,7 +110,10 @@ onMounted(refresh)
                         <span class="text-xs text-[var(--color-text-tertiary)]">
                             {{ formatMessage(messages.version) }}：v{{ versionLabel }}
                         </span>
-                        <span v-if="installed" class="break-all text-xs text-[var(--color-text-tertiary)]">
+                        <span
+                            v-if="installed"
+                            class="break-all text-xs text-[var(--color-text-tertiary)]"
+                        >
                             {{ formatMessage(messages.path) }}：{{ path }}
                         </span>
                     </div>
@@ -132,7 +135,9 @@ onMounted(refresh)
                     </Button>
                 </div>
 
-                <p class="m-0 text-xs text-[var(--color-text-tertiary)]">{{ formatMessage(messages.hint) }}</p>
+                <p class="m-0 text-xs text-[var(--color-text-tertiary)]">
+                    {{ formatMessage(messages.hint) }}
+                </p>
                 <p v-if="error" class="m-0 text-xs text-red">{{ error }}</p>
             </div>
         </Card>
