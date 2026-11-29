@@ -68,19 +68,22 @@ fn now_ms() -> i64 {
         .unwrap_or(0)
 }
 
-async fn instance_game_dir(instance_id: &str) -> crate::Result<(PathBuf, String)> {
+async fn instance_game_dir(
+    instance_id: &str,
+) -> crate::Result<(PathBuf, String)> {
     let state = State::get().await?;
-    let context = crate::state::instances::commands::get_instance_launch_context(
-        instance_id,
-        &state.pool,
-    )
-    .await?
-    .ok_or_else(|| {
-        crate::ErrorKind::OtherError(format!(
-            "Tried to snapshot a nonexistent instance {instance_id}"
-        ))
-        .as_error()
-    })?;
+    let context =
+        crate::state::instances::commands::get_instance_launch_context(
+            instance_id,
+            &state.pool,
+        )
+        .await?
+        .ok_or_else(|| {
+            crate::ErrorKind::OtherError(format!(
+                "Tried to snapshot a nonexistent instance {instance_id}"
+            ))
+            .as_error()
+        })?;
     let path = state.directories.instance_game_dir(&context.instance);
     Ok((path, context.instance.game_version.clone()))
 }
@@ -146,7 +149,11 @@ async fn config_manifest(game_dir: &Path) -> (u32, u64) {
     (files, bytes)
 }
 
-fn fingerprint(mods: &[ModEntry], config_files: u32, config_bytes: u64) -> String {
+fn fingerprint(
+    mods: &[ModEntry],
+    config_files: u32,
+    config_bytes: u64,
+) -> String {
     let mut hasher = DefaultHasher::new();
     for entry in mods {
         entry.name.hash(&mut hasher);
@@ -165,7 +172,10 @@ async fn read_snapshot(dir: &Path) -> Option<LaunchSnapshot> {
 
 /// Copies a directory tree, creating the destination. Symbolic links are
 /// followed as files so a linked config still lands inside the snapshot.
-async fn copy_tree(source: &Path, destination: &Path) -> crate::Result<(u32, u64)> {
+async fn copy_tree(
+    source: &Path,
+    destination: &Path,
+) -> crate::Result<(u32, u64)> {
     let mut files = 0_u32;
     let mut bytes = 0_u64;
     tokio::fs::create_dir_all(destination).await?;
@@ -356,8 +366,10 @@ pub async fn restore_launch_snapshot(
     let (game_dir, _) = instance_game_dir(instance_id).await?;
     let directory = game_dir.join(ROLLBACK_DIR).join(snapshot_id);
     let snapshot = read_snapshot(&directory).await.ok_or_else(|| {
-        crate::ErrorKind::InputError(format!("Rollback point {snapshot_id} is missing"))
-            .as_error()
+        crate::ErrorKind::InputError(format!(
+            "Rollback point {snapshot_id} is missing"
+        ))
+        .as_error()
     })?;
 
     remove_tree(&game_dir.join("config")).await?;
@@ -365,14 +377,16 @@ pub async fn restore_launch_snapshot(
         copy_tree(&directory.join("config"), &game_dir.join("config")).await?;
     let saved_options = directory.join("options.txt");
     if tokio::fs::try_exists(&saved_options).await.unwrap_or(false) {
-        let _ = tokio::fs::copy(&saved_options, game_dir.join("options.txt")).await;
+        let _ =
+            tokio::fs::copy(&saved_options, game_dir.join("options.txt")).await;
     }
 
-    let saved_mods: Vec<ModEntry> = tokio::fs::read(directory.join("mods.json"))
-        .await
-        .ok()
-        .and_then(|bytes| serde_json::from_slice(&bytes).ok())
-        .unwrap_or_default();
+    let saved_mods: Vec<ModEntry> =
+        tokio::fs::read(directory.join("mods.json"))
+            .await
+            .ok()
+            .and_then(|bytes| serde_json::from_slice(&bytes).ok())
+            .unwrap_or_default();
     let current_mods = mods_manifest(&game_dir).await;
 
     let quarantine_dir = game_dir.join(QUARANTINE_DIR).join(snapshot_id);
@@ -397,7 +411,11 @@ pub async fn restore_launch_snapshot(
     }
     let missing_mods = saved_mods
         .iter()
-        .filter(|saved| !current_mods.iter().any(|current| current.name == saved.name))
+        .filter(|saved| {
+            !current_mods
+                .iter()
+                .any(|current| current.name == saved.name)
+        })
         .map(|saved| saved.name.clone())
         .collect::<Vec<_>>();
 

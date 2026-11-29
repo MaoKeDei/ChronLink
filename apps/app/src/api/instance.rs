@@ -2094,7 +2094,8 @@ pub async fn instance_delete_launch_snapshot(
     instance_id: String,
     snapshot_id: String,
 ) -> Result<()> {
-    theseus::instance::delete_launch_snapshot(&instance_id, &snapshot_id).await?;
+    theseus::instance::delete_launch_snapshot(&instance_id, &snapshot_id)
+        .await?;
     Ok(())
 }
 

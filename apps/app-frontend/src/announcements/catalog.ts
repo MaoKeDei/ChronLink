@@ -30,6 +30,51 @@ export const ANNOUNCEMENT_CHANGE_TYPES: readonly AnnouncementChangeType[] = [
 
 export const launcherAnnouncements: readonly LauncherAnnouncement[] = [
     {
+        id: 'launcher-1.11.6',
+        version: '1.11.6',
+        publishedAt: '2026-11-29',
+        title: {
+            'en-US': '竹络 ChronLink 1.11.6',
+            'zh-CN': '竹络 ChronLink 1.11.6',
+        },
+        changes: {
+            fixed: [
+                {
+                    'en-US':
+                        'The Windows installer no longer needs the Microsoft Visual C++ runtime. Machines without it used to fail with "VCRUNTIME140_1.dll was not found" before the installer window even opened.',
+                    'zh-CN':
+                        'Windows 安装器不再依赖微软 VC++ 运行库。此前没装运行库的机器会在安装界面出现前就报「找不到 VCRUNTIME140_1.dll」并退出。',
+                },
+                {
+                    'en-US':
+                        'The release workflow can notify the update server again: the Cloudflare rule that skipped the challenge only covered the managed ruleset, so GitHub Actions still got a verification page.',
+                    'zh-CN':
+                        '发版流程可以正常通知更新服务器了：此前 Cloudflare 的放行规则只覆盖了托管规则集，GitHub Actions 仍会被拦在验证页。',
+                },
+            ],
+            added: [
+                {
+                    'en-US':
+                        'Before a launch, a pre-flight check lists blocking problems (wrong Java, memory beyond what the machine has) and warnings (too little memory for the mod count), with a shortcut to the Java and performance settings.',
+                    'zh-CN':
+                        '启动前会先做一次预检：区分「必须处理」（Java 版本不对、分配内存超过本机）和「注意」（模组多却内存偏小），并可一键跳到 Java 与性能设置。',
+                },
+                {
+                    'en-US':
+                        'Every launch saves a rollback point (config files plus the mod list). After a crash the dialog can restore it and moves mods added since then into quarantine.',
+                    'zh-CN':
+                        '每次启动都会留下一个回滚点（配置文件加模组列表）。崩溃弹窗里可以直接恢复，之后新增的模组会被移入隔离区，不会直接删掉。',
+                },
+                {
+                    'en-US':
+                        'Settings → Updates shows the release notes for every version between yours and the newest one, and says how many versions you are behind.',
+                    'zh-CN':
+                        '设置 → 更新新增「版本更新说明」：列出你的版本到最新版本之间每一版的改动，并直接告诉你落后了几个版本。',
+                },
+            ],
+        },
+    },
+    {
         id: 'launcher-1.11.5',
         version: '1.11.5',
         publishedAt: '2026-11-29',
