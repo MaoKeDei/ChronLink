@@ -316,7 +316,7 @@ async function copyDiagnosis() {
 .crash-diagnosis-action,
 .crash-diagnosis-line {
     margin: 0;
-    color: var(--color-text-secondary);
+    color: var(--color-text-tertiary);
     font-size: 0.8125rem;
     line-height: 1.5;
 }
@@ -326,7 +326,7 @@ async function copyDiagnosis() {
     padding: var(--gap-xs) var(--gap-sm);
     border-left: 2px solid var(--surface-5);
     color: var(--color-text-tertiary);
-    font-family: var(--font-mono, ui-monospace, monospace);
+    font-family: var(--mono-font, ui-monospace, monospace);
     font-size: 0.75rem;
     word-break: break-all;
 }

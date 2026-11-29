@@ -2,6 +2,7 @@ use serde::ser::SerializeStruct;
 use serde::{Serialize, Serializer};
 use thiserror::Error;
 
+pub mod account_sync;
 pub mod ai;
 pub mod auth;
 pub mod background;

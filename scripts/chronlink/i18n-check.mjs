@@ -21,6 +21,7 @@ const allowedUntranslatedMessages = new Set([
     'Explore high-quality Minecraft content on Modrinth.',
     'example.modrinth.gg',
     '{title} - {count}',
+    '{name} · Minecraft {version} · {loader}',
     'Hooks',
     '/path/to/java',
     'https://example.com/api/yggdrasil',

@@ -75,6 +75,7 @@ import ContentInstallPreviewModal from '@/components/ui/ContentInstallPreviewMod
 import ErrorModal from '@/components/ui/ErrorModal.vue'
 import AddServerToInstanceModal from '@/components/ui/install_flow/AddServerToInstanceModal.vue'
 import UnknownPackWarningModal from '@/components/ui/install_flow/UnknownPackWarningModal.vue'
+import LaunchPreflightModal from '@/components/ui/LaunchPreflightModal.vue'
 import MinecraftAuthErrorModal from '@/components/ui/minecraft-auth-error-modal/MinecraftAuthErrorModal.vue'
 import MinecraftCrashModal from '@/components/ui/MinecraftCrashModal.vue'
 import CurseForgeManualDownloadsModal from '@/components/ui/modal/CurseForgeManualDownloadsModal.vue'
@@ -147,6 +148,7 @@ import {
 import { type DirectLinkSyncReport, get as getInstance, run } from '@/helpers/instance'
 import { type BackupOperation, cancelBackup, listBackupOperations } from '@/helpers/instance-backup'
 import { invoke } from '@/helpers/invoke'
+import { registerPreflightPrompt } from '@/helpers/launch-preflight'
 import { isModpackFileName } from '@/helpers/modpack-file'
 import { installNativeEditMenuBoundary } from '@/helpers/native-edit-menu'
 import { getNavShortcutEnabled } from '@/helpers/nav-shortcut-state'
@@ -584,6 +586,10 @@ let maximizedStateTimer: ReturnType<typeof setTimeout> | undefined
 let unlistenWindowResize: (() => void) | undefined
 let stopNativeEditMenu: (() => void) | undefined
 const minecraftCrashModal = ref()
+const launchPreflightModal = ref<InstanceType<typeof LaunchPreflightModal>>()
+registerPreflightPrompt(
+    async (result, facts) => (await launchPreflightModal.value?.ask(result, facts)) ?? true,
+)
 const missingJavaModal = ref<InstanceType<typeof MissingJavaModal>>()
 const pendingUpdateAnnouncementVersion = ref<string | null>(null)
 const updateAnnouncementShowing = ref(false)
@@ -3409,6 +3415,7 @@ provideAppUpdateDownloadProgress(appUpdateDownload)
         :error-action-label="formatMessage(messages.exportErrorLogs)"
     />
     <MinecraftCrashModal ref="minecraftCrashModal" />
+    <LaunchPreflightModal ref="launchPreflightModal" />
     <MissingJavaModal ref="missingJavaModal" />
     <PrivacyConsentModal ref="privacyConsentModal" @saved="handlePrivacyConsentSaved" />
     <RemoteAnnouncements

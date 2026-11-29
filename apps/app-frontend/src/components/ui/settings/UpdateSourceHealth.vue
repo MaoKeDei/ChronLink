@@ -342,7 +342,7 @@ watch(
 
 .source-health-speed,
 .source-health-latency {
-    color: var(--color-text-secondary);
+    color: var(--color-text-tertiary);
     font-size: 0.8125rem;
     min-width: 4.5rem;
     text-align: right;

@@ -17,9 +17,17 @@ import { collectGcContext } from '@/helpers/gc/context'
 import { detectGcStrategy, GC_STRATEGY_DEFINITIONS } from '@/helpers/gc/strategies'
 import type { GcContext, ResolvedGcStrategyId } from '@/helpers/gc/types'
 import { setLastGcLaunchReport } from '@/helpers/gc-notice'
+import { createLaunchSnapshot } from '@/helpers/instance-rollback'
 import { invoke } from '@/helpers/invoke'
 import { AUTO_GC_PRESET_ARG } from '@/helpers/java-arguments'
 import { get_jre, get_memory_status } from '@/helpers/jre.js'
+import {
+    confirmPreflight,
+    evaluatePreflight,
+    PreflightDeclinedError,
+    type PreflightFacts,
+    type PreflightResult,
+} from '@/helpers/launch-preflight'
 import { get as getSettings } from '@/helpers/settings'
 
 import type { InstallJobSnapshot } from './install'
@@ -1008,13 +1016,83 @@ export async function resolveGcLaunchIntent(
     }
 }
 
+/**
+ * Gathers what the launch will actually use, so the pre-launch dialog talks
+ * about this instance rather than about global defaults. A missing piece (no
+ * resolvable JRE, an unreadable snapshot) drops out of the checks instead of
+ * interrupting the launch.
+ */
+async function collectPreflightFacts(instanceId: string): Promise<PreflightFacts | null> {
+    const instance = await get(instanceId)
+    if (!instance) return null
+    const settings = await getSettings()
+    const java = await resolveEffectiveJava(instance, instanceId).catch(() => null)
+    let modCount = 0
+    try {
+        const snapshot = await get_content_snapshot(instanceId)
+        modCount = snapshot.items.filter(
+            (item) => item.projectType === 'mod' && item.materializationState === 'present',
+        ).length
+    } catch {
+        modCount = 0
+    }
+    const memory = instance.memory ?? settings.memory
+    let allocatedMb = memory.maximum
+    let totalMb = 0
+    let availableMb = 0
+    try {
+        const status = await get_memory_status(instanceId, memory.maximum, memory.automatic)
+        allocatedMb = memory.automatic ? status.allocated_mb : memory.maximum
+        totalMb = Math.round(status.total_bytes / (1024 * 1024))
+        availableMb = Math.round(status.available_bytes / (1024 * 1024))
+    } catch {
+        // Memory telemetry is best effort; the heap checks simply skip.
+    }
+    return {
+        instanceId,
+        instanceName: instance.name,
+        gameVersion: instance.game_version,
+        loader: instance.loader,
+        javaMajor: java?.parsed_version ?? null,
+        javaLabel: java?.version ?? null,
+        modCount,
+        allocatedMb,
+        totalMb,
+        availableMb,
+    }
+}
+
+export async function preflightLaunch(instanceId: string): Promise<{
+    facts: PreflightFacts
+    result: PreflightResult
+} | null> {
+    try {
+        const facts = await collectPreflightFacts(instanceId)
+        if (!facts) return null
+        return { facts, result: evaluatePreflight(facts) }
+    } catch {
+        return null
+    }
+}
+
 // Run Minecraft using an instance
 // Returns the process metadata plus an optional GC fallback report.
 export async function run(
     instanceId: string,
     serverAddress: string | null = null,
 ): Promise<InstanceRunResult> {
+    // A launch that would certainly fail (wrong JVM, vanilla with mods, heap
+    // larger than the machine) asks first instead of failing after the splash.
+    const preflight = await preflightLaunch(instanceId)
+    if (preflight && !(await confirmPreflight(preflight.result, preflight.facts))) {
+        throw new PreflightDeclinedError()
+    }
     return trackInstanceLaunch(instanceId, async () => {
+        // A rollback point before every launch: unchanged instances reuse the
+        // previous one, so this costs a directory comparison, not a copy.
+        await createLaunchSnapshot(instanceId).catch((snapshotError) => {
+            console.warn('Could not write a launch rollback point', snapshotError)
+        })
         const { args, gcIntent } = await resolveGcLaunchIntent(instanceId)
         const result = await invoke<InstanceRunResult>('plugin:instance|instance_run', {
             instanceId,

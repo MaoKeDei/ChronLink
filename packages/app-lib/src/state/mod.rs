@@ -88,6 +88,7 @@ pub(crate) mod db_backup;
 
 mod legacy_converter;
 
+pub mod account_sync;
 pub(crate) mod accounts;
 pub mod attached_world_data;
 pub(crate) mod content_store;
@@ -456,6 +457,11 @@ impl State {
 
     /// Where the cache table lives: the derived database, which is a memory
     /// database while the file is unavailable, so callers always have a pool.
+    /// 主数据库连接池，供账号同步的游标表使用。
+    pub(crate) fn db_pool(&self) -> &SqlitePool {
+        &self.pool
+    }
+
     pub(crate) fn cache_pool(&self) -> &SqlitePool {
         self.derived.pool()
     }

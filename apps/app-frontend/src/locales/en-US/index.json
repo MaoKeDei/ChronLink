@@ -11879,6 +11879,36 @@
   "app.lab.tool-count-plural": {
     "message": "{count} tools"
   },
+  "app.launch.preflight.badge.block": {
+    "message": "Blocking"
+  },
+  "app.launch.preflight.badge.warn": {
+    "message": "Warning"
+  },
+  "app.launch.preflight.block-hint": {
+    "message": "This launch will most likely fail. Fix the items below first."
+  },
+  "app.launch.preflight.cancel": {
+    "message": "Cancel"
+  },
+  "app.launch.preflight.launch": {
+    "message": "Launch"
+  },
+  "app.launch.preflight.launch-anyway": {
+    "message": "Launch anyway"
+  },
+  "app.launch.preflight.open-settings": {
+    "message": "Open Java & performance settings"
+  },
+  "app.launch.preflight.subtitle": {
+    "message": "{name} · Minecraft {version} · {loader}"
+  },
+  "app.launch.preflight.title": {
+    "message": "Before we launch"
+  },
+  "app.launch.preflight.warn-hint": {
+    "message": "The game will start, but these can cost performance or a crash later."
+  },
   "app.library.context-menu.pin-instance": {
     "message": "Pin in Library"
   },
@@ -12610,6 +12640,33 @@
   },
   "app.minecraft-crash.preview-instance": {
     "message": "Minecraft test instance"
+  },
+  "app.minecraft-crash.rollback.apply": {
+    "message": "Restore"
+  },
+  "app.minecraft-crash.rollback.applying": {
+    "message": "Restoring…"
+  },
+  "app.minecraft-crash.rollback.description": {
+    "message": "A rollback point is captured before every launch: config files plus the mod list at that moment."
+  },
+  "app.minecraft-crash.rollback.done": {
+    "message": "Restored {configs} config files. {mods} mods added since then were moved to quarantine."
+  },
+  "app.minecraft-crash.rollback.done-no-mods": {
+    "message": "Restored {configs} config files. No extra mods to move aside."
+  },
+  "app.minecraft-crash.rollback.failed": {
+    "message": "Rollback failed: {message}"
+  },
+  "app.minecraft-crash.rollback.mods-missing": {
+    "message": "{count} mods from that point are missing now: {names}"
+  },
+  "app.minecraft-crash.rollback.point-meta": {
+    "message": "{configs} config files · {mods} mods · {size}"
+  },
+  "app.minecraft-crash.rollback.title": {
+    "message": "Roll back to a state that launched"
   },
   "app.minecraft-crash.scan-logs": {
     "message": "Scan to view logs"
@@ -18249,6 +18306,51 @@
   },
   "app.settings.updates.latest-version-unavailable": {
     "message": "Latest version unavailable"
+  },
+  "app.settings.updates.notes.collapse": {
+    "message": "Hide details"
+  },
+  "app.settings.updates.notes.current": {
+    "message": "Your version"
+  },
+  "app.settings.updates.notes.description": {
+    "message": "Every version between yours and the newest one, straight from the release page."
+  },
+  "app.settings.updates.notes.empty": {
+    "message": "No published releases yet."
+  },
+  "app.settings.updates.notes.expand": {
+    "message": "Show details"
+  },
+  "app.settings.updates.notes.latest": {
+    "message": "Newest version"
+  },
+  "app.settings.updates.notes.load-failed": {
+    "message": "Could not load release notes: {message}"
+  },
+  "app.settings.updates.notes.loading": {
+    "message": "Fetching release notes…"
+  },
+  "app.settings.updates.notes.open-release": {
+    "message": "Open on GitHub"
+  },
+  "app.settings.updates.notes.prerelease": {
+    "message": "Beta"
+  },
+  "app.settings.updates.notes.refresh": {
+    "message": "Refresh"
+  },
+  "app.settings.updates.notes.refreshing": {
+    "message": "Loading…"
+  },
+  "app.settings.updates.notes.skipped": {
+    "message": "You are {count} versions behind: upgrading from {current} to {latest} covers all of the notes below."
+  },
+  "app.settings.updates.notes.title": {
+    "message": "Release notes"
+  },
+  "app.settings.updates.notes.up-to-date": {
+    "message": "You are on the newest published version."
   },
   "app.settings.updates.offline": {
     "message": "Connect to the internet to check for updates."

@@ -341,6 +341,8 @@ fn default_log_level() -> String {
 #[derive(Serialize, Deserialize, Debug, Clone, Copy, Eq, Hash, PartialEq)]
 #[serde(rename_all = "snake_case")]
 pub enum FeatureFlag {
+    /// P1 灰度：设置页「账号与同步」入口，默认关闭。
+    AccountSync,
     PagePath,
     ProjectBackground,
     WorldsTab,

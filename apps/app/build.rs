@@ -798,6 +798,10 @@ fn main() {
                         "instance_repair_managed_modrinth",
                         "instance_run",
                         "instance_kill",
+                        "instance_create_launch_snapshot",
+                        "instance_list_launch_snapshots",
+                        "instance_delete_launch_snapshot",
+                        "instance_restore_launch_snapshot",
                         "instance_edit",
                         "instance_cache_icon",
                         "instance_edit_icon",
@@ -919,6 +923,23 @@ fn main() {
                         "schematic_preview_export_litematic",
                         "schematic_preview_cancel",
                         "schematic_preview_close",
+                    ])
+                    .default_permission(
+                        DefaultPermissionRule::AllowAllCommands,
+                    ),
+            )
+            .plugin(
+                "account-sync",
+                InlinedPlugin::new()
+                    .commands(&[
+                        "sync_endpoints",
+                        "sync_status",
+                        "sync_device_code_start",
+                        "sync_device_code_poll",
+                        "sync_me",
+                        "sync_snapshot",
+                        "sync_changes",
+                        "sync_logout",
                     ])
                     .default_permission(
                         DefaultPermissionRule::AllowAllCommands,

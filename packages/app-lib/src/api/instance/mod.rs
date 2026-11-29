@@ -11,6 +11,11 @@ mod install;
 mod lifecycle;
 mod paths;
 pub(crate) mod projects;
+mod rollback;
+pub use self::rollback::{
+    LaunchSnapshot, ModEntry, RestoreReport, create_launch_snapshot,
+    delete_launch_snapshot, list_launch_snapshots, restore_launch_snapshot,
+};
 mod run;
 mod screenshot_groups;
 mod screenshots;

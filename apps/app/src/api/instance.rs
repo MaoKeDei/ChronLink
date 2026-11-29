@@ -107,6 +107,10 @@ pub fn init<R: tauri::Runtime>() -> tauri::plugin::TauriPlugin<R> {
             instance_repair_managed_modrinth,
             instance_run,
             instance_kill,
+            instance_create_launch_snapshot,
+            instance_list_launch_snapshots,
+            instance_delete_launch_snapshot,
+            instance_restore_launch_snapshot,
             instance_edit,
             instance_cache_icon,
             instance_edit_icon,
@@ -2064,6 +2068,46 @@ pub async fn instance_run(
 pub async fn instance_kill(instance_id: &str) -> Result<()> {
     theseus::instance::kill(instance_id).await?;
     Ok(())
+}
+
+/// Snapshots the configuration right before a launch so a bad launch has a
+/// state to go back to. Unchanged instances reuse their existing point.
+#[tracing::instrument(skip_all, level = "info")]
+#[tauri::command]
+pub async fn instance_create_launch_snapshot(
+    instance_id: String,
+) -> Result<theseus::instance::LaunchSnapshot> {
+    Ok(theseus::instance::create_launch_snapshot(&instance_id).await?)
+}
+
+#[tracing::instrument(skip_all, level = "info")]
+#[tauri::command]
+pub async fn instance_list_launch_snapshots(
+    instance_id: String,
+) -> Result<Vec<theseus::instance::LaunchSnapshot>> {
+    Ok(theseus::instance::list_launch_snapshots(&instance_id).await?)
+}
+
+#[tracing::instrument(skip_all, level = "info")]
+#[tauri::command]
+pub async fn instance_delete_launch_snapshot(
+    instance_id: String,
+    snapshot_id: String,
+) -> Result<()> {
+    theseus::instance::delete_launch_snapshot(&instance_id, &snapshot_id).await?;
+    Ok(())
+}
+
+#[tracing::instrument(skip_all, level = "info")]
+#[tauri::command]
+pub async fn instance_restore_launch_snapshot(
+    instance_id: String,
+    snapshot_id: String,
+) -> Result<theseus::instance::RestoreReport> {
+    Ok(
+        theseus::instance::restore_launch_snapshot(&instance_id, &snapshot_id)
+            .await?,
+    )
 }
 
 #[tracing::instrument(skip_all, level = "info")]

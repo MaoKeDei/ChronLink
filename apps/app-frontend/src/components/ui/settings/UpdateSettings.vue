@@ -25,6 +25,7 @@ import { type AppUpdateCheckResult, checkForAppUpdate } from '@/providers/app-up
 
 import SettingsRow from './SettingsRow.vue'
 import SettingsSection from './SettingsSection.vue'
+import ReleaseNotes from './ReleaseNotes.vue'
 import UpdateSourceHealth from './UpdateSourceHealth.vue'
 
 const { formatMessage } = useVIntl()
@@ -414,6 +415,8 @@ async function checkForUpdates() {
         </SettingsSection>
 
         <UpdateSourceHealth :channel="selectedChannel" />
+
+        <ReleaseNotes :current-version="currentVersion" />
 
         <UpdateAnnouncementHistory :current-version="currentVersion" />
     </div>

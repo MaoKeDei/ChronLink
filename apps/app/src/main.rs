@@ -1104,6 +1104,7 @@ fn main() {
         .plugin(api::process::init())
         .plugin(api::planet_minecraft::init())
         .plugin(api::settings::init())
+        .plugin(api::account_sync::init())
         .plugin(api::mcp::init())
         .plugin(api::observability_mcp::init())
         .plugin(api::storage::init())
