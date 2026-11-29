@@ -1,5 +1,10 @@
 <template>
     <div class="flex flex-col gap-4 h-full">
+        <CrashDiagnosisCard
+            :analysis="localCrashAnalysis"
+            :loading="crashAnalysisLoading"
+            :refresh="refreshCrashAnalysis"
+        />
         <ConsolePageLayout />
     </div>
 </template>
@@ -25,6 +30,7 @@ import {
     export_log_file,
     get_output_by_filename,
 } from '@/helpers/logs.js'
+import CrashDiagnosisCard from './components/CrashDiagnosisCard.vue'
 import { createRequestGeneration } from '@/helpers/request-generation'
 
 const { handleError } = injectNotificationManager()

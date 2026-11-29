@@ -76,6 +76,18 @@
         },
         {
           "url": "https://dl.camzy.tech/*"
+        },
+        {
+          "url": "https://dl.camzy.uno/*"
+        },
+        {
+          "url": "https://chronlink-dl.camzy.uno/*"
+        },
+        {
+          "url": "https://gh-proxy.com/*"
+        },
+        {
+          "url": "https://github.com/*"
         }
       ]
     },

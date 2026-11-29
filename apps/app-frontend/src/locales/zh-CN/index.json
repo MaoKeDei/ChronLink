@@ -4268,6 +4268,9 @@
   "app.instance.worlds.add-server": {
     "message": "添加服务器"
   },
+  "app.instance.worlds.backups-button": {
+    "message": "存档备份"
+  },
   "app.instance.worlds.browse-maps": {
     "message": "浏览地图"
   },
@@ -18304,6 +18307,45 @@
   "app.settings.updates.security": {
     "message": "只有通过加密签名验证的更新才会被安装。"
   },
+  "app.settings.updates.sources.description": {
+    "message": "在真正需要更新之前，先测一下每个更新镜像的响应速度。"
+  },
+  "app.settings.updates.sources.idle": {
+    "message": "正在测量下载源……"
+  },
+  "app.settings.updates.sources.load-failed": {
+    "message": "读取更新清单失败：{message}"
+  },
+  "app.settings.updates.sources.no-recommendation": {
+    "message": "所有源在超时内都没有响应，这台机器上检查更新可能会失败。"
+  },
+  "app.settings.updates.sources.recheck": {
+    "message": "重新测速"
+  },
+  "app.settings.updates.sources.rechecking": {
+    "message": "测速中……"
+  },
+  "app.settings.updates.sources.recommended": {
+    "message": "当前最快：{label}"
+  },
+  "app.settings.updates.sources.sample-note": {
+    "message": "每个源最多拉取 {size} KiB 样本，超时 12 秒。"
+  },
+  "app.settings.updates.sources.status.failed": {
+    "message": "不可用"
+  },
+  "app.settings.updates.sources.status.ok": {
+    "message": "可用"
+  },
+  "app.settings.updates.sources.status.slow": {
+    "message": "偏慢"
+  },
+  "app.settings.updates.sources.title": {
+    "message": "下载源健康"
+  },
+  "app.settings.updates.sources.version": {
+    "message": "最新版本：{version}"
+  },
   "app.settings.updates.up-to-date": {
     "message": "竹络 已是最新版本。"
   },
@@ -21420,6 +21462,93 @@
   },
   "instance.upgrade.warning.unsupported-content-type": {
     "message": "{path} 的内容类型无法自动升级。"
+  },
+  "instance.crash-diagnosis.title": {
+    "message": "崩溃诊断"
+  },
+  "instance.crash-diagnosis.description": {
+    "message": "读取最新的崩溃报告和最近一次启动日志，指出最可能的原因。"
+  },
+  "instance.crash-diagnosis.analyze": {
+    "message": "分析最近一次崩溃"
+  },
+  "instance.crash-diagnosis.reanalyze": {
+    "message": "重新分析"
+  },
+  "instance.crash-diagnosis.analyzing": {
+    "message": "正在分析……"
+  },
+  "instance.crash-diagnosis.status.crashed": {
+    "message": "检测到崩溃"
+  },
+  "instance.crash-diagnosis.status.clean": {
+    "message": "未检测到崩溃"
+  },
+  "instance.crash-diagnosis.copy": {
+    "message": "复制结论"
+  },
+  "instance.crash-diagnosis.copied": {
+    "message": "结论已复制"
+  },
+  "instance.crash-diagnosis.evidence": {
+    "message": "证据：{file}:{line} — {text}"
+  },
+  "instance.crash-diagnosis.suspects": {
+    "message": "报错中点名的内容：{mods}"
+  },
+  "instance.crash-diagnosis.changes": {
+    "message": "上次成功启动以来：新增 {added}、移除 {removed}、修改 {modified}。"
+  },
+  "instance.crash-diagnosis.no-crash-log": {
+    "message": "这个实例没有崩溃报告或崩溃标记，暂时没有可诊断的内容。"
+  },
+  "instance.world-backups.title": {
+    "message": "存档备份"
+  },
+  "instance.world-backups.description": {
+    "message": "存档会打包到实例的备份目录，每个存档自动保留最近 {keep} 份。"
+  },
+  "instance.world-backups.backup-world": {
+    "message": "立即备份"
+  },
+  "instance.world-backups.backing-up": {
+    "message": "备份中……"
+  },
+  "instance.world-backups.backed-up": {
+    "message": "已备份 {world}"
+  },
+  "instance.world-backups.pruned": {
+    "message": "清理了 {count} 份旧备份"
+  },
+  "instance.world-backups.no-worlds": {
+    "message": "这个实例还没有单机存档。"
+  },
+  "instance.world-backups.existing": {
+    "message": "已有备份"
+  },
+  "instance.world-backups.usage": {
+    "message": "{count} 份 · {size}"
+  },
+  "instance.world-backups.none": {
+    "message": "还没有备份。"
+  },
+  "instance.world-backups.cleanup-old": {
+    "message": "删除 30 天前的备份"
+  },
+  "instance.world-backups.cleaned": {
+    "message": "已删除 {count} 份 30 天前的备份"
+  },
+  "instance.world-backups.nothing-to-clean": {
+    "message": "没有超过 30 天的备份"
+  },
+  "instance.world-backups.delete-one": {
+    "message": "删除"
+  },
+  "instance.world-backups.loading": {
+    "message": "正在读取备份……"
+  },
+  "instance.world-backups.close": {
+    "message": "关闭"
   },
   "instance.worlds.a_minecraft_server": {
     "message": "Minecraft 服务器"

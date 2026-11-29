@@ -4268,6 +4268,9 @@
   "app.instance.worlds.add-server": {
     "message": "Add server"
   },
+  "app.instance.worlds.backups-button": {
+    "message": "World backups"
+  },
   "app.instance.worlds.browse-maps": {
     "message": "Browse maps"
   },
@@ -18268,6 +18271,45 @@
   "app.settings.updates.security": {
     "message": "Updates are installed only when their cryptographic signature is valid."
   },
+  "app.settings.updates.sources.description": {
+    "message": "Measure how quickly each update mirror responds before an update needs it."
+  },
+  "app.settings.updates.sources.idle": {
+    "message": "Measuring download sources…"
+  },
+  "app.settings.updates.sources.load-failed": {
+    "message": "Could not read the update manifest: {message}"
+  },
+  "app.settings.updates.sources.no-recommendation": {
+    "message": "None of the sources answered within the timeout. Checking for updates may fail on this network."
+  },
+  "app.settings.updates.sources.recheck": {
+    "message": "Measure again"
+  },
+  "app.settings.updates.sources.rechecking": {
+    "message": "Measuring…"
+  },
+  "app.settings.updates.sources.recommended": {
+    "message": "Fastest right now: {label}"
+  },
+  "app.settings.updates.sources.sample-note": {
+    "message": "Each probe downloads at most {size} KiB of the update package and times out after 12 seconds."
+  },
+  "app.settings.updates.sources.status.failed": {
+    "message": "Unreachable"
+  },
+  "app.settings.updates.sources.status.ok": {
+    "message": "Available"
+  },
+  "app.settings.updates.sources.status.slow": {
+    "message": "Slow"
+  },
+  "app.settings.updates.sources.title": {
+    "message": "Download sources"
+  },
+  "app.settings.updates.sources.version": {
+    "message": "Latest version: {version}"
+  },
   "app.settings.updates.up-to-date": {
     "message": "竹络 is up to date."
   },
@@ -21384,6 +21426,93 @@
   },
   "instance.upgrade.warning.unsupported-content-type": {
     "message": "{path} uses a content type that cannot be upgraded automatically."
+  },
+  "instance.crash-diagnosis.title": {
+    "message": "Crash diagnosis"
+  },
+  "instance.crash-diagnosis.description": {
+    "message": "Read the newest crash report and the last launch log, then point at the most likely cause."
+  },
+  "instance.crash-diagnosis.analyze": {
+    "message": "Analyze last crash"
+  },
+  "instance.crash-diagnosis.reanalyze": {
+    "message": "Analyze again"
+  },
+  "instance.crash-diagnosis.analyzing": {
+    "message": "Analyzing…"
+  },
+  "instance.crash-diagnosis.status.crashed": {
+    "message": "Crash detected"
+  },
+  "instance.crash-diagnosis.status.clean": {
+    "message": "No crash detected"
+  },
+  "instance.crash-diagnosis.copy": {
+    "message": "Copy diagnosis"
+  },
+  "instance.crash-diagnosis.copied": {
+    "message": "Diagnosis copied"
+  },
+  "instance.crash-diagnosis.evidence": {
+    "message": "Evidence: {file}:{line} — {text}"
+  },
+  "instance.crash-diagnosis.suspects": {
+    "message": "Content named in the error: {mods}"
+  },
+  "instance.crash-diagnosis.changes": {
+    "message": "Changed since the last successful launch: {added} added, {removed} removed, {modified} modified."
+  },
+  "instance.crash-diagnosis.no-crash-log": {
+    "message": "No crash report or crash marker was found for this instance. Nothing to diagnose right now."
+  },
+  "instance.world-backups.title": {
+    "message": "World backups"
+  },
+  "instance.world-backups.description": {
+    "message": "Worlds are zipped into the instance backups folder. The newest {keep} backups of each world are kept automatically."
+  },
+  "instance.world-backups.backup-world": {
+    "message": "Back up"
+  },
+  "instance.world-backups.backing-up": {
+    "message": "Backing up…"
+  },
+  "instance.world-backups.backed-up": {
+    "message": "Backed up {world}"
+  },
+  "instance.world-backups.pruned": {
+    "message": "Removed {count} old backups"
+  },
+  "instance.world-backups.no-worlds": {
+    "message": "This instance has no singleplayer worlds yet."
+  },
+  "instance.world-backups.existing": {
+    "message": "Existing backups"
+  },
+  "instance.world-backups.usage": {
+    "message": "{count} backups · {size}"
+  },
+  "instance.world-backups.none": {
+    "message": "No backups yet."
+  },
+  "instance.world-backups.cleanup-old": {
+    "message": "Delete backups older than 30 days"
+  },
+  "instance.world-backups.cleaned": {
+    "message": "Deleted {count} backups older than 30 days"
+  },
+  "instance.world-backups.nothing-to-clean": {
+    "message": "No backups older than 30 days"
+  },
+  "instance.world-backups.delete-one": {
+    "message": "Delete"
+  },
+  "instance.world-backups.loading": {
+    "message": "Reading backups…"
+  },
+  "instance.world-backups.close": {
+    "message": "Close"
   },
   "instance.worlds.a_minecraft_server": {
     "message": "A Minecraft Server"

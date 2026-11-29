@@ -18,6 +18,12 @@
         :symlink-target="instance.symlink_target ?? undefined"
         @confirm="proceedRemoveWorld"
     />
+    <WorldBackupsModal
+        ref="backupModal"
+        :instance-id="instance.id"
+        :instance-path="instancePath"
+        :worlds="singleplayerBackupWorlds"
+    />
     <ReadyTransition :pending="worldsReadyPending">
         <div v-if="dedupedWorlds.length > 0" class="flex flex-col gap-4">
             <div class="flex flex-wrap items-center gap-2">
@@ -65,6 +71,13 @@
                         "
                         ><WorldIcon class="size-5" />
                         <span>{{ formatMessage(messages.browseMaps) }}</span>
+                    </Button>
+                    <Button
+                        type="outlined"
+                        class="!h-10 flex items-center gap-2"
+                        @click="openBackups"
+                        ><ArchiveIcon class="size-5" />
+                        <span>{{ formatMessage(messages.backupsButton) }}</span>
                     </Button>
                 </div>
             </div>
@@ -182,6 +195,7 @@
 </template>
 <script setup lang="ts">
 import {
+    ArchiveIcon,
     CompassIcon,
     FilterIcon,
     PlusIcon,
@@ -211,6 +225,7 @@ import type ContextMenu from '@/components/ui/ContextMenu.vue'
 import AddServerModal from '@/components/ui/world/modal/AddServerModal.vue'
 import ConfirmRemoveWorldModal from '@/components/ui/world/modal/ConfirmRemoveWorldModal.vue'
 import EditServerModal from '@/components/ui/world/modal/EditServerModal.vue'
+import WorldBackupsModal from '@/components/ui/world/WorldBackupsModal.vue'
 import WorldItem from '@/components/ui/world/WorldItem.vue'
 import { useMinecraftLaunchError } from '@/composables/useMinecraftLaunchError'
 import { trackEvent } from '@/helpers/analytics'
@@ -219,7 +234,12 @@ import { instance_listener } from '@/helpers/events'
 import { instanceServerProjectId } from '@/helpers/instance-project'
 import { get_game_versions } from '@/helpers/tags'
 import type { GameInstance } from '@/helpers/types'
-import { ensureManagedServerWorldExists, getServerAddress } from '@/helpers/worlds'
+import { get_full_path } from '@/helpers/instance'
+import {
+    ensureManagedServerWorldExists,
+    getServerAddress,
+    isSingleplayerWorld,
+} from '@/helpers/worlds'
 import {
     delete_world,
     get_instance_protocol_version,
@@ -267,6 +287,10 @@ const messages = defineMessages({
     browseMaps: {
         id: 'app.instance.worlds.browse-maps',
         defaultMessage: 'Browse maps',
+    },
+    backupsButton: {
+        id: 'app.instance.worlds.backups-button',
+        defaultMessage: 'World backups',
     },
     noWorldsHeading: {
         id: 'app.instance.worlds.no-worlds-heading',
@@ -321,6 +345,23 @@ const props = defineProps<{
 }>()
 
 const instance = computed(() => props.instance)
+
+const backupModal = ref<InstanceType<typeof WorldBackupsModal>>()
+const instancePath = ref('')
+const singleplayerBackupWorlds = computed(() =>
+    dedupedWorlds.value
+        .filter(isSingleplayerWorld)
+        .map((world) => ({ path: world.path, name: world.name || world.path })),
+)
+
+async function openBackups() {
+    try {
+        instancePath.value = await get_full_path(instance.value.id)
+        backupModal.value?.show()
+    } catch (error) {
+        handleError(error)
+    }
+}
 const playing = computed(() => props.playing)
 
 function play(world: World) {
