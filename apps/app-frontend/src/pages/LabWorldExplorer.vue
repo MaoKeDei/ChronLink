@@ -88,10 +88,10 @@ onMounted(refresh)
 <template>
     <div class="flex flex-col gap-6 p-6">
         <div>
-            <h1 class="m-0 text-2xl font-bold text-contrast">
+            <h1 class="m-0 text-2xl font-bold text-[var(--color-text-primary)]">
                 {{ formatMessage(messages.title) }}
             </h1>
-            <p class="m-0 mt-2 text-sm text-secondary">
+            <p class="m-0 mt-2 text-sm text-[var(--color-text-tertiary)]">
                 {{ formatMessage(messages.subtitle) }}
             </p>
         </div>
@@ -100,17 +100,17 @@ onMounted(refresh)
             <div class="flex flex-col gap-4">
                 <div class="flex items-start justify-between gap-4">
                     <div class="flex flex-col gap-1">
-                        <span class="text-base font-semibold text-contrast">
+                        <span class="text-base font-semibold text-[var(--color-text-primary)]">
                             {{
                                 installed
                                     ? formatMessage(messages.installed)
                                     : formatMessage(messages.missing)
                             }}
                         </span>
-                        <span class="text-xs text-secondary">
+                        <span class="text-xs text-[var(--color-text-tertiary)]">
                             {{ formatMessage(messages.version) }}：v{{ versionLabel }}
                         </span>
-                        <span v-if="installed" class="break-all text-xs text-secondary">
+                        <span v-if="installed" class="break-all text-xs text-[var(--color-text-tertiary)]">
                             {{ formatMessage(messages.path) }}：{{ path }}
                         </span>
                     </div>
@@ -132,7 +132,7 @@ onMounted(refresh)
                     </Button>
                 </div>
 
-                <p class="m-0 text-xs text-secondary">{{ formatMessage(messages.hint) }}</p>
+                <p class="m-0 text-xs text-[var(--color-text-tertiary)]">{{ formatMessage(messages.hint) }}</p>
                 <p v-if="error" class="m-0 text-xs text-red">{{ error }}</p>
             </div>
         </Card>

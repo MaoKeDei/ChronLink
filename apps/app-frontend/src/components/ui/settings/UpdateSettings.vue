@@ -23,9 +23,9 @@ import {
 import { isDev, restartApp } from '@/helpers/utils.js'
 import { type AppUpdateCheckResult, checkForAppUpdate } from '@/providers/app-update.ts'
 
+import ReleaseNotes from './ReleaseNotes.vue'
 import SettingsRow from './SettingsRow.vue'
 import SettingsSection from './SettingsSection.vue'
-import ReleaseNotes from './ReleaseNotes.vue'
 import UpdateSourceHealth from './UpdateSourceHealth.vue'
 
 const { formatMessage } = useVIntl()
