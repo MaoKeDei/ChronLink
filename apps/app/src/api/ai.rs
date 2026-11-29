@@ -20,6 +20,8 @@ pub fn init<R: tauri::Runtime>() -> tauri::plugin::TauriPlugin<R> {
             ai_begin_oauth,
             ai_poll_oauth,
             ai_disconnect_oauth,
+            ai_companion_availability,
+            ai_companion_ask,
         ])
         .build()
 }
@@ -115,4 +117,20 @@ pub async fn ai_poll_oauth(flow_id: uuid::Uuid) -> Result<OAuthPollStatus> {
 #[tauri::command]
 pub fn ai_disconnect_oauth(provider_id: String) -> Result<()> {
     Ok(ai::disconnect_oauth(provider_id)?)
+}
+
+#[tracing::instrument(skip_all, level = "info")]
+#[tauri::command]
+pub async fn ai_companion_availability() -> Result<Option<CompanionModel>> {
+    Ok(companion::availability().await?)
+}
+
+#[tracing::instrument(skip_all, level = "info")]
+#[tauri::command]
+pub async fn ai_companion_ask(
+    history: Vec<CompanionMessage>,
+    context: String,
+    lang: String,
+) -> Result<String> {
+    Ok(companion::ask(history, context, lang).await?)
 }

@@ -22043,5 +22043,113 @@
   "app.settings.about.easteregg.bamboo-title": "你找到竹子了",
   "app.settings.about.easteregg.bamboo-tagline": "你开心，我就开心。",
   "app.settings.about.easteregg.bamboo-hint": "由 {name} 搭建与维护。这个角落是我们自己的，不是继承来的。",
-  "app.settings.about.easteregg.bamboo-source": "项目源码"
+  "app.settings.about.easteregg.bamboo-source": "项目源码",
+  "companion.title": {
+    "message": "AI 伙伴"
+  },
+  "companion.subtitle": {
+    "message": "启动器新手教学"
+  },
+  "companion.intro": {
+    "message": "第一次来？跟着下面四步就能进游戏。随时可以问它问题，答不上就看「帮助与反馈」。"
+  },
+  "companion.close": {
+    "message": "关闭 AI 伙伴"
+  },
+  "companion.open": {
+    "message": "打开 AI 伙伴"
+  },
+  "companion.send": {
+    "message": "发送"
+  },
+  "companion.placeholder": {
+    "message": "问怎么用这个启动器……"
+  },
+  "companion.thinking": {
+    "message": "正在思考"
+  },
+  "companion.quick-questions": {
+    "message": "常见问题"
+  },
+  "companion.mark-done": {
+    "message": "标记这一步已完成"
+  },
+  "companion.model-on": {
+    "message": "由 {model} 回答"
+  },
+  "companion.model-off": {
+    "message": "还没启用 AI 模型 · 去设置"
+  },
+  "companion.dismiss": {
+    "message": "我熟悉了，别再自动打开"
+  },
+  "companion.newbie-badge": {
+    "message": "新手引导"
+  },
+  "companion.offline": {
+    "message": "自由提问需要先在设置里启用一个 AI 模型；上面几个常见问题的答案离线就能看。"
+  },
+  "companion.error": {
+    "message": "这次没拿到回答，再试一次吧。"
+  },
+  "companion.step.java.title": {
+    "message": "准备 Java"
+  },
+  "companion.step.java.hint": {
+    "message": "启动器会自动下载匹配的 Java，一般不用手动装"
+  },
+  "companion.step.instance.title": {
+    "message": "创建实例"
+  },
+  "companion.step.instance.hint": {
+    "message": "在首页选一个游戏版本就行"
+  },
+  "companion.step.modpack.title": {
+    "message": "装个整合包"
+  },
+  "companion.step.modpack.hint": {
+    "message": "浏览整合包，点安装，选好实例"
+  },
+  "companion.step.multiplayer.title": {
+    "message": "和朋友联机"
+  },
+  "companion.step.multiplayer.hint": {
+    "message": "内置陶瓦联机：房主开局域网，再把房间码发给朋友"
+  },
+  "companion.topic.java.title": {
+    "message": "Java / 启动不了"
+  },
+  "companion.topic.java.answer": {
+    "message": "1. 第一次进游戏时启动器会自动下载匹配的 Java。\n2. 提示找不到 Java，就进「设置 → 环境」看 Java 列表是不是空的。\n3. 玩老版本时可以在同一页手动指定某个 Java 路径。"
+  },
+  "companion.topic.instance.title": {
+    "message": "创建实例"
+  },
+  "companion.topic.instance.answer": {
+    "message": "1. 在首页右上角点「创建新实例」。\n2. 选游戏版本和加载器（原版 / Fabric / Forge / NeoForge）。\n3. 点「开始游戏」，第一次会自动补齐缺少的资源。"
+  },
+  "companion.topic.modpack.title": {
+    "message": "整合包与模组"
+  },
+  "companion.topic.modpack.answer": {
+    "message": "1. 侧栏「发现内容 → 整合包」，搜索或看推荐。\n2. 点安装，选择新建实例或装进已有实例。\n3. 单个模组、光影、资源包同理，在各自分类里装。"
+  },
+  "companion.topic.multiplayer.title": {
+    "message": "多人联机"
+  },
+  "companion.topic.multiplayer.answer": {
+    "message": "1. 房主进存档，按 Esc →「对局域网开放」，再回启动器点「多人联机」。\n2. 选「我想当房东」，拿到房间码发给朋友。\n3. 朋友选「我要加入」粘贴房间码。陶瓦联机已随启动器内置，不用另外下载。"
+  },
+  "companion.topic.crash.title": {
+    "message": "崩溃 / 报错"
+  },
+  "companion.topic.crash.answer": {
+    "message": "1. 先看实例的「日志」最后 50 行，原因通常就写在那。\n2. 崩溃窗口可以把日志交给 AI 分析（需要在设置里启用模型）。\n3. 还是看不懂就「导出日志」，从帮助与反馈发给我们。"
+  },
+  "companion.topic.update.title": {
+    "message": "更新"
+  },
+  "companion.topic.update.answer": {
+    "message": "1. 启动器启动时会检查云端版本，有新版会在标题栏提示。\n2. 点提示里的下载按钮就能更新。\n3. 想手动确认：设置 → 关于 → 检查更新。"
+  }
 }

@@ -1,6 +1,7 @@
 //! AI provider catalog, credentials, and text-generation adapters.
 
 pub mod chat;
+pub mod companion;
 
 use std::collections::HashMap;
 use std::sync::{LazyLock, Mutex};

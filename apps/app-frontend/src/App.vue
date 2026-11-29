@@ -66,6 +66,7 @@ import {
 import { type RouteLocationNormalizedLoaded, RouterView, useRoute, useRouter } from 'vue-router'
 
 import { getAnnouncementByVersion } from '@/announcements/catalog'
+import AiCompanion from '@/components/companion/AiCompanion.vue'
 import InstanceExportModal from '@/components/lab/recipe-generator/InstanceExportModal.vue'
 import AccountsCard from '@/components/ui/AccountsCard.vue'
 import UpdateAnnouncementModal from '@/components/ui/announcement/UpdateAnnouncementModal.vue'
@@ -3507,6 +3508,7 @@ provideAppUpdateDownloadProgress(appUpdateDownload)
         </template>
     </NewModal>
     <ErrorModal ref="errorModal" />
+    <AiCompanion />
     <OfflineAccountRestrictionModal ref="antiPiracyNoticeModal" @sign-in="accounts?.login()" />
     <MinecraftAuthErrorModal ref="minecraftAuthErrorModal" />
     <ContentInstallModal

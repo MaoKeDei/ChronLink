@@ -79,6 +79,12 @@ export const launcherAnnouncements: readonly LauncherAnnouncement[] = [
                 },
                 {
                     'en-US':
+                        'New players get an AI companion: a small panel at the bottom right walks through Java, creating an instance, modpacks and multiplayer, answers free-form questions with the AI model configured in settings, and six common questions work without any model. It opens itself once for someone with no instances, and a "I know my way around, stop opening this" button silences it for good, so experienced players are never nagged.',
+                    'zh-CN':
+                        '新增「AI 伙伴」：右下角一个小面板带新手走完 Java、创建实例、整合包、联机四步，自由提问交给设置里已启用的 AI 模型回答，六个常见问题不装模型也能看。对一个实例都没有的新用户只自动弹出一次，点「我熟悉了，别再自动打开」就永久静音，老玩家不会被反复打扰。',
+                },
+                {
+                    'en-US':
                         'Terracotta is bundled as the unmodified official binary (AGPL-3.0, by Burning_TNT); the licence text, the version we ship and the source link sit in the app resources and the multiplayer page names the author.',
                     'zh-CN':
                         '陶瓦联机以官方未经修改的二进制形式随包分发（AGPL-3.0，作者 Burning_TNT）；许可证全文、随包版本号与源码地址放在应用资源目录，联机页也会标出作者与源码链接。',

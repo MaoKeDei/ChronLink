@@ -22007,5 +22007,113 @@
   "app.settings.about.easteregg.bamboo-title": "You found the bamboo",
   "app.settings.about.easteregg.bamboo-tagline": "You happy, I happy.",
   "app.settings.about.easteregg.bamboo-hint": "Built and maintained by {name}. This corner is ours, not inherited.",
-  "app.settings.about.easteregg.bamboo-source": "Project source"
+  "app.settings.about.easteregg.bamboo-source": "Project source",
+  "companion.title": {
+    "message": "AI companion"
+  },
+  "companion.subtitle": {
+    "message": "Beginner walkthrough for the launcher"
+  },
+  "companion.intro": {
+    "message": "First time here? Follow the four steps below to get in game. Ask anything any time; when it cannot answer, use Help & feedback."
+  },
+  "companion.close": {
+    "message": "Close companion"
+  },
+  "companion.open": {
+    "message": "Open AI companion"
+  },
+  "companion.send": {
+    "message": "Send"
+  },
+  "companion.placeholder": {
+    "message": "Ask how to use the launcher…"
+  },
+  "companion.thinking": {
+    "message": "Thinking"
+  },
+  "companion.quick-questions": {
+    "message": "Common questions"
+  },
+  "companion.mark-done": {
+    "message": "Mark this step as done"
+  },
+  "companion.model-on": {
+    "message": "Answered by {model}"
+  },
+  "companion.model-off": {
+    "message": "No AI model yet · set one up"
+  },
+  "companion.dismiss": {
+    "message": "I know my way around, stop opening this"
+  },
+  "companion.newbie-badge": {
+    "message": "Getting started"
+  },
+  "companion.offline": {
+    "message": "Free-form answers need an AI model enabled in settings. The six common questions above work offline."
+  },
+  "companion.error": {
+    "message": "The answer did not come back, please retry."
+  },
+  "companion.step.java.title": {
+    "message": "Install Java"
+  },
+  "companion.step.java.hint": {
+    "message": "The launcher downloads a matching Java automatically"
+  },
+  "companion.step.instance.title": {
+    "message": "Create an instance"
+  },
+  "companion.step.instance.hint": {
+    "message": "Pick a Minecraft version on the home page"
+  },
+  "companion.step.modpack.title": {
+    "message": "Grab a modpack"
+  },
+  "companion.step.modpack.hint": {
+    "message": "Browse modpacks, install, choose the instance"
+  },
+  "companion.step.multiplayer.title": {
+    "message": "Play with friends"
+  },
+  "companion.step.multiplayer.hint": {
+    "message": "Built-in Terracotta: host opens LAN, then share the room code"
+  },
+  "companion.topic.java.title": {
+    "message": "Java / cannot start"
+  },
+  "companion.topic.java.answer": {
+    "message": "1. The launcher downloads a matching Java the first time you start the game.\\n2. If it says Java is missing, open Settings → Environment and check the Java list.\\n3. For old versions you can point it at a specific Java path on the same page."
+  },
+  "companion.topic.instance.title": {
+    "message": "Create instance"
+  },
+  "companion.topic.instance.answer": {
+    "message": "1. Click \"Create new instance\" at the top right of the home page.\\n2. Choose the game version and loader (Vanilla / Fabric / Forge / NeoForge).\\n3. Press \"Play\"; missing assets are fetched the first time."
+  },
+  "companion.topic.modpack.title": {
+    "message": "Modpacks and mods"
+  },
+  "companion.topic.modpack.answer": {
+    "message": "1. Sidebar → Discover content → Modpacks, search or use the featured list.\\n2. Click install and either create a new instance or add to an existing one.\\n3. Mods, shaders and resource packs work the same way in their own tabs."
+  },
+  "companion.topic.multiplayer.title": {
+    "message": "Multiplayer"
+  },
+  "companion.topic.multiplayer.answer": {
+    "message": "1. The host opens the world, presses Esc → \"Open to LAN\", then opens Multiplayer in the launcher.\\n2. Pick \"I want to host\" to get a room code and send it to your friends.\\n3. Friends pick \"I want to join\" and paste the code. Terracotta ships with the launcher, no extra download."
+  },
+  "companion.topic.crash.title": {
+    "message": "Crash / errors"
+  },
+  "companion.topic.crash.answer": {
+    "message": "1. Open the instance Logs tab and read the last 50 lines, the cause is usually there.\\n2. The crash window can hand the log to AI analysis (needs a model in settings).\\n3. Still stuck: Export logs and send them through Help & feedback."
+  },
+  "companion.topic.update.title": {
+    "message": "Update"
+  },
+  "companion.topic.update.answer": {
+    "message": "1. The launcher checks the cloud version on startup and shows a notice in the title bar.\\n2. Click the download button in that notice to update.\\n3. To check manually: Settings → About → Check for updates."
+  }
 }
