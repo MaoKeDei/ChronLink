@@ -7,8 +7,7 @@ const EXECUTABLE_STORAGE_KEY = 'chronlink-world-explorer-executable'
 export const WORLD_EXPLORER_RELEASES_URL =
     'https://github.com/MaoKeDei/MC-World-Explorer/releases/latest'
 /** 云端清单，发布工具新版本时只改这里，启动器不再写死版本号。 */
-export const WORLD_EXPLORER_MANIFEST_URL =
-    'https://dl.camzy.tech/tools/world-explorer/latest.json'
+export const WORLD_EXPLORER_MANIFEST_URL = 'https://dl.camzy.tech/tools/world-explorer/latest.json'
 const WORLD_EXPLORER_FALLBACK_VERSION = '0.8.1'
 export const WORLD_EXPLORER_ARCHIVE_URL = archiveUrl(WORLD_EXPLORER_FALLBACK_VERSION)
 const ARCHIVE_NAME = 'mc-world-explorer.zip'

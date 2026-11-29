@@ -88,7 +88,9 @@ onMounted(refresh)
 <template>
     <div class="flex flex-col gap-6 p-6">
         <div>
-            <h1 class="m-0 text-2xl font-bold text-contrast">{{ formatMessage(messages.title) }}</h1>
+            <h1 class="m-0 text-2xl font-bold text-contrast">
+                {{ formatMessage(messages.title) }}
+            </h1>
             <p class="m-0 mt-2 text-sm text-secondary">
                 {{ formatMessage(messages.subtitle) }}
             </p>
@@ -99,7 +101,11 @@ onMounted(refresh)
                 <div class="flex items-start justify-between gap-4">
                     <div class="flex flex-col gap-1">
                         <span class="text-base font-semibold text-contrast">
-                            {{ installed ? formatMessage(messages.installed) : formatMessage(messages.missing) }}
+                            {{
+                                installed
+                                    ? formatMessage(messages.installed)
+                                    : formatMessage(messages.missing)
+                            }}
                         </span>
                         <span class="text-xs text-secondary">
                             {{ formatMessage(messages.version) }}：v{{ versionLabel }}
@@ -118,7 +124,11 @@ onMounted(refresh)
                         {{ formatMessage(messages.open) }}
                     </Button>
                     <Button v-else type="primary" :disabled="busy" @click="install">
-                        {{ busy ? formatMessage(messages.installing) : formatMessage(messages.install) }}
+                        {{
+                            busy
+                                ? formatMessage(messages.installing)
+                                : formatMessage(messages.install)
+                        }}
                     </Button>
                 </div>
 

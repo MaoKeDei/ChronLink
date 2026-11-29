@@ -225,8 +225,7 @@ function toolDescription(toolId: string, fallback: string) {
 }
 
 function toolIconClasses(toolId: string) {
-    if (toolId === 'seed-map' || toolId === 'world-explorer')
-        return 'bg-highlight-green text-brand'
+    if (toolId === 'seed-map' || toolId === 'world-explorer') return 'bg-highlight-green text-brand'
     return 'bg-brand-highlight text-brand'
 }
 
