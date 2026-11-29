@@ -307,10 +307,16 @@ it('walks the whole flow and records each step as the user moves past it', async
     await waitFor(() => heading() === 'How familiar are you with launchers?', {
         label: 'experience step',
     })
-    await waitFor(() => !!button('I know my way around'), { label: 'experience choices' })
+    const experienceChoice = (label: string) =>
+        Array.from(document.querySelectorAll<HTMLElement>('.oobe-root [role="radio"]')).find(
+            (element) => element.textContent?.includes(label),
+        )
+    await waitFor(() => !!experienceChoice('I know my way around'), {
+        label: 'experience choices',
+    })
     expectInsideCard()
     await shot('oobe-experience')
-    button('I know my way around')!.click()
+    experienceChoice('I know my way around')!.click()
     await flushPromises()
 
     button('Next')!.click()
