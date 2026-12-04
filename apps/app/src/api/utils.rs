@@ -71,7 +71,11 @@ pub async fn capture_window_screenshot<R: Runtime>(
                         "The captured frame was not RGBA",
                     ))
                 })?;
-            image.save(&save_path)?;
+            image.save(&save_path).map_err(|error| {
+                TheseusSerializableError::from(std::io::Error::other(
+                    error.to_string(),
+                ))
+            })?;
             Ok(())
         })
         .await
