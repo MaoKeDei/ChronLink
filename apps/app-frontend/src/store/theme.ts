@@ -269,6 +269,8 @@ export type ThemeStore = {
     shortcutNavDownloads: boolean
     shortcutNavCreate: boolean
     shortcutNavSettings: boolean
+    /** Ctrl+Shift+S copies the launcher window to Pictures\\ChronLink. */
+    shortcutScreenshot: boolean
 
     /**
      * The combination every shortcut answers to, keyed by action id. Kept here so
@@ -320,6 +322,7 @@ export const DEFAULT_THEME_STORE: ThemeStore = {
     shortcutNavDownloads: false,
     shortcutNavCreate: false,
     shortcutNavSettings: false,
+    shortcutScreenshot: false,
 
     shortcutBindings: {},
 

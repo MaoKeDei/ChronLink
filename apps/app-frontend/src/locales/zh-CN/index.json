@@ -12965,7 +12965,9 @@
   "app.multiplayer.players-in-room": {
     "message": "{count} 位玩家在房间中"
   },
-  "app.multiplayer.powered-by-terracotta": {"message": "Terracotta | 陶瓦联机 · 作者 Burning_TNT · AGPL-3.0 · 源码"},
+  "app.multiplayer.powered-by-terracotta": {
+    "message": "Terracotta | 陶瓦联机 · 作者 Burning_TNT · AGPL-3.0 · 源码"
+  },
   "app.multiplayer.provider.hongshi": {
     "message": "红石联机 2"
   },
@@ -22199,5 +22201,26 @@
   },
   "app.oobe.experience.later": {
     "message": "随时可以改：设置 → 关于 → 重看引导 会再问你一次。"
+  },
+  "app.shortcut-settings.screenshot": {
+    "message": "截屏"
+  },
+  "app.shortcut-settings.screenshot-description": {
+    "message": "把启动器窗口存成图片放到「图片\\ChronLink」，反馈问题时可以直接贴出来。"
+  },
+  "app.shortcut-settings.action-title": {
+    "message": "窗口操作"
+  },
+  "app.shortcut-settings.action-description": {
+    "message": "这些是启动器对自己做的动作，不是跳转页面。"
+  },
+  "app.shortcut-screenshot.saved": {
+    "message": "截图已保存到 {path}"
+  },
+  "app.shortcut-screenshot.failed": {
+    "message": "截图没有成功"
+  },
+  "app.shortcut-screenshot.open-folder": {
+    "message": "打开文件夹"
   }
 }

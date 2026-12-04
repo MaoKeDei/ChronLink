@@ -59,6 +59,61 @@ async fn prepare_directory_move(
     }
 }
 
+/// Where a launcher that has never stored anything should keep its game files.
+///
+/// Windows defaults to the roaming profile, and `C:\Users\<name>` is a poor
+/// home for tens of gigabytes of instances: the drive is typically the smallest
+/// one, and a non-ASCII account name leaks into every path handed to the JVM.
+/// A fresh install therefore starts on `D:\ChronLink` when that drive is usable.
+/// An existing install keeps whatever it already has, so nothing moves behind
+/// the player's back: the check is the presence of `profiles` in the old root.
+fn default_config_dir(settings_dir: &Path) -> PathBuf {
+    #[cfg(windows)]
+    {
+        if !settings_dir.join(INSTANCES_FOLDER_NAME).exists() {
+            if let Some(root) = preferred_windows_storage_root() {
+                match std::fs::create_dir_all(&root) {
+                    Ok(()) => {
+                        tracing::info!(
+                            path = %root.display(),
+                            "Fresh install: storing game files on the data drive"
+                        );
+                        return root;
+                    }
+                    Err(error) => tracing::warn!(
+                        path = %root.display(),
+                        %error,
+                        "Could not use the data drive; keeping the profile directory"
+                    ),
+                }
+            }
+        }
+    }
+    settings_dir.to_path_buf()
+}
+
+/// `D:\ChronLink` when the drive exists and accepts a write, else nothing.
+#[cfg(windows)]
+fn preferred_windows_storage_root() -> Option<PathBuf> {
+    const CANDIDATES: [&str; 3] = ["D", "E", "F"];
+    for letter in CANDIDATES {
+        let drive = PathBuf::from(format!("{letter}:\\"));
+        if !drive.is_dir() {
+            continue;
+        }
+        let root = drive.join("ChronLink");
+        let probe = root.join(".write-probe");
+        if std::fs::create_dir_all(&root).is_err() {
+            continue;
+        }
+        if std::fs::write(&probe, b"ok").is_ok() {
+            let _ = std::fs::remove_file(&probe);
+            return Some(root);
+        }
+    }
+    None
+}
+
 impl DirectoryInfo {
     pub(crate) fn synced_options_dir(&self) -> std::path::PathBuf {
         self.settings_dir.join(super::layout::SYNC_ROOT)
@@ -100,8 +155,10 @@ impl DirectoryInfo {
             ))
         })?;
 
-        let config_dir =
-            config_dir.map_or_else(|| settings_dir.clone(), PathBuf::from);
+        let config_dir = match config_dir {
+            Some(dir) => PathBuf::from(dir),
+            None => default_config_dir(&settings_dir),
+        };
 
         Ok(Self {
             settings_dir,

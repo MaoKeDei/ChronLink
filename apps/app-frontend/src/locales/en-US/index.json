@@ -12929,7 +12929,9 @@
   "app.multiplayer.players-in-room": {
     "message": "{count} player(s) in room"
   },
-  "app.multiplayer.powered-by-terracotta": {"message": "Terracotta | 陶瓦联机 by Burning_TNT · AGPL-3.0 · source"},
+  "app.multiplayer.powered-by-terracotta": {
+    "message": "Terracotta | 陶瓦联机 by Burning_TNT · AGPL-3.0 · source"
+  },
   "app.multiplayer.provider.hongshi": {
     "message": "RedStone Online 2"
   },
@@ -22163,5 +22165,26 @@
   },
   "app.oobe.experience.later": {
     "message": "Switch any time: Settings → About → Replay the onboarding asks this again."
+  },
+  "app.shortcut-settings.screenshot": {
+    "message": "Take a screenshot"
+  },
+  "app.shortcut-settings.screenshot-description": {
+    "message": "Saves the launcher window to Pictures\\ChronLink, ready to paste into a bug report."
+  },
+  "app.shortcut-settings.action-title": {
+    "message": "Window actions"
+  },
+  "app.shortcut-settings.action-description": {
+    "message": "Actions the launcher performs on itself rather than navigating."
+  },
+  "app.shortcut-screenshot.saved": {
+    "message": "Screenshot saved to {path}"
+  },
+  "app.shortcut-screenshot.failed": {
+    "message": "The screenshot could not be taken"
+  },
+  "app.shortcut-screenshot.open-folder": {
+    "message": "Open the folder"
   }
 }

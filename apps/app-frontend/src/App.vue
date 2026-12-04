@@ -162,6 +162,7 @@ import {
     resourceOperationError,
 } from '@/helpers/resource-operation-logic'
 import { requestSchematicOpen } from '@/helpers/schematic-open-request'
+import { captureWindowScreenshot } from '@/helpers/screenshot'
 import { getQuickScrollEnabled, getShowScrollTop } from '@/helpers/scroll-top-state'
 import {
     appSettingsKeys,
@@ -201,6 +202,7 @@ import {
     exportErrorLogs,
     getOS,
     getUpdateSize,
+    highlightInFolder,
     isDev,
     isElevated,
     isNetworkMetered,
@@ -661,6 +663,7 @@ function handleGlobalKeydown(event: KeyboardEvent) {
 
     handleScrollShortcutKey(event)
     handleNavShortcutKey(event)
+    handleActionShortcutKey(event)
 }
 
 /** Editing surfaces keep these keys for themselves. */
@@ -799,6 +802,59 @@ function handleScrollShortcutKey(event: KeyboardEvent) {
  * Jump to a menu item with the combination it is set to. Every shortcut is off
  * by default and enabled individually from the Shortcut settings page.
  */
+const screenshotMessages = defineMessages({
+    screenshotSaved: {
+        id: 'app.shortcut-screenshot.saved',
+        defaultMessage: 'Screenshot saved to {path}',
+    },
+    screenshotFailed: {
+        id: 'app.shortcut-screenshot.failed',
+        defaultMessage: 'The screenshot could not be taken',
+    },
+    openFolder: {
+        id: 'app.shortcut-screenshot.open-folder',
+        defaultMessage: 'Open the folder',
+    },
+})
+
+/**
+ * Captures the launcher window. The Rust side owns the file so the picture
+ * matches what the player sees, including native error dialogs drawn over the
+ * webview; the toast points at the folder rather than claiming success.
+ */
+async function takeScreenshot() {
+    try {
+        const path = await captureWindowScreenshot()
+        addNotification({
+            title: formatMessage(screenshotMessages.screenshotSaved, { path }),
+            text: path,
+            type: 'success',
+            buttons: [
+                {
+                    label: formatMessage(screenshotMessages.openFolder),
+                    action: () => highlightInFolder(path),
+                },
+            ],
+        })
+    } catch (error) {
+        addNotification({
+            title: formatMessage(screenshotMessages.screenshotFailed),
+            text: String(error),
+            type: 'error',
+        })
+    }
+}
+
+function handleActionShortcutKey(event: KeyboardEvent) {
+    if (event.isComposing) return
+
+    const match = findShortcut(event, bindingMatchesKeyboardEvent)
+    if (match?.group !== 'action') return
+
+    event.preventDefault()
+    if (match.id === 'shortcutScreenshot') void takeScreenshot()
+}
+
 function handleNavShortcutKey(event: KeyboardEvent) {
     if (event.isComposing) return
 
@@ -1682,8 +1738,11 @@ async function setupApp() {
     themeStore.devMode = developer_mode
     themeStore.featureFlags = feature_flags
     for (const shortcut of SHORTCUT_ACTIONS) {
-        if (shortcut.group === 'nav')
-            themeStore[shortcut.enabledField] = getNavShortcutEnabled(shortcut.id)
+        if (shortcut.group !== 'scroll')
+            themeStore[shortcut.enabledField] = getNavShortcutEnabled(
+                shortcut.id,
+                shortcut.defaultEnabled,
+            )
     }
     themeStore.shortcutBindings = resolveAllBindings()
     await localePreparation

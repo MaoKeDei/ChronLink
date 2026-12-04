@@ -11,7 +11,12 @@ import { computed, ref } from 'vue'
 
 import { getNavShortcutEnabled, setNavShortcutEnabled } from '@/helpers/nav-shortcut-state'
 import { getQuickScrollEnabled, setQuickScrollEnabled } from '@/helpers/scroll-top-state'
-import { NAV_ACTIONS, SCROLL_ACTIONS, type ShortcutAction } from '@/helpers/shortcut-actions'
+import {
+    ACTION_SHORTCUTS,
+    NAV_ACTIONS,
+    SCROLL_ACTIONS,
+    type ShortcutAction,
+} from '@/helpers/shortcut-actions'
 import {
     buildConflicts,
     clearStoredBinding,
@@ -28,8 +33,8 @@ const themeStore = useTheming()
 
 themeStore.quickScrollEnabled = getQuickScrollEnabled()
 themeStore.shortcutBindings = resolveAllBindings()
-for (const action of NAV_ACTIONS) {
-    themeStore[action.enabledField] = getNavShortcutEnabled(action.id)
+for (const action of [...NAV_ACTIONS, ...ACTION_SHORTCUTS]) {
+    themeStore[action.enabledField] = getNavShortcutEnabled(action.id, action.defaultEnabled)
 }
 
 const messages = defineMessages({
@@ -50,6 +55,14 @@ const messages = defineMessages({
         id: 'app.shortcut-settings.nav-description',
         defaultMessage:
             'Jump to a menu item with its shortcut. Each shortcut is off until enabled.',
+    },
+    actionTitle: {
+        id: 'app.shortcut-settings.action-title',
+        defaultMessage: 'Window actions',
+    },
+    actionDescription: {
+        id: 'app.shortcut-settings.action-description',
+        defaultMessage: 'Things the launcher does to itself rather than navigating.',
     },
     changeShortcut: {
         id: 'app.shortcut-settings.change-shortcut',
@@ -88,7 +101,7 @@ const editingDefault = computed(() => editing.value?.defaultBinding ?? null)
 const editingConflicts = computed(() =>
     editing.value
         ? buildConflicts(editing.value.id, (id) => {
-              const action = [...SCROLL_ACTIONS, ...NAV_ACTIONS].find(
+              const action = [...SCROLL_ACTIONS, ...NAV_ACTIONS, ...ACTION_SHORTCUTS].find(
                   (candidate) => candidate.id === id,
               )
               return action ? actionLabel(action) : id
@@ -203,6 +216,46 @@ function toggleNavShortcut(action: ShortcutAction, value: unknown) {
                         </button>
                         <Toggle
                             :id="`nav-shortcut-${action.id}`"
+                            :model-value="themeStore[action.enabledField]"
+                            @update:model-value="(value) => toggleNavShortcut(action, value)"
+                        />
+                    </div>
+                </template>
+            </SettingsRow>
+        </SettingsSection>
+
+        <SettingsSection>
+            <template #header>
+                <h2
+                    id="settings-target-shortcuts-actions"
+                    tabindex="-1"
+                    class="m-0 text-lg font-semibold text-[var(--color-text-primary)]"
+                >
+                    {{ formatMessage(messages.actionTitle) }}
+                </h2>
+                <p class="m-0 mt-1 text-sm leading-relaxed text-[var(--color-text-tertiary)]">
+                    {{ formatMessage(messages.actionDescription) }}
+                </p>
+            </template>
+            <SettingsRow v-for="action in ACTION_SHORTCUTS" :key="action.id">
+                <template #label>{{ actionLabel(action) }}</template>
+                <template #description>{{ actionDescription(action) }}</template>
+                <template #control>
+                    <div class="flex flex-wrap items-center justify-end gap-3">
+                        <button
+                            type="button"
+                            class="keybinding-trigger"
+                            :aria-label="
+                                formatMessage(messages.changeShortcut, {
+                                    action: actionLabel(action),
+                                })
+                            "
+                            @click="openShortcut(action)"
+                        >
+                            <KeybindingChips :binding="bindingFor(action)" />
+                        </button>
+                        <Toggle
+                            :id="`action-shortcut-${action.id}`"
                             :model-value="themeStore[action.enabledField]"
                             @update:model-value="(value) => toggleNavShortcut(action, value)"
                         />

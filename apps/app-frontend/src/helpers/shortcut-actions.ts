@@ -4,7 +4,7 @@ import type { RouteLocationNormalizedLoaded } from 'vue-router'
 import { getLastBrowseContentProjectType, isBrowseContentProjectType } from '@/helpers/settings'
 
 /** Which half of the settings page an action belongs to. */
-export type ShortcutGroupId = 'scroll' | 'nav'
+export type ShortcutGroupId = 'scroll' | 'nav' | 'action'
 
 /** Theme store fields that switch an action on. */
 export type ShortcutEnabledField =
@@ -19,6 +19,7 @@ export type ShortcutEnabledField =
     | 'shortcutNavDownloads'
     | 'shortcutNavCreate'
     | 'shortcutNavSettings'
+    | 'shortcutScreenshot'
 
 export interface ShortcutContext {
     worldsTabEnabled: boolean
@@ -33,6 +34,8 @@ export interface ShortcutAction {
     defaultBinding: KeyBinding
     label: MessageDescriptor
     description: MessageDescriptor
+    /** Ships switched on when the stored preference has never been written. */
+    defaultEnabled?: boolean
     /** Navigation actions know where they lead. */
     target?: (route: RouteLocationNormalizedLoaded) => string
     /** Navigation actions that are not reachable right now. */
@@ -130,6 +133,15 @@ const messages = defineMessages({
     navSettingsDescription: {
         id: 'app.shortcut-settings.nav-settings-description',
         defaultMessage: 'Jump to the settings.',
+    },
+    screenshot: {
+        id: 'app.shortcut-settings.screenshot',
+        defaultMessage: 'Take a screenshot',
+    },
+    screenshotDescription: {
+        id: 'app.shortcut-settings.screenshot-description',
+        defaultMessage:
+            'Saves a picture of the launcher window to Pictures\\ChronLink, ready to paste into a bug report.',
     },
 })
 
@@ -297,10 +309,23 @@ export const SHORTCUT_ACTIONS: ShortcutAction[] = [
         description: messages.navSettingsDescription,
         target: () => '/settings',
     },
+
+    {
+        id: 'shortcutScreenshot',
+        group: 'action',
+        enabledField: 'shortcutScreenshot',
+        // Ctrl+Shift+S: the screenshot key every editor already uses, and it
+        // cannot be confused with the Ctrl+N navigation digits.
+        defaultBinding: keyboard('KeyS', true, false, true),
+        defaultEnabled: true,
+        label: messages.screenshot,
+        description: messages.screenshotDescription,
+    },
 ]
 
 export const SCROLL_ACTIONS = SHORTCUT_ACTIONS.filter((action) => action.group === 'scroll')
 export const NAV_ACTIONS = SHORTCUT_ACTIONS.filter((action) => action.group === 'nav')
+export const ACTION_SHORTCUTS = SHORTCUT_ACTIONS.filter((action) => action.group === 'action')
 
 export function shortcutAction(id: string): ShortcutAction | undefined {
     return SHORTCUT_ACTIONS.find((action) => action.id === id)

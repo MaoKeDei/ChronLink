@@ -19,6 +19,160 @@ use tokio::io::AsyncWriteExt;
 use tokio_util::compat::FuturesAsyncWriteCompatExt;
 use url::Url;
 
+/// Saves a PNG of the launcher window and returns where it went.
+///
+/// Players need this most when something goes wrong and they want to show it:
+/// the launcher's own error dialogs, a stuck download, a crash report. Taking
+/// the picture inside the app keeps working when the window is not focused and
+/// needs no OS-level permission prompt.
+#[tauri::command]
+pub async fn capture_window_screenshot<R: Runtime>(
+    app: tauri::AppHandle<R>,
+) -> Result<String> {
+    let window = app.get_webview_window("main").ok_or_else(|| {
+        TheseusSerializableError::from(std::io::Error::new(
+            std::io::ErrorKind::NotFound,
+            "The launcher window is not available",
+        ))
+    })?;
+
+    let target_dir = app
+        .path()
+        .picture_dir()
+        .map(|pictures| pictures.join("ChronLink"))
+        .unwrap_or_else(|_| std::env::temp_dir().join("ChronLink"));
+
+    let file_name = format!(
+        "ChronLink_{}.png",
+        chrono::Local::now().format("%Y%m%d_%H%M%S")
+    );
+    let path = target_dir.join(file_name);
+
+    #[cfg(windows)]
+    {
+        let hwnd = window.hwnd().map_err(|error| {
+            TheseusSerializableError::from(std::io::Error::other(
+                error.to_string(),
+            ))
+        })?;
+        let (width, height, pixels) = windows_capture::capture(hwnd)
+            .ok_or_else(|| {
+                TheseusSerializableError::from(std::io::Error::other(
+                    "Could not read the launcher window pixels",
+                ))
+            })?;
+
+        tokio::fs::create_dir_all(&target_dir).await?;
+        let save_path = path.clone();
+        tokio::task::spawn_blocking(move || -> Result<()> {
+            let image = image::RgbaImage::from_raw(width, height, pixels)
+                .ok_or_else(|| {
+                    TheseusSerializableError::from(std::io::Error::other(
+                        "The captured frame was not RGBA",
+                    ))
+                })?;
+            image.save(&save_path)?;
+            Ok(())
+        })
+        .await
+        .map_err(|error| {
+            TheseusSerializableError::from(std::io::Error::other(
+                error.to_string(),
+            ))
+        })??;
+
+        Ok(path.to_string_lossy().into_owned())
+    }
+
+    #[cfg(not(windows))]
+    {
+        let _ = (&window, &target_dir, &path);
+        Err(TheseusSerializableError::from(std::io::Error::other(
+            "Screenshots are only implemented for Windows",
+        )))
+    }
+}
+
+#[cfg(windows)]
+mod windows_capture {
+    use std::ffi::c_void;
+    use windows::Win32::Foundation::{HWND, RECT};
+    use windows::Win32::Graphics::Gdi::{
+        BI_RGB, BITMAPINFO, BITMAPINFOHEADER, BitBlt, CreateCompatibleBitmap,
+        CreateCompatibleDC, DIB_RGB_COLORS, DeleteDC, DeleteObject, GetDC,
+        GetDIBits, HGDIOBJ, ReleaseDC, SRCCOPY, SelectObject,
+    };
+    use windows::Win32::UI::WindowsAndMessaging::GetWindowRect;
+
+    /// Captures the window's own rectangle as RGBA. `GetDIBits` runs on the
+    /// memory DC, so the call does not depend on the window being visible
+    /// enough to pass an occlusion test, and `biHeight` is negative so rows
+    /// come back top-down.
+    pub(super) fn capture(hwnd: HWND) -> Option<(u32, u32, Vec<u8>)> {
+        unsafe {
+            let mut rect = RECT::default();
+            GetWindowRect(hwnd, &mut rect).ok()?;
+            let width = (rect.right - rect.left).max(1) as u32;
+            let height = (rect.bottom - rect.top).max(1) as u32;
+
+            let screen = GetDC(None);
+            let memory = CreateCompatibleDC(Some(screen));
+            let bitmap =
+                CreateCompatibleBitmap(screen, width as i32, height as i32);
+            let previous = SelectObject(memory, HGDIOBJ(bitmap.0));
+            let blitted = BitBlt(
+                memory,
+                0,
+                0,
+                width as i32,
+                height as i32,
+                Some(screen),
+                rect.left,
+                rect.top,
+                SRCCOPY,
+            )
+            .is_ok();
+
+            let mut info = BITMAPINFO {
+                bmiHeader: BITMAPINFOHEADER {
+                    biSize: std::mem::size_of::<BITMAPINFOHEADER>() as u32,
+                    biWidth: width as i32,
+                    biHeight: -(height as i32),
+                    biPlanes: 1,
+                    biBitCount: 32,
+                    biCompression: BI_RGB.0,
+                    ..Default::default()
+                },
+                ..Default::default()
+            };
+            let mut pixels = vec![0u8; (width * height * 4) as usize];
+            let rows = GetDIBits(
+                memory,
+                bitmap,
+                0,
+                height,
+                Some(pixels.as_mut_ptr() as *mut c_void),
+                &mut info,
+                DIB_RGB_COLORS,
+            );
+
+            SelectObject(memory, previous);
+            let _ = DeleteObject(HGDIOBJ(bitmap.0));
+            let _ = DeleteDC(memory);
+            ReleaseDC(None, screen);
+
+            if !blitted || rows == 0 {
+                return None;
+            }
+            // GDI hands back BGRA; `image` wants RGBA.
+            for pixel in pixels.chunks_exact_mut(4) {
+                pixel.swap(0, 2);
+            }
+            Some((width, height, pixels))
+        }
+    }
+}
+
 pub fn init<R: Runtime>() -> tauri::plugin::TauriPlugin<R> {
     tauri::plugin::Builder::new("utils")
         .invoke_handler(tauri::generate_handler![
@@ -36,7 +190,8 @@ pub fn init<R: Runtime>() -> tauri::plugin::TauriPlugin<R> {
             get_minecraft_news,
             world_explorer_probe,
             world_explorer_install,
-            world_explorer_open
+            world_explorer_open,
+            capture_window_screenshot
         ])
         .build()
 }
