@@ -40,6 +40,11 @@ const UPDATE_ARTIFACT_BASE: &str = "https://dl.camzy.tech/";
 const UPDATE_NODE_DNS: &str = "dl.camzy.tech";
 const UPDATE_NODE_PROBE_TIMEOUT: Duration = Duration::from_secs(8);
 const UPDATE_NODE_PROBE_BYTES: u64 = 4 * 1024 * 1024;
+/// 分块并行下载：8 MB 一块，最多四路同时在跑，块失败就换下一个源。
+const PARALLEL_CHUNK_BYTES: u64 = 8 * 1024 * 1024;
+const PARALLEL_STREAMS: usize = 4;
+const PARALLEL_CHUNK_ATTEMPTS: usize = 3;
+
 /// 多源测速：每个候选源只拉前 2 MB 比较吞吐，避免完整下载后再失败。
 const UPDATE_SOURCE_PROBE_BYTES: u64 = 2 * 1024 * 1024;
 const UPDATE_SOURCE_PROBE_TIMEOUT: Duration = Duration::from_secs(12);
@@ -946,8 +951,165 @@ async fn select_fastest_source(
     }
 }
 
+/// Removes staged artifacts from earlier releases. Only the file this attempt
+/// uses (and its `.part`) is kept, so a failed update does not accumulate installers.
+async fn prune_update_staging(
+    staging_dir: &std::path::Path,
+    keep: &std::path::Path,
+) -> Result<()> {
+    let keep_name = keep.file_name().and_then(|name| name.to_str()).unwrap_or("");
+    let keep_part = format!("{keep_name}.part");
+    let mut entries = tokio::fs::read_dir(staging_dir).await.map_err(Error::Io)?;
+    while let Some(entry) = entries.next_entry().await.map_err(Error::Io)? {
+        let name = entry.file_name();
+        let Some(name) = name.to_str() else { continue };
+        if name == keep_name || name == keep_part {
+            continue;
+        }
+        if !name.starts_with("update-") {
+            continue;
+        }
+        let _ = tokio::fs::remove_file(entry.path()).await;
+    }
+    Ok(())
+}
+
+/// Pulls one byte range and checks it against the artifact's total size.
+async fn fetch_update_range(
+    url: &Url,
+    expected_total: u64,
+    start: u64,
+    end: u64,
+) -> Option<Vec<u8>> {
+    let client = theseus::http_client_builder()
+        .user_agent(launcher_user_agent())
+        .timeout(Duration::from_secs(120))
+        .build()
+        .ok()?;
+    let response = client
+        .get(url.clone())
+        .header(ACCEPT_ENCODING, "identity")
+        .header(RANGE, format!("bytes={start}-{end}"))
+        .send()
+        .await
+        .ok()?;
+    if response.status() != reqwest::StatusCode::PARTIAL_CONTENT {
+        return None;
+    }
+    let content_range = response
+        .headers()
+        .get(CONTENT_RANGE)?
+        .to_str()
+        .ok()?
+        .to_owned();
+    if !content_range.ends_with(&format!("/{expected_total}")) {
+        return None;
+    }
+    let expected = (end - start + 1) as usize;
+    let mut bytes = Vec::with_capacity(expected);
+    while let Some(chunk) = response.chunk().await.ok()? {
+        bytes.extend_from_slice(&chunk);
+        if bytes.len() > expected {
+            return None;
+        }
+    }
+    (bytes.len() == expected).then_some(bytes)
+}
+
+/// Downloads the artifact in ranged chunks across every known mirror.
+///
+/// Returns `None` on any failure — a slow or partial chunk must never leave the
+/// user worse off than the single-stream path, which resumes its `.part` file.
+async fn try_parallel_update_download(
+    asset: &UpdateArtifact,
+    mirrors: &[Url],
+    progress: &mut FetchProgressFn<'_>,
+) -> Option<Vec<u8>> {
+    let size = asset.size;
+    if size < PARALLEL_CHUNK_BYTES * 2 {
+        return None;
+    }
+    let mut sources = vec![asset.url.clone()];
+    for mirror in mirrors {
+        if !sources.contains(mirror) {
+            sources.push(mirror.clone());
+        }
+    }
+    if sources.len() < 2 {
+        return None;
+    }
+
+    let chunk_count = size.div_ceil(PARALLEL_CHUNK_BYTES);
+    let sources = Arc::new(sources);
+    let permits = Arc::new(tokio::sync::Semaphore::new(PARALLEL_STREAMS));
+    let mut chunk_results: Vec<Option<Vec<u8>>> =
+        vec![None; chunk_count as usize];
+    let mut received = 0_u64;
+
+    let mut tasks: FuturesUnordered<_> = (0..chunk_count)
+        .map(|index| {
+            let sources = sources.clone();
+            let permits = permits.clone();
+            async move {
+                let start = index * PARALLEL_CHUNK_BYTES;
+                let end = ((index + 1) * PARALLEL_CHUNK_BYTES - 1).min(size - 1);
+                let _permit = permits.acquire().await.ok()?;
+                for attempt in 0..PARALLEL_CHUNK_ATTEMPTS {
+                    let source =
+                        &sources[(index as usize + attempt) % sources.len()];
+                    if let Some(bytes) =
+                        fetch_update_range(source, size, start, end).await
+                    {
+                        return Some((index as usize, bytes));
+                    }
+                    tracing::debug!(
+                        chunk = index,
+                        attempt,
+                        source = %source,
+                        "Update chunk attempt failed"
+                    );
+                }
+                None
+            }
+        })
+        .collect();
+
+    while let Some(result) = tasks.next().await {
+        match result {
+            Some((index, bytes)) => {
+                received += bytes.len() as u64;
+                chunk_results[index] = Some(bytes);
+                if progress(received, size).await.is_err() {
+                    return None;
+                }
+            }
+            None => return None,
+        }
+    }
+
+    let mut bytes = Vec::with_capacity(size as usize);
+    for chunk in chunk_results.into_iter() {
+        bytes.extend_from_slice(&chunk?);
+    }
+    if bytes.len() as u64 != size {
+        return None;
+    }
+    let digest = format!("{:x}", Sha256::digest(&bytes));
+    if !digest.eq_ignore_ascii_case(&asset.sha256) {
+        tracing::warn!("Parallel update download failed integrity verification");
+        return None;
+    }
+    tracing::info!(
+        size,
+        chunks = chunk_count,
+        "Update downloaded with parallel ranged requests"
+    );
+    Some(bytes)
+}
+
 async fn download_update_artifact(
     asset: &UpdateArtifact,
+    mirrors: &[Url],
     progress: &mut FetchProgressFn<'_>,
 ) -> Result<Vec<u8>> {
     let state = theseus::State::get().await?;
@@ -958,14 +1120,31 @@ async fn download_update_artifact(
     let bytes = tokio::time::timeout(
         UPDATE_DOWNLOAD_TIMEOUT,
         async {
+            if let Some(bytes) =
+                try_parallel_update_download(asset, mirrors, progress).await
+            {
+                return Ok::<_, crate::api::TheseusSerializableError>(bytes);
+            }
             if let Some(client) = node {
                 match download_from_update_node(client, asset, progress).await {
                     Ok(bytes) => return Ok::<_, crate::api::TheseusSerializableError>(bytes),
                     Err(error) => tracing::warn!(?error, "Selected update node failed; using the default download route"),
                 }
             }
-            let directory = tempfile::tempdir().map_err(Error::Io)?;
-            let destination = directory.path().join("update");
+            // A fixed staging path keeps a partly downloaded installer usable
+            // after a restart: the shared downloader resumes its `.part` file
+            // and skips the network entirely when the finished file verifies.
+            let staging_dir = state.directories.caches_dir().join("update-staging");
+            tokio::fs::create_dir_all(&staging_dir).await.map_err(Error::Io)?;
+            let digest = asset
+                .sha256
+                .chars()
+                .take(32)
+                .collect::<String>();
+            let destination = staging_dir.join(format!("update-{digest}"));
+            if let Err(error) = prune_update_staging(&staging_dir, &destination).await {
+                tracing::debug!(%error, "Could not prune staged update files");
+            }
             let request = DownloadRequest::new(asset.url.as_str(), ResourceClass::Other)
                 .with_integrity(Integrity {
                     size: Some(asset.size),
@@ -1069,7 +1248,8 @@ pub async fn enqueue_update_for_installation<R: Runtime>(
             Box::pin(async { Ok(()) })
         });
     let update_data =
-        download_update_artifact(&asset, &mut download_progress).await?;
+        download_update_artifact(&asset, &checked.mirrors, &mut download_progress)
+            .await?;
     drop(download_progress);
 
     {
