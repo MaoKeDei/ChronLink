@@ -478,13 +478,14 @@
     {
       "file": "apps/app/src/api/utils.rs",
       "form": "spawn_blocking",
-      "count": 4,
-      "reason": "reviewed MC World Explorer integration: awaited blocking worker that probes, downloads, checksum-verifies and extracts the external viewer inside the launcher data directory, both spawn sites host that work and hold no scheduler managed resource (D17)",
+      "count": 5,
+      "reason": "reviewed MC World Explorer integration: awaited blocking worker that probes, downloads, checksum-verifies and extracts the external viewer inside the launcher data directory, both spawn sites host that work and hold no scheduler managed resource (D17) The window screenshot encodes one already-captured frame to PNG, bounded by the window size and awaited before the command returns.",
       "sites": [
         "highlight_in_folder: tauri::async_runtime::spawn_blocking(move || {",
         "open_path: tauri::async_runtime::spawn_blocking(move || {",
         "world_explorer_install: tauri::async_runtime::spawn_blocking(move || {",
-        "world_explorer_open: tauri::async_runtime::spawn_blocking(move || {"
+        "world_explorer_open: tauri::async_runtime::spawn_blocking(move || {",
+        "capture_window_screenshot: tokio::task::spawn_blocking(move || -> Result<()> {"
       ]
     },
     {
@@ -3111,6 +3112,18 @@
       "reason": "reviewed diagnostics MCP listener: one axum server task owned by the Server guard, cancelled through its token and awaited on stop so it cannot outlive the plugin; it holds no launcher resource and only reads the in-process capture",
       "sites": [
         "start: let task = tokio::spawn(async move {"
+      ]
+    },
+    {
+      "file": "packages/app-lib/src/state/dirs.rs",
+      "form": "std::fs",
+      "count": 4,
+      "reason": "分期-0 基线：启动早期决定全新安装的数据根目录时，对候选盘符做一次探测（存在性、建目录、写删一个小探针文件）。全部在 DirectoryInfo::init 之前、任何后台任务启动之前完成，不触碰 L0 路径，也不在关键区内。",
+      "sites": [
+        "default_config_dir: match std::fs::create_dir_all(&root) {",
+        "preferred_windows_storage_root: if std::fs::create_dir_all(&root).is_err() {",
+        "preferred_windows_storage_root: if std::fs::write(&probe, b\"ok\").is_ok() {",
+        "preferred_windows_storage_root: let _ = std::fs::remove_file(&probe);"
       ]
     }
   ]
