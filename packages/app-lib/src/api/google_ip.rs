@@ -24,7 +24,13 @@ use tokio::sync::Mutex;
 
 // IP list source: Ponderfly/GoogleTranslateIpCheck, MIT License.
 // https://github.com/Ponderfly/GoogleTranslateIpCheck
-const IP_LIST_URL: &str = "https://ghfast.top/https://raw.githubusercontent.com/Ponderfly/GoogleTranslateIpCheck/refs/heads/master/src/GoogleTranslateIpCheck/GoogleTranslateIpCheck/ip.txt";
+// 多镜像回退：国内直连 raw.githubusercontent 经常被拦，ghfast 也时好时坏，
+// 按「jsDelivr → GitHub raw → ghfast」顺序尝试，任一成功即用。
+const IP_LIST_URLS: &[&str] = &[
+    "https://cdn.jsdelivr.net/gh/Ponderfly/GoogleTranslateIpCheck@master/src/GoogleTranslateIpCheck/GoogleTranslateIpCheck/ip.txt",
+    "https://raw.githubusercontent.com/Ponderfly/GoogleTranslateIpCheck/refs/heads/master/src/GoogleTranslateIpCheck/GoogleTranslateIpCheck/ip.txt",
+    "https://ghfast.top/https://raw.githubusercontent.com/Ponderfly/GoogleTranslateIpCheck/refs/heads/master/src/GoogleTranslateIpCheck/GoogleTranslateIpCheck/ip.txt",
+];
 const GOOGLE_TRANSLATE_HOST: &str = "translate-pa.googleapis.com";
 const TOP_IPS: usize = 20;
 const SCAN_BATCH_SIZE: usize = 1000;
@@ -523,7 +529,6 @@ async fn probe(ip: IpAddr) -> Option<u64> {
 
 async fn download_ip_list() -> crate::Result<Vec<IpAddr>> {
     let proxy = State::get().await?.proxy_config().await.unwrap_or_default();
-    tracing::info!(url = IP_LIST_URL, "Downloading Google Translate IP list");
     let builder = crate::util::http::client_builder()
         .timeout(DOWNLOAD_TIMEOUT)
         .user_agent(crate::launcher_user_agent());
@@ -538,33 +543,52 @@ async fn download_ip_list() -> crate::Result<Vec<IpAddr>> {
                 .build()?
         }
     };
-    let response = client.get(IP_LIST_URL).send().await?;
-    if !response.status().is_success() {
-        tracing::warn!(
-            status = %response.status(),
-            "Google Translate IP list download failed"
+
+    let mut last_error: Option<String> = None;
+    for url in IP_LIST_URLS {
+        tracing::info!(url = %url, "Downloading Google Translate IP list");
+        let response = match client.get(*url).send().await {
+            Ok(response) => response,
+            Err(error) => {
+                tracing::warn!(url = %url, %error, "Google Translate IP list request failed, trying next mirror");
+                last_error = Some(format!("{url}: {error}"));
+                continue;
+            }
+        };
+        if !response.status().is_success() {
+            let status = response.status();
+            tracing::warn!(url = %url, %status, "Google Translate IP list mirror returned an error, trying next mirror");
+            last_error = Some(format!("{url}: HTTP {status}"));
+            continue;
+        }
+        let text = match response.text().await {
+            Ok(text) => text,
+            Err(error) => {
+                tracing::warn!(url = %url, %error, "Google Translate IP list body read failed, trying next mirror");
+                last_error = Some(format!("{url}: {error}"));
+                continue;
+            }
+        };
+        let ips = parse_ip_list(&text);
+        if ips.is_empty() {
+            tracing::warn!(url = %url, "Google Translate IP list mirror returned no IPv4 addresses, trying next mirror");
+            last_error = Some(format!("{url}: no IPv4 addresses"));
+            continue;
+        }
+        tracing::info!(
+            url = %url,
+            bytes = text.len(),
+            ips = ips.len(),
+            "Google Translate IP list downloaded"
         );
-        return Err(ErrorKind::OtherError(format!(
-            "GOOGLE_IP_LIST_FAILED: Ponderfly IP list returned HTTP {}",
-            response.status()
-        ))
-        .into());
+        return Ok(ips);
     }
-    let text = response.text().await?;
-    let ips = parse_ip_list(&text);
-    tracing::info!(
-        bytes = text.len(),
-        ips = ips.len(),
-        "Google Translate IP list downloaded"
-    );
-    if ips.is_empty() {
-        return Err(ErrorKind::OtherError(
-            "GOOGLE_IP_LIST_FAILED: Ponderfly IP list contained no IPv4 addresses"
-                .to_string(),
-        )
-        .into());
-    }
-    Ok(ips)
+
+    Err(ErrorKind::OtherError(format!(
+        "GOOGLE_IP_LIST_FAILED: all mirrors failed ({})",
+        last_error.unwrap_or_else(|| "no mirror attempted".to_string())
+    ))
+    .into())
 }
 
 async fn refresh_in_background() {
