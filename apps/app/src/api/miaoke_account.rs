@@ -12,7 +12,7 @@ use tauri::plugin::TauriPlugin;
 use tauri::{AppHandle, Manager, Runtime};
 use tauri_plugin_opener::OpenerExt;
 use theseus::state::miaoke_account::{
-    self as miaoke, AccountKey, AccountProfile,
+    self as miaoke, AccountKey, AccountProfile, AiReply,
 };
 
 /// `MiaokeError` 带一个前端可分支的 `code`，这里把它折进消息里，避免
