@@ -22083,28 +22083,28 @@
     "message": "还没启用 AI 模型 · 去设置"
   },
   "companion.cloud-on": {
-    "message": "由竹络云端回答"
+    "message": "竹络云端回答"
   },
   "companion.cloud-rate-limited": {
-    "message": "云端这会儿有点忙（每分钟大约 20 次），过一会儿再问一次。"
+    "message": "请求太频繁，稍后再问。"
   },
   "companion.cloud-needs-reauth": {
-    "message": "这次登录没带 AI 权限，去 AI 设置里退出再重新登录一次。"
+    "message": "缺少 AI 权限，请在 AI 设置里重新登录。"
   },
   "companion.cloud-signed-out": {
-    "message": "在 AI 设置里用竹络账号登录后就能用云端助手。"
+    "message": "在 AI 设置登录竹络账号即可使用。"
   },
   "app.miaoke-account.title": {
     "message": "竹络账号"
   },
   "app.miaoke-account.description": {
-    "message": "用竹络国内账号登录，解锁云端 AI 助手，并在启动器里查看你名下的 API Key。"
+    "message": "登录后可用云端 AI 助手，并查看名下 API Key。"
   },
   "app.miaoke-account.sign-in": {
     "message": "用竹络账号登录"
   },
   "app.miaoke-account.sign-in-hint": {
-    "message": "会打开浏览器授权页，启动器在 127.0.0.1:8254 等回调，不用手动复制授权码。"
+    "message": "浏览器授权后自动返回，无需复制授权码。"
   },
   "app.miaoke-account.sign-out": {
     "message": "退出登录"
@@ -22122,13 +22122,13 @@
     "message": "我的 API Key"
   },
   "app.miaoke-account.keys-empty": {
-    "message": "还没有 Key，可以去用户中心新建。"
+    "message": "暂无 Key，可在账号中心新建。"
   },
   "app.miaoke-account.key-meta": {
-    "message": "权限：{scopes} · 创建于 {created}"
+    "message": "权限 {scopes} · {created}"
   },
   "app.miaoke-account.manage": {
-    "message": "去用户中心管理"
+    "message": "账号中心"
   },
   "app.miaoke-account.load-failed": {
     "message": "读取账号信息失败。"
@@ -22140,7 +22140,7 @@
     "message": "读取 Key 列表失败：{error}"
   },
   "app.miaoke-account.ai-unlocked": {
-    "message": "这个账号已解锁云端 AI 助手。"
+    "message": "云端 AI 已解锁"
   },
   "companion.dismiss": {
     "message": "我熟悉了，别再自动打开"

@@ -39,14 +39,12 @@ const messages = defineMessages({
     title: { id: 'app.miaoke-account.title', defaultMessage: 'ChronLink account' },
     description: {
         id: 'app.miaoke-account.description',
-        defaultMessage:
-            'Sign in with a ChronLink account to unlock the cloud AI helper and manage your API keys from the launcher.',
+        defaultMessage: 'Sign in to use the cloud AI helper and see your API keys.',
     },
     signIn: { id: 'app.miaoke-account.sign-in', defaultMessage: 'Sign in with ChronLink' },
     signInHint: {
         id: 'app.miaoke-account.sign-in-hint',
-        defaultMessage:
-            'A browser window opens; the launcher waits for the callback on 127.0.0.1:8254.',
+        defaultMessage: 'The browser returns to the launcher automatically.',
     },
     signOut: { id: 'app.miaoke-account.sign-out', defaultMessage: 'Sign out' },
     reload: { id: 'app.miaoke-account.reload', defaultMessage: 'Refresh account' },
@@ -55,13 +53,13 @@ const messages = defineMessages({
     keysTitle: { id: 'app.miaoke-account.keys-title', defaultMessage: 'Your API keys' },
     keysEmpty: {
         id: 'app.miaoke-account.keys-empty',
-        defaultMessage: 'No keys yet. Create one in the account center.',
+        defaultMessage: 'No keys yet — create one in the account center.',
     },
     keyMeta: {
         id: 'app.miaoke-account.key-meta',
-        defaultMessage: 'Scopes: {scopes} · Created {created}',
+        defaultMessage: '{scopes} · {created}',
     },
-    manage: { id: 'app.miaoke-account.manage', defaultMessage: 'Manage in account center' },
+    manage: { id: 'app.miaoke-account.manage', defaultMessage: 'Account center' },
     loadFailed: {
         id: 'app.miaoke-account.load-failed',
         defaultMessage: 'Could not load account information.',
@@ -76,7 +74,7 @@ const messages = defineMessages({
     },
     aiAvailable: {
         id: 'app.miaoke-account.ai-unlocked',
-        defaultMessage: 'Cloud AI helper is ready for this account.',
+        defaultMessage: 'Cloud AI unlocked',
     },
 })
 
