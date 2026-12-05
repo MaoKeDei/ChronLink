@@ -386,6 +386,21 @@ fn main() {
                     ),
             )
             .plugin(
+                "miaoke",
+                InlinedPlugin::new()
+                    .commands(&[
+                        "miaoke_login",
+                        "miaoke_account",
+                        "miaoke_keys",
+                        "miaoke_logout",
+                        "miaoke_site_url",
+                        "miaoke_ai_chat",
+                    ])
+                    .default_permission(
+                        DefaultPermissionRule::AllowAllCommands,
+                    ),
+            )
+            .plugin(
                 "cache",
                 InlinedPlugin::new()
                     .commands(&[
