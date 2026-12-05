@@ -89,7 +89,6 @@ pub(crate) mod db_backup;
 mod legacy_converter;
 
 pub mod account_sync;
-pub mod miaoke_account;
 pub(crate) mod accounts;
 pub mod attached_world_data;
 pub(crate) mod content_store;
