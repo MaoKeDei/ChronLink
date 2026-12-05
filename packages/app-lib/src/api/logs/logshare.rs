@@ -303,6 +303,20 @@ async fn prepare_upload(instance_id: &str) -> crate::Result<UploadBody> {
     } else {
         Vec::new()
     };
+    if combined.trim().is_empty()
+        && files.iter().all(|file| file.content.trim().is_empty())
+    {
+        tracing::warn!(
+            instance_id,
+            "No crash log content collected; skipping LogShare upload"
+        );
+        return Err(crate::ErrorKind::OtherError(
+            "没有可上传的日志内容：这次没有崩溃日志，或日志目录为空"
+                .to_string(),
+        )
+        .into());
+    }
+
     Ok(UploadBody {
         content: files.is_empty().then_some(combined),
         files,
