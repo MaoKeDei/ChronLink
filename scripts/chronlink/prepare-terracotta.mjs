@@ -15,7 +15,7 @@ import { app, root, sha256 } from './desktop-build-utils.mjs'
 export const TERRACOTTA_VERSION = '0.4.2'
 
 const PINNED_SHA256 = {
-    'windows-x86_64': '07ebe139e3ca5f74576e58b96ee59abdfbe148d3f1a49bfdca8b6f70745f0',
+    'windows-x86_64': '07ebe139e3ca5f74576e58b1a96efe59abdfbe148d3f1a49bfdca8b6f70745f0',
 }
 
 const GITEE = 'https://gitee.com/burningtnt/Terracotta/releases/download'
