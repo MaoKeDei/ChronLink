@@ -398,9 +398,13 @@ pub(crate) const MODRINTH_DATA_PREFIX: &str = "/data/";
 pub(crate) const MODRINTH_RETIRED_CDN_HOST: &str = "cdn-alt.modrinth.com";
 pub(crate) const MOJANG_LWJGL_PATH: &str = "https://libraries.minecraft.net/org/lwjgl/lwjgl/lwjgl-platform/2.9.4-nightly-20150209/";
 pub(crate) const NEOFORGE_MAVEN: &str = "https://maven.neoforged.net/releases";
+pub(crate) const NEOFORGED_FORGECDN_BASE_URL: &str =
+    "https://neoforged.forgecdn.net";
 pub(crate) const QUILT_MAVEN: &str =
     "https://maven.quiltmc.org/repository/release";
 pub(crate) const SPONGE_MAVEN: &str = "https://repo.spongepowered.org/maven";
+pub(crate) const TENCENT_MAVEN_BASE_URL: &str =
+    "https://mirrors.cloud.tencent.com";
 pub(crate) const TIANPAO_RETIRED_HOST: &str = "mod.tianpao.top";
 
 /// Protocol identifiers, diagnostic reasons and error text.

@@ -14,10 +14,11 @@ use crate::util::download::constants::{
     FETCH_PISTON_DATA_MOJANG_COM, FETCH_RELEASES, FETCH_REPO_MAVEN_APACHE_ORG,
     FETCH_REPO1_MAVEN_ORG, FETCH_RESOURCES_DOWNLOAD_MINECRAFT_NET,
     HTTPS_SCHEME, MCIM_BASE_URL, MCIM_CURSEFORGE_PREFIX, MCIM_MODRINTH_PREFIX,
-    MODRINTH_API_HOST, MODRINTH_API_V2_PREFIX,
+    MODRINTH_API_HOST, MODRINTH_API_V2_PREFIX, NEOFORGED_FORGECDN_BASE_URL,
     RETIRED_SOURCES_MEDIA_FORGECDN_NET, ROUTE_POLICY_LAUNCHERMETA_MOJANG_COM,
     ROUTE_POLICY_MAVEN_FABRICMC_NET, ROUTE_POLICY_MAVEN_MINECRAFTFORGE_NET,
     ROUTE_POLICY_MAVEN_NEOFORGED_NET, ROUTE_POLICY_PISTON_META_MOJANG_COM,
+    TENCENT_MAVEN_BASE_URL,
 };
 use crate::util::download::route_health::{ROUTE_HEALTH, RouteHealth};
 use crate::util::download::{
@@ -292,6 +293,15 @@ pub(crate) fn explicit_mirror_routes(
                 ),
                 DownloadRouteSource::Aliyun,
             );
+            push_mirror(
+                &mut routes,
+                TENCENT_MAVEN_BASE_URL,
+                format!(
+                    "/nexus/repository/maven-public{}",
+                    path.trim_start_matches("/maven2")
+                ),
+                DownloadRouteSource::Alternate,
+            );
         }
         ROUTE_POLICY_MAVEN_MINECRAFTFORGE_NET
         | ROUTE_POLICY_MAVEN_FABRICMC_NET => {
@@ -318,6 +328,12 @@ pub(crate) fn explicit_mirror_routes(
                 BMCLAPI_BASE_URL,
                 format!("/maven/{}", path.trim_start_matches("/releases/")),
                 DownloadRouteSource::Bmclapi,
+            );
+            push_mirror(
+                &mut routes,
+                NEOFORGED_FORGECDN_BASE_URL,
+                path.to_string(),
+                DownloadRouteSource::Alternate,
             );
         }
         FETCH_META_FABRICMC_NET => {

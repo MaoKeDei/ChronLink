@@ -312,15 +312,21 @@ fn maven_central_libraries_mirror_to_aliyun_with_official_fallback() {
         ResourceClass::MinecraftLibrary,
         crate::state::DownloadSourceMode::MirrorPreferred,
     );
-    assert_eq!(routes.len(), 2);
+    assert_eq!(routes.len(), 3);
     assert_eq!(
         routes[0].url,
         "https://maven.aliyun.com/repository/public/org/javassist/javassist/3.30.2-GA/javassist-3.30.2-GA.jar"
     );
     assert!(routes[0].is_mirror);
 
-    assert_eq!(routes[1].url, source);
-    assert!(!routes[1].is_mirror);
+    assert_eq!(
+        routes[1].url,
+        "https://mirrors.cloud.tencent.com/nexus/repository/maven-public/org/javassist/javassist/3.30.2-GA/javassist-3.30.2-GA.jar"
+    );
+    assert!(routes[1].is_mirror);
+
+    assert_eq!(routes[2].url, source);
+    assert!(!routes[2].is_mirror);
 
     let official_only = resolve_download_routes_for(
         source,
@@ -428,14 +434,19 @@ fn maven_central_routes_mirror_to_aliyun_with_official_fallback() {
             ResourceClass::MinecraftLibrary,
             crate::state::DownloadSourceMode::MirrorPreferred,
         );
-        assert_eq!(routes.len(), 2);
+        assert_eq!(routes.len(), 3);
         assert_eq!(routes[0].source, DownloadRouteSource::Aliyun);
         assert!(routes[0].is_mirror);
         assert!(routes[0]
             .url
             .starts_with("https://maven.aliyun.com/repository/public/com/example/library/1/library-1.jar"));
-        assert_eq!(routes[1].url, source);
-        assert_eq!(routes[1].source, DownloadRouteSource::Official);
+        assert_eq!(routes[1].source, DownloadRouteSource::Alternate);
+        assert!(routes[1].is_mirror);
+        assert!(routes[1].url.starts_with(
+            "https://mirrors.cloud.tencent.com/nexus/repository/maven-public/com/example/library/1/library-1.jar"
+        ));
+        assert_eq!(routes[2].url, source);
+        assert_eq!(routes[2].source, DownloadRouteSource::Official);
     }
 
     let unmatched = resolve_download_routes_for(
