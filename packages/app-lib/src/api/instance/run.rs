@@ -8,7 +8,7 @@ use tokio::process::Command;
 
 pub use crate::launcher::jvm_args::{GcLaunchIntent, GcLaunchReport};
 
-const DEFAULT_LAUNCH_PREPARATION_TIMEOUT: u64 = 60;
+const DEFAULT_LAUNCH_PREPARATION_TIMEOUT: u64 = 180;
 const MIN_LAUNCH_PREPARATION_TIMEOUT: u64 = 30;
 const MAX_LAUNCH_PREPARATION_TIMEOUT: u64 = 600;
 
