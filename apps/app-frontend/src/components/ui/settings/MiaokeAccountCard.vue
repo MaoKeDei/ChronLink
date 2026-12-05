@@ -196,7 +196,7 @@ onMounted(async () => {
         </div>
 
         <div v-else-if="!signedIn" class="miaoke-account-signin">
-            <Button type="colored" color="brand" :disabled="busy" @click="signIn">
+            <Button class="miaoke-cta" type="base" :disabled="busy" @click="signIn">
                 <SpinnerIcon v-if="busy" class="animate-spin" />
                 <UserIcon v-else class="size-4" />
                 <span>{{ formatMessage(messages.signIn) }}</span>
@@ -298,6 +298,19 @@ onMounted(async () => {
     display: grid;
     place-items: center;
     padding: 1rem 0;
+}
+
+/* 主按钮用主题粉 #FFF0F3：设计系统的 ButtonType 没有粉色一档，
+ * 这里只覆写这一个按钮，不往 @modrinth/ui 里加全局类型。 */
+:deep(.miaoke-cta) {
+    background: #fff0f3;
+    border-color: #ecd2db;
+    box-shadow: none;
+    color: var(--color-contrast);
+}
+
+:deep(.miaoke-cta:hover:not(:disabled)) {
+    background: #ffe6ec;
 }
 
 .miaoke-account-signin {
