@@ -22046,6 +22046,66 @@
   "companion.model-off": {
     "message": "No AI model yet · set one up"
   },
+  "companion.cloud-on": {
+    "message": "Answered by ChronLink cloud"
+  },
+  "companion.cloud-rate-limited": {
+    "message": "The cloud helper is busy (about 20 questions per minute). Wait a moment and ask again."
+  },
+  "companion.cloud-needs-reauth": {
+    "message": "This sign-in does not include AI access yet. Sign out and sign in again in AI settings."
+  },
+  "companion.cloud-signed-out": {
+    "message": "Sign in with a ChronLink account in AI settings to use the cloud helper."
+  },
+  "app.miaoke-account.title": {
+    "message": "ChronLink account"
+  },
+  "app.miaoke-account.description": {
+    "message": "Sign in with a ChronLink account to unlock the cloud AI helper and see your API keys inside the launcher."
+  },
+  "app.miaoke-account.sign-in": {
+    "message": "Sign in with ChronLink"
+  },
+  "app.miaoke-account.sign-in-hint": {
+    "message": "A browser window opens; the launcher waits for the callback on 127.0.0.1:8254, no code copying needed."
+  },
+  "app.miaoke-account.sign-out": {
+    "message": "Sign out"
+  },
+  "app.miaoke-account.reload": {
+    "message": "Refresh account"
+  },
+  "app.miaoke-account.signed-in-as": {
+    "message": "Signed in as {name}"
+  },
+  "app.miaoke-account.score": {
+    "message": "Points: {score}"
+  },
+  "app.miaoke-account.keys-title": {
+    "message": "Your API keys"
+  },
+  "app.miaoke-account.keys-empty": {
+    "message": "No keys yet. Create one in the account center."
+  },
+  "app.miaoke-account.key-meta": {
+    "message": "Scopes: {scopes} · Created {created}"
+  },
+  "app.miaoke-account.manage": {
+    "message": "Manage in account center"
+  },
+  "app.miaoke-account.load-failed": {
+    "message": "Could not load account information."
+  },
+  "app.miaoke-account.login-failed": {
+    "message": "Sign-in failed: {error}"
+  },
+  "app.miaoke-account.keys-failed": {
+    "message": "Could not load keys: {error}"
+  },
+  "app.miaoke-account.ai-unlocked": {
+    "message": "Cloud AI helper is ready for this account."
+  },
   "companion.dismiss": {
     "message": "I know my way around, stop opening this"
   },

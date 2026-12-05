@@ -6,7 +6,7 @@
  * 一次；老玩家永远只在主动点击时才看到它。
  */
 import { list } from '@/helpers/instance'
-import { invoke } from '@/helpers/invoke'
+import { invoke, isTauri } from '@/helpers/invoke'
 import { get_java_versions } from '@/helpers/jre'
 
 const STORAGE_KEY = 'chronlink-companion-v1'
@@ -253,4 +253,21 @@ export async function buildCompanionContext(extra: string[] = []): Promise<strin
     lines.push(`界面语言：${typeof navigator !== 'undefined' ? navigator.language : '未知'}`)
     lines.push(...extra)
     return lines.join('\n')
+}
+
+/** 竹络账号是否已登录（登录后才有云端 AI 额度）。 */
+export async function miaokeCloudAvailable(): Promise<boolean> {
+    if (!isTauri()) return false
+    try {
+        const profile = await invoke<{ signedIn?: boolean }>('plugin:miaoke|miaoke_account')
+        return Boolean(profile?.signedIn)
+    } catch {
+        return false
+    }
+}
+
+/** 没有本地模型时，用竹络账号的云端额度回答。 */
+export async function askMiaokeCloud(prompt: string): Promise<string> {
+    const reply = await invoke<{ answer: string }>('plugin:miaoke|miaoke_ai_chat', { prompt })
+    return reply.answer
 }

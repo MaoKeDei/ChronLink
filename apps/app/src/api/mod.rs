@@ -14,6 +14,7 @@ pub mod logs;
 pub mod mcarchive;
 pub mod mcp;
 pub mod metadata;
+pub mod miaoke_account;
 pub mod minecraft_skins;
 pub mod mod_translation;
 pub mod multiplayer;
