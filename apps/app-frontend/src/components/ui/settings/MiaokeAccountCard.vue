@@ -175,15 +175,16 @@ onMounted(async () => {
             </div>
             <div v-if="signedIn" class="flex items-center gap-2">
                 <Button
-                    type="icon-only"
-                    size="small"
-                    :aria-label="formatMessage(messages.reload)"
+                    icon-only
+                    type="quiet"
+                    size="sm"
+                    :label="formatMessage(messages.reload)"
                     :disabled="busy"
                     @click="fetchProfile"
                 >
                     <RefreshCwIcon class="size-4" />
                 </Button>
-                <Button type="outlined" size="small" :disabled="busy" @click="signOut">
+                <Button type="outlined" size="sm" :disabled="busy" @click="signOut">
                     <LogOutIcon class="size-4" />
                     <span>{{ formatMessage(messages.signOut) }}</span>
                 </Button>
@@ -197,7 +198,7 @@ onMounted(async () => {
         </div>
 
         <div v-else-if="!signedIn" class="miaoke-account-signin">
-            <Button type="standard" :disabled="busy" @click="signIn">
+            <Button type="colored" color="brand" :disabled="busy" @click="signIn">
                 <SpinnerIcon v-if="busy" class="animate-spin" />
                 <UserIcon v-else class="size-4" />
                 <span>{{ formatMessage(messages.signIn) }}</span>
@@ -219,7 +220,7 @@ onMounted(async () => {
             </div>
 
             <div class="miaoke-account-chips">
-                <TagItem v-for="scope in scopeChips" :key="scope" :label="scope" />
+                <TagItem v-for="scope in scopeChips" :key="scope">{{ scope }}</TagItem>
             </div>
 
             <Admonition v-if="scopeChips.includes('ai.invoke')" type="success">
@@ -247,7 +248,7 @@ onMounted(async () => {
                 </ul>
             </div>
 
-            <Button type="outlined" size="small" @click="openAccountCenter">
+            <Button type="outlined" size="sm" @click="openAccountCenter">
                 <span>{{ formatMessage(messages.manage) }}</span>
             </Button>
         </div>
