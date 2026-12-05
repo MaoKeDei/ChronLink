@@ -1,11 +1,10 @@
 <script setup lang="ts">
-import { LogOutIcon, RefreshCwIcon, UserIcon } from '@modrinth/assets'
+import { LogOutIcon, RefreshCwIcon, SpinnerIcon, UserIcon } from '@modrinth/assets'
 import {
     Admonition,
     Button,
     defineMessages,
     injectNotificationManager,
-    SpinnerIcon,
     TagItem,
     useVIntl,
 } from '@modrinth/ui'
