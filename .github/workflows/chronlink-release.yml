@@ -66,7 +66,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          node --test scripts/chronlink/release-policy.test.mjs scripts/chronlink/windows-package-architecture.test.mjs
+          node --test scripts/chronlink/release-policy.test.mjs scripts/chronlink/desktop-build-utils.test.mjs scripts/chronlink/windows-package-architecture.test.mjs
           node --test scripts/chronlink/set-version.test.mjs
           node --test scripts/chronlink/update-manifest.test.mjs scripts/chronlink/finalize-github-release.test.mjs scripts/chronlink/publish-update-server.test.mjs scripts/chronlink/cnb-release.test.mjs scripts/chronlink/create-website-release-metadata.test.mjs
           node scripts/chronlink/create-update-server-catalog.test.mjs
@@ -132,8 +132,7 @@ jobs:
     runs-on: ${{ matrix.runner }}
     env:
       SQLX_OFFLINE: true
-      # thin LTO：比 fat 体积大一点，编译时间少约四成。
-      CARGO_PROFILE_RELEASE_LTO: 'thin'
+      # LTO 档位由 setup-desktop-rust 按 tag 决定：补丁版 off，其余 thin。
     steps:
       - name: Checkout code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 
-import { isExcludedRelease, selectLatestStableRelease } from './release-policy.mjs'
+import { isExcludedRelease, isPatchRelease, selectLatestStableRelease } from './release-policy.mjs'
 
 test('only the temporary test tag is excluded', () => {
     assert.equal(isExcludedRelease('v1.9.9'), true)
@@ -24,4 +24,13 @@ test('latest stable selection skips the test release, drafts and prereleases', (
 test('a subsequent official stable release remains eligible', () => {
     const release = { tag_name: 'v1.9.10', draft: false, prerelease: false }
     assert.equal(selectLatestStableRelease([release]), release)
+})
+
+test('only patch releases may drop LTO', () => {
+    for (const tag of ['v1.12.1', 'v1.12.10', 'v1.12.1-beta.2']) {
+        assert.equal(isPatchRelease(tag), true, tag)
+    }
+    for (const tag of ['v1.12.0', 'v2.0.0', 'v1.12.0-beta.1', 'main', '']) {
+        assert.equal(isPatchRelease(tag), false, tag)
+    }
 })

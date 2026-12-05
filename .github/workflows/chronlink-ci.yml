@@ -73,7 +73,7 @@ jobs:
           node --test scripts/chronlink/rust-coverage.test.mjs
           node --test scripts/chronlink/check-db-test-isolation.test.mjs
           node --test scripts/chronlink/release-policy.test.mjs
-          node --test scripts/chronlink/set-version.test.mjs
+          node --test scripts/chronlink/set-version.test.mjs scripts/chronlink/desktop-build-utils.test.mjs
           node --test scripts/chronlink/update-manifest.test.mjs scripts/chronlink/finalize-github-release.test.mjs scripts/chronlink/publish-update-server.test.mjs scripts/chronlink/cnb-release.test.mjs scripts/chronlink/create-website-release-metadata.test.mjs
           node scripts/chronlink/create-update-server-catalog.test.mjs
           node scripts/chronlink/check-migrations.mjs --base "${MIGRATION_BASE_REF:-HEAD^}"

@@ -64,11 +64,30 @@ export function requireProfile(profile) {
     const lto = process.env.CARGO_PROFILE_RELEASE_LTO
     // fat LTO 在 4 核托管 runner 上要跑 100 分钟以上，发布档改用 thin：
     // 体积只比 fat 大几个百分点，编译时间能省四成左右。
-    if (profile === 'release' && lto !== 'true' && lto !== 'thin') {
+    // 补丁版（v1.12.1）允许彻底关掉 LTO：二进制大几 MB，换 Windows 编译
+    // 少三到五成时间；次版本和主版本仍然要求 thin。
+    if (profile === 'release' && !isPublishedLtoAllowed(lto)) {
         throw new Error(
-            'Published builds require CARGO_PROFILE_RELEASE_LTO=true (fat) or thin',
+            'Published builds require CARGO_PROFILE_RELEASE_LTO=true (fat) or thin; patch releases may use off',
         )
     }
+}
+
+/** The release tag the current build belongs to, if any. */
+function releaseTag() {
+    return process.env.RELEASE_TAG || process.env.GITHUB_REF_NAME || ''
+}
+
+/** Mirrors `isPatchRelease` in release-policy.mjs; duplicated so this module
+ *  stays standalone for the Blockbench packaging test's file copies. */
+function isPatchRelease(tag) {
+    const match = /^v(\d+)\.(\d+)\.(\d+)(?:[-+].*)?$/.exec(tag)
+    return Boolean(match && Number(match[3]) > 0)
+}
+
+function isPublishedLtoAllowed(lto) {
+    if (lto === 'true' || lto === 'thin') return true
+    return lto === 'off' && isPatchRelease(releaseTag())
 }
 
 export function requireFile(file) {

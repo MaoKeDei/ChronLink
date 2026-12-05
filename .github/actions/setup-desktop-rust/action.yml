@@ -45,7 +45,17 @@ runs:
           done < <(rustup toolchain list --quiet)
         fi
         case "$BUILD_PROFILE" in
-          release) echo 'CARGO_PROFILE_RELEASE_LTO=thin' >> "$GITHUB_ENV" ;;
+          release)
+            # 补丁版（v1.12.1）关掉 LTO 换更短的 Windows 编译；次版本和
+            # 主版本（v1.12.0、v2.0.0）仍用 thin，与
+            # scripts/chronlink/desktop-build-utils.mjs 的发行档校验一致。
+            release_tag="${RELEASE_TAG:-${GITHUB_REF_NAME:-}}"
+            if [[ "$release_tag" =~ ^v[0-9]+\.[0-9]+\.[1-9] ]]; then
+              echo 'CARGO_PROFILE_RELEASE_LTO=off' >> "$GITHUB_ENV"
+            else
+              echo 'CARGO_PROFILE_RELEASE_LTO=thin' >> "$GITHUB_ENV"
+            fi
+            ;;
           ci) ;;
           *) echo 'Unsupported desktop profile' >&2; exit 1 ;;
         esac
