@@ -44,8 +44,11 @@ function extractTarGz(archive) {
     fs.writeFileSync(archiveFile, archive)
     const outDir = path.join(workdir, 'out')
     fs.mkdirSync(outDir, { recursive: true })
-    const result = spawnSync('tar', ['-xzf', archiveFile, '-C', outDir], {
+    // Windows 上如果传绝对路径（D:\\...），Git Bash 的 GNU tar 会把盘符当成远程主机。
+    // 改成在 workdir 里用相对文件名解包，bsdtar / GNU tar 都适用。
+    const result = spawnSync('tar', ['-xzf', path.basename(archiveFile), '-C', path.basename(outDir)], {
         encoding: 'utf8',
+        cwd: workdir,
     })
     if (result.status !== 0)
         throw new Error(`tar failed (${result.status}): ${result.stderr ?? ''}`)
