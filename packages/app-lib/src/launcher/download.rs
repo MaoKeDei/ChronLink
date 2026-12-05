@@ -8,6 +8,7 @@ use crate::install::{
 use crate::instance::QuickPlayType;
 use crate::launcher::parse_rules;
 use crate::launcher::version_json::parse_version_json;
+use crate::util::download::constants::BMCLAPI_BASE_URL;
 use crate::util::download::constants::DERIVED_VERSION_CACHE_FORMAT;
 use crate::util::download::constants::FABRIC_MAVEN;
 use crate::util::download::constants::FORGE_MAVEN;
@@ -1222,67 +1223,89 @@ pub async fn download_version_info(
         {
             Ok(info) => info,
             Err(primary_error) => {
-                tracing::warn!(
-                    minecraft_version = %version.id,
-                    url = %version.url,
-                    error = %primary_error,
-                    "Version metadata failed; looking up the Mojang fallback"
-                );
-                let manifest: d::minecraft::VersionManifest = match fetch_json(
+                // launcher-meta.modrinth.com has no mainland mirror. A stalled
+                // request there burns the whole launch-preparation budget, so
+                // ask BMCLAPI (which mirrors the same per-version JSON) before
+                // walking the Mojang fallback.
+                let mirror_url =
+                    format!("{BMCLAPI_BASE_URL}/version/{}/json", version.id);
+                let mirror_result = fetch_json::<GameVersionInfo>(
                     Method::GET,
-                    d::minecraft::VERSION_MANIFEST_URL,
+                    &mirror_url,
                     None,
                     None,
                     None,
                     &st.api_semaphore,
                 )
-                .await
-                {
-                    Ok(manifest) => manifest,
-                    Err(error) => {
+                .await;
+                match mirror_result {
+                    Ok(info) => info,
+                    Err(mirror_error) => {
                         tracing::warn!(
                             minecraft_version = %version.id,
-                            error = %error,
-                            "Mojang manifest fallback failed"
+                            url = %version.url,
+                            error = %primary_error,
+                            mirror_error = %mirror_error,
+                            "Version metadata failed; looking up the Mojang fallback"
                         );
-                        return Err(primary_error);
-                    }
-                };
-                let Some(fallback_version) = manifest
-                    .versions
-                    .into_iter()
-                    .find(|candidate| candidate.id == version.id)
-                else {
-                    return Err(primary_error);
-                };
-                if fallback_version.url == version.url {
-                    return Err(primary_error);
-                }
-                if let Some(reporter) = reporter {
-                    reporter
-                        .set_context(
-                            InstallErrorContext::new(
-                                "download Minecraft version metadata",
+                        let manifest: d::minecraft::VersionManifest =
+                            match fetch_json(
+                                Method::GET,
+                                d::minecraft::VERSION_MANIFEST_URL,
+                                None,
+                                None,
+                                None,
+                                &st.api_semaphore,
                             )
-                            .minecraft_version(version.id.clone())
-                            .urls(vec![
-                                version.url.clone(),
-                                fallback_version.url.clone(),
-                            ])
-                            .target_path(path.display().to_string())
-                            .build(),
+                            .await
+                            {
+                                Ok(manifest) => manifest,
+                                Err(error) => {
+                                    tracing::warn!(
+                                        minecraft_version = %version.id,
+                                        error = %error,
+                                        "Mojang manifest fallback failed"
+                                    );
+                                    return Err(primary_error);
+                                }
+                            };
+                        let Some(fallback_version) = manifest
+                            .versions
+                            .into_iter()
+                            .find(|candidate| candidate.id == version.id)
+                        else {
+                            return Err(primary_error);
+                        };
+                        if fallback_version.url == version.url {
+                            return Err(primary_error);
+                        }
+                        if let Some(reporter) = reporter {
+                            reporter
+                                .set_context(
+                                    InstallErrorContext::new(
+                                        "download Minecraft version metadata",
+                                    )
+                                    .minecraft_version(version.id.clone())
+                                    .urls(vec![
+                                        version.url.clone(),
+                                        fallback_version.url.clone(),
+                                    ])
+                                    .target_path(path.display().to_string())
+                                    .build(),
+                                )
+                                .await?;
+                        }
+                        fetch_json(
+                            Method::GET,
+                            &fallback_version.url,
+                            Some(&fallback_version.sha1),
+                            None,
+                            None,
+                            &st.api_semaphore,
                         )
-                        .await?;
+                        .await?
+                    }
                 }
-                fetch_json(
-                    Method::GET,
-                    &fallback_version.url,
-                    Some(&fallback_version.sha1),
-                    None,
-                    None,
-                    &st.api_semaphore,
-                )
-                .await?
             }
         };
 
