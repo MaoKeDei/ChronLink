@@ -263,7 +263,7 @@ onMounted(async () => {
     padding: 1rem;
     border: 1px solid var(--color-divider);
     border-radius: var(--radius-md);
-    background: var(--color-raised-bg);
+    background: var(--color-super-raised-bg);
 }
 
 .miaoke-account-header {
@@ -324,7 +324,7 @@ onMounted(async () => {
 .miaoke-account-avatar {
     width: 2.5rem;
     height: 2.5rem;
-    border-radius: var(--radius-full);
+    border-radius: var(--radius-max);
     object-fit: cover;
     border: 1px solid var(--color-divider);
 }
