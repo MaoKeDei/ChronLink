@@ -47,6 +47,7 @@ pub mod files;
 pub mod fonts;
 pub mod resources;
 pub mod worlds;
+pub mod worldtrim;
 
 mod oauth_utils;
 mod search_cancellation;

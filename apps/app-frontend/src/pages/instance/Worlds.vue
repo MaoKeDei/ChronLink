@@ -24,6 +24,17 @@
         :instance-path="instancePath"
         :worlds="singleplayerBackupWorlds"
     />
+    <WorldTrimModal ref="worldTrimModal" :instance-id="instance.id" />
+    <div class="flex items-center justify-between gap-3 rounded-lg border border-[var(--color-divider)] px-3 py-2 mb-4">
+        <div class="text-sm text-secondary">
+            <span class="font-medium text-primary">区块清理</span>
+            · 按区块最后保存时间删除长期未更新的区块，释放存档体积
+        </div>
+        <Button type="outlined" class="!h-9 flex items-center gap-2 shrink-0" @click="worldTrimModal?.show()"
+            ><TrashIcon class="size-4" />
+            <span>打开区块清理</span>
+        </Button>
+    </div>
     <ReadyTransition :pending="worldsReadyPending">
         <div v-if="dedupedWorlds.length > 0" class="flex flex-col gap-4">
             <div class="flex flex-wrap items-center gap-2">
@@ -201,6 +212,7 @@ import {
     PlusIcon,
     RefreshCwIcon,
     SearchIcon,
+    TrashIcon,
     WorldIcon,
 } from '@modrinth/assets'
 import {
@@ -224,6 +236,7 @@ import { useRoute, useRouter } from 'vue-router'
 import type ContextMenu from '@/components/ui/ContextMenu.vue'
 import AddServerModal from '@/components/ui/world/modal/AddServerModal.vue'
 import ConfirmRemoveWorldModal from '@/components/ui/world/modal/ConfirmRemoveWorldModal.vue'
+import WorldTrimModal from '@/components/ui/world/modal/WorldTrimModal.vue'
 import EditServerModal from '@/components/ui/world/modal/EditServerModal.vue'
 import WorldBackupsModal from '@/components/ui/world/WorldBackupsModal.vue'
 import WorldItem from '@/components/ui/world/WorldItem.vue'
@@ -326,6 +339,7 @@ const route = useRoute()
 const router = useRouter()
 
 const addServerModal = ref<InstanceType<typeof AddServerModal>>()
+const worldTrimModal = ref<InstanceType<typeof WorldTrimModal>>()
 const editServerModal = ref<InstanceType<typeof EditServerModal>>()
 const removeWorldModal = ref<InstanceType<typeof ConfirmRemoveWorldModal>>()
 

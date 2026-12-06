@@ -14,7 +14,7 @@ import { settingsHandlers } from './settings'
 import { skinHandlers } from './skins'
 import { tagHandlers } from './tags'
 import type { Handlers } from './types'
-import { worldHandlers } from './worlds'
+import { worldHandlers, worldTrimHandlers } from './worlds'
 
 const handlers: Handlers = {
     ...appHandlers,
@@ -31,6 +31,7 @@ const handlers: Handlers = {
     ...skinHandlers,
     ...tagHandlers,
     ...worldHandlers,
+    ...worldTrimHandlers,
 }
 
 const reported = new Set<string>()
