@@ -30,6 +30,95 @@ export const ANNOUNCEMENT_CHANGE_TYPES: readonly AnnouncementChangeType[] = [
 
 export const launcherAnnouncements: readonly LauncherAnnouncement[] = [
     {
+        id: 'launcher-1.12.1',
+        version: '1.12.1',
+        publishedAt: '2026-12-06',
+        title: {
+            'en-US': 'ChronLink 1.12.1: World Explorer bundled, cloud AI companion',
+            'zh-CN': '竹络 ChronLink 1.12.1：世界查看器随包、AI 伙伴云端授权',
+        },
+        changes: {
+            added: [
+                {
+                    'en-US':
+                        'The instance world page now has two entries: a delete-confirmed "Trim chunks" dialog and a "World Explorer" button. Both work before the game starts, so a bloated save can be inspected and slimmed down without launching it.',
+                    'zh-CN':
+                        '实例世界页新增两个入口：「区块清理」弹窗和「世界查看器」按钮。两者都能在启动游戏前使用，膨胀的存档可以先看清再瘦身。',
+                },
+                {
+                    'en-US':
+                        'World Explorer ships inside the installer (MC World Explorer 0.8.1, ~43 MB). It is extracted offline after a fixed SHA-256 check, so users on a slow or blocked network no longer need to download it separately; the online fallback only runs when the bundled package is missing.',
+                    'zh-CN':
+                        '世界查看器现在随安装包内置（MC World Explorer 0.8.1，约 43 MB）。安装后按固定 SHA-256 校验并离线解压，网络慢或被墙的用户不用再单独下载；只有内置包缺失时才回落到联网下载。',
+                },
+                {
+                    'en-US':
+                        'Chunk trimming backs up the whole region folder first, then rewrites each region into a .tmp file, verifies it and renames it. A failed run leaves the original save untouched, and the dialog refuses to work while the instance is running.',
+                    'zh-CN':
+                        '区块清理会先整档备份 region 目录，再逐个重写到 .tmp、校验后改名替换。中途失败不会动原存档；实例运行时会直接拒绝执行。',
+                },
+                {
+                    'en-US':
+                        'The AI companion can now sign in with a 竹络 account and use cloud quota, so players no longer have to configure a model provider themselves. Authorization uses OAuth 2.0 with PKCE (S256) and a 127.0.0.1 loopback callback; the launcher never holds a client secret.',
+                    'zh-CN':
+                        'AI 伙伴支持竹络账号登录并直接使用云端额度，玩家不用再自己配模型厂商。授权走 OAuth 2.0 + PKCE(S256) + 127.0.0.1 回环回调，启动器不持有 client secret。',
+                },
+                {
+                    'en-US':
+                        'Cloud AI covers both chat and image understanding. Access tokens live only in memory, the refresh token goes to the OS credential store, and a 401 refreshes once and retries; the old bring-your-own-model path stays as a fallback when nobody is signed in.',
+                    'zh-CN':
+                        '云端 AI 同时支持对话与识图。访问令牌只留内存，refresh token 进系统凭据库，遇到 401 会自动刷新一次并重试；未登录时仍保留原有的自配模型路径作为兜底。',
+                },
+                {
+                    'en-US':
+                        'The two AI implementations are merged: the beginner panel stays, and a "help me operate" switch now drives a controlled tool loop (read context, screenshot, navigate, click, type, key, scroll) with a second confirmation before destructive actions.',
+                    'zh-CN':
+                        '两套 AI 实现完成合并：保留新手引导面板，并新增「帮我操作」开关，接入受控工具循环（读上下文、截图、跳转、点击、输入、按键、滚动），破坏性操作前会二次确认。',
+                },
+            ],
+            changed: [
+                {
+                    'en-US':
+                        'The AI panel now shows the signed-in account and a sign-out action; quota-exhausted (429) and missing-permission (403) responses are turned into plain-language hints instead of raw status codes.',
+                    'zh-CN':
+                        'AI 面板会显示已登录账号与退出入口；额度用完（429）和权限缺失（403）都会翻成能看懂的中文提示，不再直接抛状态码。',
+                },
+                {
+                    'en-US':
+                        'World Explorer commands were renamed to worldview_status / worldview_open so they no longer collide with the existing seed-map helper; the launcher behaviour is unchanged.',
+                    'zh-CN':
+                        '世界查看器命令改名为 worldview_status / worldview_open，避免和已有的种子地图辅助命令重名；启动器行为不变。',
+                },
+            ],
+            fixed: [
+                {
+                    'en-US':
+                        'A scoped CSS selector containing a Tailwind arbitrary value broke the production Vite build; it has been removed, and the frontend now builds cleanly again.',
+                    'zh-CN':
+                        '世界弹窗里一个带 Tailwind 任意值的 scoped CSS 选择器会让生产构建直接失败，已移除，前端构建恢复正常。',
+                },
+                {
+                    'en-US':
+                        'New Tauri commands now carry tracing spans, so the IPC surface stays observable and account or path arguments are kept out of logs.',
+                    'zh-CN':
+                        '新增的 Tauri 命令补齐 tracing span，IPC 调用可被观测，同时账号和路径参数不会进日志。',
+                },
+                {
+                    'en-US':
+                        'Rust formatting, dependency ordering and the updater-feature build were corrected, so release and CI builds share the same warning-free path.',
+                    'zh-CN':
+                        'Rust 格式、依赖排序和 updater 特性下的编译都已修正，发布构建与 CI 走同一条无告警路径。',
+                },
+            ],
+        },
+        notes: {
+            'en-US':
+                'Cloud AI is rate limited to 20 requests per minute per account; long conversations can hit 429 and the panel backs off with a hint. Existing account tokens must be authorized once more to receive the ai.invoke scope.',
+            'zh-CN':
+                '云端 AI 按账号限流 20 次/分钟，长对话可能触发 429，面板会提示稍后再问。旧令牌需要重新授权一次才会带上 ai.invoke 权限。',
+        },
+    },
+    {
         id: 'launcher-1.12.0',
         version: '1.12.0',
         publishedAt: '2026-11-29',
