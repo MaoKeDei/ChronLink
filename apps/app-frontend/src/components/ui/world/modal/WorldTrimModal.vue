@@ -186,18 +186,20 @@ defineExpose({ show })
 <template>
     <NewModal ref="modal" header="区块清理（世界瘦身）" max-width="720px">
         <div class="flex flex-col gap-4">
-            <p class="text-sm text-secondary">
+            <p class="text-sm text-[var(--color-text-tertiary)]">
                 按区块时间戳统计并删除长期未更新的区块，只改 region 文件，不读 NBT，任何版本通用。
                 <b>执行前必定自动备份</b>，可一键还原。
             </p>
 
-            <div v-if="worlds.length === 0" class="text-sm text-secondary">
+            <div v-if="worlds.length === 0" class="text-sm text-[var(--color-text-tertiary)]">
                 这个实例没有可清理的单人存档。
             </div>
 
             <template v-else>
                 <div class="flex flex-col gap-2">
-                    <span class="text-xs font-medium text-secondary">选择世界</span>
+                    <span class="text-xs font-medium text-[var(--color-text-tertiary)]"
+                        >选择世界</span
+                    >
                     <div class="flex flex-wrap gap-2">
                         <button
                             v-for="w in worlds"
@@ -207,7 +209,7 @@ defineExpose({ show })
                             @click="selectWorld(w.name)"
                         >
                             <span class="font-medium">{{ w.name }}</span>
-                            <span class="text-xs text-secondary"
+                            <span class="text-xs text-[var(--color-text-tertiary)]"
                                 >{{ w.chunkCount }} 区块 · {{ fmtBytes(w.sizeBytes) }}</span
                             >
                         </button>
@@ -215,7 +217,9 @@ defineExpose({ show })
                 </div>
 
                 <div class="flex items-end gap-2 flex-wrap">
-                    <span class="text-xs font-medium text-secondary">保留最近</span>
+                    <span class="text-xs font-medium text-[var(--color-text-tertiary)]"
+                        >保留最近</span
+                    >
                     <button
                         v-for="p in presets"
                         :key="p"
@@ -244,14 +248,14 @@ defineExpose({ show })
                             <div class="text-lg font-semibold">
                                 {{ scanResult.matchedChunks.toLocaleString() }} 个区块可删
                             </div>
-                            <div class="text-xs text-secondary">
+                            <div class="text-xs text-[var(--color-text-tertiary)]">
                                 共 {{ scanResult.totalChunks.toLocaleString() }} 个 · 占
                                 {{ fmtRatio(scanResult.ratio) }} · 预计释放
                                 {{ fmtBytes(scanResult.matchedBytes) }}
                             </div>
                         </div>
                         <div class="text-right">
-                            <div class="text-xs text-secondary">世界体积</div>
+                            <div class="text-xs text-[var(--color-text-tertiary)]">世界体积</div>
                             <div class="font-medium">{{ fmtBytes(scanResult.totalBytes) }}</div>
                         </div>
                     </div>
@@ -286,11 +290,12 @@ defineExpose({ show })
                         </div>
                     </div>
 
-                    <div v-if="scanResult.regions.length" class="text-xs text-secondary">
+                    <div
+                        v-if="scanResult.regions.length"
+                        class="text-xs text-[var(--color-text-tertiary)]"
+                    >
                         命中集中在 {{ scanResult.regionCount }} 个 region 文件，最大的
-                        {{ scanResult.regions[0].region }}（{{
-                            scanResult.regions[0].matched
-                        }}
+                        {{ scanResult.regions[0].region }}（{{ scanResult.regions[0].matched }}
                         区块）
                     </div>
                 </div>
@@ -302,7 +307,7 @@ defineExpose({ show })
 
                 <div v-if="scanResult && scanResult.matchedChunks > 0" class="flex items-end gap-2">
                     <div class="flex flex-col gap-1 flex-1">
-                        <span class="text-xs text-secondary"
+                        <span class="text-xs text-[var(--color-text-tertiary)]"
                             >输入世界名 <b>{{ selected }}</b> 以确认（备份会自动创建）</span
                         >
                         <input
@@ -321,7 +326,7 @@ defineExpose({ show })
                         完成：删除 {{ applyResult.chunksRemoved }} 区块，释放
                         {{ fmtBytes(applyResult.bytesFreed) }}
                     </div>
-                    <div class="text-xs text-secondary break-all">
+                    <div class="text-xs text-[var(--color-text-tertiary)] break-all">
                         备份：{{ applyResult.backupDir }}
                     </div>
                     <div class="flex gap-2 mt-2 flex-wrap">
@@ -333,16 +338,19 @@ defineExpose({ show })
                             >用世界查看器看效果</Button
                         >
                     </div>
-                    <div v-if="viewerHint" class="text-xs text-secondary break-all">
+                    <div
+                        v-if="viewerHint"
+                        class="text-xs text-[var(--color-text-tertiary)] break-all"
+                    >
                         {{ viewerHint }}
                     </div>
                 </div>
 
-                <div v-if="restored !== null" class="text-xs text-secondary">
+                <div v-if="restored !== null" class="text-xs text-[var(--color-text-tertiary)]">
                     已还原 {{ restored }} 个文件。
                 </div>
 
-                <div class="text-xs text-secondary trim-viewer-note">
+                <div class="text-xs text-[var(--color-text-tertiary)] trim-viewer-note">
                     世界查看器由
                     <button class="trim-link" @click="openViewerSource()">
                         竹络维护的世界查看器
@@ -399,7 +407,7 @@ defineExpose({ show })
     height: 100%;
     background: var(--color-brand, #3b82f6);
 }
-.text-secondary {
+.text-[var(--color-text-tertiary)] {
     color: var(--color-secondary, #6b7280);
 }
 .text-red {

@@ -28,8 +28,8 @@
     <div
         class="flex items-center justify-between gap-3 rounded-lg border border-[var(--color-divider)] px-3 py-2 mb-4"
     >
-        <div class="text-sm text-secondary">
-            <span class="font-medium text-primary">区块清理</span>
+        <div class="text-sm text-[var(--color-text-tertiary)]">
+            <span class="font-medium text-[var(--color-text-default)]">区块清理</span>
             · 按区块最后保存时间删除长期未更新的区块，释放存档体积
         </div>
         <div class="flex items-center gap-2 shrink-0">
