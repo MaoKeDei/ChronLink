@@ -1159,6 +1159,7 @@ fn main() {
         .plugin(api::files::init())
         .plugin(api::fonts::init())
         .plugin(api::worlds::init())
+        .plugin(api::tools::init())
         .plugin(api::worldtrim::init())
         .plugin(api::world_explorer::init())
         .plugin(api::terracotta::init())

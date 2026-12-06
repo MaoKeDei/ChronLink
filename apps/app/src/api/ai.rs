@@ -1,5 +1,8 @@
 use crate::api::Result;
-use theseus::ai::companion::{self, CompanionMessage, CompanionModel};
+use theseus::ai::chat::ChatMessage;
+use theseus::ai::companion::{
+    self, CompanionMessage, CompanionModel, CompanionToolReply,
+};
 use theseus::ai::{
     self, AiModelUpdate, AiProviderConfigUpdate, AiProviderDefinition,
     AiProviderModel, AiSettings, AiState, OAuthDeviceCode, OAuthPollStatus,
@@ -23,6 +26,7 @@ pub fn init<R: tauri::Runtime>() -> tauri::plugin::TauriPlugin<R> {
             ai_disconnect_oauth,
             ai_companion_availability,
             ai_companion_ask,
+            ai_companion_tool_turn,
         ])
         .build()
 }
@@ -134,4 +138,17 @@ pub async fn ai_companion_ask(
     lang: String,
 ) -> Result<String> {
     Ok(companion::ask(history, context, lang).await?)
+}
+
+/// 带工具调用的伙伴回合。工具清单来自 `plugin:tools|tools_catalog`，
+/// 执行权留在 webview（用户确认后才置 full_access），Rust 只负责模型调用。
+#[tracing::instrument(skip_all, level = "info")]
+#[tauri::command]
+pub async fn ai_companion_tool_turn(
+    provider_id: String,
+    model_id: String,
+    messages: Vec<ChatMessage>,
+    tools: Vec<serde_json::Value>,
+) -> Result<CompanionToolReply> {
+    Ok(companion::tool_turn(&provider_id, &model_id, messages, tools).await?)
 }

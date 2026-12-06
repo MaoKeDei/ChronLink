@@ -1213,6 +1213,14 @@ fn main() {
                     ),
             )
             .plugin(
+                "tools",
+                InlinedPlugin::new()
+                    .commands(&["tools_catalog", "tools_call"])
+                    .default_permission(
+                        DefaultPermissionRule::AllowAllCommands,
+                    ),
+            )
+            .plugin(
                 "worldtrim",
                 InlinedPlugin::new()
                     .commands(&[

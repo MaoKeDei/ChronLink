@@ -144,6 +144,20 @@
                     </div>
                 </div>
 
+                <div class="companion-agent-row">
+                    <button
+                        type="button"
+                        class="companion-chip"
+                        :class="{ active: agentMode }"
+                        :aria-pressed="agentMode"
+                        @click="agentMode = !agentMode"
+                    >
+                        {{ agentMode ? '帮我操作：开' : '帮我操作：关' }}
+                    </button>
+                    <span v-if="agentMode" class="companion-agent-hint">
+                        开启后它会在启动器里代你点选，破坏性操作先弹确认
+                    </span>
+                </div>
                 <form class="companion-input-row" @submit.prevent="submit()">
                     <textarea
                         v-model="draft"
@@ -225,6 +239,7 @@ import { defineMessages, useVIntl } from '@modrinth/ui'
 import { computed, nextTick, onMounted, onUnmounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
 
+import { runAgentTask } from '@/companion/agent'
 import {
     companionTopicAnswerIds,
     companionTopicMessages,
@@ -398,6 +413,9 @@ const showNewbieBadge = ref(false)
 const scrollArea = ref<HTMLElement | null>(null)
 const mode = ref<CompanionMode | null>(null)
 const hidden = ref(false)
+const agentMode = ref(false)
+const agentStop = ref(false)
+const agentSteps = ref<string[]>([])
 const oobeStepId = ref<string | null>(null)
 
 const oobeTip = computed(() => {
@@ -443,6 +461,33 @@ async function askTopic(id: CompanionTopicId) {
     await askQuestion(formatMessage(topicTitle(id)))
 }
 
+async function runAgent(question: string) {
+    if (!model.value) return false
+    agentSteps.value = []
+    agentStop.value = false
+    const reply = await runAgentTask({
+        goal: question,
+        providerId: model.value.provider_id,
+        modelId: model.value.model_id,
+        allowFullAccess: false,
+        maxSteps: 12,
+        shouldStop: () => agentStop.value,
+        onEvent: (event) => {
+            if (event.type === 'tool_call') {
+                agentSteps.value.push(`· ${event.name}`)
+            } else if (event.type === 'blocked') {
+                agentSteps.value.push(`· ${event.name}：已阻止（${event.reason}）`)
+            }
+        },
+    })
+    if (agentSteps.value.length) {
+        pushAssistant(`${agentSteps.value.join('\n')}\n\n${reply.answer}`)
+    } else {
+        pushAssistant(reply.answer)
+    }
+    return true
+}
+
 async function askQuestion(question: string) {
     conversation.value.push({ role: 'user', content: question })
     pending.value = true
@@ -450,6 +495,10 @@ async function askQuestion(question: string) {
     scrollToBottom()
     try {
         if (!model.value) model.value = await getCompanionModel()
+        if (model.value && agentMode.value) {
+            const handled = await runAgent(question)
+            if (handled) return
+        }
         if (model.value) {
             const context = await buildCompanionContext()
             pushAssistant(await askCompanion(conversation.value.slice(-11), context, lang.value))
@@ -825,6 +874,21 @@ onUnmounted(() => {
     }
 }
 
+.companion-agent-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px 0;
+    flex-wrap: wrap;
+}
+.companion-agent-row .companion-chip.active {
+    border-color: var(--color-brand);
+    background: rgba(59, 130, 246, 0.1);
+}
+.companion-agent-hint {
+    font-size: 11px;
+    color: var(--color-text-tertiary);
+}
 .companion-input-row {
     display: flex;
     gap: 0.4rem;
