@@ -70,6 +70,7 @@ fn resolve_launcher<R: Runtime>(app: &AppHandle<R>) -> Option<PathBuf> {
     None
 }
 
+#[tracing::instrument(skip_all, level = "info")]
 #[tauri::command]
 pub async fn worldview_status<R: Runtime>(
     app: AppHandle<R>,
@@ -85,6 +86,7 @@ pub async fn worldview_status<R: Runtime>(
     })
 }
 
+#[tracing::instrument(skip_all, level = "info")]
 #[tauri::command]
 pub async fn worldview_open<R: Runtime>(
     app: AppHandle<R>,

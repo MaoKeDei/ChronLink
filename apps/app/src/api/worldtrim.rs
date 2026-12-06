@@ -348,6 +348,7 @@ fn copy_file(src: &Path, dst: &Path) -> Result<()> {
     Ok(())
 }
 
+#[tracing::instrument(skip_all, level = "info")]
 #[tauri::command]
 pub async fn world_trim_list<R: Runtime>(
     _app: AppHandle<R>,
@@ -395,6 +396,7 @@ pub async fn world_trim_list<R: Runtime>(
     Ok(out)
 }
 
+#[tracing::instrument(skip_all, level = "info")]
 #[tauri::command]
 pub async fn world_trim_scan<R: Runtime>(
     _app: AppHandle<R>,
@@ -421,6 +423,7 @@ fn safe_world_path(instance: &Path, world: &str) -> Result<PathBuf> {
     Ok(path)
 }
 
+#[tracing::instrument(skip_all, level = "info")]
 #[tauri::command]
 pub async fn world_trim_apply<R: Runtime>(
     _app: AppHandle<R>,
@@ -523,6 +526,7 @@ pub async fn world_trim_apply<R: Runtime>(
     })
 }
 
+#[tracing::instrument(skip_all, level = "info")]
 #[tauri::command]
 pub async fn world_trim_restore<R: Runtime>(
     _app: AppHandle<R>,

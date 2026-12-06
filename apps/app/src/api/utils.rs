@@ -25,6 +25,7 @@ use url::Url;
 /// the launcher's own error dialogs, a stuck download, a crash report. Taking
 /// the picture inside the app keeps working when the window is not focused and
 /// needs no OS-level permission prompt.
+#[tracing::instrument(skip_all, level = "info")]
 #[tauri::command]
 pub async fn capture_window_screenshot<R: Runtime>(
     app: tauri::AppHandle<R>,

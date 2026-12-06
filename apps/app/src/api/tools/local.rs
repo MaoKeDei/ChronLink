@@ -34,6 +34,7 @@ fn runtime(
 }
 
 /// Lists the registry entries that this local caller may offer to a model.
+#[tracing::instrument(skip_all, level = "info")]
 #[tauri::command]
 pub async fn tools_catalog(app: tauri::AppHandle) -> Result<Value, String> {
     let output = runtime(&app)?
@@ -49,6 +50,7 @@ pub async fn tools_catalog(app: tauri::AppHandle) -> Result<Value, String> {
 /// registry entry demands it; the runtime rejects the call when the flag does
 /// not match the entry. The webview must only pass `true` after an explicit
 /// user opt-in.
+#[tracing::instrument(skip_all, level = "info")]
 #[tauri::command]
 pub async fn tools_call(
     app: tauri::AppHandle,

@@ -177,6 +177,7 @@ async fn fetch_me(access_token: &str) -> Result<(i64, String), String> {
     Ok((uid, username))
 }
 
+#[tracing::instrument(skip_all, level = "info")]
 #[tauri::command]
 pub async fn miaoke_status(
     state: State<'_, MiaokeState>,
@@ -202,6 +203,7 @@ pub async fn miaoke_status(
     })
 }
 
+#[tracing::instrument(skip_all, level = "info")]
 #[tauri::command]
 pub async fn miaoke_login<R: Runtime>(
     app: AppHandle<R>,
@@ -256,6 +258,7 @@ pub async fn miaoke_login<R: Runtime>(
     })
 }
 
+#[tracing::instrument(skip_all, level = "info")]
 #[tauri::command]
 pub async fn miaoke_logout(
     state: State<'_, MiaokeState>,
@@ -533,6 +536,7 @@ pub struct ChatMessageInput {
     pub content: String,
 }
 
+#[tracing::instrument(skip_all, level = "info")]
 #[tauri::command]
 pub async fn miaoke_ai_chat(
     state: State<'_, MiaokeState>,
@@ -560,6 +564,7 @@ pub async fn miaoke_ai_chat(
     })
 }
 
+#[tracing::instrument(skip_all, level = "info")]
 #[tauri::command]
 pub async fn miaoke_ai_vision(
     state: State<'_, MiaokeState>,
