@@ -1,16 +1,22 @@
 {
   "bundle": {
-    "targets": ["nsis"],
+    "targets": [
+      "nsis"
+    ],
     "resources": {
       "resources/blockbench-skin": "resources/blockbench-skin",
       "resources/seed-map": "resources/seed-map",
       "../../packages/assets/file-icons/mrpack.ico": "resources/file-icons/mrpack.ico",
-      "../../packages/assets/file-icons/schem.ico": "resources/file-icons/schem.ico"
+      "../../packages/assets/file-icons/schem.ico": "resources/file-icons/schem.ico",
+      "resources/mcwe": "resources/mcwe"
     },
     "windows": {
       "nsis": {
         "installMode": "currentUser",
-        "languages": ["SimpChinese", "English"]
+        "languages": [
+          "SimpChinese",
+          "English"
+        ]
       }
     }
   }

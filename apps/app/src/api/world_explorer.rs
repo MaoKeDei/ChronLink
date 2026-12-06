@@ -15,6 +15,11 @@ const ZIP_URL: &str =
 const SHA_URL: &str =
     "https://github.com/MaoKeDei/MC-World-Explorer/releases/download/v0.8.1/MC-World-Explorer-0.8.1-windows-x64.zip.sha256";
 const TOOL_EXE: &str = "MC World Explorer.exe";
+/// 随安装包分发的离线包，相对资源目录；命中它就不再联网下载
+const BUNDLED_ZIP: &str =
+    "resources/mcwe/MC-World-Explorer-0.8.1-windows-x64.zip";
+const BUNDLED_SHA: &str =
+    "4ca31718e4479c725f53d032a2c3e2404cf9739c093d48037cfcea9f551727f6";
 
 pub fn init<R: Runtime>() -> tauri::plugin::TauriPlugin<R> {
     tauri::plugin::Builder::new("worldexplorer")
@@ -77,7 +82,8 @@ pub async fn world_explorer_status<R: Runtime>(
         path: path.map(|p| p.display().to_string()),
         platform: std::env::consts::OS.to_string(),
         supports_world_argument: false,
-        can_provision: cfg!(target_os = "windows"),
+        can_provision: cfg!(target_os = "windows")
+            || bundled_zip(&app).is_some(),
     })
 }
 
@@ -138,12 +144,52 @@ fn point_custom_saves(app_root: &Path, saves: &Path) -> std::io::Result<()> {
     std::fs::write(file, text)
 }
 
+fn bundled_zip<R: Runtime>(app: &AppHandle<R>) -> Option<PathBuf> {
+    let path = app.path().resource_dir().ok()?.join(BUNDLED_ZIP);
+    path.is_file().then_some(path)
+}
+
+/// 优先用安装包自带的离线包，校验固定摘要后解压，全程不联网
+async fn extract_bundle<R: Runtime>(
+    app: &AppHandle<R>,
+    zip: &Path,
+) -> Result<PathBuf> {
+    let dest = app
+        .path()
+        .app_data_dir()
+        .map_err(|e| fail(format!("无法定位应用数据目录：{e}")))?
+        .join("tools")
+        .join(TOOL_DIR);
+    if dest.join(TOOL_EXE).is_file() {
+        return Ok(dest.join(TOOL_EXE));
+    }
+    let bytes =
+        std::fs::read(zip).map_err(|e| fail(format!("读取离线包失败：{e}")))?;
+    let actual = format!("{:x}", Sha256::digest(&bytes));
+    if actual != BUNDLED_SHA {
+        return Err(fail(format!(
+            "离线包校验失败（期望 {BUNDLED_SHA}，实际 {actual}），已放弃安装"
+        )));
+    }
+    let dest_clone = dest.clone();
+    tauri::async_runtime::spawn_blocking(move || {
+        extract_zip(&bytes, &dest_clone)
+    })
+    .await
+    .map_err(|e| fail(format!("解压任务失败：{e}")))?
+    .map_err(|e| fail(format!("解压世界查看器失败：{e}")))?;
+    Ok(dest.join(TOOL_EXE))
+}
+
 async fn provision<R: Runtime>(app: &AppHandle<R>) -> Result<PathBuf> {
     if !cfg!(target_os = "windows") {
         return Err(fail(format!(
             "世界查看器目前只随 Windows 版分发（当前平台 {}）",
             std::env::consts::OS
         )));
+    }
+    if let Some(zip) = bundled_zip(app) {
+        return extract_bundle(app, &zip).await;
     }
     let dest = app
         .path()

@@ -74,7 +74,7 @@ async function show() {
 
 async function openViewer() {
     if (!selected.value) return
-    viewerHint.value = viewerAvailable.value ? null : '首次使用需要准备世界查看器（约 40MB，仅一次）…'
+    viewerHint.value = viewerAvailable.value ? null : '首次使用会解压随包附带的查看器，不需要联网下载…'
     try {
         await openWorldExplorer(props.instanceId, selected.value)
         viewerHint.value = '已打开世界查看器，存档库定位到本实例的 saves；在里面选这个世界即可。'
