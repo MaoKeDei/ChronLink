@@ -144,6 +144,22 @@
                     </div>
                 </div>
 
+                <div v-if="!miaoke.loggedIn" class="companion-agent-row">
+                    <button
+                        type="button"
+                        class="companion-chip"
+                        :disabled="miaokeBusy"
+                        @click="loginMiaoke()"
+                    >
+                        {{ miaokeBusy ? '等待浏览器授权…' : '登录竹络账号用云端 AI' }}
+                    </button>
+                </div>
+                <div v-else class="companion-agent-row">
+                    <span class="companion-agent-hint">云端 AI · {{ miaoke.username }}</span>
+                    <button type="button" class="companion-chip" @click="logoutMiaoke()">
+                        退出
+                    </button>
+                </div>
                 <div class="companion-agent-row">
                     <button
                         type="button"
@@ -267,6 +283,13 @@ import {
 } from '@/helpers/companion'
 import { list } from '@/helpers/instance'
 import { isTauri } from '@/helpers/invoke'
+import {
+    miaokeChat,
+    miaokeLogin,
+    miaokeLogout,
+    type MiaokeStatus,
+    miaokeStatus,
+} from '@/helpers/miaoke'
 
 const { formatMessage, locale } = useVIntl()
 const router = useRouter()
@@ -413,6 +436,8 @@ const showNewbieBadge = ref(false)
 const scrollArea = ref<HTMLElement | null>(null)
 const mode = ref<CompanionMode | null>(null)
 const hidden = ref(false)
+const miaoke = ref<MiaokeStatus>({ loggedIn: false, username: null, uid: null })
+const miaokeBusy = ref(false)
 const agentMode = ref(false)
 const agentStop = ref(false)
 const agentSteps = ref<string[]>([])
@@ -433,7 +458,26 @@ async function toggle() {
 
 async function prepare() {
     completedSteps.value = loadCompanionPrefs().completedSteps
+    miaoke.value = await miaokeStatus()
     if (!model.value) model.value = await getCompanionModel()
+}
+
+async function loginMiaoke() {
+    if (miaokeBusy.value) return
+    miaokeBusy.value = true
+    try {
+        miaoke.value = await miaokeLogin()
+        pushAssistant(`已登录竹络账号 ${miaoke.value.username ?? ''}，可以直接用云端 AI 伙伴了。`)
+    } catch (error) {
+        pushAssistant(`登录没有完成：${String(error)}`)
+    } finally {
+        miaokeBusy.value = false
+    }
+}
+
+async function logoutMiaoke() {
+    await miaokeLogout()
+    miaoke.value = { loggedIn: false, username: null, uid: null }
 }
 
 function toggleStep(id: string) {
@@ -498,6 +542,18 @@ async function askQuestion(question: string) {
         if (model.value && agentMode.value) {
             const handled = await runAgent(question)
             if (handled) return
+        }
+        if (miaoke.value.loggedIn) {
+            const history = conversation.value
+                .filter((message) => message.role === 'user' || message.role === 'assistant')
+                .slice(-9)
+                .map((message) => ({
+                    role: message.role as 'user' | 'assistant',
+                    content: message.content,
+                }))
+            const reply = await miaokeChat(history)
+            pushAssistant(reply.answer || '云端暂时没有返回内容，换个问法试试。')
+            return
         }
         if (model.value) {
             const context = await buildCompanionContext()

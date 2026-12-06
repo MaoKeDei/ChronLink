@@ -1213,6 +1213,20 @@ fn main() {
                     ),
             )
             .plugin(
+                "miaoke",
+                InlinedPlugin::new()
+                    .commands(&[
+                        "miaoke_status",
+                        "miaoke_login",
+                        "miaoke_logout",
+                        "miaoke_ai_chat",
+                        "miaoke_ai_vision",
+                    ])
+                    .default_permission(
+                        DefaultPermissionRule::AllowAllCommands,
+                    ),
+            )
+            .plugin(
                 "tools",
                 InlinedPlugin::new()
                     .commands(&["tools_catalog", "tools_call"])
