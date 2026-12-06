@@ -104,7 +104,7 @@ struct RegionFile {
 }
 
 fn fail(msg: impl Into<String>) -> crate::api::TheseusSerializableError {
-    theseus::ErrorKind::FSError(msg.into()).into()
+    theseus::Error::from(theseus::ErrorKind::FSError(msg.into())).into()
 }
 
 fn now_secs() -> u64 {

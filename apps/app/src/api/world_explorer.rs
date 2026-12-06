@@ -22,8 +22,8 @@ const BUNDLED_SHA: &str =
 pub fn init<R: Runtime>() -> tauri::plugin::TauriPlugin<R> {
     tauri::plugin::Builder::new("worldexplorer")
         .invoke_handler(tauri::generate_handler![
-            world_explorer_status,
-            world_explorer_open,
+            worldview_status,
+            worldview_open,
         ])
         .build()
 }
@@ -40,7 +40,7 @@ pub struct WorldExplorerStatus {
 }
 
 fn fail(msg: impl Into<String>) -> crate::api::TheseusSerializableError {
-    theseus::ErrorKind::FSError(msg.into()).into()
+    theseus::Error::from(theseus::ErrorKind::FSError(msg.into())).into()
 }
 
 fn candidate_roots<R: Runtime>(app: &AppHandle<R>) -> Vec<PathBuf> {
@@ -71,7 +71,7 @@ fn resolve_launcher<R: Runtime>(app: &AppHandle<R>) -> Option<PathBuf> {
 }
 
 #[tauri::command]
-pub async fn world_explorer_status<R: Runtime>(
+pub async fn worldview_status<R: Runtime>(
     app: AppHandle<R>,
 ) -> Result<WorldExplorerStatus> {
     let path = resolve_launcher(&app);
@@ -86,7 +86,7 @@ pub async fn world_explorer_status<R: Runtime>(
 }
 
 #[tauri::command]
-pub async fn world_explorer_open<R: Runtime>(
+pub async fn worldview_open<R: Runtime>(
     app: AppHandle<R>,
     instance_id: String,
     world: Option<String>,
@@ -262,7 +262,12 @@ fn extract_zip(bytes: &[u8], dest: &Path) -> std::io::Result<()> {
             std::io::Error::other(format!("读取压缩包条目失败：{e}"))
         })?;
         // 压缩包内路径是 `MC World Explorer\xxx`，统一成 / 并去掉顶层目录
-        let raw = entry.name().replace('\\', "/");
+        let raw = entry
+            .name()
+            .map_err(|e| {
+                std::io::Error::other(format!("读取压缩包条目名失败：{e}"))
+            })?
+            .replace('\\', "/");
         let rel = raw
             .strip_prefix("MC World Explorer/")
             .or_else(|| raw.strip_prefix("MC-World-Explorer/"))

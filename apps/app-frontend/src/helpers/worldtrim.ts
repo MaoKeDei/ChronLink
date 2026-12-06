@@ -95,9 +95,9 @@ export interface WorldExplorerStatus {
 }
 
 export function worldExplorerStatus(): Promise<WorldExplorerStatus> {
-    return invoke('plugin:worldexplorer|world_explorer_status')
+    return invoke('plugin:worldexplorer|worldview_status')
 }
 
 export function openWorldExplorer(instanceId: string, world?: string): Promise<void> {
-    return invoke('plugin:worldexplorer|world_explorer_open', { instanceId, world })
+    return invoke('plugin:worldexplorer|worldview_open', { instanceId, world })
 }

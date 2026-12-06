@@ -16,7 +16,7 @@ use base64::{Engine, engine::general_purpose::URL_SAFE_NO_PAD};
 use rand::RngCore;
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
-use tauri::{AppHandle, Manager, Runtime, State};
+use tauri::{AppHandle, Runtime, State};
 use tauri_plugin_opener::OpenerExt;
 
 const CLIENT_ID: &str = "mk_b66ac1e5e88223c8";
@@ -430,7 +430,11 @@ async fn refresh_session(persisted: &Persisted) -> Result<Session, String> {
 }
 
 async fn ensure_session(state: &MiaokeState) -> Result<Session, String> {
-    if let Some(session) = state.0.lock().map_err(|e| e.to_string())?.clone() {
+    let cached = {
+        let guard = state.0.lock().map_err(|e| e.to_string())?;
+        guard.clone()
+    };
+    if let Some(session) = cached {
         if session.expires_at - now_ms() > ACCESS_MARGIN_MS {
             return Ok(session);
         }
