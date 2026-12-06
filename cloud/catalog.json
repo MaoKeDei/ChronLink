@@ -1,7 +1,68 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-06T00:34:52.318Z",
+  "generated_at": "2026-12-06T09:47:43.122Z",
   "versions": [
+    {
+      "version": "1.12.1",
+      "channel": "release",
+      "pub_date": "2026-12-06T09:47:43.122Z",
+      "notes": "# 竹络 ChronLink 1.12.1：世界查看器随包、AI 伙伴云端授权\n\n发布日期 / Published: 2026-12-06\n\n## 中文\n\n### 新增\n\n- 实例世界页新增两个入口：「区块清理」弹窗和「世界查看器」按钮。两者都能在启动游戏前使用，膨胀的存档可以先看清再瘦身。\n- 世界查看器现在随安装包内置（MC World Explorer 0.8.1，约 43 MB）。安装后按固定 SHA-256 校验并离线解压，网络慢或被墙的用户不用再单独下载；只有内置包缺失时才回落到联网下载。\n- 区块清理会先整档备份 region 目录，再逐个重写到 .tmp、校验后改名替换。中途失败不会动原存档；实例运行时会直接拒绝执行。\n- AI 伙伴支持竹络账号登录并直接使用云端额度，玩家不用再自己配模型厂商。授权走 OAuth 2.0 + PKCE(S256) + 127.0.0.1 回环回调，启动器不持有 client secret。\n- 云端 AI 同时支持对话与识图。访问令牌只留内存，refresh token 进系统凭据库，遇到 401 会自动刷新一次并重试；未登录时仍保留原有的自配模型路径作为兜底。\n- 两套 AI 实现完成合并：保留新手引导面板，并新增「帮我操作」开关，接入受控工具循环（读上下文、截图、跳转、点击、输入、按键、滚动），破坏性操作前会二次确认。\n\n### 变更\n\n- AI 面板会显示已登录账号与退出入口；额度用完（429）和权限缺失（403）都会翻成能看懂的中文提示，不再直接抛状态码。\n- 世界查看器命令改名为 worldview_status / worldview_open，避免和已有的种子地图辅助命令重名；启动器行为不变。\n\n### Bug 修复\n\n- 世界弹窗里一个带 Tailwind 任意值的 scoped CSS 选择器会让生产构建直接失败，已移除，前端构建恢复正常。\n- 新增的 Tauri 命令补齐 tracing span，IPC 调用可被观测，同时账号和路径参数不会进日志。\n- Rust 格式、依赖排序和 updater 特性下的编译都已修正，发布构建与 CI 走同一条无告警路径。\n\n### 说明\n\n云端 AI 按账号限流 20 次/分钟，长对话可能触发 429，面板会提示稍后再问。旧令牌需要重新授权一次才会带上 ai.invoke 权限。\n\n## English\n\n### Added\n\n- The instance world page now has two entries: a delete-confirmed \"Trim chunks\" dialog and a \"World Explorer\" button. Both work before the game starts, so a bloated save can be inspected and slimmed down without launching it.\n- World Explorer ships inside the installer (MC World Explorer 0.8.1, ~43 MB). It is extracted offline after a fixed SHA-256 check, so users on a slow or blocked network no longer need to download it separately; the online fallback only runs when the bundled package is missing.\n- Chunk trimming backs up the whole region folder first, then rewrites each region into a .tmp file, verifies it and renames it. A failed run leaves the original save untouched, and the dialog refuses to work while the instance is running.\n- The AI companion can now sign in with a 竹络 account and use cloud quota, so players no longer have to configure a model provider themselves. Authorization uses OAuth 2.0 with PKCE (S256) and a 127.0.0.1 loopback callback; the launcher never holds a client secret.\n- Cloud AI covers both chat and image understanding. Access tokens live only in memory, the refresh token goes to the OS credential store, and a 401 refreshes once and retries; the old bring-your-own-model path stays as a fallback when nobody is signed in.\n- The two AI implementations are merged: the beginner panel stays, and a \"help me operate\" switch now drives a controlled tool loop (read context, screenshot, navigate, click, type, key, scroll) with a second confirmation before destructive actions.\n\n### Changed\n\n- The AI panel now shows the signed-in account and a sign-out action; quota-exhausted (429) and missing-permission (403) responses are turned into plain-language hints instead of raw status codes.\n- World Explorer commands were renamed to worldview_status / worldview_open so they no longer collide with the existing seed-map helper; the launcher behaviour is unchanged.\n\n### Fixed\n\n- A scoped CSS selector containing a Tailwind arbitrary value broke the production Vite build; it has been removed, and the frontend now builds cleanly again.\n- New Tauri commands now carry tracing spans, so the IPC surface stays observable and account or path arguments are kept out of logs.\n- Rust formatting, dependency ordering and the updater-feature build were corrected, so release and CI builds share the same warning-free path.\n\n### Notes\n\nCloud AI is rate limited to 20 requests per minute per account; long conversations can hit 429 and the panel backs off with a hint. Existing account tokens must be authorized once more to receive the ai.invoke scope.\n\n",
+      "force_update": false,
+      "platforms": {
+        "windows-x86_64": {
+          "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUR0U3WjFzbXBUbGRLc1djWHZsUm5xUkprZTdoQ053MHBwUlZRYzRiU3MzYWhQbFZOVW0yVVV5V0dBZUZUVE0xZDRyVEpjeXBuVmU3UkNIMGNkaEk5T1hLeHB3UVRVY2dzPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NTUwMTAxCWZpbGU6Q2hyb25MaW5rXzEuMTIuMV94NjQtc2V0dXAubnNpcy56aXAKd3pnTTJRb08ydi93K0lMQmRSN0c4VDhUN2Ryb3MwajBJU2ZoS3N1K3ZEbVl2NXA2R2FtTHY1ait2Q01iY1VKd0QzQmVBazA5T254QWg0eW5KaStBQXc9PQo=",
+          "url": "https://dl.camzy.tech/dist/1.12.1/ChronLink_1.12.1_x64-setup.nsis.zip",
+          "sha256": "a16c302aa192ede43f18927558715870f6e0183647c65114e78ff3ec26267401",
+          "size": 127147441
+        }
+      },
+      "artifacts": [
+        {
+          "kind": "updater",
+          "variant": "tauri",
+          "platform": "windows-x86_64",
+          "architecture": "x86_64",
+          "relative_path": "dist/1.12.1/ChronLink_1.12.1_x64-setup.nsis.zip",
+          "download_url": "https://github.com/MaoKeDei/ChronLink/releases/download/v1.12.1/ChronLink_1.12.1_x64-setup.nsis.zip",
+          "sha256": "a16c302aa192ede43f18927558715870f6e0183647c65114e78ff3ec26267401",
+          "size": 127147441,
+          "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUR0U3WjFzbXBUbGRLc1djWHZsUm5xUkprZTdoQ053MHBwUlZRYzRiU3MzYWhQbFZOVW0yVVV5V0dBZUZUVE0xZDRyVEpjeXBuVmU3UkNIMGNkaEk5T1hLeHB3UVRVY2dzPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NTUwMTAxCWZpbGU6Q2hyb25MaW5rXzEuMTIuMV94NjQtc2V0dXAubnNpcy56aXAKd3pnTTJRb08ydi93K0lMQmRSN0c4VDhUN2Ryb3MwajBJU2ZoS3N1K3ZEbVl2NXA2R2FtTHY1ait2Q01iY1VKd0QzQmVBazA5T254QWg0eW5KaStBQXc9PQo="
+        },
+        {
+          "kind": "installer",
+          "variant": "modern",
+          "platform": "windows",
+          "architecture": "x86_64",
+          "relative_path": "dist/1.12.1/ChronLink_1.12.1_x64_modern-setup.exe",
+          "download_url": "https://github.com/MaoKeDei/ChronLink/releases/download/v1.12.1/ChronLink_1.12.1_x64_modern-setup.exe",
+          "sha256": "913135f2aa67e7fae6933817bdeffd9d32d87f516096c3a18a86ce1ded3dbd64",
+          "size": 127147283,
+          "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUR0U3WjFzbXBUbFFwNHlBSXRyd2RWZ0lJNXZEYWV6TW5hVDdwZFhDczcwQ01uTFdMUnhxTjFvMCtwamtNeU90STJINjlwWktVMkxBVkZtVFozN09qRVVJRWNtQnhCcmdVPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NTUwMTAwCWZpbGU6Q2hyb25MaW5rXzEuMTIuMV94NjQtc2V0dXAuZXhlCjA2bk0xdVRqN2l5VDJDVndPdHhjenNBUGhKSzVFWExoQ0lQaUdWTHBKc1JUOHpWTmtGSGplNG0raVVvekxuNFZkZkpFelYyaEQyZ0FMcmsyWWViU0JRPT0K"
+        },
+        {
+          "kind": "installer",
+          "variant": "native",
+          "platform": "windows",
+          "architecture": "x86_64",
+          "relative_path": "dist/1.12.1/ChronLink_1.12.1_x64_nsis-setup.exe",
+          "download_url": "https://github.com/MaoKeDei/ChronLink/releases/download/v1.12.1/ChronLink_1.12.1_x64_nsis-setup.exe",
+          "sha256": "7fa3884da19f11bc956cd617bd7c0b1ff2889564cef63ab346cc2e9951acdac7",
+          "size": 126163878,
+          "signature": null
+        },
+        {
+          "kind": "portable",
+          "variant": "portable",
+          "platform": "windows",
+          "architecture": "x86_64",
+          "relative_path": "dist/1.12.1/ChronLink_1.12.1_x64_portable.zip",
+          "download_url": "https://github.com/MaoKeDei/ChronLink/releases/download/v1.12.1/ChronLink_1.12.1_x64_portable.zip",
+          "sha256": "4c250cedefd2cb4fe624ef87ced049f5eda57283c65fd8311585d4a389a3db04",
+          "size": 111218001,
+          "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUR0U3WjFzbXBUbFVteEpRdXhSbnluOUdIMUtpVzBPVzU3NVJYQ29Uck5NQ29KU29nS25pRFNUdVNVYkFOMDVvTFR5VDNLVWNaM0toWEhwWVFBMTd5UWtaQ0w3ZEcybGc0PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NTUwMjc1CWZpbGU6Q2hyb25MaW5rXzEuMTIuMV94NjRfcG9ydGFibGUuemlwCmxqSVZxSHdFM0tiQXdoTUFuaVBIQS9JM3ZNZGpZTlFtQWdEWFVuZitwQkhSZ1E3VW1XRFBXY1BBVW12N0FkZ1pyak16ekZKbTl4MGpQaE0xWmZpbUNnPT0K"
+        }
+      ]
+    },
     {
       "version": "1.12.0",
       "channel": "release",
