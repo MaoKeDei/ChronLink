@@ -11,9 +11,9 @@ use crate::api::Result;
 
 const TOOL_DIR: &str = "MC-World-Explorer";
 const ZIP_URL: &str =
-    "https://github.com/huang3337/MC-World-Explorer/releases/download/v0.8.1/MC-World-Explorer-0.8.1-windows-x64.zip";
+    "https://github.com/MaoKeDei/MC-World-Explorer/releases/download/v0.8.1/MC-World-Explorer-0.8.1-windows-x64.zip";
 const SHA_URL: &str =
-    "https://github.com/huang3337/MC-World-Explorer/releases/download/v0.8.1/MC-World-Explorer-0.8.1-windows-x64.zip.sha256";
+    "https://github.com/MaoKeDei/MC-World-Explorer/releases/download/v0.8.1/MC-World-Explorer-0.8.1-windows-x64.zip.sha256";
 const TOOL_EXE: &str = "MC World Explorer.exe";
 
 pub fn init<R: Runtime>() -> tauri::plugin::TauriPlugin<R> {

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { Admonition, Button, NewModal } from '@modrinth/ui'
+import { openUrl } from '@tauri-apps/plugin-opener'
 import { computed, ref } from 'vue'
 
 import {
@@ -80,6 +81,10 @@ async function openViewer() {
     } catch (e) {
         viewerHint.value = String(e)
     }
+}
+
+function openViewerSource() {
+    openUrl('https://github.com/MaoKeDei/MC-World-Explorer').catch(() => {})
 }
 
 async function load() {
@@ -301,6 +306,12 @@ defineExpose({ show })
                 <div v-if="restored !== null" class="text-xs text-secondary">
                     已还原 {{ restored }} 个文件。
                 </div>
+
+                <div class="text-xs text-secondary trim-viewer-note">
+                    世界查看器由
+                    <button class="trim-link" @click="openViewerSource()">竹络维护的世界查看器</button>
+                    提供，独立进程运行，只读存档。
+                </div>
             </template>
 
             <div v-if="error" class="text-sm text-red">{{ error }}</div>
@@ -356,5 +367,18 @@ defineExpose({ show })
 }
 .text-red {
     color: var(--color-red, #dc2626);
+}
+.trim-viewer-note {
+    border-top: 1px solid var(--color-divider, #e5e7eb);
+    padding-top: 8px;
+}
+.trim-link {
+    color: var(--color-brand, #3b82f6);
+    text-decoration: underline;
+    background: none;
+    border: none;
+    padding: 0;
+    font: inherit;
+    cursor: pointer;
 }
 </style>
