@@ -1,7 +1,68 @@
 {
   "schema": 1,
-  "generated_at": "2026-11-29T05:17:17.218Z",
+  "generated_at": "2026-12-06T00:34:52.318Z",
   "versions": [
+    {
+      "version": "1.12.0",
+      "channel": "release",
+      "pub_date": "2026-12-06T00:34:52.318Z",
+      "notes": "# 竹络 ChronLink 1.12.0\n\n发布日期 / Published: 2026-11-29\n\n## 中文\n\n### 新增\n\n- 启动前会先做一次预检：区分「必须处理」（Java 版本不对、分配内存超过本机）和「注意」（模组多却内存偏小），并可一键跳到 Java 与性能设置。\n- 每次启动都会留下一个回滚点（配置文件加模组列表）。崩溃弹窗里可以直接恢复，之后新增的模组会被移入隔离区，不会直接删掉。\n- 设置 → 更新新增「版本更新说明」：列出你的版本到最新版本之间每一版的改动，并直接告诉你落后了几个版本。\n- 内置陶瓦联机（Terracotta）。打开「玩家 → 多人联机」页：房主进入存档并「对局域网开放」后点创建房间拿到邀请码；加入方输入邀请码即可。官方二进制已随安装包一起发布，不用再额外下载。\n- 新增「AI 伙伴」：右下角一个小面板带新手走完 Java、创建实例、整合包、联机四步，自由提问交给设置里已启用的 AI 模型回答，六个常见问题不装模型也能看。对一个实例都没有的新用户只自动弹出一次，点「我熟悉了，别再自动打开」就永久静音，老玩家不会被反复打扰。\n- 引导流程一开始会先问一句：新手还是老玩家？选「我是新手」，AI 伙伴会跟着整段设置，把账户、导入、Java、外观每一步解释清楚，之后常驻右下角随时答疑；选「我熟悉这套」则完全不出现，除非自己点开。之后想改，设置 → 关于 → 重看引导 会再问一次。\n- 陶瓦联机以官方未经修改的二进制形式随包分发（AGPL-3.0，作者 Burning_TNT）；许可证全文、随包版本号与源码地址放在应用资源目录，联机页也会标出作者与源码链接。\n\n### Bug 修复\n\n- Windows 安装器不再依赖微软 VC++ 运行库。此前没装运行库的机器会在安装界面出现前就报「找不到 VCRUNTIME140_1.dll」并退出。\n- 发版流程可以正常通知更新服务器了：此前 Cloudflare 的放行规则只覆盖了托管规则集，GitHub Actions 仍会被拦在验证页。\n\n## English\n\n### Added\n\n- Before a launch, a pre-flight check lists blocking problems (wrong Java, memory beyond what the machine has) and warnings (too little memory for the mod count), with a shortcut to the Java and performance settings.\n- Every launch saves a rollback point (config files plus the mod list). After a crash the dialog can restore it and moves mods added since then into quarantine.\n- Settings → Updates shows the release notes for every version between yours and the newest one, and says how many versions you are behind.\n- Terracotta multiplayer is built in. Open the Player → Multiplayer page, host by starting your world and opening it to LAN, then share the room code; guests type the code and the room appears in their server list. The official binary ships with the installer, so no extra download is needed.\n- New players get an AI companion: a small panel at the bottom right walks through Java, creating an instance, modpacks and multiplayer, answers free-form questions with the AI model configured in settings, and six common questions work without any model. It opens itself once for someone with no instances, and a \"I know my way around, stop opening this\" button silences it for good, so experienced players are never nagged.\n- Setup now opens with one question: new here, or know your way around? Newcomers pick the guided mode, and the AI companion follows the whole setup, explaining account, import, Java and appearance step by step, then stays in the bottom-right corner for later problems. Experienced players pick the familiar mode and the companion never appears unless they open it themselves.\n- Terracotta is bundled as the unmodified official binary (AGPL-3.0, by Burning_TNT); the licence text, the version we ship and the source link sit in the app resources and the multiplayer page names the author.\n\n### Fixed\n\n- The Windows installer no longer needs the Microsoft Visual C++ runtime. Machines without it used to fail with \"VCRUNTIME140_1.dll was not found\" before the installer window even opened.\n- The release workflow can notify the update server again: the Cloudflare rule that skipped the challenge only covered the managed ruleset, so GitHub Actions still got a verification page.\n\n",
+      "force_update": false,
+      "platforms": {
+        "windows-x86_64": {
+          "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUR0U3WjFzbXBUbFJhN0xrajJwcTFaZFQ3elJaRGJLS1NXTFUxc0hGUkZraFFNY3Q5MHdxNm5ob2w3WVBBT0tnU3M3SlNxdkxCU1llaDlqTDk4TmZXa1RreVdmay9sSEFBPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NTE3MDA4CWZpbGU6Q2hyb25MaW5rXzEuMTIuMF94NjQtc2V0dXAubnNpcy56aXAKdnpYUWN3L2R5dC9lRTFLK3JlWkhyRi80Vm1mTDZQRWtnNXlXUXdPZHM2OXJMWk5FWWdGbFRxM3RNVWtUZE5BKzlqcVFmS0VtTERGbGlsM1FBdllFQmc9PQo=",
+          "url": "https://dl.camzy.tech/dist/1.12.0/ChronLink_1.12.0_x64-setup.nsis.zip",
+          "sha256": "a38e055b658042d35b0c3215a80700b55b6a3c29de8d61936070b6da6b57dadb",
+          "size": 80552222
+        }
+      },
+      "artifacts": [
+        {
+          "kind": "updater",
+          "variant": "tauri",
+          "platform": "windows-x86_64",
+          "architecture": "x86_64",
+          "relative_path": "dist/1.12.0/ChronLink_1.12.0_x64-setup.nsis.zip",
+          "download_url": "https://dl.camzy.tech/dist/1.12.0/ChronLink_1.12.0_x64-setup.nsis.zip",
+          "sha256": "a38e055b658042d35b0c3215a80700b55b6a3c29de8d61936070b6da6b57dadb",
+          "size": 80552222,
+          "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUR0U3WjFzbXBUbFJhN0xrajJwcTFaZFQ3elJaRGJLS1NXTFUxc0hGUkZraFFNY3Q5MHdxNm5ob2w3WVBBT0tnU3M3SlNxdkxCU1llaDlqTDk4TmZXa1RreVdmay9sSEFBPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NTE3MDA4CWZpbGU6Q2hyb25MaW5rXzEuMTIuMF94NjQtc2V0dXAubnNpcy56aXAKdnpYUWN3L2R5dC9lRTFLK3JlWkhyRi80Vm1mTDZQRWtnNXlXUXdPZHM2OXJMWk5FWWdGbFRxM3RNVWtUZE5BKzlqcVFmS0VtTERGbGlsM1FBdllFQmc9PQo="
+        },
+        {
+          "kind": "installer",
+          "variant": "modern",
+          "platform": "windows",
+          "architecture": "x86_64",
+          "relative_path": "dist/1.12.0/ChronLink_1.12.0_x64_modern-setup.exe",
+          "download_url": "https://dl.camzy.tech/dist/1.12.0/ChronLink_1.12.0_x64_modern-setup.exe",
+          "sha256": "b1f1b62372549eaf553c0d46b16d500d5ff6255cec6008aad27e83002eb10204",
+          "size": 80552064,
+          "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUR0U3WjFzbXBUbGFBeTdOeDhXSzJwaVNrVU05TjEvcTduRXNxT05FQXZZRGREUmViUkliZUlEL2REdUFEMXJsc2h3T2tuUkxMSW84cHBQcFdhOWlzTm5WUmpPMDFRTkFRPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NTE3MDA4CWZpbGU6Q2hyb25MaW5rXzEuMTIuMF94NjQtc2V0dXAuZXhlCmdjcUJrZCtTLzZNVzBGZnBEcEFOMy8yU2ozQ0Q5cnRSMjI3QkJPdjlleHJmN1JibTh4YS84Tk90NjJXc1VKMWZ2bEFOZTB4R0c3bmVmRG1LWW14N0RRPT0K"
+        },
+        {
+          "kind": "installer",
+          "variant": "native",
+          "platform": "windows",
+          "architecture": "x86_64",
+          "relative_path": "dist/1.12.0/ChronLink_1.12.0_x64_nsis-setup.exe",
+          "download_url": "https://dl.camzy.tech/dist/1.12.0/ChronLink_1.12.0_x64_nsis-setup.exe",
+          "sha256": "c7cc8938dd513d96bc328556474b0c03be3d9c36de00496de61414b5e75597c5",
+          "size": 79603914,
+          "signature": null
+        },
+        {
+          "kind": "portable",
+          "variant": "portable",
+          "platform": "windows",
+          "architecture": "x86_64",
+          "relative_path": "dist/1.12.0/ChronLink_1.12.0_x64_portable.zip",
+          "download_url": "https://github.com/MaoKeDei/ChronLink/releases/download/v1.12.0/ChronLink_1.12.0_x64_portable.zip",
+          "sha256": "8e961fc19d8fe6a890aa66f863222468946400fa9fd99d9b98c1a547eb3cbd4e",
+          "size": 107016597,
+          "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUR0U3WjFzbXBUbFN2YlMrWWJlZmJ4M3RvZ3o2RmF4NG93NG8wL3pWbGFNejVVKzRUaGR5dUY0Z0lxYjBmY3hPb3FTcnhnU2FySm5odmUyR2hBOG9hY1hQQ2U0bEdTYWdrPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NTE3MTU5CWZpbGU6Q2hyb25MaW5rXzEuMTIuMF94NjRfcG9ydGFibGUuemlwCmlhZVFRWjJzYTNpdWw3ZE1nL1FCZDB5NFZQVFhJa2E4NDNNaFZxWC9SMkpXN2kwYXBGeSsrTU5tZ1BGcmJFa0U4VVVTcUJhWC9VbDZQWldpWnkrK0R3PT0K"
+        }
+      ]
+    },
     {
       "version": "1.11.5",
       "channel": "release",
