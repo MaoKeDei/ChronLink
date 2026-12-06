@@ -54,6 +54,7 @@ import {
 } from '@/helpers/ai'
 
 import AIIcon from './AIIcon.vue'
+import MiaokeAccountCard from './MiaokeAccountCard.vue'
 
 const { formatMessage, locale } = useVIntl()
 const { handleError } = injectNotificationManager()
@@ -760,413 +761,574 @@ onMounted(async () => {
         <SpinnerIcon class="size-6 animate-spin text-[var(--color-text-tertiary)]" />
     </div>
 
-    <div v-else id="settings-target-ai-providers" tabindex="-1" class="ai-provider-layout">
-        <aside class="ai-provider-sidebar">
-            <div class="ai-provider-search">
-                <StyledInput
-                    v-model="search"
-                    :icon="SearchIcon"
-                    :placeholder="formatMessage(messages.search)"
-                    clearable
-                    wrapper-class="w-full"
-                />
-            </div>
-            <div class="ai-provider-list">
-                <button
-                    v-if="!search.trim()"
-                    type="button"
-                    class="ai-provider-item mb-1"
-                    :class="{ selected: selectedId === 'all' }"
-                    @click="selectProvider('all')"
-                >
-                    <GridIcon class="size-[22px] shrink-0" />
-                    <span class="min-w-0 flex-1 truncate text-left text-sm font-semibold">
-                        {{ formatMessage(messages.allProviders) }}
-                    </span>
-                </button>
+    <div v-else class="ai-settings-stack">
+        <MiaokeAccountCard />
 
-                <div v-if="enabledProviderItems.length" class="flex flex-none flex-col gap-1">
-                    <p
-                        class="m-0 flex items-center justify-between px-2 pb-1 pt-2 text-xs font-semibold text-[var(--color-text-tertiary)]"
-                    >
-                        <span>{{ formatMessage(messages.enabledProviders) }}</span>
-                        <span>{{ enabledProviderItems.length }}</span>
-                    </p>
-                    <button
-                        v-for="{ definition: provider } in enabledProviderItems"
-                        :key="provider.id"
-                        type="button"
-                        class="ai-provider-item"
-                        :class="{ selected: selectedId === provider.id }"
-                        @click="selectProvider(provider.id)"
-                    >
-                        <AIIcon kind="provider-avatar" :value="provider.id" :size="22" />
-                        <span class="min-w-0 flex-1 truncate text-left text-sm font-semibold">
-                            {{ provider.name }}
-                        </span>
-                        <span class="size-2 shrink-0 rounded-full bg-green" />
-                    </button>
-                </div>
-
-                <div v-if="sponsoredProviderItems.length" class="flex flex-none flex-col gap-1">
-                    <p
-                        class="m-0 flex items-center justify-between px-2 pb-1 pt-2 text-xs font-semibold text-[var(--color-text-tertiary)]"
-                    >
-                        <span>{{ formatMessage(messages.sponsoredProviders) }}</span>
-                        <span>{{ sponsoredProviderItems.length }}</span>
-                    </p>
-                    <button
-                        v-for="{ definition: provider, config } in sponsoredProviderItems"
-                        :key="provider.id"
-                        type="button"
-                        class="ai-provider-item"
-                        :class="{ selected: selectedId === provider.id }"
-                        @click="selectProvider(provider.id)"
-                    >
-                        <AIIcon kind="provider-avatar" :value="provider.id" :size="22" />
-                        <span class="min-w-0 flex-1 truncate text-left text-sm font-semibold">
-                            {{ provider.name }}
-                        </span>
-                        <span v-if="config.enabled" class="size-2 shrink-0 rounded-full bg-green" />
-                    </button>
-                </div>
-
-                <div v-if="disabledProviderItems.length" class="flex flex-none flex-col gap-1">
-                    <p
-                        class="m-0 flex items-center justify-between px-2 pb-1 pt-2 text-xs font-semibold text-[var(--color-text-tertiary)]"
-                    >
-                        <span>{{ formatMessage(messages.disabledProviders) }}</span>
-                        <span>{{ disabledProviderItems.length }}</span>
-                    </p>
-                    <button
-                        v-for="{ definition: provider } in disabledProviderItems"
-                        :key="provider.id"
-                        type="button"
-                        class="ai-provider-item"
-                        :class="{ selected: selectedId === provider.id }"
-                        @click="selectProvider(provider.id)"
-                    >
-                        <AIIcon kind="provider-avatar" :value="provider.id" :size="22" />
-                        <span class="min-w-0 flex-1 truncate text-left text-sm font-semibold">
-                            {{ provider.name }}
-                        </span>
-                    </button>
-                </div>
-                <p
-                    v-if="filteredProviderItems.length === 0"
-                    class="m-2 text-sm text-[var(--color-text-tertiary)]"
-                >
-                    {{ formatMessage(messages.noProviders) }}
-                </p>
-            </div>
-            <div class="ai-master-switch">
-                <label
-                    for="ai-master-switch"
-                    class="min-w-0 text-sm font-semibold text-[var(--color-text-primary)]"
-                >
-                    {{ formatMessage(messages.masterSwitch) }}
-                </label>
-                <Toggle
-                    id="ai-master-switch"
-                    :model-value="state.settings.enabled"
-                    :disabled="masterBusy"
-                    small
-                    @update:model-value="setMasterEnabled"
-                />
-            </div>
-        </aside>
-
-        <section v-if="selectedId === 'all'" class="ai-provider-overview">
-            <Admonition type="info">
-                <div class="flex flex-col gap-2">
-                    <strong class="text-[var(--color-text-primary)]">
-                        {{ formatMessage(messages.lookingForTranslation) }}
-                    </strong>
-                    <span class="text-sm text-[var(--color-text-tertiary)]">
-                        {{ formatMessage(messages.lookingForTranslationDescription) }}
-                    </span>
-                    <div>
-                        <Button type="outlined" @click="openLanguageTranslationSettings">
-                            {{ formatMessage(messages.openLanguageTranslation) }}
-                        </Button>
-                    </div>
-                </div>
-            </Admonition>
-
-            <div v-if="allEnabledProviderItems.length" class="ai-overview-group">
-                <div class="ai-overview-heading">
-                    <h2>{{ formatMessage(messages.enabledProviders) }}</h2>
-                    <span>{{ allEnabledProviderItems.length }}</span>
-                </div>
-                <div class="ai-provider-grid grid grid-cols-2 gap-3">
-                    <article
-                        v-for="{ definition, config } in allEnabledProviderItems"
-                        :key="definition.id"
-                        class="ai-provider-card"
-                    >
-                        <button
-                            type="button"
-                            class="ai-provider-card-main"
-                            @click="selectProvider(definition.id)"
-                        >
-                            <span class="ai-provider-card-title">
-                                <template v-if="definition.id === 'chatgpt'">
-                                    <AIIcon
-                                        kind="provider-avatar"
-                                        :value="definition.id"
-                                        :size="24"
-                                    />
-                                    <strong>{{ definition.name }}</strong>
-                                </template>
-                                <AIIcon
-                                    v-else
-                                    kind="provider-combine"
-                                    :value="definition.id"
-                                    :size="24"
-                                />
-                            </span>
-                            <span class="ai-provider-card-description">
-                                {{ providerDescription(definition.id) }}
-                            </span>
-                        </button>
-                        <div
-                            class="mt-auto flex min-h-11 items-center justify-between gap-3 bg-transparent px-4 text-xs font-semibold text-[var(--color-text-tertiary)]"
-                        >
-                            <span>
-                                <span class="capitalize">{{ definition.protocol }}</span>
-                                ·
-                                {{
-                                    formatMessage(messages.configuredModels, {
-                                        count: config.models.length,
-                                    })
-                                }}
-                            </span>
-                            <Toggle
-                                :id="`ai-overview-provider-${definition.id}`"
-                                :model-value="config.enabled"
-                                :disabled="busy"
-                                small
-                                @update:model-value="setProviderEnabledById(definition.id, $event)"
-                            />
-                        </div>
-                    </article>
-                </div>
-            </div>
-
-            <div v-if="allSponsoredProviderItems.length" class="ai-overview-group">
-                <div class="ai-overview-heading">
-                    <h2>{{ formatMessage(messages.sponsoredProviders) }}</h2>
-                    <span>{{ allSponsoredProviderItems.length }}</span>
-                </div>
-                <div class="ai-provider-grid grid grid-cols-2 gap-3">
-                    <article
-                        v-for="{ definition, config } in allSponsoredProviderItems"
-                        :key="definition.id"
-                        class="ai-provider-card"
-                    >
-                        <button
-                            type="button"
-                            class="ai-provider-card-main"
-                            @click="selectProvider(definition.id)"
-                        >
-                            <span class="ai-provider-card-title">
-                                <template v-if="definition.sponsored">
-                                    <AIIcon
-                                        kind="provider-wordmark"
-                                        :value="definition.id"
-                                        :size="28"
-                                    />
-                                </template>
-                                <template v-else-if="definition.id === 'chatgpt'">
-                                    <AIIcon
-                                        kind="provider-avatar"
-                                        :value="definition.id"
-                                        :size="24"
-                                    />
-                                    <strong>{{ definition.name }}</strong>
-                                </template>
-                                <AIIcon
-                                    v-else
-                                    kind="provider-combine"
-                                    :value="definition.id"
-                                    :size="24"
-                                />
-                            </span>
-                            <span class="ai-provider-card-description">
-                                {{ providerDescription(definition.id) }}
-                            </span>
-                        </button>
-                        <div
-                            class="mt-auto flex min-h-11 items-center justify-between gap-3 bg-transparent px-4 text-xs font-semibold text-[var(--color-text-tertiary)]"
-                        >
-                            <span>
-                                <span class="capitalize">{{ definition.protocol }}</span>
-                                ·
-                                {{
-                                    formatMessage(messages.configuredModels, {
-                                        count: config.models.length,
-                                    })
-                                }}
-                            </span>
-                            <Toggle
-                                :id="`ai-overview-provider-${definition.id}`"
-                                :model-value="config.enabled"
-                                :disabled="busy"
-                                small
-                                @update:model-value="setProviderEnabledById(definition.id, $event)"
-                            />
-                        </div>
-                    </article>
-                </div>
-            </div>
-
-            <div class="ai-overview-group">
-                <div class="ai-overview-heading">
-                    <h2>{{ formatMessage(messages.disabledProviders) }}</h2>
-                    <span>{{ allDisabledProviderItems.length }}</span>
-                </div>
-                <div class="ai-provider-grid grid grid-cols-2 gap-3">
-                    <article
-                        v-for="{ definition, config } in allDisabledProviderItems"
-                        :key="definition.id"
-                        class="ai-provider-card"
-                    >
-                        <button
-                            type="button"
-                            class="ai-provider-card-main"
-                            @click="selectProvider(definition.id)"
-                        >
-                            <span class="ai-provider-card-title">
-                                <template v-if="definition.id === 'chatgpt'">
-                                    <AIIcon
-                                        kind="provider-avatar"
-                                        :value="definition.id"
-                                        :size="24"
-                                    />
-                                    <strong>{{ definition.name }}</strong>
-                                </template>
-                                <AIIcon
-                                    v-else
-                                    kind="provider-combine"
-                                    :value="definition.id"
-                                    :size="24"
-                                />
-                            </span>
-                            <span class="ai-provider-card-description">
-                                {{ providerDescription(definition.id) }}
-                            </span>
-                        </button>
-                        <div
-                            class="mt-auto flex min-h-11 items-center justify-between gap-3 bg-transparent px-4 text-xs font-semibold text-[var(--color-text-tertiary)]"
-                        >
-                            <span>
-                                <span class="capitalize">{{ definition.protocol }}</span>
-                                ·
-                                {{
-                                    formatMessage(messages.configuredModels, {
-                                        count: config.models.length,
-                                    })
-                                }}
-                            </span>
-                            <Toggle
-                                :id="`ai-overview-provider-${definition.id}`"
-                                :model-value="config.enabled"
-                                :disabled="busy"
-                                small
-                                @update:model-value="setProviderEnabledById(definition.id, $event)"
-                            />
-                        </div>
-                    </article>
-                </div>
-            </div>
-        </section>
-
-        <section v-else-if="selectedDefinition && selectedConfig" class="ai-provider-detail">
-            <header class="ai-provider-detail-header">
-                <div class="flex min-w-0 items-center gap-3">
-                    <AIIcon kind="provider-avatar" :value="selectedDefinition.id" :size="40" />
-                    <div class="min-w-0">
-                        <h3
-                            class="m-0 truncate text-base font-semibold text-[var(--color-text-primary)]"
-                        >
-                            {{ selectedDefinition.name }}
-                        </h3>
-                        <p class="m-0 mt-0.5 text-xs text-[var(--color-text-tertiary)]">
-                            {{ selectedDefinition.protocol }} · {{ selectedDefinition.id }}
-                        </p>
-                    </div>
-                </div>
-                <div
-                    class="ai-provider-detail-actions flex shrink-0 items-center gap-2 text-sm font-semibold text-[var(--color-text-tertiary)]"
-                >
-                    <Button
-                        v-if="selectedDefinition.sponsored"
-                        type="quiet"
-                        @click="openSponsoredWebsite"
-                    >
-                        <ExternalIcon />{{ formatMessage(messages.visitWebsite) }}
-                    </Button>
-                    {{
-                        formatMessage(selectedConfig.enabled ? messages.enabled : messages.disabled)
-                    }}
-                    <Toggle
-                        :id="`ai-provider-${selectedDefinition.id}`"
-                        :model-value="selectedConfig.enabled"
-                        :disabled="busy"
-                        @update:model-value="setProviderEnabled"
+        <div id="settings-target-ai-providers" tabindex="-1" class="ai-provider-layout">
+            <aside class="ai-provider-sidebar">
+                <div class="ai-provider-search">
+                    <StyledInput
+                        v-model="search"
+                        :icon="SearchIcon"
+                        :placeholder="formatMessage(messages.search)"
+                        clearable
+                        wrapper-class="w-full"
                     />
                 </div>
-            </header>
+                <div class="ai-provider-list">
+                    <button
+                        v-if="!search.trim()"
+                        type="button"
+                        class="ai-provider-item mb-1"
+                        :class="{ selected: selectedId === 'all' }"
+                        @click="selectProvider('all')"
+                    >
+                        <GridIcon class="size-[22px] shrink-0" />
+                        <span class="min-w-0 flex-1 truncate text-left text-sm font-semibold">
+                            {{ formatMessage(messages.allProviders) }}
+                        </span>
+                    </button>
 
-            <div class="ai-provider-detail-scroll">
-                <div
-                    v-if="
-                        !['bedrock', 'vertexai'].includes(selectedDefinition.id) ||
-                        selectedDefinition.required_settings.length
-                    "
-                    class="ai-provider-connection-fields grid grid-cols-1 gap-4 lg:grid-cols-2"
-                >
-                    <label
-                        v-if="!['bedrock', 'vertexai'].includes(selectedDefinition.id)"
-                        class="flex flex-col gap-1.5 text-sm font-semibold text-[var(--color-text-primary)] lg:col-span-2"
+                    <div v-if="enabledProviderItems.length" class="flex flex-none flex-col gap-1">
+                        <p
+                            class="m-0 flex items-center justify-between px-2 pb-1 pt-2 text-xs font-semibold text-[var(--color-text-tertiary)]"
+                        >
+                            <span>{{ formatMessage(messages.enabledProviders) }}</span>
+                            <span>{{ enabledProviderItems.length }}</span>
+                        </p>
+                        <button
+                            v-for="{ definition: provider } in enabledProviderItems"
+                            :key="provider.id"
+                            type="button"
+                            class="ai-provider-item"
+                            :class="{ selected: selectedId === provider.id }"
+                            @click="selectProvider(provider.id)"
+                        >
+                            <AIIcon kind="provider-avatar" :value="provider.id" :size="22" />
+                            <span class="min-w-0 flex-1 truncate text-left text-sm font-semibold">
+                                {{ provider.name }}
+                            </span>
+                            <span class="size-2 shrink-0 rounded-full bg-green" />
+                        </button>
+                    </div>
+
+                    <div v-if="sponsoredProviderItems.length" class="flex flex-none flex-col gap-1">
+                        <p
+                            class="m-0 flex items-center justify-between px-2 pb-1 pt-2 text-xs font-semibold text-[var(--color-text-tertiary)]"
+                        >
+                            <span>{{ formatMessage(messages.sponsoredProviders) }}</span>
+                            <span>{{ sponsoredProviderItems.length }}</span>
+                        </p>
+                        <button
+                            v-for="{ definition: provider, config } in sponsoredProviderItems"
+                            :key="provider.id"
+                            type="button"
+                            class="ai-provider-item"
+                            :class="{ selected: selectedId === provider.id }"
+                            @click="selectProvider(provider.id)"
+                        >
+                            <AIIcon kind="provider-avatar" :value="provider.id" :size="22" />
+                            <span class="min-w-0 flex-1 truncate text-left text-sm font-semibold">
+                                {{ provider.name }}
+                            </span>
+                            <span
+                                v-if="config.enabled"
+                                class="size-2 shrink-0 rounded-full bg-green"
+                            />
+                        </button>
+                    </div>
+
+                    <div v-if="disabledProviderItems.length" class="flex flex-none flex-col gap-1">
+                        <p
+                            class="m-0 flex items-center justify-between px-2 pb-1 pt-2 text-xs font-semibold text-[var(--color-text-tertiary)]"
+                        >
+                            <span>{{ formatMessage(messages.disabledProviders) }}</span>
+                            <span>{{ disabledProviderItems.length }}</span>
+                        </p>
+                        <button
+                            v-for="{ definition: provider } in disabledProviderItems"
+                            :key="provider.id"
+                            type="button"
+                            class="ai-provider-item"
+                            :class="{ selected: selectedId === provider.id }"
+                            @click="selectProvider(provider.id)"
+                        >
+                            <AIIcon kind="provider-avatar" :value="provider.id" :size="22" />
+                            <span class="min-w-0 flex-1 truncate text-left text-sm font-semibold">
+                                {{ provider.name }}
+                            </span>
+                        </button>
+                    </div>
+                    <p
+                        v-if="filteredProviderItems.length === 0"
+                        class="m-2 text-sm text-[var(--color-text-tertiary)]"
                     >
-                        {{ formatMessage(messages.providerEndpoint) }}
-                        <StyledInput
-                            v-model="selectedConfig.endpoint"
-                            type="url"
-                            wrapper-class="w-full"
-                        />
-                    </label>
+                        {{ formatMessage(messages.noProviders) }}
+                    </p>
+                </div>
+                <div class="ai-master-switch">
                     <label
-                        v-for="field in selectedDefinition.required_settings"
-                        :key="field"
-                        class="flex flex-col gap-1.5 text-sm font-semibold text-[var(--color-text-primary)]"
+                        for="ai-master-switch"
+                        class="min-w-0 text-sm font-semibold text-[var(--color-text-primary)]"
                     >
-                        {{ fieldName(field) }}
-                        <StyledInput
-                            v-model="selectedConfig.settings[field]"
-                            wrapper-class="w-full"
-                        />
+                        {{ formatMessage(messages.masterSwitch) }}
                     </label>
+                    <Toggle
+                        id="ai-master-switch"
+                        :model-value="state.settings.enabled"
+                        :disabled="masterBusy"
+                        small
+                        @update:model-value="setMasterEnabled"
+                    />
+                </div>
+            </aside>
+
+            <section v-if="selectedId === 'all'" class="ai-provider-overview">
+                <Admonition type="info">
+                    <div class="flex flex-col gap-2">
+                        <strong class="text-[var(--color-text-primary)]">
+                            {{ formatMessage(messages.lookingForTranslation) }}
+                        </strong>
+                        <span class="text-sm text-[var(--color-text-tertiary)]">
+                            {{ formatMessage(messages.lookingForTranslationDescription) }}
+                        </span>
+                        <div>
+                            <Button type="outlined" @click="openLanguageTranslationSettings">
+                                {{ formatMessage(messages.openLanguageTranslation) }}
+                            </Button>
+                        </div>
+                    </div>
+                </Admonition>
+
+                <div v-if="allEnabledProviderItems.length" class="ai-overview-group">
+                    <div class="ai-overview-heading">
+                        <h2>{{ formatMessage(messages.enabledProviders) }}</h2>
+                        <span>{{ allEnabledProviderItems.length }}</span>
+                    </div>
+                    <div class="ai-provider-grid grid grid-cols-2 gap-3">
+                        <article
+                            v-for="{ definition, config } in allEnabledProviderItems"
+                            :key="definition.id"
+                            class="ai-provider-card"
+                        >
+                            <button
+                                type="button"
+                                class="ai-provider-card-main"
+                                @click="selectProvider(definition.id)"
+                            >
+                                <span class="ai-provider-card-title">
+                                    <template v-if="definition.id === 'chatgpt'">
+                                        <AIIcon
+                                            kind="provider-avatar"
+                                            :value="definition.id"
+                                            :size="24"
+                                        />
+                                        <strong>{{ definition.name }}</strong>
+                                    </template>
+                                    <AIIcon
+                                        v-else
+                                        kind="provider-combine"
+                                        :value="definition.id"
+                                        :size="24"
+                                    />
+                                </span>
+                                <span class="ai-provider-card-description">
+                                    {{ providerDescription(definition.id) }}
+                                </span>
+                            </button>
+                            <div
+                                class="mt-auto flex min-h-11 items-center justify-between gap-3 bg-transparent px-4 text-xs font-semibold text-[var(--color-text-tertiary)]"
+                            >
+                                <span>
+                                    <span class="capitalize">{{ definition.protocol }}</span>
+                                    ·
+                                    {{
+                                        formatMessage(messages.configuredModels, {
+                                            count: config.models.length,
+                                        })
+                                    }}
+                                </span>
+                                <Toggle
+                                    :id="`ai-overview-provider-${definition.id}`"
+                                    :model-value="config.enabled"
+                                    :disabled="busy"
+                                    small
+                                    @update:model-value="
+                                        setProviderEnabledById(definition.id, $event)
+                                    "
+                                />
+                            </div>
+                        </article>
+                    </div>
                 </div>
 
-                <div
-                    v-if="
-                        selectedDefinition.id === 'bedrock' ||
-                        selectedDefinition.id === 'vertexai' ||
-                        selectedDefinition.auth_type === 'apiKey' ||
-                        selectedDefinition.auth_type === 'oauthDeviceFlow'
-                    "
-                    class="ai-provider-credentials"
-                >
-                    <div v-if="selectedDefinition.id === 'bedrock'" class="flex flex-col gap-3">
-                        <div
+                <div v-if="allSponsoredProviderItems.length" class="ai-overview-group">
+                    <div class="ai-overview-heading">
+                        <h2>{{ formatMessage(messages.sponsoredProviders) }}</h2>
+                        <span>{{ allSponsoredProviderItems.length }}</span>
+                    </div>
+                    <div class="ai-provider-grid grid grid-cols-2 gap-3">
+                        <article
+                            v-for="{ definition, config } in allSponsoredProviderItems"
+                            :key="definition.id"
+                            class="ai-provider-card"
+                        >
+                            <button
+                                type="button"
+                                class="ai-provider-card-main"
+                                @click="selectProvider(definition.id)"
+                            >
+                                <span class="ai-provider-card-title">
+                                    <template v-if="definition.sponsored">
+                                        <AIIcon
+                                            kind="provider-wordmark"
+                                            :value="definition.id"
+                                            :size="28"
+                                        />
+                                    </template>
+                                    <template v-else-if="definition.id === 'chatgpt'">
+                                        <AIIcon
+                                            kind="provider-avatar"
+                                            :value="definition.id"
+                                            :size="24"
+                                        />
+                                        <strong>{{ definition.name }}</strong>
+                                    </template>
+                                    <AIIcon
+                                        v-else
+                                        kind="provider-combine"
+                                        :value="definition.id"
+                                        :size="24"
+                                    />
+                                </span>
+                                <span class="ai-provider-card-description">
+                                    {{ providerDescription(definition.id) }}
+                                </span>
+                            </button>
+                            <div
+                                class="mt-auto flex min-h-11 items-center justify-between gap-3 bg-transparent px-4 text-xs font-semibold text-[var(--color-text-tertiary)]"
+                            >
+                                <span>
+                                    <span class="capitalize">{{ definition.protocol }}</span>
+                                    ·
+                                    {{
+                                        formatMessage(messages.configuredModels, {
+                                            count: config.models.length,
+                                        })
+                                    }}
+                                </span>
+                                <Toggle
+                                    :id="`ai-overview-provider-${definition.id}`"
+                                    :model-value="config.enabled"
+                                    :disabled="busy"
+                                    small
+                                    @update:model-value="
+                                        setProviderEnabledById(definition.id, $event)
+                                    "
+                                />
+                            </div>
+                        </article>
+                    </div>
+                </div>
+
+                <div class="ai-overview-group">
+                    <div class="ai-overview-heading">
+                        <h2>{{ formatMessage(messages.disabledProviders) }}</h2>
+                        <span>{{ allDisabledProviderItems.length }}</span>
+                    </div>
+                    <div class="ai-provider-grid grid grid-cols-2 gap-3">
+                        <article
+                            v-for="{ definition, config } in allDisabledProviderItems"
+                            :key="definition.id"
+                            class="ai-provider-card"
+                        >
+                            <button
+                                type="button"
+                                class="ai-provider-card-main"
+                                @click="selectProvider(definition.id)"
+                            >
+                                <span class="ai-provider-card-title">
+                                    <template v-if="definition.id === 'chatgpt'">
+                                        <AIIcon
+                                            kind="provider-avatar"
+                                            :value="definition.id"
+                                            :size="24"
+                                        />
+                                        <strong>{{ definition.name }}</strong>
+                                    </template>
+                                    <AIIcon
+                                        v-else
+                                        kind="provider-combine"
+                                        :value="definition.id"
+                                        :size="24"
+                                    />
+                                </span>
+                                <span class="ai-provider-card-description">
+                                    {{ providerDescription(definition.id) }}
+                                </span>
+                            </button>
+                            <div
+                                class="mt-auto flex min-h-11 items-center justify-between gap-3 bg-transparent px-4 text-xs font-semibold text-[var(--color-text-tertiary)]"
+                            >
+                                <span>
+                                    <span class="capitalize">{{ definition.protocol }}</span>
+                                    ·
+                                    {{
+                                        formatMessage(messages.configuredModels, {
+                                            count: config.models.length,
+                                        })
+                                    }}
+                                </span>
+                                <Toggle
+                                    :id="`ai-overview-provider-${definition.id}`"
+                                    :model-value="config.enabled"
+                                    :disabled="busy"
+                                    small
+                                    @update:model-value="
+                                        setProviderEnabledById(definition.id, $event)
+                                    "
+                                />
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </section>
+
+            <section v-else-if="selectedDefinition && selectedConfig" class="ai-provider-detail">
+                <header class="ai-provider-detail-header">
+                    <div class="flex min-w-0 items-center gap-3">
+                        <AIIcon kind="provider-avatar" :value="selectedDefinition.id" :size="40" />
+                        <div class="min-w-0">
+                            <h3
+                                class="m-0 truncate text-base font-semibold text-[var(--color-text-primary)]"
+                            >
+                                {{ selectedDefinition.name }}
+                            </h3>
+                            <p class="m-0 mt-0.5 text-xs text-[var(--color-text-tertiary)]">
+                                {{ selectedDefinition.protocol }} · {{ selectedDefinition.id }}
+                            </p>
+                        </div>
+                    </div>
+                    <div
+                        class="ai-provider-detail-actions flex shrink-0 items-center gap-2 text-sm font-semibold text-[var(--color-text-tertiary)]"
+                    >
+                        <Button
+                            v-if="selectedDefinition.sponsored"
+                            type="quiet"
+                            @click="openSponsoredWebsite"
+                        >
+                            <ExternalIcon />{{ formatMessage(messages.visitWebsite) }}
+                        </Button>
+                        {{
+                            formatMessage(
+                                selectedConfig.enabled ? messages.enabled : messages.disabled,
+                            )
+                        }}
+                        <Toggle
+                            :id="`ai-provider-${selectedDefinition.id}`"
+                            :model-value="selectedConfig.enabled"
+                            :disabled="busy"
+                            @update:model-value="setProviderEnabled"
+                        />
+                    </div>
+                </header>
+
+                <div class="ai-provider-detail-scroll">
+                    <div
+                        v-if="
+                            !['bedrock', 'vertexai'].includes(selectedDefinition.id) ||
+                            selectedDefinition.required_settings.length
+                        "
+                        class="ai-provider-connection-fields grid grid-cols-1 gap-4 lg:grid-cols-2"
+                    >
+                        <label
+                            v-if="!['bedrock', 'vertexai'].includes(selectedDefinition.id)"
+                            class="flex flex-col gap-1.5 text-sm font-semibold text-[var(--color-text-primary)] lg:col-span-2"
+                        >
+                            {{ formatMessage(messages.providerEndpoint) }}
+                            <StyledInput
+                                v-model="selectedConfig.endpoint"
+                                type="url"
+                                wrapper-class="w-full"
+                            />
+                        </label>
+                        <label
+                            v-for="field in selectedDefinition.required_settings"
+                            :key="field"
                             class="flex flex-col gap-1.5 text-sm font-semibold text-[var(--color-text-primary)]"
                         >
-                            {{ formatMessage(messages.bedrockAuthentication) }}
-                            <Tabs v-model:value="bedrockAuthMode" :tabs="bedrockAuthTabs" />
+                            {{ fieldName(field) }}
+                            <StyledInput
+                                v-model="selectedConfig.settings[field]"
+                                wrapper-class="w-full"
+                            />
+                        </label>
+                    </div>
+
+                    <div
+                        v-if="
+                            selectedDefinition.id === 'bedrock' ||
+                            selectedDefinition.id === 'vertexai' ||
+                            selectedDefinition.auth_type === 'apiKey' ||
+                            selectedDefinition.auth_type === 'oauthDeviceFlow'
+                        "
+                        class="ai-provider-credentials"
+                    >
+                        <div v-if="selectedDefinition.id === 'bedrock'" class="flex flex-col gap-3">
+                            <div
+                                class="flex flex-col gap-1.5 text-sm font-semibold text-[var(--color-text-primary)]"
+                            >
+                                {{ formatMessage(messages.bedrockAuthentication) }}
+                                <Tabs v-model:value="bedrockAuthMode" :tabs="bedrockAuthTabs" />
+                            </div>
+                            <template v-if="bedrockAuthMode === 'api-key'">
+                                <label
+                                    class="flex flex-col gap-1.5 text-sm font-semibold text-[var(--color-text-primary)]"
+                                >
+                                    {{ formatMessage(messages.apiKey) }}
+                                    <StyledInput
+                                        v-model="apiKey"
+                                        :icon="KeyIcon"
+                                        type="password"
+                                        autocomplete="off"
+                                        wrapper-class="w-full"
+                                    />
+                                </label>
+                                <p
+                                    v-if="selectedConfig.has_api_key"
+                                    class="m-0 text-xs text-[var(--color-text-tertiary)]"
+                                >
+                                    {{ formatMessage(messages.credentialConfigured) }}
+                                </p>
+                                <div class="flex flex-wrap gap-2">
+                                    <Button
+                                        type="base"
+                                        :disabled="busy || !apiKey.trim()"
+                                        @click="saveApiKey"
+                                    >
+                                        <CheckIcon />{{ formatMessage(messages.saveKey) }}
+                                    </Button>
+                                    <Button
+                                        v-if="selectedConfig.has_api_key"
+                                        type="outlined"
+                                        color="red"
+                                        :disabled="busy"
+                                        @click="clearApiKey"
+                                    >
+                                        <TrashIcon />{{ formatMessage(messages.clearKey) }}
+                                    </Button>
+                                </div>
+                            </template>
+                            <template v-else>
+                                <label
+                                    v-for="field in bedrockCredentialFields"
+                                    :key="field.name"
+                                    class="flex flex-col gap-1.5 text-sm font-semibold text-[var(--color-text-primary)]"
+                                >
+                                    {{ field.label }}
+                                    <StyledInput
+                                        v-model="credentialValues[field.name]"
+                                        :icon="KeyIcon"
+                                        type="password"
+                                        autocomplete="off"
+                                        wrapper-class="w-full"
+                                    />
+                                    <span
+                                        v-if="credentialConfigured(field.name)"
+                                        class="font-normal text-xs text-[var(--color-text-tertiary)]"
+                                    >
+                                        {{ formatMessage(messages.credentialConfigured) }}
+                                    </span>
+                                </label>
+                                <div class="flex flex-wrap gap-2">
+                                    <Button
+                                        type="base"
+                                        :disabled="
+                                            busy ||
+                                            !bedrockCredentialFields.some((field) =>
+                                                credentialValues[field.name]?.trim(),
+                                            )
+                                        "
+                                        @click="
+                                            saveCredentials(
+                                                bedrockCredentialFields.map((field) => field.name),
+                                            )
+                                        "
+                                    >
+                                        <CheckIcon />{{ formatMessage(messages.saveCredential) }}
+                                    </Button>
+                                    <Button
+                                        v-if="
+                                            bedrockCredentialFields.some((field) =>
+                                                credentialConfigured(field.name),
+                                            )
+                                        "
+                                        type="outlined"
+                                        color="red"
+                                        :disabled="busy"
+                                        @click="
+                                            clearCredentials(
+                                                bedrockCredentialFields.map((field) => field.name),
+                                            )
+                                        "
+                                    >
+                                        <TrashIcon />{{ formatMessage(messages.clearCredential) }}
+                                    </Button>
+                                </div>
+                            </template>
                         </div>
-                        <template v-if="bedrockAuthMode === 'api-key'">
+
+                        <div
+                            v-else-if="selectedDefinition.id === 'vertexai'"
+                            class="flex flex-col gap-2"
+                        >
+                            <label
+                                class="flex flex-col gap-1.5 text-sm font-semibold text-[var(--color-text-primary)]"
+                            >
+                                {{ formatMessage(messages.vertexServiceAccount) }}
+                                <StyledInput
+                                    v-model="credentialValues['vertex-service-account']"
+                                    :icon="KeyIcon"
+                                    type="password"
+                                    autocomplete="off"
+                                    wrapper-class="w-full"
+                                />
+                                <span class="font-normal text-xs text-[var(--color-text-tertiary)]">
+                                    {{ formatMessage(messages.vertexServiceAccountDescription) }}
+                                </span>
+                                <span
+                                    v-if="credentialConfigured('vertex-service-account')"
+                                    class="font-normal text-xs text-[var(--color-text-tertiary)]"
+                                >
+                                    {{ formatMessage(messages.credentialConfigured) }}
+                                </span>
+                            </label>
+                            <div class="flex flex-wrap gap-2">
+                                <Button
+                                    type="base"
+                                    :disabled="
+                                        busy || !credentialValues['vertex-service-account']?.trim()
+                                    "
+                                    @click="saveCredential('vertex-service-account')"
+                                >
+                                    <CheckIcon />{{ formatMessage(messages.saveCredential) }}
+                                </Button>
+                                <Button
+                                    v-if="credentialConfigured('vertex-service-account')"
+                                    type="outlined"
+                                    color="red"
+                                    :disabled="busy"
+                                    @click="clearCredential('vertex-service-account')"
+                                >
+                                    <TrashIcon />{{ formatMessage(messages.clearCredential) }}
+                                </Button>
+                            </div>
+                        </div>
+
+                        <div
+                            v-else-if="selectedDefinition.auth_type === 'apiKey'"
+                            class="flex flex-col gap-2"
+                        >
                             <label
                                 class="flex flex-col gap-1.5 text-sm font-semibold text-[var(--color-text-primary)]"
                             >
@@ -1179,11 +1341,14 @@ onMounted(async () => {
                                     wrapper-class="w-full"
                                 />
                             </label>
-                            <p
-                                v-if="selectedConfig.has_api_key"
-                                class="m-0 text-xs text-[var(--color-text-tertiary)]"
-                            >
-                                {{ formatMessage(messages.credentialConfigured) }}
+                            <p class="m-0 text-xs text-[var(--color-text-tertiary)]">
+                                {{
+                                    formatMessage(
+                                        selectedConfig.has_api_key
+                                            ? messages.apiKeyConfigured
+                                            : messages.apiKeyOptional,
+                                    )
+                                }}
                             </p>
                             <div class="flex flex-wrap gap-2">
                                 <Button
@@ -1203,367 +1368,230 @@ onMounted(async () => {
                                     <TrashIcon />{{ formatMessage(messages.clearKey) }}
                                 </Button>
                             </div>
-                        </template>
-                        <template v-else>
-                            <label
-                                v-for="field in bedrockCredentialFields"
-                                :key="field.name"
-                                class="flex flex-col gap-1.5 text-sm font-semibold text-[var(--color-text-primary)]"
-                            >
-                                {{ field.label }}
-                                <StyledInput
-                                    v-model="credentialValues[field.name]"
-                                    :icon="KeyIcon"
-                                    type="password"
-                                    autocomplete="off"
-                                    wrapper-class="w-full"
-                                />
+                        </div>
+
+                        <div
+                            v-else-if="selectedDefinition.auth_type === 'oauthDeviceFlow'"
+                            class="flex flex-col gap-3"
+                        >
+                            <div class="flex flex-wrap items-center gap-2">
                                 <span
-                                    v-if="credentialConfigured(field.name)"
-                                    class="font-normal text-xs text-[var(--color-text-tertiary)]"
+                                    v-if="selectedConfig.oauth_connected"
+                                    class="text-sm font-semibold text-green"
                                 >
-                                    {{ formatMessage(messages.credentialConfigured) }}
+                                    {{ formatMessage(messages.connected) }}
                                 </span>
-                            </label>
-                            <div class="flex flex-wrap gap-2">
                                 <Button
-                                    type="base"
-                                    :disabled="
-                                        busy ||
-                                        !bedrockCredentialFields.some((field) =>
-                                            credentialValues[field.name]?.trim(),
-                                        )
-                                    "
-                                    @click="
-                                        saveCredentials(
-                                            bedrockCredentialFields.map((field) => field.name),
-                                        )
-                                    "
+                                    type="colored"
+                                    color="brand"
+                                    :disabled="busy"
+                                    @click="connectOAuth"
                                 >
-                                    <CheckIcon />{{ formatMessage(messages.saveCredential) }}
+                                    <ExternalIcon />
+                                    {{
+                                        formatMessage(
+                                            selectedConfig.oauth_connected
+                                                ? messages.reconnect
+                                                : messages.connect,
+                                        )
+                                    }}
                                 </Button>
                                 <Button
-                                    v-if="
-                                        bedrockCredentialFields.some((field) =>
-                                            credentialConfigured(field.name),
-                                        )
-                                    "
+                                    v-if="selectedConfig.oauth_connected"
                                     type="outlined"
                                     color="red"
                                     :disabled="busy"
-                                    @click="
-                                        clearCredentials(
-                                            bedrockCredentialFields.map((field) => field.name),
-                                        )
-                                    "
+                                    @click="disconnectOAuth"
                                 >
-                                    <TrashIcon />{{ formatMessage(messages.clearCredential) }}
+                                    <LogOutIcon />{{ formatMessage(messages.disconnect) }}
                                 </Button>
                             </div>
-                        </template>
-                    </div>
-
-                    <div
-                        v-else-if="selectedDefinition.id === 'vertexai'"
-                        class="flex flex-col gap-2"
-                    >
-                        <label
-                            class="flex flex-col gap-1.5 text-sm font-semibold text-[var(--color-text-primary)]"
-                        >
-                            {{ formatMessage(messages.vertexServiceAccount) }}
-                            <StyledInput
-                                v-model="credentialValues['vertex-service-account']"
-                                :icon="KeyIcon"
-                                type="password"
-                                autocomplete="off"
-                                wrapper-class="w-full"
-                            />
-                            <span class="font-normal text-xs text-[var(--color-text-tertiary)]">
-                                {{ formatMessage(messages.vertexServiceAccountDescription) }}
-                            </span>
-                            <span
-                                v-if="credentialConfigured('vertex-service-account')"
-                                class="font-normal text-xs text-[var(--color-text-tertiary)]"
+                            <div v-if="oauthInfo" class="oauth-code-row">
+                                <div class="min-w-0 flex-1">
+                                    <p
+                                        class="m-0 text-xs font-semibold text-[var(--color-text-tertiary)]"
+                                    >
+                                        {{ formatMessage(messages.oauthCode) }}
+                                    </p>
+                                    <p
+                                        class="m-0 mt-1 font-mono text-lg font-semibold text-[var(--color-text-primary)]"
+                                    >
+                                        {{ oauthInfo.user_code }}
+                                    </p>
+                                </div>
+                                <Button
+                                    type="quiet"
+                                    :title="formatMessage(messages.copyCode)"
+                                    @click="copyOAuthCode"
+                                >
+                                    <CopyIcon />
+                                </Button>
+                                <Button
+                                    type="quiet"
+                                    :disabled="oauthChecking"
+                                    :title="
+                                        formatMessage(
+                                            oauthChecking
+                                                ? messages.checkingAuthorization
+                                                : messages.checkAuthorization,
+                                        )
+                                    "
+                                    @click="checkOAuthStatus"
+                                >
+                                    <RefreshCwIcon :class="{ 'animate-spin': oauthChecking }" />
+                                </Button>
+                                <Button
+                                    type="quiet"
+                                    :title="formatMessage(messages.openAuthorization)"
+                                    @click="openOAuthAuthorization"
+                                >
+                                    <ExternalIcon />
+                                </Button>
+                            </div>
+                            <p
+                                v-if="oauthStatus === 'pending' || oauthStatus === 'slow_down'"
+                                class="m-0 text-sm text-[var(--color-text-tertiary)]"
                             >
-                                {{ formatMessage(messages.credentialConfigured) }}
-                            </span>
-                        </label>
-                        <div class="flex flex-wrap gap-2">
-                            <Button
-                                type="base"
-                                :disabled="
-                                    busy || !credentialValues['vertex-service-account']?.trim()
-                                "
-                                @click="saveCredential('vertex-service-account')"
-                            >
-                                <CheckIcon />{{ formatMessage(messages.saveCredential) }}
-                            </Button>
-                            <Button
-                                v-if="credentialConfigured('vertex-service-account')"
-                                type="outlined"
-                                color="red"
-                                :disabled="busy"
-                                @click="clearCredential('vertex-service-account')"
-                            >
-                                <TrashIcon />{{ formatMessage(messages.clearCredential) }}
-                            </Button>
+                                {{ formatMessage(messages.oauthPending) }}
+                            </p>
+                            <p v-else-if="oauthStatus === 'expired'" class="m-0 text-sm text-red">
+                                {{ formatMessage(messages.oauthExpired) }}
+                            </p>
+                            <p v-else-if="oauthStatus === 'denied'" class="m-0 text-sm text-red">
+                                {{ formatMessage(messages.oauthDenied) }}
+                            </p>
                         </div>
                     </div>
 
-                    <div
-                        v-else-if="selectedDefinition.auth_type === 'apiKey'"
-                        class="flex flex-col gap-2"
-                    >
-                        <label
-                            class="flex flex-col gap-1.5 text-sm font-semibold text-[var(--color-text-primary)]"
-                        >
-                            {{ formatMessage(messages.apiKey) }}
-                            <StyledInput
-                                v-model="apiKey"
-                                :icon="KeyIcon"
-                                type="password"
-                                autocomplete="off"
-                                wrapper-class="w-full"
-                            />
-                        </label>
-                        <p class="m-0 text-xs text-[var(--color-text-tertiary)]">
+                    <div class="ai-provider-models-section">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <h4 class="m-0 text-sm font-semibold text-[var(--color-text-primary)]">
+                                {{ formatMessage(messages.models) }}
+                            </h4>
+                            <div class="ai-model-actions">
+                                <StyledInput
+                                    v-model="modelSearch"
+                                    :icon="SearchIcon"
+                                    :placeholder="formatMessage(messages.searchModels)"
+                                    clearable
+                                    wrapper-class="w-full sm:w-64"
+                                />
+                                <Button
+                                    v-if="selectedDefinition.show_model_fetcher"
+                                    type="outlined"
+                                    :disabled="busy"
+                                    @click="refreshModels"
+                                >
+                                    <RefreshCwIcon :class="{ 'animate-spin': busy }" />
+                                    {{
+                                        formatMessage(
+                                            busy
+                                                ? messages.refreshingModels
+                                                : messages.refreshModels,
+                                        )
+                                    }}
+                                </Button>
+                            </div>
+                        </div>
+                        <div v-if="filteredModels.length" class="ai-model-list">
+                            <div
+                                v-for="model in filteredModels"
+                                :key="model.id"
+                                class="ai-model-row"
+                            >
+                                <AIIcon kind="model" :value="model.id" :size="32" />
+                                <div class="min-w-0 flex-1">
+                                    <p
+                                        class="m-0 truncate text-sm font-semibold text-[var(--color-text-primary)]"
+                                    >
+                                        {{ model.name || model.id }}
+                                    </p>
+                                    <p
+                                        class="m-0 mt-0.5 truncate text-xs text-[var(--color-text-tertiary)]"
+                                    >
+                                        {{ model.id }} · {{ model.source }}
+                                    </p>
+                                </div>
+                                <Button
+                                    v-if="model.source === 'custom'"
+                                    type="quiet"
+                                    :title="formatMessage(messages.clearKey)"
+                                    @click="removeModel(model.id)"
+                                >
+                                    <TrashIcon />
+                                </Button>
+                                <Toggle
+                                    :id="`ai-model-${selectedDefinition.id}-${model.id}`"
+                                    :model-value="model.enabled"
+                                    :disabled="busy"
+                                    small
+                                    @update:model-value="setModelEnabled(model.id, $event)"
+                                />
+                            </div>
+                        </div>
+                        <p v-else class="m-0 text-sm text-[var(--color-text-tertiary)]">
                             {{
                                 formatMessage(
-                                    selectedConfig.has_api_key
-                                        ? messages.apiKeyConfigured
-                                        : messages.apiKeyOptional,
+                                    selectedConfig.models.length
+                                        ? messages.noMatchingModels
+                                        : messages.noModels,
                                 )
                             }}
                         </p>
-                        <div class="flex flex-wrap gap-2">
-                            <Button
-                                type="base"
-                                :disabled="busy || !apiKey.trim()"
-                                @click="saveApiKey"
-                            >
-                                <CheckIcon />{{ formatMessage(messages.saveKey) }}
-                            </Button>
-                            <Button
-                                v-if="selectedConfig.has_api_key"
-                                type="outlined"
-                                color="red"
-                                :disabled="busy"
-                                @click="clearApiKey"
-                            >
-                                <TrashIcon />{{ formatMessage(messages.clearKey) }}
-                            </Button>
-                        </div>
-                    </div>
-
-                    <div
-                        v-else-if="selectedDefinition.auth_type === 'oauthDeviceFlow'"
-                        class="flex flex-col gap-3"
-                    >
-                        <div class="flex flex-wrap items-center gap-2">
-                            <span
-                                v-if="selectedConfig.oauth_connected"
-                                class="text-sm font-semibold text-green"
-                            >
-                                {{ formatMessage(messages.connected) }}
-                            </span>
-                            <Button
-                                type="colored"
-                                color="brand"
-                                :disabled="busy"
-                                @click="connectOAuth"
-                            >
-                                <ExternalIcon />
-                                {{
-                                    formatMessage(
-                                        selectedConfig.oauth_connected
-                                            ? messages.reconnect
-                                            : messages.connect,
-                                    )
-                                }}
-                            </Button>
-                            <Button
-                                v-if="selectedConfig.oauth_connected"
-                                type="outlined"
-                                color="red"
-                                :disabled="busy"
-                                @click="disconnectOAuth"
-                            >
-                                <LogOutIcon />{{ formatMessage(messages.disconnect) }}
-                            </Button>
-                        </div>
-                        <div v-if="oauthInfo" class="oauth-code-row">
-                            <div class="min-w-0 flex-1">
-                                <p
-                                    class="m-0 text-xs font-semibold text-[var(--color-text-tertiary)]"
-                                >
-                                    {{ formatMessage(messages.oauthCode) }}
-                                </p>
-                                <p
-                                    class="m-0 mt-1 font-mono text-lg font-semibold text-[var(--color-text-primary)]"
-                                >
-                                    {{ oauthInfo.user_code }}
-                                </p>
-                            </div>
-                            <Button
-                                type="quiet"
-                                :title="formatMessage(messages.copyCode)"
-                                @click="copyOAuthCode"
-                            >
-                                <CopyIcon />
-                            </Button>
-                            <Button
-                                type="quiet"
-                                :disabled="oauthChecking"
-                                :title="
-                                    formatMessage(
-                                        oauthChecking
-                                            ? messages.checkingAuthorization
-                                            : messages.checkAuthorization,
-                                    )
-                                "
-                                @click="checkOAuthStatus"
-                            >
-                                <RefreshCwIcon :class="{ 'animate-spin': oauthChecking }" />
-                            </Button>
-                            <Button
-                                type="quiet"
-                                :title="formatMessage(messages.openAuthorization)"
-                                @click="openOAuthAuthorization"
-                            >
-                                <ExternalIcon />
-                            </Button>
-                        </div>
-                        <p
-                            v-if="oauthStatus === 'pending' || oauthStatus === 'slow_down'"
-                            class="m-0 text-sm text-[var(--color-text-tertiary)]"
+                        <div
+                            class="grid grid-cols-1 gap-2 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto]"
                         >
-                            {{ formatMessage(messages.oauthPending) }}
-                        </p>
-                        <p v-else-if="oauthStatus === 'expired'" class="m-0 text-sm text-red">
-                            {{ formatMessage(messages.oauthExpired) }}
-                        </p>
-                        <p v-else-if="oauthStatus === 'denied'" class="m-0 text-sm text-red">
-                            {{ formatMessage(messages.oauthDenied) }}
-                        </p>
-                    </div>
-                </div>
-
-                <div class="ai-provider-models-section">
-                    <div class="flex flex-wrap items-center justify-between gap-2">
-                        <h4 class="m-0 text-sm font-semibold text-[var(--color-text-primary)]">
-                            {{ formatMessage(messages.models) }}
-                        </h4>
-                        <div class="ai-model-actions">
                             <StyledInput
-                                v-model="modelSearch"
-                                :icon="SearchIcon"
-                                :placeholder="formatMessage(messages.searchModels)"
-                                clearable
-                                wrapper-class="w-full sm:w-64"
+                                v-model="customModelId"
+                                :placeholder="formatMessage(messages.modelId)"
+                                wrapper-class="w-full"
                             />
-                            <Button
-                                v-if="selectedDefinition.show_model_fetcher"
-                                type="outlined"
-                                :disabled="busy"
-                                @click="refreshModels"
-                            >
-                                <RefreshCwIcon :class="{ 'animate-spin': busy }" />
-                                {{
-                                    formatMessage(
-                                        busy ? messages.refreshingModels : messages.refreshModels,
-                                    )
-                                }}
+                            <StyledInput
+                                v-model="customModelName"
+                                :placeholder="formatMessage(messages.modelName)"
+                                wrapper-class="w-full"
+                            />
+                            <Button type="base" :disabled="!customModelId.trim()" @click="addModel">
+                                <PlusIcon />{{ formatMessage(messages.addModel) }}
                             </Button>
                         </div>
                     </div>
-                    <div v-if="filteredModels.length" class="ai-model-list">
-                        <div v-for="model in filteredModels" :key="model.id" class="ai-model-row">
-                            <AIIcon kind="model" :value="model.id" :size="32" />
-                            <div class="min-w-0 flex-1">
-                                <p
-                                    class="m-0 truncate text-sm font-semibold text-[var(--color-text-primary)]"
-                                >
-                                    {{ model.name || model.id }}
-                                </p>
-                                <p
-                                    class="m-0 mt-0.5 truncate text-xs text-[var(--color-text-tertiary)]"
-                                >
-                                    {{ model.id }} · {{ model.source }}
-                                </p>
-                            </div>
-                            <Button
-                                v-if="model.source === 'custom'"
-                                type="quiet"
-                                :title="formatMessage(messages.clearKey)"
-                                @click="removeModel(model.id)"
-                            >
-                                <TrashIcon />
-                            </Button>
-                            <Toggle
-                                :id="`ai-model-${selectedDefinition.id}-${model.id}`"
-                                :model-value="model.enabled"
-                                :disabled="busy"
-                                small
-                                @update:model-value="setModelEnabled(model.id, $event)"
-                            />
-                        </div>
-                    </div>
-                    <p v-else class="m-0 text-sm text-[var(--color-text-tertiary)]">
-                        {{
-                            formatMessage(
-                                selectedConfig.models.length
-                                    ? messages.noMatchingModels
-                                    : messages.noModels,
-                            )
-                        }}
-                    </p>
-                    <div
-                        class="grid grid-cols-1 gap-2 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto]"
-                    >
-                        <StyledInput
-                            v-model="customModelId"
-                            :placeholder="formatMessage(messages.modelId)"
-                            wrapper-class="w-full"
-                        />
-                        <StyledInput
-                            v-model="customModelName"
-                            :placeholder="formatMessage(messages.modelName)"
-                            wrapper-class="w-full"
-                        />
-                        <Button type="base" :disabled="!customModelId.trim()" @click="addModel">
-                            <PlusIcon />{{ formatMessage(messages.addModel) }}
+
+                    <div class="ai-provider-actions">
+                        <label
+                            class="flex min-w-48 flex-1 flex-col gap-1.5 text-sm font-semibold text-[var(--color-text-primary)]"
+                        >
+                            {{ formatMessage(messages.testModel) }}
+                            <Combobox v-model="selectedTestModel" :options="modelOptions" />
+                        </label>
+                        <Button type="base" :disabled="busy" @click="saveProvider">
+                            <CheckIcon />{{ formatMessage(messages.saveProvider) }}
+                        </Button>
+                        <Button
+                            type="colored"
+                            color="brand"
+                            :disabled="busy || !selectedTestModel"
+                            @click="testProvider"
+                        >
+                            <PlugIcon />{{ formatMessage(busy ? messages.testing : messages.test) }}
                         </Button>
                     </div>
+                    <p v-if="status" class="m-0 text-sm text-[var(--color-text-tertiary)]">
+                        {{ status }}
+                    </p>
                 </div>
-
-                <div class="ai-provider-actions">
-                    <label
-                        class="flex min-w-48 flex-1 flex-col gap-1.5 text-sm font-semibold text-[var(--color-text-primary)]"
-                    >
-                        {{ formatMessage(messages.testModel) }}
-                        <Combobox v-model="selectedTestModel" :options="modelOptions" />
-                    </label>
-                    <Button type="base" :disabled="busy" @click="saveProvider">
-                        <CheckIcon />{{ formatMessage(messages.saveProvider) }}
-                    </Button>
-                    <Button
-                        type="colored"
-                        color="brand"
-                        :disabled="busy || !selectedTestModel"
-                        @click="testProvider"
-                    >
-                        <PlugIcon />{{ formatMessage(busy ? messages.testing : messages.test) }}
-                    </Button>
-                </div>
-                <p v-if="status" class="m-0 text-sm text-[var(--color-text-tertiary)]">
-                    {{ status }}
-                </p>
-            </div>
-        </section>
+            </section>
+        </div>
     </div>
 </template>
 
 <style scoped>
+.ai-settings-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
 .ai-provider-layout {
     display: grid;
     grid-template-columns: minmax(14rem, 16rem) minmax(0, 1fr);

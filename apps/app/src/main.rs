@@ -1125,6 +1125,7 @@ fn main() {
         .plugin(api::third_party_accounts::init())
         .plugin(api::schematics::init())
         .plugin(api::auth::init())
+        .plugin(api::miaoke_account::init())
         .plugin(api::import::init())
         .plugin(api::install::init())
         .plugin(api::instance::init())

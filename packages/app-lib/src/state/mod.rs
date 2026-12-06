@@ -97,6 +97,7 @@ pub mod favorite_groups;
 pub mod instance_groups;
 pub(crate) mod layout;
 pub(crate) mod media;
+pub mod miaoke_account;
 pub(crate) mod persistence;
 pub(crate) mod recovery;
 pub(crate) mod store;

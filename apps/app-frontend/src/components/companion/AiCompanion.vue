@@ -178,6 +178,10 @@
                         <span class="companion-model-dot" />
                         {{ formatMessage(messages.modelOn, { model: model.model_name }) }}
                     </p>
+                    <p v-else-if="cloudAvailable" class="companion-model">
+                        <span class="companion-model-dot" />
+                        {{ formatMessage(messages.cloudOn) }}
+                    </p>
                     <button
                         v-else
                         type="button"
@@ -232,6 +236,7 @@ import {
 } from '@/components/companion/companion-messages'
 import {
     askCompanion,
+    askMiaokeCloud,
     buildCompanionContext,
     COMPANION_OOBE_EVENT,
     COMPANION_TOPICS,
@@ -245,6 +250,7 @@ import {
     getCompanionModel,
     loadCompanionPrefs,
     matchCompanionTopic,
+    miaokeCloudAvailable,
     noteCompanionAutoOpened,
     recordCompanionLaunch,
     shouldAutoOpenCompanion,
@@ -273,6 +279,21 @@ const messages = defineMessages({
     markDone: { id: 'companion.mark-done', defaultMessage: 'Mark this step as done' },
     modelOn: { id: 'companion.model-on', defaultMessage: 'Answered by {model}' },
     modelOff: { id: 'companion.model-off', defaultMessage: 'No AI model yet · set one up' },
+    cloudOn: { id: 'companion.cloud-on', defaultMessage: 'Answered by ChronLink cloud' },
+    cloudRateLimited: {
+        id: 'companion.cloud-rate-limited',
+        defaultMessage:
+            'The cloud helper is busy (about 20 questions per minute). Wait a moment and ask again.',
+    },
+    cloudNeedsReauth: {
+        id: 'companion.cloud-needs-reauth',
+        defaultMessage:
+            'This sign-in does not include AI access yet. Sign out and sign in again in AI settings.',
+    },
+    cloudSignedOut: {
+        id: 'companion.cloud-signed-out',
+        defaultMessage: 'Sign in with a ChronLink account in AI settings to use the cloud helper.',
+    },
     dismiss: {
         id: 'companion.dismiss',
         defaultMessage: 'I know my way around, stop opening this',
@@ -398,6 +419,7 @@ const showNewbieBadge = ref(false)
 const scrollArea = ref<HTMLElement | null>(null)
 const mode = ref<CompanionMode | null>(null)
 const hidden = ref(false)
+const cloudAvailable = ref(false)
 const oobeStepId = ref<string | null>(null)
 
 const oobeTip = computed(() => {
@@ -416,6 +438,7 @@ async function toggle() {
 async function prepare() {
     completedSteps.value = loadCompanionPrefs().completedSteps
     if (!model.value) model.value = await getCompanionModel()
+    if (!model.value) cloudAvailable.value = await miaokeCloudAvailable()
 }
 
 function toggleStep(id: string) {
@@ -450,9 +473,14 @@ async function askQuestion(question: string) {
     scrollToBottom()
     try {
         if (!model.value) model.value = await getCompanionModel()
+        if (!model.value && !cloudAvailable.value) {
+            cloudAvailable.value = await miaokeCloudAvailable()
+        }
         if (model.value) {
             const context = await buildCompanionContext()
             pushAssistant(await askCompanion(conversation.value.slice(-11), context, lang.value))
+        } else if (cloudAvailable.value) {
+            pushAssistant(await askCloudCompanion(question))
         } else {
             const topic = matchCompanionTopic(question)
             pushAssistant(
@@ -467,6 +495,36 @@ async function askQuestion(question: string) {
         pending.value = false
         await nextTick()
         scrollToBottom()
+    }
+}
+
+/**
+ * 云端 AI 走 `uat_`，服务端返回 `{ ok, answer }`；限流 20 次/分钟按账号算，
+ * 所以 429 要给退避提示而不是让用户以为坏了。
+ */
+async function askCloudCompanion(question: string): Promise<string> {
+    const context = await buildCompanionContext()
+    const recent = conversation.value
+        .slice(-7, -1)
+        .map((item) => `${item.role}: ${item.content}`)
+        .join('\n')
+    const prompt = [context, recent, `user: ${question}`]
+        .filter((part) => part && part.trim().length > 0)
+        .join('\n\n')
+    try {
+        return await askMiaokeCloud(prompt)
+    } catch (error) {
+        const text = String(error)
+        if (text.includes('rate_limited')) return formatMessage(messages.cloudRateLimited)
+        if (text.includes('scope_missing')) {
+            cloudAvailable.value = false
+            return formatMessage(messages.cloudNeedsReauth)
+        }
+        if (text.includes('signed_out') || text.includes('unauthorized')) {
+            cloudAvailable.value = false
+            return formatMessage(messages.cloudSignedOut)
+        }
+        throw error
     }
 }
 

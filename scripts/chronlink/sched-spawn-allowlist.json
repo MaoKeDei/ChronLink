@@ -199,6 +199,15 @@
       ]
     },
     {
+      "file": "apps/app/src/api/miaoke_account.rs",
+      "form": "tokio::spawn",
+      "count": 1,
+      "reason": "reviewed operation-scoped: the login command spawns the loopback callback listener and awaits it under a 5-minute timeout, acquiring no managed resource; same shape as apps/app/src/api/auth.rs browser_login",
+      "sites": [
+        "miaoke_login: let auth_code = tokio::spawn(oauth_utils::auth_code_reply::listen_fixed("
+      ]
+    },
+    {
       "file": "apps/app/src/api/mod_translation.rs",
       "form": "spawn_blocking",
       "count": 2,
