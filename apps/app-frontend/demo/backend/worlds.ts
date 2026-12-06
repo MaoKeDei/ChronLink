@@ -71,6 +71,15 @@ export const worldTrimHandlers: Handlers = {
         }
     },
     'plugin:worldtrim|world_trim_restore': () => ({ restoredFiles: 19 }),
+    'plugin:worldexplorer|world_explorer_status': () => ({
+        available: true,
+        path: 'C:/Program Files/竹络/tools/MC-World-Explorer/MC World Explorer.exe',
+        platform: 'windows',
+        supportsWorldArgument: false,
+    }),
+    'plugin:worldexplorer|world_explorer_open': ({ instanceId, world }) => {
+        console.info('[demo] open world explorer', instanceId, world)
+    },
 }
 
 export const worldHandlers: Handlers = {

@@ -1213,6 +1213,30 @@ fn main() {
                     ),
             )
             .plugin(
+                "worldtrim",
+                InlinedPlugin::new()
+                    .commands(&[
+                        "world_trim_list",
+                        "world_trim_scan",
+                        "world_trim_apply",
+                        "world_trim_restore",
+                    ])
+                    .default_permission(
+                        DefaultPermissionRule::AllowAllCommands,
+                    ),
+            )
+            .plugin(
+                "worldexplorer",
+                InlinedPlugin::new()
+                    .commands(&[
+                        "world_explorer_status",
+                        "world_explorer_open",
+                    ])
+                    .default_permission(
+                        DefaultPermissionRule::AllowAllCommands,
+                    ),
+            )
+            .plugin(
                 "multiplayer",
                 InlinedPlugin::new()
                     .commands(&[

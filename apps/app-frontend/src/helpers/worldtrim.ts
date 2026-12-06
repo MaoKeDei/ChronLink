@@ -85,3 +85,19 @@ export function restoreWorldTrim(
 ): Promise<TrimRestoreResult> {
 	return invoke('plugin:worldtrim|world_trim_restore', { instanceId, backupDir })
 }
+
+export interface WorldExplorerStatus {
+	available: boolean
+	path?: string
+	platform: string
+	supportsWorldArgument: boolean
+	canProvision: boolean
+}
+
+export function worldExplorerStatus(): Promise<WorldExplorerStatus> {
+	return invoke('plugin:worldexplorer|world_explorer_status')
+}
+
+export function openWorldExplorer(instanceId: string, world?: string): Promise<void> {
+	return invoke('plugin:worldexplorer|world_explorer_open', { instanceId, world })
+}

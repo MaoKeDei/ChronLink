@@ -5,8 +5,10 @@ import { computed, ref } from 'vue'
 import {
     applyWorldTrim,
     listTrimWorlds,
+    openWorldExplorer,
     restoreWorldTrim,
     scanWorldTrim,
+    worldExplorerStatus,
     type TrimApplyResult,
     type TrimScan,
     type TrimWorld,
@@ -26,6 +28,9 @@ const scanResult = ref<TrimScan | null>(null)
 const applyResult = ref<TrimApplyResult | null>(null)
 const confirmText = ref('')
 const restored = ref<number | null>(null)
+const viewerAvailable = ref(true)
+const viewerProvision = ref(false)
+const viewerHint = ref<string | null>(null)
 
 const selectedWorld = computed(() => worlds.value.find((w) => w.name === selected.value) ?? null)
 const canApply = computed(
@@ -54,7 +59,27 @@ function fmtRatio(r: number): string {
 
 async function show() {
     modal.value?.show()
+    worldExplorerStatus()
+        .then((s) => {
+            viewerAvailable.value = s.available
+            viewerProvision.value = s.canProvision
+        })
+        .catch(() => {
+            viewerAvailable.value = false
+            viewerProvision.value = false
+        })
     await load()
+}
+
+async function openViewer() {
+    if (!selected.value) return
+    viewerHint.value = viewerAvailable.value ? null : '首次使用需要准备世界查看器（约 40MB，仅一次）…'
+    try {
+        await openWorldExplorer(props.instanceId, selected.value)
+        viewerHint.value = '已打开世界查看器，存档库定位到本实例的 saves；在里面选这个世界即可。'
+    } catch (e) {
+        viewerHint.value = String(e)
+    }
 }
 
 async function load() {
@@ -264,9 +289,13 @@ defineExpose({ show })
                 <div v-if="applyResult" class="trim-card">
                     <div class="font-medium">完成：删除 {{ applyResult.chunksRemoved }} 区块，释放 {{ fmtBytes(applyResult.bytesFreed) }}</div>
                     <div class="text-xs text-secondary break-all">备份：{{ applyResult.backupDir }}</div>
-                    <div class="flex gap-2 mt-2">
+                    <div class="flex gap-2 mt-2 flex-wrap">
                         <Button :disabled="busy" @click="restore()">恢复这次备份</Button>
+                        <Button v-if="viewerAvailable || viewerProvision" :disabled="busy" @click="openViewer()"
+                            >用世界查看器看效果</Button
+                        >
                     </div>
+                    <div v-if="viewerHint" class="text-xs text-secondary break-all">{{ viewerHint }}</div>
                 </div>
 
                 <div v-if="restored !== null" class="text-xs text-secondary">

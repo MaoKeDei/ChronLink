@@ -1160,6 +1160,7 @@ fn main() {
         .plugin(api::fonts::init())
         .plugin(api::worlds::init())
         .plugin(api::worldtrim::init())
+        .plugin(api::world_explorer::init())
         .plugin(api::terracotta::init())
         .plugin(api::multiplayer::init())
         .plugin(api::theme_pack::init())

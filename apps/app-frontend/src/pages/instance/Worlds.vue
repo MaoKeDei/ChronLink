@@ -30,10 +30,16 @@
             <span class="font-medium text-primary">区块清理</span>
             · 按区块最后保存时间删除长期未更新的区块，释放存档体积
         </div>
-        <Button type="outlined" class="!h-9 flex items-center gap-2 shrink-0" @click="worldTrimModal?.show()"
-            ><TrashIcon class="size-4" />
-            <span>打开区块清理</span>
-        </Button>
+        <div class="flex items-center gap-2 shrink-0">
+            <Button type="outlined" class="!h-9 flex items-center gap-2" @click="openExplorer()"
+                ><WorldIcon class="size-4" />
+                <span>世界查看器</span>
+            </Button>
+            <Button type="outlined" class="!h-9 flex items-center gap-2" @click="worldTrimModal?.show()"
+                ><TrashIcon class="size-4" />
+                <span>打开区块清理</span>
+            </Button>
+        </div>
     </div>
     <ReadyTransition :pending="worldsReadyPending">
         <div v-if="dedupedWorlds.length > 0" class="flex flex-col gap-4">
@@ -237,6 +243,7 @@ import type ContextMenu from '@/components/ui/ContextMenu.vue'
 import AddServerModal from '@/components/ui/world/modal/AddServerModal.vue'
 import ConfirmRemoveWorldModal from '@/components/ui/world/modal/ConfirmRemoveWorldModal.vue'
 import WorldTrimModal from '@/components/ui/world/modal/WorldTrimModal.vue'
+import { openWorldExplorer } from '@/helpers/worldtrim'
 import EditServerModal from '@/components/ui/world/modal/EditServerModal.vue'
 import WorldBackupsModal from '@/components/ui/world/WorldBackupsModal.vue'
 import WorldItem from '@/components/ui/world/WorldItem.vue'
@@ -340,6 +347,14 @@ const router = useRouter()
 
 const addServerModal = ref<InstanceType<typeof AddServerModal>>()
 const worldTrimModal = ref<InstanceType<typeof WorldTrimModal>>()
+
+async function openExplorer() {
+    try {
+        await openWorldExplorer(instance.id)
+    } catch (e) {
+        console.error(e)
+    }
+}
 const editServerModal = ref<InstanceType<typeof EditServerModal>>()
 const removeWorldModal = ref<InstanceType<typeof ConfirmRemoveWorldModal>>()
 
