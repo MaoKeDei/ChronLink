@@ -36,22 +36,53 @@ export function pinRemoteServers(addresses: string[]) {
 
 // ——— 区块清理（demo 数据，仅用于网页演示） ———
 const trimWorlds = [
-    { name: '喵喵主世界', sizeBytes: 412 * 1024 * 1024, chunkCount: 41280, lastModified: 1765000000, hasRegion: true },
-    { name: '空岛生存', sizeBytes: 96 * 1024 * 1024, chunkCount: 9120, lastModified: 1764400000, hasRegion: true },
+    {
+        name: '喵喵主世界',
+        sizeBytes: 412 * 1024 * 1024,
+        chunkCount: 41280,
+        lastModified: 1765000000,
+        hasRegion: true,
+    },
+    {
+        name: '空岛生存',
+        sizeBytes: 96 * 1024 * 1024,
+        chunkCount: 9120,
+        lastModified: 1764400000,
+        hasRegion: true,
+    },
 ]
 const trimScan = (world: string, olderThanDays: number) => {
     const total = world === '空岛生存' ? 9120 : 41280
     const matched = world === '空岛生存' ? 2180 : 14260
     const totalBytes = world === '空岛生存' ? 96 * 1024 * 1024 : 412 * 1024 * 1024
     return {
-        world, worldPath: `/saves/${world}`, olderThanDays,
+        world,
+        worldPath: `/saves/${world}`,
+        olderThanDays,
         cutoff: 1765000000 - olderThanDays * 86400,
-        totalChunks: total, matchedChunks: matched,
+        totalChunks: total,
+        matchedChunks: matched,
         totalBytes,
         matchedBytes: Math.round((totalBytes * matched) / total),
-        ratio: matched / total, risk: matched / total > 0.5,
-        buckets: { fresh7d: 820, stale30d: 1400, stale90d: 2600, stale1y: 4200, older: matched - 4220, unknown: 60 },
-        regions: [{ region: 'r.0.-1.mca', chunks: 1024, matched: 612, bytes: 9_800_000, matchedBytes: 5_900_000 }],
+        ratio: matched / total,
+        risk: matched / total > 0.5,
+        buckets: {
+            fresh7d: 820,
+            stale30d: 1400,
+            stale90d: 2600,
+            stale1y: 4200,
+            older: matched - 4220,
+            unknown: 60,
+        },
+        regions: [
+            {
+                region: 'r.0.-1.mca',
+                chunks: 1024,
+                matched: 612,
+                bytes: 9_800_000,
+                matchedBytes: 5_900_000,
+            },
+        ],
         regionCount: 18,
     }
 }
@@ -65,7 +96,8 @@ export const worldTrimHandlers: Handlers = {
         const scan = trimScan(String(world), Number(olderThanDays))
         return {
             backupDir: `/instance/.trim-backups/${world}-1765000000`,
-            backupFiles: 19, regionsTrimmed: 18,
+            backupFiles: 19,
+            regionsTrimmed: 18,
             chunksRemoved: scan.matchedChunks,
             bytesFreed: scan.matchedBytes,
         }
