@@ -9,10 +9,10 @@ import {
     openWorldExplorer,
     restoreWorldTrim,
     scanWorldTrim,
-    worldExplorerStatus,
     type TrimApplyResult,
     type TrimScan,
     type TrimWorld,
+    worldExplorerStatus,
 } from '@/helpers/worldtrim'
 
 const props = defineProps<{ instanceId: string }>()
@@ -33,7 +33,6 @@ const viewerAvailable = ref(true)
 const viewerProvision = ref(false)
 const viewerHint = ref<string | null>(null)
 
-const selectedWorld = computed(() => worlds.value.find((w) => w.name === selected.value) ?? null)
 const canApply = computed(
     () =>
         !!scanResult.value &&
@@ -74,7 +73,9 @@ async function show() {
 
 async function openViewer() {
     if (!selected.value) return
-    viewerHint.value = viewerAvailable.value ? null : '首次使用会解压随包附带的查看器，不需要联网下载…'
+    viewerHint.value = viewerAvailable.value
+        ? null
+        : '首次使用会解压随包附带的查看器，不需要联网下载…'
     try {
         await openWorldExplorer(props.instanceId, selected.value)
         viewerHint.value = '已打开世界查看器，存档库定位到本实例的 saves；在里面选这个世界即可。'
@@ -167,7 +168,9 @@ async function restore() {
     busy.value = true
     error.value = null
     try {
-        restored.value = (await restoreWorldTrim(props.instanceId, applyResult.value.backupDir)).restoredFiles
+        restored.value = (
+            await restoreWorldTrim(props.instanceId, applyResult.value.backupDir)
+        ).restoredFiles
         applyResult.value = null
         await doScan()
     } catch (e) {
@@ -242,8 +245,8 @@ defineExpose({ show })
                                 {{ scanResult.matchedChunks.toLocaleString() }} 个区块可删
                             </div>
                             <div class="text-xs text-secondary">
-                                共 {{ scanResult.totalChunks.toLocaleString() }} 个 ·
-                                占 {{ fmtRatio(scanResult.ratio) }} · 预计释放
+                                共 {{ scanResult.totalChunks.toLocaleString() }} 个 · 占
+                                {{ fmtRatio(scanResult.ratio) }} · 预计释放
                                 {{ fmtBytes(scanResult.matchedBytes) }}
                             </div>
                         </div>
@@ -261,16 +264,34 @@ defineExpose({ show })
                     </div>
 
                     <div class="grid grid-cols-5 gap-2 text-center text-xs">
-                        <div><div class="font-semibold">{{ scanResult.buckets.fresh7d }}</div>7 天内</div>
-                        <div><div class="font-semibold">{{ scanResult.buckets.stale30d }}</div>7–30 天</div>
-                        <div><div class="font-semibold">{{ scanResult.buckets.stale90d }}</div>30–90 天</div>
-                        <div><div class="font-semibold">{{ scanResult.buckets.stale1y }}</div>90 天–1 年</div>
-                        <div><div class="font-semibold">{{ scanResult.buckets.older }}</div>1 年以上</div>
+                        <div>
+                            <div class="font-semibold">{{ scanResult.buckets.fresh7d }}</div>
+                            7 天内
+                        </div>
+                        <div>
+                            <div class="font-semibold">{{ scanResult.buckets.stale30d }}</div>
+                            7–30 天
+                        </div>
+                        <div>
+                            <div class="font-semibold">{{ scanResult.buckets.stale90d }}</div>
+                            30–90 天
+                        </div>
+                        <div>
+                            <div class="font-semibold">{{ scanResult.buckets.stale1y }}</div>
+                            90 天–1 年
+                        </div>
+                        <div>
+                            <div class="font-semibold">{{ scanResult.buckets.older }}</div>
+                            1 年以上
+                        </div>
                     </div>
 
                     <div v-if="scanResult.regions.length" class="text-xs text-secondary">
                         命中集中在 {{ scanResult.regionCount }} 个 region 文件，最大的
-                        {{ scanResult.regions[0].region }}（{{ scanResult.regions[0].matched }} 区块）
+                        {{ scanResult.regions[0].region }}（{{
+                            scanResult.regions[0].matched
+                        }}
+                        区块）
                     </div>
                 </div>
 
@@ -284,7 +305,11 @@ defineExpose({ show })
                         <span class="text-xs text-secondary"
                             >输入世界名 <b>{{ selected }}</b> 以确认（备份会自动创建）</span
                         >
-                        <input v-model="confirmText" class="trim-input" :placeholder="selected ?? ''" />
+                        <input
+                            v-model="confirmText"
+                            class="trim-input"
+                            :placeholder="selected ?? ''"
+                        />
                     </div>
                     <Button color="red" :disabled="!canApply" @click="apply()">
                         {{ busy ? '处理中…' : '备份并删除' }}
@@ -292,15 +317,25 @@ defineExpose({ show })
                 </div>
 
                 <div v-if="applyResult" class="trim-card">
-                    <div class="font-medium">完成：删除 {{ applyResult.chunksRemoved }} 区块，释放 {{ fmtBytes(applyResult.bytesFreed) }}</div>
-                    <div class="text-xs text-secondary break-all">备份：{{ applyResult.backupDir }}</div>
+                    <div class="font-medium">
+                        完成：删除 {{ applyResult.chunksRemoved }} 区块，释放
+                        {{ fmtBytes(applyResult.bytesFreed) }}
+                    </div>
+                    <div class="text-xs text-secondary break-all">
+                        备份：{{ applyResult.backupDir }}
+                    </div>
                     <div class="flex gap-2 mt-2 flex-wrap">
                         <Button :disabled="busy" @click="restore()">恢复这次备份</Button>
-                        <Button v-if="viewerAvailable || viewerProvision" :disabled="busy" @click="openViewer()"
+                        <Button
+                            v-if="viewerAvailable || viewerProvision"
+                            :disabled="busy"
+                            @click="openViewer()"
                             >用世界查看器看效果</Button
                         >
                     </div>
-                    <div v-if="viewerHint" class="text-xs text-secondary break-all">{{ viewerHint }}</div>
+                    <div v-if="viewerHint" class="text-xs text-secondary break-all">
+                        {{ viewerHint }}
+                    </div>
                 </div>
 
                 <div v-if="restored !== null" class="text-xs text-secondary">
@@ -309,7 +344,9 @@ defineExpose({ show })
 
                 <div class="text-xs text-secondary trim-viewer-note">
                     世界查看器由
-                    <button class="trim-link" @click="openViewerSource()">竹络维护的世界查看器</button>
+                    <button class="trim-link" @click="openViewerSource()">
+                        竹络维护的世界查看器
+                    </button>
                     提供，独立进程运行，只读存档。
                 </div>
             </template>
@@ -355,7 +392,7 @@ defineExpose({ show })
 .trim-bar {
     height: 6px;
     border-radius: 3px;
-    background: var(--color-raised, #f3f4f6);
+    background: var(--color-bg, #f3f4f6);
     overflow: hidden;
 }
 .trim-bar-fill {

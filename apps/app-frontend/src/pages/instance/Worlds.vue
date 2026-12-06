@@ -25,7 +25,9 @@
         :worlds="singleplayerBackupWorlds"
     />
     <WorldTrimModal ref="worldTrimModal" :instance-id="instance.id" />
-    <div class="flex items-center justify-between gap-3 rounded-lg border border-[var(--color-divider)] px-3 py-2 mb-4">
+    <div
+        class="flex items-center justify-between gap-3 rounded-lg border border-[var(--color-divider)] px-3 py-2 mb-4"
+    >
         <div class="text-sm text-secondary">
             <span class="font-medium text-primary">区块清理</span>
             · 按区块最后保存时间删除长期未更新的区块，释放存档体积
@@ -35,7 +37,10 @@
                 ><WorldIcon class="size-4" />
                 <span>世界查看器</span>
             </Button>
-            <Button type="outlined" class="!h-9 flex items-center gap-2" @click="worldTrimModal?.show()"
+            <Button
+                type="outlined"
+                class="!h-9 flex items-center gap-2"
+                @click="worldTrimModal?.show()"
                 ><TrashIcon class="size-4" />
                 <span>打开区块清理</span>
             </Button>
@@ -242,9 +247,8 @@ import { useRoute, useRouter } from 'vue-router'
 import type ContextMenu from '@/components/ui/ContextMenu.vue'
 import AddServerModal from '@/components/ui/world/modal/AddServerModal.vue'
 import ConfirmRemoveWorldModal from '@/components/ui/world/modal/ConfirmRemoveWorldModal.vue'
-import WorldTrimModal from '@/components/ui/world/modal/WorldTrimModal.vue'
-import { openWorldExplorer } from '@/helpers/worldtrim'
 import EditServerModal from '@/components/ui/world/modal/EditServerModal.vue'
+import WorldTrimModal from '@/components/ui/world/modal/WorldTrimModal.vue'
 import WorldBackupsModal from '@/components/ui/world/WorldBackupsModal.vue'
 import WorldItem from '@/components/ui/world/WorldItem.vue'
 import { useMinecraftLaunchError } from '@/composables/useMinecraftLaunchError'
@@ -286,6 +290,7 @@ import {
     start_join_singleplayer_world,
     type World,
 } from '@/helpers/worlds.ts'
+import { openWorldExplorer } from '@/helpers/worldtrim'
 import { injectServerInstall } from '@/providers/server-install'
 import { handleSevereError } from '@/store/error.js'
 
@@ -350,7 +355,7 @@ const worldTrimModal = ref<InstanceType<typeof WorldTrimModal>>()
 
 async function openExplorer() {
     try {
-        await openWorldExplorer(instance.id)
+        await openWorldExplorer(instance.value.id)
     } catch (e) {
         console.error(e)
     }
