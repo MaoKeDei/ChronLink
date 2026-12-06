@@ -407,9 +407,6 @@ defineExpose({ show })
     height: 100%;
     background: var(--color-brand, #3b82f6);
 }
-.text-[var(--color-text-tertiary)] {
-    color: var(--color-secondary, #6b7280);
-}
 .text-red {
     color: var(--color-red, #dc2626);
 }
