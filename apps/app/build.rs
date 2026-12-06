@@ -1250,10 +1250,7 @@ fn main() {
             .plugin(
                 "worldexplorer",
                 InlinedPlugin::new()
-                    .commands(&[
-                        "world_explorer_status",
-                        "world_explorer_open",
-                    ])
+                    .commands(&["world_explorer_status", "world_explorer_open"])
                     .default_permission(
                         DefaultPermissionRule::AllowAllCommands,
                     ),

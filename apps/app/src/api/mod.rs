@@ -47,8 +47,8 @@ pub mod drop;
 pub mod files;
 pub mod fonts;
 pub mod resources;
-pub mod worlds;
 pub mod world_explorer;
+pub mod worlds;
 pub mod worldtrim;
 
 mod oauth_utils;
