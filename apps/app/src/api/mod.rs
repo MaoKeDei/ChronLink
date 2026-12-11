@@ -14,6 +14,7 @@ pub mod logs;
 pub mod mcarchive;
 pub mod mcp;
 pub mod metadata;
+pub mod miaoke;
 pub mod minecraft_skins;
 pub mod mod_translation;
 pub mod multiplayer;
@@ -46,7 +47,9 @@ pub mod drop;
 pub mod files;
 pub mod fonts;
 pub mod resources;
+pub mod world_explorer;
 pub mod worlds;
+pub mod worldtrim;
 
 mod oauth_utils;
 mod search_cancellation;

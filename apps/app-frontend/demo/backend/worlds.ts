@@ -34,6 +34,86 @@ export function pinRemoteServers(addresses: string[]) {
         entry.display_status = pinnedOrder.includes(entry.address) ? 'favorite' : 'normal'
 }
 
+// ——— 区块清理（demo 数据，仅用于网页演示） ———
+const trimWorlds = [
+    {
+        name: '喵喵主世界',
+        sizeBytes: 412 * 1024 * 1024,
+        chunkCount: 41280,
+        lastModified: 1765000000,
+        hasRegion: true,
+    },
+    {
+        name: '空岛生存',
+        sizeBytes: 96 * 1024 * 1024,
+        chunkCount: 9120,
+        lastModified: 1764400000,
+        hasRegion: true,
+    },
+]
+const trimScan = (world: string, olderThanDays: number) => {
+    const total = world === '空岛生存' ? 9120 : 41280
+    const matched = world === '空岛生存' ? 2180 : 14260
+    const totalBytes = world === '空岛生存' ? 96 * 1024 * 1024 : 412 * 1024 * 1024
+    return {
+        world,
+        worldPath: `/saves/${world}`,
+        olderThanDays,
+        cutoff: 1765000000 - olderThanDays * 86400,
+        totalChunks: total,
+        matchedChunks: matched,
+        totalBytes,
+        matchedBytes: Math.round((totalBytes * matched) / total),
+        ratio: matched / total,
+        risk: matched / total > 0.5,
+        buckets: {
+            fresh7d: 820,
+            stale30d: 1400,
+            stale90d: 2600,
+            stale1y: 4200,
+            older: matched - 4220,
+            unknown: 60,
+        },
+        regions: [
+            {
+                region: 'r.0.-1.mca',
+                chunks: 1024,
+                matched: 612,
+                bytes: 9_800_000,
+                matchedBytes: 5_900_000,
+            },
+        ],
+        regionCount: 18,
+    }
+}
+
+export const worldTrimHandlers: Handlers = {
+    'plugin:worldtrim|world_trim_list': () => trimWorlds,
+    'plugin:worldtrim|world_trim_scan': ({ world, olderThanDays }) =>
+        trimScan(String(world), Number(olderThanDays)),
+    'plugin:worldtrim|world_trim_apply': ({ world, olderThanDays, confirmName }) => {
+        if (confirmName !== world) throw new Error('确认名称不一致')
+        const scan = trimScan(String(world), Number(olderThanDays))
+        return {
+            backupDir: `/instance/.trim-backups/${world}-1765000000`,
+            backupFiles: 19,
+            regionsTrimmed: 18,
+            chunksRemoved: scan.matchedChunks,
+            bytesFreed: scan.matchedBytes,
+        }
+    },
+    'plugin:worldtrim|world_trim_restore': () => ({ restoredFiles: 19 }),
+    'plugin:worldexplorer|world_explorer_status': () => ({
+        available: true,
+        path: 'C:/Program Files/竹络/tools/MC-World-Explorer/MC World Explorer.exe',
+        platform: 'windows',
+        supportsWorldArgument: false,
+    }),
+    'plugin:worldexplorer|world_explorer_open': ({ instanceId, world }) => {
+        console.info('[demo] open world explorer', instanceId, world)
+    },
+}
+
 export const worldHandlers: Handlers = {
     'plugin:worlds|get_favorite_worlds': () =>
         servers

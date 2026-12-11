@@ -4,7 +4,7 @@
 //! 侧（keyring），前端只拿到最终文本。
 
 use super::*;
-use crate::api::ai::chat::{ChatMessage, ChatModel, ChatTurn};
+use crate::api::ai::chat::{ChatMessage, ChatModel, ChatTurn, ToolCall};
 
 const MAX_HISTORY: usize = 12;
 const MAX_CONTEXT_CHARS: usize = 2_000;
@@ -150,4 +150,27 @@ pub async fn ask(
         ));
     }
     Ok(text)
+}
+
+/// 一次带工具调用的伙伴回合：内容与 tool_calls 一起返回，由前端
+/// 执行工具后再把结果作为 `tool` 消息喂回来，形成有界的
+/// observe → decide → act 循环。凭据依旧只留 Rust 侧。
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct CompanionToolReply {
+    pub content: String,
+    pub tool_calls: Vec<ToolCall>,
+}
+
+pub async fn tool_turn(
+    provider_id: &str,
+    model_id: &str,
+    messages: Vec<ChatMessage>,
+    tools: Vec<Value>,
+) -> crate::Result<CompanionToolReply> {
+    let model = ChatModel::prepare(provider_id, model_id).await?;
+    let reply = model.turn(ChatTurn { messages, tools }, &|_, _| {}).await?;
+    Ok(CompanionToolReply {
+        content: reply.content,
+        tool_calls: reply.tool_calls,
+    })
 }

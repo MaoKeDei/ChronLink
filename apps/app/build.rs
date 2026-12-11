@@ -1213,6 +1213,49 @@ fn main() {
                     ),
             )
             .plugin(
+                "miaoke",
+                InlinedPlugin::new()
+                    .commands(&[
+                        "miaoke_status",
+                        "miaoke_login",
+                        "miaoke_logout",
+                        "miaoke_ai_chat",
+                        "miaoke_ai_vision",
+                    ])
+                    .default_permission(
+                        DefaultPermissionRule::AllowAllCommands,
+                    ),
+            )
+            .plugin(
+                "tools",
+                InlinedPlugin::new()
+                    .commands(&["tools_catalog", "tools_call"])
+                    .default_permission(
+                        DefaultPermissionRule::AllowAllCommands,
+                    ),
+            )
+            .plugin(
+                "worldtrim",
+                InlinedPlugin::new()
+                    .commands(&[
+                        "world_trim_list",
+                        "world_trim_scan",
+                        "world_trim_apply",
+                        "world_trim_restore",
+                    ])
+                    .default_permission(
+                        DefaultPermissionRule::AllowAllCommands,
+                    ),
+            )
+            .plugin(
+                "worldexplorer",
+                InlinedPlugin::new()
+                    .commands(&["worldview_status", "worldview_open"])
+                    .default_permission(
+                        DefaultPermissionRule::AllowAllCommands,
+                    ),
+            )
+            .plugin(
                 "multiplayer",
                 InlinedPlugin::new()
                     .commands(&[
