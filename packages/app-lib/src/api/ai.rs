@@ -26,7 +26,7 @@ use crate::state::documents::ai::{AiDocument, ProviderConfig};
 use crate::util::oauth_credentials as credentials;
 use crate::{ErrorKind, State};
 
-const CATALOG_SOURCE: &str = "LobeHub 4241324b9bd0c01eaea2b33a1360bafced7c20d5";
+const CATALOG_SOURCE: &str = "LobeHub ce641c2fbedbb00ed615068fdc06e5a6c04a56b5";
 const KEYRING_PREFIX: &str = "ai-provider";
 const API_KEY_CREDENTIAL: &str = "api-key";
 const AWS_ACCESS_KEY_ID_CREDENTIAL: &str = "aws-access-key-id";
