@@ -426,7 +426,9 @@ mod tests {
     use serde_json::json;
 
     use crate::state::DownloadSourceMode;
-    use crate::util::download::constants::BMCLAPI_BASE_URL;
+    use crate::util::download::constants::{
+        BMCLAPI_BASE_URL, NEOFORGED_FORGECDN_BASE_URL,
+    };
     use crate::util::fetch::{
         DownloadRouteSource, resolve_download_routes_for,
     };
@@ -550,12 +552,19 @@ mod tests {
             request.resource,
             DownloadSourceMode::MirrorPreferred,
         );
+        assert_eq!(routes.len(), 3);
         assert_eq!(routes[0].source, DownloadRouteSource::Bmclapi);
         assert_eq!(
             routes[0].url,
             format!("{BMCLAPI_BASE_URL}/maven/{UNIVERSAL_PATH}")
         );
-        assert_eq!(routes[1].source, DownloadRouteSource::Official);
+        assert_eq!(routes[1].source, DownloadRouteSource::Alternate);
+        assert_eq!(
+            routes[1].url,
+            format!("{NEOFORGED_FORGECDN_BASE_URL}/releases/{UNIVERSAL_PATH}")
+        );
+        assert_eq!(routes[2].source, DownloadRouteSource::Official);
+        assert_eq!(routes[2].url, format!("{NEOFORGE_MAVEN}/{UNIVERSAL_PATH}"));
     }
 
     #[test]
