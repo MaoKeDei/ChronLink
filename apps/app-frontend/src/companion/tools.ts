@@ -34,8 +34,10 @@ interface RawToolOutput {
     is_error: boolean
 }
 
-/** Tools the companion may drive. Everything else stays behind explicit UI. */
-export const COMPANION_TOOLS = [
+/**
+ * 界面操作类工具：受完整访问权限与破坏性确认框管控。
+ */
+const UI_TOOLS = [
     'ui_get_context',
     'ui_screenshot',
     'ui_navigate',
@@ -45,10 +47,42 @@ export const COMPANION_TOOLS = [
     'ui_scroll',
 ] as const
 
+/**
+ * 只读排查工具：不需要完整访问，只读取启动器内部状态，不做任何修改。
+ * 名称必须对应后端注册表中 `read_only = true` 的 Controlled 条目；
+ * 清单外的写操作一律不暴露给伙伴。
+ */
+const INSPECT_TOOLS = [
+    'instance_list',
+    'instance_get',
+    'instance_group_list',
+    'process_list',
+    'process_get',
+    'process_wait',
+    'java_list',
+    'system_get_memory',
+    'install_job_list',
+    'install_job_get',
+    'logs_list',
+    'logs_read',
+    'logs_search',
+    'operations_list',
+    'operations_get',
+] as const
+
+/** Tools the companion may drive. Everything else stays behind explicit UI. */
+export const COMPANION_TOOLS = [...UI_TOOLS, ...INSPECT_TOOLS]
+
+const UI_TOOL_SET = new Set<string>(UI_TOOLS)
+const INSPECT_TOOL_SET = new Set<string>(INSPECT_TOOLS)
+
 export async function listCompanionTools(): Promise<LauncherToolDefinition[]> {
     const catalog = await invoke<{ tools: LauncherToolDefinition[] }>('plugin:tools|tools_catalog')
-    const allowed = new Set<string>(COMPANION_TOOLS)
-    return (catalog.tools ?? []).filter((tool) => allowed.has(tool.name))
+    return (catalog.tools ?? []).filter((tool) => {
+        if (UI_TOOL_SET.has(tool.name)) return true
+        // 只读排查工具再做一次安全兜底：注册表若被改成可写，就不放进伙伴清单。
+        return INSPECT_TOOL_SET.has(tool.name) && tool.read_only
+    })
 }
 
 /** Converts registry entries into the OpenAI function-calling payload. */
