@@ -79,6 +79,83 @@ const CATALOG_SCHEMA = 1
 let memo: { at: number; value: Catalog } | undefined
 let lastGood: Catalog | undefined
 
+// 与 Serv00 launcher_v2.php 保持同一套备用源。2026-12-12 在国内真机网络下对 v1.12.2
+// 发布包实测可达，按首字节延迟从快到慢；挂掉的节点只在更新源健康面板显示不可用。
+// 发布包完整性由启动器 sha256 校验兜底，代理无法替换产物。
+const OFFICIAL_CDN = 'https://dl.camzy.tech'
+const PRIMARY_CDN = 'https://chronlink-dl.camzy.uno'
+const GH_PROXY_PREFIXES = [
+    'https://ghproxy.imciel.com/',
+    'https://ggg.clwap.dpdns.org/',
+    'https://gh.noki.icu/',
+    'https://github.tianrld.top/',
+    'https://gh.monlor.com/',
+    'https://github-proxy.lixxing.top/',
+    'https://g.blfrp.cn/',
+    'https://gh.chjina.com/',
+    'https://gh.39.al/',
+    'https://gh.996986.xyz/',
+    'https://github.boringhex.top/',
+    'https://github.cnxiaobai.com/',
+    'https://fastgit.cc/',
+    'https://ghfast.top/',
+    'https://ghproxy.mirror.skybyte.me/',
+    'https://gh.idayer.com/',
+]
+
+function assetBasename(url: string): string {
+    const path = (() => {
+        try {
+            return new URL(url).pathname
+        } catch {
+            return ''
+        }
+    })()
+    return path.split('/').pop() ?? ''
+}
+
+/**
+ * Rewrites the primary CDN to the Cloudflare R2 domain and builds the fallback
+ * mirror list (cloud mirrors, public GitHub proxies, GitHub direct) to match
+ * the Serv00 update contract. Mirrors are deduplicated by the caller.
+ */
+function buildPlatformMirrors(
+    entry: CatalogVersion,
+    platforms: Record<string, PlatformEntry>,
+): { platforms: Record<string, PlatformEntry>; mirrors: string[] } {
+    const mirrors: string[] = []
+    const out: Record<string, PlatformEntry> = {}
+    for (const [key, slot] of Object.entries(platforms)) {
+        const slotUrl = String(slot.url ?? '')
+        const isCloud = slotUrl.startsWith(OFFICIAL_CDN)
+        const rewritten: PlatformEntry = { ...slot }
+        if (isCloud) {
+            rewritten.url = PRIMARY_CDN + slotUrl.slice(OFFICIAL_CDN.length)
+        }
+        out[key] = rewritten
+
+        const assetName = assetBasename(slotUrl)
+        if (!assetName || assetName.includes('..')) continue
+        const releaseUrl =
+            `https://github.com/MaoKeDei/ChronLink/releases/download/` +
+            `${encodeURIComponent(`v${entry.version}`)}/${encodeURIComponent(assetName)}`
+        if (isCloud) {
+            const assetPath = (() => {
+                try {
+                    return new URL(slotUrl).pathname
+                } catch {
+                    return ''
+                }
+            })()
+            mirrors.push(`https://dl.camzy.uno${assetPath}`)
+            mirrors.push(`https://chronlink-dl.camzy.uno${assetPath}`)
+        }
+        for (const prefix of GH_PROXY_PREFIXES) mirrors.push(`${prefix}${releaseUrl}`)
+        mirrors.push(releaseUrl)
+    }
+    return { platforms: out, mirrors: [...new Set(mirrors)] }
+}
+
 async function loadCatalog(env: Env): Promise<Catalog> {
     const ttl = Number(env.CATALOG_TTL_SECONDS ?? '60') || 60
     const now = Date.now()
@@ -280,18 +357,20 @@ export default {
             )
             const entry = pickLatest(catalog, channel, platform)
             if (!entry) return new Response(null, { status: 204, headers: JSON_CORS })
-            const platforms: Record<string, PlatformEntry> = {}
+            const rawPlatforms: Record<string, PlatformEntry> = {}
             if (platform) {
-                platforms[platform] = entry.platforms![platform]
+                rawPlatforms[platform] = entry.platforms![platform]
             } else {
-                for (const [key, value] of Object.entries(entry.platforms ?? {})) platforms[key] = value
+                for (const [key, value] of Object.entries(entry.platforms ?? {})) rawPlatforms[key] = value
             }
+            const { platforms: platforms, mirrors } = buildPlatformMirrors(entry, rawPlatforms)
             return json(
                 {
                     version: entry.version,
                     notes: entry.notes ?? '',
                     pub_date: entry.pub_date,
                     platforms,
+                    mirrors,
                 },
                 200,
                 { 'Cache-Control': 'public, max-age=60' },

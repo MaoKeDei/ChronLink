@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "probe_date": "2026-12-12",
+  "probe_note": "国内真机（苏州）网络下对 v1.12.2 发布包 Range 0-1023 实测可达；按首字节延迟从快到慢。挂掉的节点仅在更新源健康面板显示不可用，主源仍优先。发布包完整性由启动器 sha256 校验兜底，代理无法替换产物。",
+  "source": "https://www.moretools.app/zh-CN/github-proxy",
+  "release_path_template": "https://github.com/MaoKeDei/ChronLink/releases/download/{tag}/{asset}",
+  "prefixes": [
+    "https://ghproxy.imciel.com/",
+    "https://ggg.clwap.dpdns.org/",
+    "https://gh.noki.icu/",
+    "https://github.tianrld.top/",
+    "https://gh.monlor.com/",
+    "https://github-proxy.lixxing.top/",
+    "https://g.blfrp.cn/",
+    "https://gh.chjina.com/",
+    "https://gh.39.al/",
+    "https://gh.996986.xyz/",
+    "https://github.boringhex.top/",
+    "https://github.cnxiaobai.com/",
+    "https://fastgit.cc/",
+    "https://ghfast.top/",
+    "https://ghproxy.mirror.skybyte.me/",
+    "https://gh.idayer.com/"
+  ]
+}
