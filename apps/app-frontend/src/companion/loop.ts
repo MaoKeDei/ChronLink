@@ -5,7 +5,7 @@
  * gateway used by LogAgent can back this loop without duplicating provider,
  * credential or OAuth handling in the webview.
  */
-import { type LauncherToolDefinition, toOpenAiTools } from './tools'
+import { isMutatingUiTool, type LauncherToolDefinition, toOpenAiTools } from './tools'
 
 export interface CompanionToolCall {
     id: string
@@ -32,13 +32,14 @@ export type CompanionGateway = (turn: CompanionTurn) => Promise<{
 
 export interface CompanionToolResult {
     text: string
+    structured?: unknown
     isError: boolean
 }
 
 export type CompanionEvent =
     | { type: 'assistant'; text: string }
     | { type: 'tool_call'; name: string; args: Record<string, unknown> }
-    | { type: 'tool_result'; name: string; text: string; isError: boolean }
+    | { type: 'tool_result'; name: string; text: string; structured: unknown; isError: boolean }
     | { type: 'blocked'; name: string; reason: string }
     | { type: 'done'; answer: string; steps: number }
 
@@ -54,6 +55,8 @@ export interface RunCompanionOptions {
     ) => Promise<CompanionToolResult>
     /** Must resolve `true` only after explicit user consent for the action. */
     confirm?: (name: string, args: Record<string, unknown>, reason: string) => Promise<boolean>
+    /** 改动界面的工具在执行前再过一道风险判定；拒绝则不执行。 */
+    guardMutating?: (name: string, args: Record<string, unknown>) => Promise<boolean>
     allowFullAccess?: boolean
     maxSteps?: number
     /** Polled between turns so the user can stop the companion mid-run. */
@@ -79,6 +82,7 @@ async function safeCall(
     } catch (error) {
         return {
             text: `工具执行失败：${error instanceof Error ? error.message : String(error)}`,
+            structured: null,
             isError: true,
         }
     }
@@ -129,15 +133,20 @@ export async function runCompanion(options: RunCompanionOptions): Promise<Compan
             let result: CompanionToolResult
 
             if (!tool) {
-                result = { text: `未知工具 ${call.name}`, isError: true }
+                result = { text: `未知工具 ${call.name}`, structured: null, isError: true }
             } else if (signature === lastSignature) {
                 result = {
                     text: '重复动作：上一次已经执行过同样的操作且页面没有变化，请换一条路径或先重新读取页面。',
+                    structured: null,
                     isError: true,
                 }
                 options.onEvent?.({ type: 'blocked', name: call.name, reason: 'duplicate' })
             } else if (tool.access === 'full_access' && !options.allowFullAccess) {
-                result = { text: '该操作需要用户开启完整访问权限后才能执行。', isError: true }
+                result = {
+                    text: '该操作需要用户开启完整访问权限后才能执行。',
+                    structured: null,
+                    isError: true,
+                }
                 options.onEvent?.({ type: 'blocked', name: call.name, reason: 'no_full_access' })
             } else if (tool.destructive) {
                 const approved =
@@ -145,6 +154,25 @@ export async function runCompanion(options: RunCompanionOptions): Promise<Compan
                 if (!approved) {
                     result = {
                         text: '用户拒绝了这个破坏性操作，请不要重试并告知用户。',
+                        structured: null,
+                        isError: true,
+                    }
+                    options.onEvent?.({ type: 'blocked', name: call.name, reason: 'declined' })
+                } else {
+                    lastSignature = signature
+                    options.onEvent?.({ type: 'tool_call', name: call.name, args: call.args })
+                    result = await safeCall(
+                        options.callTool,
+                        call,
+                        options.allowFullAccess ?? false,
+                    )
+                }
+            } else if (isMutatingUiTool(call.name) && options.guardMutating) {
+                const approved = await options.guardMutating(call.name, call.args)
+                if (!approved) {
+                    result = {
+                        text: '用户拒绝了这个界面操作，请不要重试并告知用户。',
+                        structured: null,
                         isError: true,
                     }
                     options.onEvent?.({ type: 'blocked', name: call.name, reason: 'declined' })
@@ -167,6 +195,7 @@ export async function runCompanion(options: RunCompanionOptions): Promise<Compan
                 type: 'tool_result',
                 name: call.name,
                 text: result.text,
+                structured: result.structured,
                 isError: result.isError,
             })
             messages.push({

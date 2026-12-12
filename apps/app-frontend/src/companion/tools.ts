@@ -70,7 +70,19 @@ const INSPECT_TOOLS = [
     'operations_get',
 ] as const
 
-/** Tools the companion may drive. Everything else stays behind explicit UI. */
+/**
+ * 会改动界面状态的 UI 工具：在完整访问授权下执行，风险目标仍需二次确认。
+ * 截图/上下文观察不列入此组。
+ */
+const MUTATING_UI_TOOLS = new Set<string>([
+    'ui_navigate',
+    'ui_click',
+    'ui_type',
+    'ui_key',
+    'ui_scroll',
+])
+
+/** 工具清单外的写操作一律不暴露给伙伴。 */
 export const COMPANION_TOOLS = [...UI_TOOLS, ...INSPECT_TOOLS]
 
 const UI_TOOL_SET = new Set<string>(UI_TOOLS)
@@ -99,6 +111,11 @@ export function toOpenAiTools(tools: LauncherToolDefinition[]) {
 
 export function needsFullAccess(tool?: LauncherToolDefinition) {
     return tool?.access === 'full_access'
+}
+
+/** 该界面工具是否会改动当前界面状态（非纯观察）。 */
+export function isMutatingUiTool(name: string) {
+    return MUTATING_UI_TOOLS.has(name)
 }
 
 export async function callCompanionTool(

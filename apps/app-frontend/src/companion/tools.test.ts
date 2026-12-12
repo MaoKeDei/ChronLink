@@ -1,6 +1,6 @@
 import { describe, expect, test, vi } from 'vitest'
 
-import { COMPANION_TOOLS, listCompanionTools } from './tools'
+import { COMPANION_TOOLS, isMutatingUiTool, listCompanionTools } from './tools'
 
 const invoke = vi.fn()
 vi.mock('@/helpers/invoke', () => ({ invoke: (...args: unknown[]) => invoke(...args) }))
@@ -48,5 +48,14 @@ describe('companion tool allowlist', () => {
         expect(COMPANION_TOOLS).toContain('logs_read')
         expect(COMPANION_TOOLS).toContain('install_job_get')
         expect(COMPANION_TOOLS).toContain('operations_list')
+    })
+
+    test('marks only state-changing UI tools as mutating', () => {
+        expect(isMutatingUiTool('ui_click')).toBe(true)
+        expect(isMutatingUiTool('ui_type')).toBe(true)
+        expect(isMutatingUiTool('ui_navigate')).toBe(true)
+        expect(isMutatingUiTool('ui_get_context')).toBe(false)
+        expect(isMutatingUiTool('ui_screenshot')).toBe(false)
+        expect(isMutatingUiTool('instance_list')).toBe(false)
     })
 })
