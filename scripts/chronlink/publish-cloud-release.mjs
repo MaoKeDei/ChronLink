@@ -95,21 +95,25 @@ const platforms = {}
 
 for (const artifact of versionCatalog.artifacts) {
     const relativePath = `dist/${version}/${artifact.filename}`
-    const downloadUrl = `${cdn}/${relativePath}`
+    const cloudUrl = `${cdn}/${relativePath}`
+    // 体积超出云端上传上限被跳过时，主源必须回落 GitHub 直链，不能继续写云端地址，
+    // 否则清单会指向一个对象根本不存在的 R2/镜像路径（404）。
+    const releaseUrl = skipped.has(artifact.filename)
+        ? artifact.downloadUrl
+        : cloudUrl
     const entry = {
         kind: artifact.kind,
         variant: artifact.variant ?? null,
         platform: artifact.platform,
         architecture: artifact.architecture,
         relative_path: relativePath,
-        download_url: downloadUrl,
+        download_url: releaseUrl,
         sha256: artifact.sha256 ?? null,
         size: artifact.size,
         signature: null,
     }
 
     await upload(artifact.filename)
-    if (skipped.has(artifact.filename)) entry.download_url = artifact.downloadUrl
 
     const signatureFilename = artifact.signatureFilename ?? null
     if (signatureFilename) {
@@ -118,7 +122,7 @@ for (const artifact of versionCatalog.artifacts) {
             for (const target of artifact.targetPlatforms ?? []) {
                 platforms[target] = {
                     signature: entry.signature,
-                    url: downloadUrl,
+                    url: releaseUrl,
                     sha256: entry.sha256,
                     size: entry.size,
                 }

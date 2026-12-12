@@ -11,7 +11,7 @@
       "platforms": {
         "windows-x86_64": {
           "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUR0U3WjFzbXBUbFVUOWFXcWFQeitVU3Q4elI2S0N2OUI4VjBKZEF3NUMxQ2RiNm5DNWk1RUFjV1RxTHZ0d1JxdkJ6WWJGb1BCWTUxQUUwVzRZTmZkSXlNWkU3Q09SL3dNPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3MDUyNjM4CWZpbGU6Q2hyb25MaW5rXzEuMTIuMl94NjQtc2V0dXAubnNpcy56aXAKaFRpSlBaZ09ESnJDYUY4dElITGRBSGZtdlY2U0JkOCtXekFPdk9HaUlQdFRGVkZsb2Y2cWpZYW9QVFpqYXlzR05CSGZGMGRmSCtQVjlMTU1XYlZXQ1E9PQo=",
-          "url": "https://dl.camzy.tech/dist/1.12.2/ChronLink_1.12.2_x64-setup.nsis.zip",
+          "url": "https://github.com/MaoKeDei/ChronLink/releases/download/v1.12.2/ChronLink_1.12.2_x64-setup.nsis.zip",
           "sha256": "abb89c9f8b2d6fc0861bdb8bed0443c6e585b428be8eccde931d98b1caff79bb",
           "size": 127567472
         }
