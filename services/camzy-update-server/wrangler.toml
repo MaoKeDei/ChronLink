@@ -7,7 +7,10 @@ compatibility_date = "2026-08-01"
 workers_dev = true
 
 [vars]
-# Public JSON, served from GitHub raw (main branch of the release-catalog repo).
-CATALOG_URL = "https://raw.githubusercontent.com/MaoKeDei/ChronLink-releases/main/cloud/catalog.json"
-ANNOUNCEMENTS_URL = "https://raw.githubusercontent.com/MaoKeDei/ChronLink-releases/main/cloud/announcements.json"
+# Public JSON, served from GitHub raw. The release pipeline rebuilds and commits
+# `cloud/catalog.json` to the main ChronLink repository on every publish, so the
+# update worker reads that authoritative copy (the legacy ChronLink-releases
+# metadata repo is no longer synced by the pipeline).
+CATALOG_URL = "https://raw.githubusercontent.com/MaoKeDei/ChronLink/main/cloud/catalog.json"
+ANNOUNCEMENTS_URL = "https://raw.githubusercontent.com/MaoKeDei/ChronLink/main/cloud/announcements.json"
 CATALOG_TTL_SECONDS = "60"

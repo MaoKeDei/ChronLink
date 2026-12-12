@@ -7,7 +7,7 @@ import { fetch as tauriFetch } from '@tauri-apps/plugin-http'
  * page can be opened several times in a row.
  */
 export const RELEASE_NOTES_ENDPOINT =
-    'https://api.github.com/repos/MaoKeDei/ChronLink-releases/releases?per_page=12'
+    'https://api.github.com/repos/MaoKeDei/ChronLink/releases?per_page=12'
 
 const CACHE_KEY = 'chronlink:release-notes:v1'
 const CACHE_TTL_MS = 30 * 60 * 1000
