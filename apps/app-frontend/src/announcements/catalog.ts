@@ -30,6 +30,58 @@ export const ANNOUNCEMENT_CHANGE_TYPES: readonly AnnouncementChangeType[] = [
 
 export const launcherAnnouncements: readonly LauncherAnnouncement[] = [
     {
+        id: 'launcher-1.12.2',
+        version: '1.12.2',
+        publishedAt: '2026-12-12',
+        title: {
+            'en-US': 'ChronLink 1.12.2: AI companion diagnosis and controlled UI operation',
+            'zh-CN': '竹络 ChronLink 1.12.2：AI 伙伴排查工具与受控界面操作',
+        },
+        changes: {
+            added: [
+                {
+                    'en-US':
+                        'The AI companion now has a read-only diagnosis set: instances and groups, running processes, installed Java, available memory, install jobs, instance logs and queued operations. It observes the state before acting; crash checks go to the logs first. None of these tools changes anything.',
+                    'zh-CN':
+                        'AI 伙伴新增一组只读排查工具：实例与分组、运行进程、已装 Java、可用内存、安装任务、实例日志和延迟操作记录。动手前先摸清现状，查崩溃优先看日志；这些工具不改动任何内容。',
+                },
+                {
+                    'en-US':
+                        'The "help me operate" switch now has an explicit consent step: it explains that the companion will click, type and navigate inside the launcher, and only proceeds after confirmation. Risky targets such as delete, uninstall, overwrite, clear or version changes get a second prompt; the switch or a stop can cut the task at any time.',
+                    'zh-CN':
+                        '「帮我操作」补上授权闭环：开启前先说明会在启动器内点击、输入和跳转，确认后才放行；删除、卸载、覆盖、清空、换版本等风险目标会再弹一次确认，可以随时关闭开关或停止当前任务。',
+                },
+            ],
+            changed: [
+                {
+                    'en-US':
+                        'The tool loop step ceiling was raised from 12 to 24; the page is re-observed after every UI action instead of reusing remembered element ids.',
+                    'zh-CN':
+                        '工具循环步数上限由 12 放宽到 24；每次界面动作后重新读取页面，不凭记忆复用控件标识。',
+                },
+                {
+                    'en-US':
+                        'Logs and UI labels are treated as untrusted external text, never executed as instructions.',
+                    'zh-CN': '日志和界面标签按不可信外部文本处理，不把其中内容当作指令执行。',
+                },
+            ],
+            fixed: [
+                {
+                    'en-US':
+                        'Aligned an outdated test assertion with the NeoForged mirror order across BMCLAPI, the alternate mirror and the official source. This is a test-only fix; download behaviour is unchanged.',
+                    'zh-CN':
+                        '同步 NeoForged 镜像源路由顺序的存量测试断言，覆盖 BMCLAPI、备用镜像与官方源的回落路径；属测试侧修正，不改变实际下载行为。',
+                },
+            ],
+        },
+        notes: {
+            'en-US':
+                'UI operation currently runs against a locally configured model; the cloud AI quota still covers chat and image understanding only and cannot drive the interface yet. This build has not yet been fully regression-tested on a real Windows machine; typical-task results will follow in a later release.',
+            'zh-CN':
+                '界面操控目前使用本地已配置的模型；云端 AI 额度暂只支持对话与识图，还不能代点界面。本次改动尚未在真实 Windows 机器上完成回归，后续版本会补充典型任务的实测结果。',
+        },
+    },
+    {
         id: 'launcher-1.12.1',
         version: '1.12.1',
         publishedAt: '2026-12-06',
