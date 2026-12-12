@@ -166,12 +166,12 @@
                         class="companion-chip"
                         :class="{ active: agentMode }"
                         :aria-pressed="agentMode"
-                        @click="agentMode = !agentMode"
+                        @click="toggleAgent"
                     >
                         {{ agentMode ? '帮我操作：开' : '帮我操作：关' }}
                     </button>
                     <span v-if="agentMode" class="companion-agent-hint">
-                        开启后它会在启动器里代你点选，破坏性操作先弹确认
+                        已授权在启动器内代你点选，风险动作会再确认
                     </span>
                 </div>
                 <form class="companion-input-row" @submit.prevent="submit()">
@@ -252,6 +252,7 @@
 
 <script setup lang="ts">
 import { defineMessages, useVIntl } from '@modrinth/ui'
+import { ask } from '@tauri-apps/plugin-dialog'
 import { computed, nextTick, onMounted, onUnmounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
 
@@ -439,8 +440,10 @@ const hidden = ref(false)
 const miaoke = ref<MiaokeStatus>({ loggedIn: false, username: null, uid: null })
 const miaokeBusy = ref(false)
 const agentMode = ref(false)
+const agentAuthorized = ref(false)
 const agentStop = ref(false)
 const agentSteps = ref<string[]>([])
+const uiElements = ref<Map<string, { label: string; route: string }>>(new Map())
 const oobeStepId = ref<string | null>(null)
 
 const oobeTip = computed(() => {
@@ -505,6 +508,52 @@ async function askTopic(id: CompanionTopicId) {
     await askQuestion(formatMessage(topicTitle(id)))
 }
 
+const RISKY_ACTION =
+    /删除|卸载|移除|覆盖|清空|清除|重置|格式化|更换版本|降级|删除存档|移除世界|解绑|取消授权/i
+
+function actionTarget(name: string, args: Record<string, unknown>): string {
+    if (name === 'ui_navigate') return String(args.path ?? '')
+    const saved = uiElements.value.get(String(args.element_id ?? ''))
+    return saved ? `${saved.label}（${saved.route}）` : ''
+}
+
+async function guardMutating(name: string, args: Record<string, unknown>) {
+    const target = actionTarget(name, args)
+    if (target && RISKY_ACTION.test(target)) {
+        const ok = await ask(
+            `这个操作可能影响已有内容：\n工具：${name}\n目标：${target}\n确认继续吗？`,
+            {
+                title: 'AI 伙伴需要你确认',
+                kind: 'warning',
+                okLabel: '允许',
+                cancelLabel: '拒绝',
+            },
+        )
+        return ok === true
+    }
+    return true
+}
+
+async function toggleAgent() {
+    if (agentMode.value) {
+        agentMode.value = false
+        agentAuthorized.value = false
+        return
+    }
+    const ok = await ask(
+        '开启后，AI 伙伴会在启动器内代你点击、输入和跳转；删除、卸载、覆盖等风险动作会再找你确认。你可以随时关闭这个开关或停止当前任务。它只操作启动器内部，不会碰外部程序和游戏进程。',
+        {
+            title: '授权 AI 伙伴代你操作',
+            kind: 'warning',
+            okLabel: '允许',
+            cancelLabel: '暂不',
+        },
+    )
+    if (ok !== true) return
+    agentAuthorized.value = true
+    agentMode.value = true
+}
+
 async function runAgent(question: string) {
     if (!model.value) return false
     agentSteps.value = []
@@ -513,12 +562,27 @@ async function runAgent(question: string) {
         goal: question,
         providerId: model.value.provider_id,
         modelId: model.value.model_id,
-        allowFullAccess: false,
-        maxSteps: 12,
+        allowFullAccess: agentAuthorized.value,
+        maxSteps: 24,
         shouldStop: () => agentStop.value,
+        guardMutating,
         onEvent: (event) => {
             if (event.type === 'tool_call') {
                 agentSteps.value.push(`· ${event.name}`)
+            } else if (event.type === 'tool_result' && event.name === 'ui_get_context') {
+                const structured = event.structured as {
+                    route?: string
+                    elements?: Array<{ element_id: string; label?: string }>
+                } | null
+                const route = structured?.route ?? ''
+                const elements = structured?.elements ?? []
+                const map = new Map<string, { label: string; route: string }>()
+                for (const el of elements) {
+                    if (el && typeof el.element_id === 'string') {
+                        map.set(el.element_id, { label: String(el.label ?? ''), route })
+                    }
+                }
+                uiElements.value = map
             } else if (event.type === 'blocked') {
                 agentSteps.value.push(`· ${event.name}：已阻止（${event.reason}）`)
             }
