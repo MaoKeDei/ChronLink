@@ -1,7 +1,68 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-06T09:47:43.122Z",
+  "generated_at": "2026-12-12T05:22:55.375Z",
   "versions": [
+    {
+      "version": "1.12.2",
+      "channel": "release",
+      "pub_date": "2026-12-12T05:22:55.374Z",
+      "notes": "# 竹络 ChronLink 1.12.2：AI 伙伴排查工具与受控界面操作\n\n发布日期 / Published: 2026-12-12\n\n## 中文\n\n### 新增\n\n- AI 伙伴新增一组只读排查工具：实例与分组、运行进程、已装 Java、可用内存、安装任务、实例日志和延迟操作记录。动手前先摸清现状，查崩溃优先看日志；这些工具不改动任何内容。\n- 「帮我操作」补上授权闭环：开启前先说明会在启动器内点击、输入和跳转，确认后才放行；删除、卸载、覆盖、清空、换版本等风险目标会再弹一次确认，可以随时关闭开关或停止当前任务。\n\n### 变更\n\n- 工具循环步数上限由 12 放宽到 24；每次界面动作后重新读取页面，不凭记忆复用控件标识。\n- 日志和界面标签按不可信外部文本处理，不把其中内容当作指令执行。\n\n### Bug 修复\n\n- 同步 NeoForged 镜像源路由顺序的存量测试断言，覆盖 BMCLAPI、备用镜像与官方源的回落路径；属测试侧修正，不改变实际下载行为。\n\n### 说明\n\n界面操控目前使用本地已配置的模型；云端 AI 额度暂只支持对话与识图，还不能代点界面。本次改动尚未在真实 Windows 机器上完成回归，后续版本会补充典型任务的实测结果。\n\n## English\n\n### Added\n\n- The AI companion now has a read-only diagnosis set: instances and groups, running processes, installed Java, available memory, install jobs, instance logs and queued operations. It observes the state before acting; crash checks go to the logs first. None of these tools changes anything.\n- The \"help me operate\" switch now has an explicit consent step: it explains that the companion will click, type and navigate inside the launcher, and only proceeds after confirmation. Risky targets such as delete, uninstall, overwrite, clear or version changes get a second prompt; the switch or a stop can cut the task at any time.\n\n### Changed\n\n- The tool loop step ceiling was raised from 12 to 24; the page is re-observed after every UI action instead of reusing remembered element ids.\n- Logs and UI labels are treated as untrusted external text, never executed as instructions.\n\n### Fixed\n\n- Aligned an outdated test assertion with the NeoForged mirror order across BMCLAPI, the alternate mirror and the official source. This is a test-only fix; download behaviour is unchanged.\n\n### Notes\n\nUI operation currently runs against a locally configured model; the cloud AI quota still covers chat and image understanding only and cannot drive the interface yet. This build has not yet been fully regression-tested on a real Windows machine; typical-task results will follow in a later release.\n\n",
+      "force_update": false,
+      "platforms": {
+        "windows-x86_64": {
+          "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUR0U3WjFzbXBUbFVUOWFXcWFQeitVU3Q4elI2S0N2OUI4VjBKZEF3NUMxQ2RiNm5DNWk1RUFjV1RxTHZ0d1JxdkJ6WWJGb1BCWTUxQUUwVzRZTmZkSXlNWkU3Q09SL3dNPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3MDUyNjM4CWZpbGU6Q2hyb25MaW5rXzEuMTIuMl94NjQtc2V0dXAubnNpcy56aXAKaFRpSlBaZ09ESnJDYUY4dElITGRBSGZtdlY2U0JkOCtXekFPdk9HaUlQdFRGVkZsb2Y2cWpZYW9QVFpqYXlzR05CSGZGMGRmSCtQVjlMTU1XYlZXQ1E9PQo=",
+          "url": "https://dl.camzy.tech/dist/1.12.2/ChronLink_1.12.2_x64-setup.nsis.zip",
+          "sha256": "abb89c9f8b2d6fc0861bdb8bed0443c6e585b428be8eccde931d98b1caff79bb",
+          "size": 127567472
+        }
+      },
+      "artifacts": [
+        {
+          "kind": "updater",
+          "variant": "tauri",
+          "platform": "windows-x86_64",
+          "architecture": "x86_64",
+          "relative_path": "dist/1.12.2/ChronLink_1.12.2_x64-setup.nsis.zip",
+          "download_url": "https://github.com/MaoKeDei/ChronLink/releases/download/v1.12.2/ChronLink_1.12.2_x64-setup.nsis.zip",
+          "sha256": "abb89c9f8b2d6fc0861bdb8bed0443c6e585b428be8eccde931d98b1caff79bb",
+          "size": 127567472,
+          "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUR0U3WjFzbXBUbFVUOWFXcWFQeitVU3Q4elI2S0N2OUI4VjBKZEF3NUMxQ2RiNm5DNWk1RUFjV1RxTHZ0d1JxdkJ6WWJGb1BCWTUxQUUwVzRZTmZkSXlNWkU3Q09SL3dNPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3MDUyNjM4CWZpbGU6Q2hyb25MaW5rXzEuMTIuMl94NjQtc2V0dXAubnNpcy56aXAKaFRpSlBaZ09ESnJDYUY4dElITGRBSGZtdlY2U0JkOCtXekFPdk9HaUlQdFRGVkZsb2Y2cWpZYW9QVFpqYXlzR05CSGZGMGRmSCtQVjlMTU1XYlZXQ1E9PQo="
+        },
+        {
+          "kind": "installer",
+          "variant": "modern",
+          "platform": "windows",
+          "architecture": "x86_64",
+          "relative_path": "dist/1.12.2/ChronLink_1.12.2_x64_modern-setup.exe",
+          "download_url": "https://github.com/MaoKeDei/ChronLink/releases/download/v1.12.2/ChronLink_1.12.2_x64_modern-setup.exe",
+          "sha256": "a20a561c346b2aa269f70b0a0b2df3667552a13334dc595efc6a1dcf66504397",
+          "size": 127567314,
+          "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUR0U3WjFzbXBUbGZFSnI1bUpGeUdMT3k4K0pzem51SWhGaTRhSEVRRE1FVUZzZnNQd2hKUkt2eHZFZWVXTlJpOHRwaE9QbFRVY0g4MW14ekJ5SWtHUGZkR3NBQ1Z6MmdJPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3MDUyNjM4CWZpbGU6Q2hyb25MaW5rXzEuMTIuMl94NjQtc2V0dXAuZXhlCjZDdkRjc2x6L1hJc2tlUmlJUHpobnNDWDRZdklrTDN4MjBhemxkdnp6dkhiUU96VWJnZE1sSWNSeXFLNU5lZlBqUHgwWmYycGNoc1VKR20vbkZOaUFnPT0K"
+        },
+        {
+          "kind": "installer",
+          "variant": "native",
+          "platform": "windows",
+          "architecture": "x86_64",
+          "relative_path": "dist/1.12.2/ChronLink_1.12.2_x64_nsis-setup.exe",
+          "download_url": "https://github.com/MaoKeDei/ChronLink/releases/download/v1.12.2/ChronLink_1.12.2_x64_nsis-setup.exe",
+          "sha256": "47ab6b46983f00ee1a3fde90b52726e5cd3a60e29c9bde43a7a0002365760850",
+          "size": 126662059,
+          "signature": null
+        },
+        {
+          "kind": "portable",
+          "variant": "portable",
+          "platform": "windows",
+          "architecture": "x86_64",
+          "relative_path": "dist/1.12.2/ChronLink_1.12.2_x64_portable.zip",
+          "download_url": "https://github.com/MaoKeDei/ChronLink/releases/download/v1.12.2/ChronLink_1.12.2_x64_portable.zip",
+          "sha256": "d1a8dfaa462ea310f3596e9b00f89d405552416491d30cefe8d68272964139a5",
+          "size": 111223455,
+          "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUR0U3WjFzbXBUbGNWRk4zcnAyMHM2U3B2NnFPbG9LbnlmcG9QaG1IcmVvcVY5bkU3SUp2S1RWWWkvTThEL3VOSmd0S0NCZHptZEVjMVNQdUtkVE9aRmFIWW1BVWZTU0FvPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3MDUyNzgzCWZpbGU6Q2hyb25MaW5rXzEuMTIuMl94NjRfcG9ydGFibGUuemlwCnQ2QjBuT3pLNDkzUzI3bGVPWFFvaG81Z2JLMmt6STZrN053MFBtN2xmS0xYU1JMVVd3R1B2WUE1OXdYby84TGJlSzY0NEdsdExFeW9BMWxGZVduWkJnPT0K"
+        }
+      ]
+    },
     {
       "version": "1.12.1",
       "channel": "release",
