@@ -25,12 +25,15 @@ use url::Url;
 
 const UPDATE_SERVER_LATEST_URL: &str =
     "https://user.camzy.tech/launcher/v2/latest";
-/// Cloudflare-fronted mirrors of the same manifest. The EdgeOne edge node that
-/// serves user.camzy.tech is unreachable from some networks, so the check must
-/// fall through to these instead of failing outright.
+/// Mirrors of the same manifest. The EdgeOne edge node that serves
+/// user.camzy.tech is unreachable from some networks, so the check must fall
+/// through to these instead of failing outright. The last entry is the update
+/// worker behind its own hostname: the two download hosts answer `/api/latest`
+/// by proxying to it.
 const UPDATE_SERVER_LATEST_FALLBACKS: &[&str] = &[
     "https://chronlink-dl.camzy.uno/api/latest",
     "https://dl.camzy.tech/api/latest",
+    "https://chronlink-update.camzy.uno/latest",
 ];
 /// One endpoint gets 12 s to answer before the next one is tried.
 const UPDATE_CHECK_ENDPOINT_TIMEOUT: Duration = Duration::from_secs(12);
@@ -126,11 +129,35 @@ impl PendingUpdate {
                     ))
                     .map_err(|error| error.to_string())
                 } else {
-                    (*update)
-                        .clone()
-                        .restart_after_install(restart)
-                        .install(data)
-                        .map_err(|error| error.to_string())
+                    #[cfg(target_os = "windows")]
+                    {
+                        // The plugin would hand the installer over and kill
+                        // this process; run it ourselves so the exit barrier
+                        // still owns the restart and can report a failure.
+                        let _ = restart;
+                        let install_dir = std::env::current_exe()
+                            .map_err(|error| error.to_string())?
+                            .parent()
+                            .map(std::path::Path::to_path_buf)
+                            .ok_or_else(|| {
+                                "Could not resolve the launcher directory"
+                                    .to_string()
+                            })?;
+                        close_database_before_installer();
+                        run_windows_installer(
+                            &update.version,
+                            &data,
+                            &install_dir,
+                        )
+                    }
+                    #[cfg(not(target_os = "windows"))]
+                    {
+                        (*update)
+                            .clone()
+                            .restart_after_install(restart)
+                            .install(data)
+                            .map_err(|error| error.to_string())
+                    }
                 }
             }
             #[cfg(windows)]
@@ -476,6 +503,101 @@ fn update_artifact_url(relative_path: &str) -> Result<Url> {
         );
     }
     Ok(url)
+}
+
+/// Directory that holds the installer while it runs. It sits next to the
+/// launcher instead of in the temp directory so a failed attempt still leaves
+/// its installer and status file behind for the next start to report. A
+/// read-only install directory (a per-machine install) falls back to the temp
+/// directory, which is what the updater plugin used all along.
+#[cfg(target_os = "windows")]
+fn write_installer(
+    version: &str,
+    data: &[u8],
+    install_dir: &std::path::Path,
+) -> std::result::Result<std::path::PathBuf, String> {
+    let staging = std::env::current_exe()
+        .ok()
+        .and_then(|exe| exe.parent().map(|dir| dir.join(".updates")))
+        .unwrap_or_else(|| install_dir.join(".updates"));
+    let name = format!("ChronLink_{version}_x64-setup.exe");
+
+    let mut last_error = String::new();
+    for dir in [staging, std::env::temp_dir().join("ChronLink-updates")] {
+        if let Err(error) = std::fs::create_dir_all(&dir) {
+            last_error = error.to_string();
+            continue;
+        }
+        let path = dir.join(&name);
+        match std::fs::write(&path, data) {
+            Ok(()) => return Ok(path),
+            Err(error) => last_error = error.to_string(),
+        }
+    }
+    Err(format!(
+        "Could not write the update installer: {last_error}"
+    ))
+}
+
+/// Runs the NSIS installer and waits for it to finish.
+///
+/// The updater plugin's Windows install is fire-and-forget: it calls
+/// `ShellExecuteW`, then `std::process::exit(0)`. The launcher therefore dies
+/// before anything can report the outcome, and whether a new version ever
+/// starts depends entirely on the installer's own `/R` relaunch. When that
+/// relaunch does not happen, the user sees the app close, starts it again by
+/// hand, and still runs the old release — with no error anywhere.
+///
+/// Waiting here keeps this process — and the exit barrier — in charge: the
+/// barrier requests the restart itself once the installer reports success, and
+/// a failed install is recorded and shown on the next start instead of being
+/// swallowed.
+#[cfg(target_os = "windows")]
+fn run_windows_installer(
+    version: &str,
+    data: &[u8],
+    install_dir: &std::path::Path,
+) -> std::result::Result<(), String> {
+    let setup = write_installer(version, data, install_dir)?;
+    let status_file = setup.with_file_name("install-status.txt");
+    let _ = std::fs::remove_file(&status_file);
+
+    tracing::info!(
+        installer = %setup.display(),
+        install_dir = %install_dir.display(),
+        "Running the Windows installer and waiting for it"
+    );
+
+    // `/P` keeps the installer's progress window (the user asked for the
+    // update and should see something happen), `/UPDATE` reuses the existing
+    // install, and the restart is left to the exit barrier rather than `/R`.
+    let status = std::process::Command::new(&setup)
+        .arg("/P")
+        .arg("/UPDATE")
+        .arg(format!("/INSTALL_DIR=\"{}\"", install_dir.display()))
+        .arg(format!("/STATUS_FILE={}", status_file.display()))
+        .status()
+        .map_err(|error| {
+            format!("Could not start the update installer: {error}")
+        })?;
+
+    // The installer is over a hundred megabytes; it has done its job once it
+    // exits cleanly, and the leftover would otherwise sit next to the exe. A
+    // failed attempt keeps it, so the next start can point at a real file.
+    if status.success() {
+        let _ = std::fs::remove_file(&setup);
+        return Ok(());
+    }
+
+    let progress = std::fs::read_to_string(&status_file)
+        .ok()
+        .map(|text| text.trim().to_owned())
+        .filter(|text| !text.is_empty())
+        .map(|text| format!(" (installer last reported {text}%)"))
+        .unwrap_or_default();
+    Err(format!(
+        "The update installer exited with {status}{progress}"
+    ))
 }
 
 /// The Windows updater launches the NSIS installer and exits with

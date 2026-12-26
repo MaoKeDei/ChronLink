@@ -11,3 +11,10 @@ workers_dev = true
 [[r2_buckets]]
 binding = "RELEASES"
 bucket_name = "camzy-releases"
+
+[vars]
+# The launcher falls back to `/api/latest` on these download hosts when the
+# primary manifest host is unreachable. The metadata is served by the update
+# worker rather than by user.camzy.tech directly: Cloudflare-to-Serv00 requests
+# come back as the host's own 403 error page, so proxying there was a dead end.
+UPDATE_ORIGIN = "https://chronlink-update.camzy.uno"
