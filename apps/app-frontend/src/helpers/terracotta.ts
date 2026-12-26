@@ -87,12 +87,25 @@ export function parseTerracottaPublicNodes(value: string): {
     return { nodes, invalidNode: null }
 }
 
+export interface TerracottaPublicNodeProbe {
+    endpoint: string
+    reachable: boolean
+}
+
+export interface TerracottaPublicNodeReport {
+    total: number
+    reachable: number
+    nodes: TerracottaPublicNodeProbe[]
+}
+
 export const terracotta = {
     getState: () => invoke<TerracottaState>(command('terracotta_get_state')),
     getPlatformKey: () => invoke<string>(command('terracotta_get_platform_key')),
     checkForUpdate: () => invoke<TerracottaUpdate>(command('terracotta_check_for_update')),
     getPlayerName: () => invoke<string>(command('terracotta_get_player_name')),
     getDiagnosticReport: () => invoke<string>(command('terracotta_get_diagnostic_report')),
+    probePublicNodes: () =>
+        invoke<TerracottaPublicNodeReport>(command('terracotta_probe_public_nodes')),
     start: () => invoke<void>(command('terracotta_start'), { autoDownload: true }),
     host: (playerName: string) =>
         invoke<void>(command('terracotta_host'), { playerName: playerName.trim() }),

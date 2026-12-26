@@ -835,7 +835,8 @@ async fn poll_terracotta_state(port: u16) {
                     // 连不上、房号失效）。以前只对 fatal 读取，于是界面上只剩
                     // 一个红叉，导出的报告里原因也是空的。
                     if let Some(kind) = api_state.r#type {
-                        state.error_type = Some(TerracottaErrorType::from(kind));
+                        state.error_type =
+                            Some(TerracottaErrorType::from(kind));
                     }
                     if let Some(reason) = api_state.url.clone() {
                         state.error_message = Some(reason);
@@ -1241,6 +1242,91 @@ async fn configured_public_nodes() -> eyre::Result<Vec<String>> {
     let settings = super::settings::get().await?;
     validate_public_nodes(&settings.terracotta_public_nodes)?;
     Ok(settings.terracotta_public_nodes)
+}
+
+/// 陶瓦 0.4.2 自带、不由我们下发的公共节点。探测时一并算进去，玩家才能看到
+/// 「这条线路通不通」，而不是等十几秒拿到一个看不出原因的红叉。
+const BUILTIN_PUBLIC_NODES: [&str; 4] = [
+    "tcp://public.easytier.top:11010",
+    "tcp://public2.easytier.cn:54321",
+    "https://etnode.zkitefly.eu.org/node1",
+    "https://etnode.zkitefly.eu.org/node2",
+];
+
+const PUBLIC_NODE_PROBE_TIMEOUT: std::time::Duration =
+    std::time::Duration::from_secs(4);
+
+#[derive(Debug, Clone, Serialize, PartialEq, Eq)]
+pub struct PublicNodeProbe {
+    pub endpoint: String,
+    pub reachable: bool,
+}
+
+#[derive(Debug, Clone, Serialize, PartialEq, Eq)]
+pub struct PublicNodeReport {
+    pub total: usize,
+    pub reachable: usize,
+    pub nodes: Vec<PublicNodeProbe>,
+}
+
+/// 从 `tcp://host:port` / `wss://host` 里取出可连接的地址。
+fn node_socket_addr(endpoint: &str) -> Option<(String, u16)> {
+    let (scheme, rest) = endpoint.split_once("://")?;
+    let authority = rest.split('/').next().filter(|value| !value.is_empty())?;
+    if let Some((host, port)) = authority.rsplit_once(':')
+        && let Ok(port) = port.parse::<u16>()
+    {
+        return Some((host.to_owned(), port));
+    }
+    let default_port = match scheme {
+        "tcp" | "udp" => 11010,
+        _ => 443,
+    };
+    Some((authority.to_owned(), default_port))
+}
+
+async fn probe_node(endpoint: String) -> PublicNodeProbe {
+    let reachable = match node_socket_addr(&endpoint) {
+        Some((host, port)) => {
+            tokio::time::timeout(PUBLIC_NODE_PROBE_TIMEOUT, async move {
+                let Ok(mut addrs) =
+                    tokio::net::lookup_host((host.as_str(), port)).await
+                else {
+                    return false;
+                };
+                let Some(addr) = addrs.next() else {
+                    return false;
+                };
+                tokio::net::TcpStream::connect(addr).await.is_ok()
+            })
+            .await
+            .unwrap_or(false)
+        }
+        None => false,
+    };
+    PublicNodeProbe {
+        endpoint,
+        reachable,
+    }
+}
+
+/// 开房前探一遍联机节点：当前设置里的 + 陶瓦自带的。只做 DNS 解析和 TCP
+/// 可达性判断，不握手，也不改任何状态。
+pub async fn probe_public_nodes() -> PublicNodeReport {
+    let mut endpoints = configured_public_nodes().await.unwrap_or_default();
+    for node in BUILTIN_PUBLIC_NODES {
+        if !endpoints.iter().any(|existing| existing == node) {
+            endpoints.push(node.to_string());
+        }
+    }
+    let nodes =
+        futures::future::join_all(endpoints.into_iter().map(probe_node)).await;
+    let reachable = nodes.iter().filter(|node| node.reachable).count();
+    PublicNodeReport {
+        total: nodes.len(),
+        reachable,
+        nodes,
+    }
 }
 
 pub async fn start_hosting(

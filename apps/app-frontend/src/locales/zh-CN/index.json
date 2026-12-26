@@ -12974,6 +12974,15 @@
     "app.multiplayer.provider.terracotta": {
         "message": "陶瓦联机"
     },
+    "app.multiplayer.relay-status": {
+        "message": "联机线路 {reachable}/{total} 可达"
+    },
+    "app.multiplayer.relay-status-down": {
+        "message": "当前没有可用的联机线路——陶瓦的中继节点挂了，不是你的网络问题。"
+    },
+    "app.multiplayer.nodes.unreachable": {
+        "message": "当前没有可用的联机线路，加入房间大概率会失败。这是中继节点的问题，不是你的网络。"
+    },
     "app.multiplayer.retry": {
         "message": "重试"
     },
