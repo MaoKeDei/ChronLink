@@ -30,6 +30,43 @@ export const ANNOUNCEMENT_CHANGE_TYPES: readonly AnnouncementChangeType[] = [
 
 export const launcherAnnouncements: readonly LauncherAnnouncement[] = [
     {
+        id: 'launcher-1.12.4',
+        version: '1.12.4',
+        publishedAt: '2026-12-26',
+        title: {
+            'en-US': 'ChronLink 1.12.4: AI companion recognises configured models',
+            'zh-CN': '竹络 ChronLink 1.12.4：AI 伙伴正确识别已配置的模型',
+        },
+        changes: {
+            fixed: [
+                {
+                    'en-US':
+                        'The companion panel no longer reports "no AI model enabled" for a provider that is already set up. It used to require a model row that was explicitly marked as enabled, so providers whose model rows were written by "fetch models" or by an older build were treated as having no model at all, and every question was answered with the fixed help card.',
+                    'zh-CN':
+                        '修复供应商明明配好了、伙伴面板却一直显示「还没启用 AI 模型」的问题。之前的判定要求模型行被显式标为启用，而由「获取模型」或旧版本写入的行不带这个标记，于是整条线路被当成没有模型，任何问题都只回固定的帮助卡。',
+                },
+                {
+                    'en-US':
+                        'The availability check now prefers an explicitly enabled model and otherwise falls back to the first model of the first enabled provider that has one, so a configured endpoint, key and model are enough to start a conversation.',
+                    'zh-CN':
+                        '模型探测改为两段式：先找显式启用的模型，找不到就退回第一个已启用且有模型的供应商。只要端点、密钥、模型三样齐了，伙伴就能直接用起来，不再被一行标记卡住。',
+                },
+                {
+                    'en-US':
+                        'The panel now refreshes its model state when it opens automatically. Previously it only did that when opened by hand, so an automatically opened panel kept showing a stale "no model" footer and refused to send.',
+                    'zh-CN':
+                        '面板自动弹出时也会重新读取一次模型状态。之前只有手动点开才刷新，自动弹出的面板会一直停在旧的「没有模型」状态上，发消息也不放行。',
+                },
+            ],
+        },
+        notes: {
+            'en-US':
+                'Local OpenAI-compatible endpoints work as long as the endpoint, key and model are configured; the model name does not need to be one of the built-in entries. Updating from 1.12.2 or 1.12.3 is supported.',
+            'zh-CN':
+                '自建或本地的 OpenAI 兼容端点同样适用：端点、密钥、模型名配好即可，模型不必是内置条目之一。支持从 1.12.2 或 1.12.3 直接更新。',
+        },
+    },
+    {
         id: 'launcher-1.12.3',
         version: '1.12.3',
         publishedAt: '2026-12-26',
