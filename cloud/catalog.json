@@ -1,7 +1,68 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-26T04:57:07.166Z",
+  "generated_at": "2026-12-26T07:53:04.452Z",
   "versions": [
+    {
+      "version": "1.12.4",
+      "channel": "release",
+      "pub_date": "2026-12-26T07:53:04.451Z",
+      "notes": "# 竹络 ChronLink 1.12.4：AI 伙伴正确识别已配置的模型\n\n发布日期 / Published: 2026-12-26\n\n## 中文\n\n### Bug 修复\n\n- 修复供应商明明配好了、伙伴面板却一直显示「还没启用 AI 模型」的问题。之前的判定要求模型行被显式标为启用，而由「获取模型」或旧版本写入的行不带这个标记，于是整条线路被当成没有模型，任何问题都只回固定的帮助卡。\n- 模型探测改为两段式：先找显式启用的模型，找不到就退回第一个已启用且有模型的供应商。只要端点、密钥、模型三样齐了，伙伴就能直接用起来，不再被一行标记卡住。\n- 面板自动弹出时也会重新读取一次模型状态。之前只有手动点开才刷新，自动弹出的面板会一直停在旧的「没有模型」状态上，发消息也不放行。\n\n### 说明\n\n自建或本地的 OpenAI 兼容端点同样适用：端点、密钥、模型名配好即可，模型不必是内置条目之一。支持从 1.12.2 或 1.12.3 直接更新。\n\n## English\n\n### Fixed\n\n- The companion panel no longer reports \"no AI model enabled\" for a provider that is already set up. It used to require a model row that was explicitly marked as enabled, so providers whose model rows were written by \"fetch models\" or by an older build were treated as having no model at all, and every question was answered with the fixed help card.\n- The availability check now prefers an explicitly enabled model and otherwise falls back to the first model of the first enabled provider that has one, so a configured endpoint, key and model are enough to start a conversation.\n- The panel now refreshes its model state when it opens automatically. Previously it only did that when opened by hand, so an automatically opened panel kept showing a stale \"no model\" footer and refused to send.\n\n### Notes\n\nLocal OpenAI-compatible endpoints work as long as the endpoint, key and model are configured; the model name does not need to be one of the built-in entries. Updating from 1.12.2 or 1.12.3 is supported.\n\n",
+      "force_update": false,
+      "platforms": {
+        "windows-x86_64": {
+          "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUR0U3WjFzbXBUbFppbWtmWTBPRTBRdzNYL2hzVjl5aGxhR01tbUI5ZWduYUlQSnprWEEwNGJ6NDNMWDhLNEFFamJJRzI4RVJYSjJRRXZTclc1UTNTc1p5TUpIY0U1QmdjPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4MjcxMjAxCWZpbGU6Q2hyb25MaW5rXzEuMTIuNF94NjQtc2V0dXAubnNpcy56aXAKbXZKTTRRdW1HRWtUUGFDN0pFTnN6RklSa0hKUHk1S0ZuTjZCN2pzTWNsc1NjakR2T0xNWGJZNDhRK0pYVVpkUUFoVDVaN3hBL2krQUFCV3lRVzNkQVE9PQo=",
+          "url": "https://dl.camzy.tech/dist/1.12.4/ChronLink_1.12.4_x64-setup.nsis.zip",
+          "sha256": "8612062b3b8e6f1ca4e8976fa7b77dad15f17083e42799d8a58ab55eafc0aaac",
+          "size": 127745572
+        }
+      },
+      "artifacts": [
+        {
+          "kind": "updater",
+          "variant": "tauri",
+          "platform": "windows-x86_64",
+          "architecture": "x86_64",
+          "relative_path": "dist/1.12.4/ChronLink_1.12.4_x64-setup.nsis.zip",
+          "download_url": "https://dl.camzy.tech/dist/1.12.4/ChronLink_1.12.4_x64-setup.nsis.zip",
+          "sha256": "8612062b3b8e6f1ca4e8976fa7b77dad15f17083e42799d8a58ab55eafc0aaac",
+          "size": 127745572,
+          "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUR0U3WjFzbXBUbFppbWtmWTBPRTBRdzNYL2hzVjl5aGxhR01tbUI5ZWduYUlQSnprWEEwNGJ6NDNMWDhLNEFFamJJRzI4RVJYSjJRRXZTclc1UTNTc1p5TUpIY0U1QmdjPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4MjcxMjAxCWZpbGU6Q2hyb25MaW5rXzEuMTIuNF94NjQtc2V0dXAubnNpcy56aXAKbXZKTTRRdW1HRWtUUGFDN0pFTnN6RklSa0hKUHk1S0ZuTjZCN2pzTWNsc1NjakR2T0xNWGJZNDhRK0pYVVpkUUFoVDVaN3hBL2krQUFCV3lRVzNkQVE9PQo="
+        },
+        {
+          "kind": "installer",
+          "variant": "modern",
+          "platform": "windows",
+          "architecture": "x86_64",
+          "relative_path": "dist/1.12.4/ChronLink_1.12.4_x64_modern-setup.exe",
+          "download_url": "https://dl.camzy.tech/dist/1.12.4/ChronLink_1.12.4_x64_modern-setup.exe",
+          "sha256": "aa209895824509359382dd68d96a0a82e2c793c0417f0a354741786d658acdda",
+          "size": 127745414,
+          "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUR0U3WjFzbXBUbFFjRjZrTUhBZ1pJMW9RMzZKd3lXUzk1MkJ0M2piVnlVL3pjdFNHMW1BQmxUc2ZBUkxHQVVhRFd3d0FKQ0FKdkFicGZRb3RnZ3FRS1NxV2RJbUhCdndRPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4MjcxMjAxCWZpbGU6Q2hyb25MaW5rXzEuMTIuNF94NjQtc2V0dXAuZXhlClBNeUxiQ3B3TW1qSEF3MHkybVBuMXN5YXFiQnlteU9TYkdoTGxXdEJPdkoxU3hGM1BhRmt5Qlk4djFXTS9ZWnBzWGV6MU4wUXUvSWkrMjgwbGlzSERRPT0K"
+        },
+        {
+          "kind": "installer",
+          "variant": "native",
+          "platform": "windows",
+          "architecture": "x86_64",
+          "relative_path": "dist/1.12.4/ChronLink_1.12.4_x64_nsis-setup.exe",
+          "download_url": "https://dl.camzy.tech/dist/1.12.4/ChronLink_1.12.4_x64_nsis-setup.exe",
+          "sha256": "a69eaf6cdcd86566be2d8fadc382f097029de765dd0b3ec7306306347d75ee57",
+          "size": 126786598,
+          "signature": null
+        },
+        {
+          "kind": "portable",
+          "variant": "portable",
+          "platform": "windows",
+          "architecture": "x86_64",
+          "relative_path": "dist/1.12.4/ChronLink_1.12.4_x64_portable.zip",
+          "download_url": "https://dl.camzy.tech/dist/1.12.4/ChronLink_1.12.4_x64_portable.zip",
+          "sha256": "eb95e4cba260a8afb85b14de3333cb5f08e02fe294b8c7a9f8d42e155c9491a9",
+          "size": 111239187,
+          "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUR0U3WjFzbXBUbGZQSHhEM2IzQ1ZiNG84SzIxbWlFNm9Ea01zNml3d3p0a3kxZ0lmL05BUThzS0w5d3dQQ1IzVlViZEZ0cTY1cnpubWY1Q3Q1a1kxdGxyMjM2aGVIM2dVPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4MjcxMzc0CWZpbGU6Q2hyb25MaW5rXzEuMTIuNF94NjRfcG9ydGFibGUuemlwCkVZZE1vTGpEZ242VFRNUU9BVVY5YWdOdE9MZkcwcHBEYjBydmRLcnZXbnlGRittUGdqNFlVdEFpSWtxLzBmeDBnWkNhaUVFNkJRbFIvU0JuUFpkWEFBPT0K"
+        }
+      ]
+    },
     {
       "version": "1.12.3",
       "channel": "release",
