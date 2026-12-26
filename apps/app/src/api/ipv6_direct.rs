@@ -70,7 +70,7 @@ fn is_public_ipv6(address: Ipv6Addr) -> bool {
 #[tauri::command]
 pub async fn ipv6_direct_local(port: Option<u16>) -> Result<Ipv6LocalInfo> {
     let port = port.unwrap_or(25565);
-    tokio::task::spawn_blocking(move || {
+    Ok(tokio::task::spawn_blocking(move || {
         let address = local_public_ipv6();
         let port_free =
             TcpListener::bind((Ipv6Addr::UNSPECIFIED, port)).is_ok();
@@ -83,7 +83,7 @@ pub async fn ipv6_direct_local(port: Option<u16>) -> Result<Ipv6LocalInfo> {
         }
     })
     .await
-    .map_err(std::io::Error::other)
+    .map_err(std::io::Error::other)?)
 }
 
 #[derive(Debug, Clone, Serialize)]
@@ -105,7 +105,7 @@ fn parse_endpoint(input: &str) -> Option<(Ipv6Addr, u16)> {
             None => 25565,
         };
         (host, port)
-    } else if let Ok(addr) = trimmed.parse::<Ipv6Addr>() {
+    } else if trimmed.parse::<Ipv6Addr>().is_ok() {
         (trimmed, 25565)
     } else {
         let (host, port) = trimmed.rsplit_once(':')?;
