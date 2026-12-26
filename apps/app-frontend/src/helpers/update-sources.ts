@@ -54,7 +54,10 @@ function describeSource(url: string): { label: string; kind: UpdateSourceKind } 
         }
         // 公共 GitHub 代理：URL 里嵌着本仓库 Release 直链，但域名不是 github.com。
         // 服务端会按实测维护一批前缀，这里按路径特征归类为「GitHub 加速」，避免把域名裸显示出来。
-        if (host !== 'github.com' && url.includes('/github.com/MaoKeDei/ChronLink/releases/download/')) {
+        if (
+            host !== 'github.com' &&
+            url.includes('/github.com/MaoKeDei/ChronLink/releases/download/')
+        ) {
             return { label: 'GitHub 加速（镜像）', kind: 'github' }
         }
         return { label: host, kind: 'unknown' }
