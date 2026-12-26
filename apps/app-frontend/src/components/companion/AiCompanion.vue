@@ -707,6 +707,9 @@ onMounted(async () => {
         showNewbieBadge.value = true
         noteCompanionAutoOpened()
         open.value = true
+        // 自动打开不经过 toggle()，这里补一次准备，否则面板会一直显示
+        // 「还没启用 AI 模型」，即使设置里已经配好供应商和模型。
+        await prepare()
     }
 })
 

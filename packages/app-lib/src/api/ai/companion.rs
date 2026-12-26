@@ -48,26 +48,38 @@ pub async fn availability() -> crate::Result<Option<CompanionModel>> {
     if !state.settings.enabled {
         return Ok(None);
     }
+    // 先按「显式启用的模型」挑；一个都挑不到时退回到第一个已启用且有模型
+    // 的供应商。设置里「获取模型」写入的行、以及旧版写下的行可能把启用
+    // 状态留在默认值上，严格匹配会让配好供应商的用户被判成没有模型。
+    let mut fallback: Option<CompanionModel> = None;
     for provider in state.providers {
         if !provider.enabled {
             continue;
         }
-        let Some(model) = provider.models.iter().find(|model| model.enabled)
-        else {
-            continue;
-        };
         let provider_name = provider
             .custom_name
             .clone()
             .unwrap_or_else(|| provider.provider_id.clone());
-        return Ok(Some(CompanionModel {
-            provider_id: provider.provider_id,
-            provider_name,
-            model_id: model.id.clone(),
-            model_name: model.name.clone(),
-        }));
+        if let Some(model) = provider.models.iter().find(|model| model.enabled) {
+            return Ok(Some(CompanionModel {
+                provider_id: provider.provider_id,
+                provider_name,
+                model_id: model.id.clone(),
+                model_name: model.name.clone(),
+            }));
+        }
+        if fallback.is_none() {
+            if let Some(model) = provider.models.first() {
+                fallback = Some(CompanionModel {
+                    provider_id: provider.provider_id.clone(),
+                    provider_name,
+                    model_id: model.id.clone(),
+                    model_name: model.name.clone(),
+                });
+            }
+        }
     }
-    Ok(None)
+    Ok(fallback)
 }
 
 /// 一轮问答。`context` 是前端拼好的启动器现状（实例数、Java、系统等），
