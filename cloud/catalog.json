@@ -1,7 +1,68 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-12T05:22:55.375Z",
+  "generated_at": "2026-12-26T04:57:07.166Z",
   "versions": [
+    {
+      "version": "1.12.3",
+      "channel": "release",
+      "pub_date": "2026-12-26T04:57:07.166Z",
+      "notes": "# 竹络 ChronLink 1.12.3：更新安装与重启链路修复\n\n发布日期 / Published: 2026-12-26\n\n## 中文\n\n### 变更\n\n- 更新安装包的落脚点由系统临时目录改为启动器同级的更新目录：失败时文件留着可查，装好后自动清理。\n\n### Bug 修复\n\n- 修复「重启安装后不自动重启、手动重开还是旧版本」的更新问题。现在由启动器自己拉起安装器并等它装完，安装成功后沿正常退出流程自动重启，重新打开的就是新版本。\n- 安装失败不再无声无息。安装器被拦、文件被占用或中途中止时，原因和安装器最后报告的进度会被记录下来，下次启动直接说明，不再只是窗口一关什么都不说。\n- 修复内置备用更新源返回错误页面、导致主线路一慢就整体检查失败的问题。镜像端点与 GitHub 加速镜像已按当前版本实测恢复可用。\n\n### 说明\n\n之前失败留下的安装包会在下次启动时给出说明。支持从 1.11.5 或 1.12.2 直接更新，也可以直接下载 1.12.3 安装包覆盖安装。\n\n## English\n\n### Changed\n\n- The update installer now runs from a folder next to the launcher instead of the system temp folder, so a failed attempt leaves its files behind for diagnosis; a successful install removes them.\n\n### Fixed\n\n- Fixed the update flow where the launcher did not come back after \"restart to install\" and a manual restart still ran the old version. The launcher now runs the installer itself and waits for it to finish, then restarts through the normal exit path once the install reports success, so the new version comes up by itself.\n- Failed installs are no longer silent. If the installer is blocked, the files are locked or the install aborts, the reason and the last progress the installer reported are kept and shown on the next start instead of the window simply vanishing.\n- Fixed the built-in fallback update sources returning the wrong page, which made update checks fail whenever the primary endpoint was slow. The mirrored endpoints and the GitHub accelerated mirrors were verified against the current release and are usable again.\n\n### Notes\n\nIf a previous attempt already left an installer behind, the next start reports it. Updating from 1.11.5 or 1.12.2 is supported; the 1.12.3 installer can also be downloaded and run directly.\n\n",
+      "force_update": false,
+      "platforms": {
+        "windows-x86_64": {
+          "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUR0U3WjFzbXBUbGF2OEYrV21SMzJzalhvV3U2a2pEVStRYzg1MUdSdjM2bU5ITk1PTisvZlU0S0VXdUp2TjNqVEpiNHpZSE1pcWp6azFOTzlKMXdEbWN5aVVKQ1JweGc4PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4MjYwNjMwCWZpbGU6Q2hyb25MaW5rXzEuMTIuM194NjQtc2V0dXAubnNpcy56aXAKUlVyTk5WRWZUTGJuWlF5bm1jODFROFBlZHZkT2FqOE5rYWxINmtFUEJwWVhGcTJQUXcvYkU0KzF5YUdFSllvQ0VGNGkxM3hHTmZCKzR6SGlleVdQQ0E9PQo=",
+          "url": "https://dl.camzy.tech/dist/1.12.3/ChronLink_1.12.3_x64-setup.nsis.zip",
+          "sha256": "a347d37d4c341a02f4356c9402da0d930ec0ab8f35a675ebb098c8f36bfd0632",
+          "size": 127441847
+        }
+      },
+      "artifacts": [
+        {
+          "kind": "updater",
+          "variant": "tauri",
+          "platform": "windows-x86_64",
+          "architecture": "x86_64",
+          "relative_path": "dist/1.12.3/ChronLink_1.12.3_x64-setup.nsis.zip",
+          "download_url": "https://dl.camzy.tech/dist/1.12.3/ChronLink_1.12.3_x64-setup.nsis.zip",
+          "sha256": "a347d37d4c341a02f4356c9402da0d930ec0ab8f35a675ebb098c8f36bfd0632",
+          "size": 127441847,
+          "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUR0U3WjFzbXBUbGF2OEYrV21SMzJzalhvV3U2a2pEVStRYzg1MUdSdjM2bU5ITk1PTisvZlU0S0VXdUp2TjNqVEpiNHpZSE1pcWp6azFOTzlKMXdEbWN5aVVKQ1JweGc4PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4MjYwNjMwCWZpbGU6Q2hyb25MaW5rXzEuMTIuM194NjQtc2V0dXAubnNpcy56aXAKUlVyTk5WRWZUTGJuWlF5bm1jODFROFBlZHZkT2FqOE5rYWxINmtFUEJwWVhGcTJQUXcvYkU0KzF5YUdFSllvQ0VGNGkxM3hHTmZCKzR6SGlleVdQQ0E9PQo="
+        },
+        {
+          "kind": "installer",
+          "variant": "modern",
+          "platform": "windows",
+          "architecture": "x86_64",
+          "relative_path": "dist/1.12.3/ChronLink_1.12.3_x64_modern-setup.exe",
+          "download_url": "https://dl.camzy.tech/dist/1.12.3/ChronLink_1.12.3_x64_modern-setup.exe",
+          "sha256": "0ee76149629da364ae05c377bb1803e01127555f51572ccea7a2a59b4ac35fe9",
+          "size": 127441689,
+          "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUR0U3WjFzbXBUbFpRcXBMNk1STWhEU0JIemQrRkMvUGtjSk1DcFYzK0w5b1RZNm5BdUN1dEM4azVjWWF0bDUrb2EyYUZJbTBEUkNZa1lKUTJmOEZpcHhSOSt4c2h4cUFnPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4MjYwNjMwCWZpbGU6Q2hyb25MaW5rXzEuMTIuM194NjQtc2V0dXAuZXhlCi91WjEwem02V3BXVGRaK1dDUnJ0eWsraEl1S09TeEF3eVloY2hlQjFWRkpvdHVyRE10Wnc5LytqLzMxTmd0Y0srWWFLMFZ0YjF6dDNTVHhZczZENENBPT0K"
+        },
+        {
+          "kind": "installer",
+          "variant": "native",
+          "platform": "windows",
+          "architecture": "x86_64",
+          "relative_path": "dist/1.12.3/ChronLink_1.12.3_x64_nsis-setup.exe",
+          "download_url": "https://dl.camzy.tech/dist/1.12.3/ChronLink_1.12.3_x64_nsis-setup.exe",
+          "sha256": "761255ef9483248f83ac24a5405c407af8c3727849c587d9937e031494fefb54",
+          "size": 126525429,
+          "signature": null
+        },
+        {
+          "kind": "portable",
+          "variant": "portable",
+          "platform": "windows",
+          "architecture": "x86_64",
+          "relative_path": "dist/1.12.3/ChronLink_1.12.3_x64_portable.zip",
+          "download_url": "https://dl.camzy.tech/dist/1.12.3/ChronLink_1.12.3_x64_portable.zip",
+          "sha256": "f6a6ba2f218716c2732f2bf8d8c436a0bf9ed9ad2f115d40887c4426b987fc86",
+          "size": 111258083,
+          "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUR0U3WjFzbXBUbGVEVWxJdmNTcnM2NlJhR2hpaGhQb3VNSzBOaTE4OXFNQnY0ak1FUlN6SkR0djM4K3BwSCtmS3RqYm9YKzBSUjNrVzg3emdlRXJqQ2VqNTNBcGdKTUF3PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4MjYwNzgwCWZpbGU6Q2hyb25MaW5rXzEuMTIuM194NjRfcG9ydGFibGUuemlwCklkZFhiOC9YRUZWMS9lN2Iwb3o3a0VTcFNicHhhRGcyV1RySTNEcU9WNWxBQmZMRk5GRlFDdnFId0Exa0dJR2FGOFZFdlFyb2J1VDVkSnRueVdUY0N3PT0K"
+        }
+      ]
+    },
     {
       "version": "1.12.2",
       "channel": "release",
