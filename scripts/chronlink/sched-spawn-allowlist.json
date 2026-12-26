@@ -97,6 +97,16 @@
             ]
         },
         {
+            "file": "apps/app/src/api/ipv6_direct.rs",
+            "form": "spawn_blocking",
+            "count": 2,
+            "reason": "reviewed IPv6 direct-connect probes: the command awaits its own blocking worker, the worker only does a UDP route lookup / TCP listener bind / one TCP connect bounded by a 4 s timeout, and it acquires no managed resource (D17)",
+            "sites": [
+                "ipv6_direct_local: tokio::task::spawn_blocking(move || {",
+                "ipv6_direct_probe: let (ok, detail) = tokio::task::spawn_blocking(move || {"
+            ]
+        },
+        {
             "file": "apps/app/src/api/mcp/config.rs",
             "form": "std::fs",
             "count": 1,
@@ -762,12 +772,12 @@
             "reason": "Reviewed package staging exclusively creates a mode-0600 file inside a private temporary directory in the awaited blocking worker, outside L0 and critical sections. probe_linux_host reads one small dpkg file list once at startup (D17). The Windows installer staging sites write one signed installer, read one status line and delete the leftovers during the awaited install that precedes process exit: bounded files beside the exe, on the shutdown path after the window is gone, acquiring no managed resource and outside L0 (D17).",
             "sites": [
                 "probe_linux_host: std::fs::read_to_string(format!(",
-                "write_package_exclusively: let mut options = std::fs::OpenOptions::new();",
                 "run_windows_installer: let _ = std::fs::remove_file(&setup);",
                 "run_windows_installer: let _ = std::fs::remove_file(&status_file);",
                 "run_windows_installer: let progress = std::fs::read_to_string(&status_file)",
                 "write_installer: if let Err(error) = std::fs::create_dir_all(&dir) {",
-                "write_installer: match std::fs::write(&path, data) {"
+                "write_installer: match std::fs::write(&path, data) {",
+                "write_package_exclusively: let mut options = std::fs::OpenOptions::new();"
             ]
         },
         {
