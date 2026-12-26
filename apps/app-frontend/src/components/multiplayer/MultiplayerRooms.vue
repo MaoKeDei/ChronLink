@@ -267,6 +267,15 @@ const messages = defineMessages({
         id: 'app.multiplayer.start-terracotta',
         defaultMessage: 'Start Terracotta',
     },
+    relayStatus: {
+        id: 'app.multiplayer.relay-status',
+        defaultMessage: '{reachable} of {total} relay lines reachable',
+    },
+    relayStatusDown: {
+        id: 'app.multiplayer.relay-status-down',
+        defaultMessage:
+            'No relay line is reachable right now — the Terracotta relay nodes are down, which is not your network.',
+    },
     startDescription: {
         id: 'app.multiplayer.start-description',
         defaultMessage: "Start the multiplayer service to host games or join friends' rooms.",
@@ -389,6 +398,7 @@ const {
     openHongshiLogs,
     platformKey,
     playerName,
+    publicNodeReport,
     refreshNodes,
     reset: resetState,
     roomCodeInput,
@@ -1113,6 +1123,27 @@ function submitJoin() {
                             {{ formatMessage(messages.startTerracotta) }}
                         </Button>
                     </div>
+                    <p
+                        v-if="publicNodeReport"
+                        class="mb-0 mt-2 text-xs"
+                        :class="
+                            publicNodeReport.reachable === 0
+                                ? 'text-red'
+                                : 'text-[var(--color-text-tertiary)]'
+                        "
+                    >
+                        <template v-if="publicNodeReport.reachable === 0">
+                            {{ formatMessage(messages.relayStatusDown) }}
+                        </template>
+                        <template v-else>
+                            {{
+                                formatMessage(messages.relayStatus, {
+                                    reachable: publicNodeReport.reachable,
+                                    total: publicNodeReport.total,
+                                })
+                            }}
+                        </template>
+                    </p>
                 </div>
             </Card>
 

@@ -1,4 +1,4 @@
-import { injectNotificationManager, useVIntl } from '@modrinth/ui'
+import { defineMessages, injectNotificationManager, useVIntl } from '@modrinth/ui'
 import { computed, onMounted, onUnmounted, ref } from 'vue'
 
 import { hongshiErrorMessage } from '@/helpers/hongshi-messages'
@@ -10,11 +10,23 @@ import {
     type MultiplayerProvider,
     type MultiplayerState,
 } from '@/helpers/multiplayer'
-import { terracotta, type TerracottaUpdate } from '@/helpers/terracotta'
+import {
+    terracotta,
+    type TerracottaPublicNodeReport,
+    type TerracottaUpdate,
+} from '@/helpers/terracotta'
 import { exportErrorLogs } from '@/helpers/utils'
 
 const ACTIVE_POLL_INTERVAL = 500
 const IDLE_POLL_INTERVAL = 2000
+
+const messages = defineMessages({
+    nodesUnreachable: {
+        id: 'app.multiplayer.nodes.unreachable',
+        defaultMessage:
+            'No Terracotta relay line is reachable right now, so joining a room will probably fail. This is on the relay side, not your network.',
+    },
+})
 
 export function useMultiplayerSession() {
     const { handleError } = injectNotificationManager()
@@ -31,6 +43,8 @@ export function useMultiplayerSession() {
     const nodesLoaded = ref(false)
     const nodesError = ref(false)
     const isExportingReport = ref(false)
+    const publicNodeReport = ref<TerracottaPublicNodeReport | null>(null)
+    const isProbingPublicNodes = ref(false)
     const terracottaUpdate = ref<TerracottaUpdate | null>(null)
 
     let mounted = false
@@ -127,7 +141,30 @@ export function useMultiplayerSession() {
     }
     const switchProvider = (provider: MultiplayerProvider) =>
         runControlAction(() => multiplayer.switchProvider(provider))
-    const startTerracotta = () => runAction(multiplayer.prepareTerracotta)
+
+    async function probePublicNodes(notifyWhenUnreachable = true) {
+        if (isProbingPublicNodes.value) return publicNodeReport.value
+        isProbingPublicNodes.value = true
+        try {
+            const report = await terracotta.probePublicNodes()
+            publicNodeReport.value = report
+            if (notifyWhenUnreachable && report.total > 0 && report.reachable === 0) {
+                handleError(formatMessage(messages.nodesUnreachable))
+            }
+            return report
+        } catch (error: unknown) {
+            if (mounted) console.error(error)
+            return null
+        } finally {
+            isProbingPublicNodes.value = false
+        }
+    }
+
+    const startTerracotta = () =>
+        runAction(async () => {
+            await probePublicNodes()
+            await multiplayer.prepareTerracotta()
+        })
     const hostTerracotta = () => runAction(() => multiplayer.hostTerracotta(playerName.value))
     const joinTerracotta = () =>
         runAction(() => multiplayer.joinTerracotta(playerName.value, roomCodeInput.value))
@@ -176,6 +213,7 @@ export function useMultiplayerSession() {
                 if (mounted && value) playerName.value = value
             })
             .catch(() => undefined)
+        void probePublicNodes(false)
     })
 
     onUnmounted(() => {
@@ -194,6 +232,7 @@ export function useMultiplayerSession() {
         hostTerracotta,
         isActionPending,
         isStopping,
+        isProbingPublicNodes,
         isNodesLoading,
         nodesLoaded,
         nodesError,
@@ -204,6 +243,8 @@ export function useMultiplayerSession() {
         openHongshiLogs,
         platformKey,
         playerName,
+        probePublicNodes,
+        publicNodeReport,
         refreshNodes,
         reset,
         roomCodeInput,

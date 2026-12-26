@@ -17,6 +17,7 @@ pub fn init<R: tauri::Runtime>() -> tauri::plugin::TauriPlugin<R> {
             terracotta_update,
             terracotta_get_player_name,
             terracotta_get_diagnostic_report,
+            terracotta_probe_public_nodes,
         ])
         .build()
 }
@@ -190,4 +191,11 @@ pub async fn terracotta_get_diagnostic_report() -> Result<String> {
             tracing::error!(target: "theseus::terracotta", action = "diagnostic_report", error = %error);
             theseus::Error::from(error)
         })?)
+}
+
+#[tracing::instrument(skip_all, level = "info")]
+#[tauri::command]
+pub async fn terracotta_probe_public_nodes()
+-> Result<theseus::terracotta::PublicNodeReport> {
+    Ok(theseus::terracotta::probe_public_nodes().await)
 }

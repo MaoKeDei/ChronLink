@@ -340,8 +340,26 @@ pub async fn export_error_logs(
         }
     }
 
+    // 陶瓦把真正的失败原因写在自己的 application.log 里，只在 stdout 里留下
+    // 一行路径。没有这份日志，多人游戏出问题时报告只有一串状态变化，看不出
+    // 是信令连不上还是房号失效。
+    if let Some(log_path) = terracotta_log_path(&error_message)
+        && tokio::fs::try_exists(&log_path).await.unwrap_or(false)
+    {
+        write_zip_file(&mut writer, "terracotta/application.log", &log_path)
+            .await?;
+    }
+
     writer.close().await.map_err(zip_error)?;
     Ok(())
+}
+
+/// 从陶瓦的标准输出里取出日志目录；Windows 路径原样带反斜杠。
+fn terracotta_log_path(error_message: &str) -> Option<PathBuf> {
+    const MARKER: &str = "Logs will be saved to ";
+    let rest = error_message.split(MARKER).nth(1)?;
+    let path = rest.lines().next()?.trim();
+    (!path.is_empty()).then(|| PathBuf::from(path))
 }
 
 /// Time window included in a launcher log export.
