@@ -323,6 +323,19 @@ const messages = defineMessages({
         defaultMessage:
             'Free-form answers need an AI model enabled in settings. The six common questions above work offline.',
     },
+    // A question like "which Java do I have installed?" can only be answered by
+    // actually reading this machine. Without a model the launcher used to match
+    // the word "Java" and reply with the fixed how-to card, which reads as the
+    // companion confidently making things up. Say what is missing instead.
+    needsModelForAction: {
+        id: 'companion.needs-model-for-action',
+        defaultMessage:
+            'This one needs me to actually look at your computer, and I cannot do that without an AI model. Set one up in Settings → AI, then ask again — I will read the real state instead of reciting a help page.',
+    },
+    faqLabel: {
+        id: 'companion.faq-label',
+        defaultMessage: 'Fixed help card — your computer was not checked:',
+    },
     error: { id: 'companion.error', defaultMessage: 'The answer did not come back, please retry.' },
     stepJavaTitle: { id: 'companion.step.java.title', defaultMessage: 'Install Java' },
     stepJavaHint: {
@@ -511,6 +524,12 @@ async function askTopic(id: CompanionTopicId) {
 const RISKY_ACTION =
     /删除|卸载|移除|覆盖|清空|清除|重置|格式化|更换版本|降级|删除存档|移除世界|解绑|取消授权/i
 
+// Questions that can only be answered by reading this machine: "what Java do I
+// have", "list my instances", "open settings for me". Offline, these must not be
+// answered with a canned how-to card.
+const COMPANION_ACTION_INTENT =
+    /帮我看|帮我查|帮我|给我看|看一下|看看|查一下|查查|查一查|列出|列一下|有哪些|装了哪些|安装在哪|有没有装|电脑上|本机|打开|关掉|启动|停止一下|设置成|改成|切换到|删除|卸载|安装一下/i
+
 function actionTarget(name: string, args: Record<string, unknown>): string {
     if (name === 'ui_navigate') return String(args.path ?? '')
     const saved = uiElements.value.get(String(args.element_id ?? ''))
@@ -622,11 +641,18 @@ async function askQuestion(question: string) {
         if (model.value) {
             const context = await buildCompanionContext()
             pushAssistant(await askCompanion(conversation.value.slice(-11), context, lang.value))
+        } else if (COMPANION_ACTION_INTENT.test(question)) {
+            // "Look at which Java I have" is a request to read this machine, not
+            // a request for the how-to card. Answering with the canned topic
+            // text made the companion look like it was making things up.
+            pushAssistant(formatMessage(messages.needsModelForAction))
         } else {
             const topic = matchCompanionTopic(question)
             pushAssistant(
                 topic
-                    ? formatMessage(companionTopicMessages[companionTopicAnswerIds[topic.id]])
+                    ? `${formatMessage(messages.faqLabel)}\n${formatMessage(
+                          companionTopicMessages[companionTopicAnswerIds[topic.id]],
+                      )}`
                     : formatMessage(messages.offline),
             )
         }
