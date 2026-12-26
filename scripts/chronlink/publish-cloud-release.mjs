@@ -78,6 +78,17 @@ async function upload(filename) {
     )
     if (put.status !== 201)
         throw new Error(`upload ${filename} failed: ${put.status} ${await put.text()}`)
+    // 201 只代表 Worker 接了请求，不代表对象真落进了桶。回读一次把
+    // 「上传成功但下载 404」挡在发布这一步，而不是留到玩家更新时。
+    const key = `dist/${version}/${filename}`
+    const verify = await fetch(`${cdn}/${key}?verify=${Date.now()}`, {
+        method: 'HEAD',
+    })
+    const remoteSize = Number(verify.headers.get('content-length') ?? 'NaN')
+    if (!verify.ok || remoteSize !== payload.length)
+        throw new Error(
+            `upload ${filename} not readable after upload: HTTP ${verify.status}, size ${remoteSize} != ${payload.length}`,
+        )
     console.log(`uploaded dist/${version}/${filename} (${asset.size} bytes)`)
 }
 
@@ -98,6 +109,10 @@ for (const artifact of versionCatalog.artifacts) {
     const cloudUrl = `${cdn}/${relativePath}`
     // 体积超出云端上传上限被跳过时，主源必须回落 GitHub 直链，不能继续写云端地址，
     // 否则清单会指向一个对象根本不存在的 R2/镜像路径（404）。
+    // 必须先上传再算清单地址：上传会因体积超限把文件记进 `skipped`，
+    // 若先算地址，`skipped` 永远是空的，清单就会指向一个对象根本不存在的
+    // R2/镜像路径（下载 404）。这正是 1.12.3/1.12.4 静默失败的成因。
+    await upload(artifact.filename)
     const releaseUrl = skipped.has(artifact.filename)
         ? artifact.downloadUrl
         : cloudUrl
@@ -112,8 +127,6 @@ for (const artifact of versionCatalog.artifacts) {
         size: artifact.size,
         signature: null,
     }
-
-    await upload(artifact.filename)
 
     const signatureFilename = artifact.signatureFilename ?? null
     if (signatureFilename) {
