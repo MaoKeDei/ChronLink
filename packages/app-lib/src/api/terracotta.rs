@@ -827,11 +827,20 @@ async fn poll_terracotta_state(port: u16) {
                         "unsupported terracotta state: {}",
                         api_state.state
                     ));
-                } else if state.status == TerracottaStatus::Fatal {
-                    state.error_type =
-                        api_state.r#type.map(TerracottaErrorType::from);
-                    state.error_message = api_state.url.clone();
-                } else if state.status != TerracottaStatus::Error {
+                } else if matches!(
+                    state.status,
+                    TerracottaStatus::Fatal | TerracottaStatus::Error
+                ) {
+                    // 陶瓦在 error 状态下同样会用 type/url 说明原因（例如信令
+                    // 连不上、房号失效）。以前只对 fatal 读取，于是界面上只剩
+                    // 一个红叉，导出的报告里原因也是空的。
+                    if let Some(kind) = api_state.r#type {
+                        state.error_type = Some(TerracottaErrorType::from(kind));
+                    }
+                    if let Some(reason) = api_state.url.clone() {
+                        state.error_message = Some(reason);
+                    }
+                } else {
                     state.error_type = None;
                     state.error_message = None;
                 }
