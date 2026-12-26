@@ -7583,6 +7583,7 @@ dependencies = [
  "paste",
  "png 0.18.1",
  "quartz_nbt",
+ "rand 0.8.8",
  "regex",
  "serde",
  "serde_json",

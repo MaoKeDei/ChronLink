@@ -30,6 +30,51 @@ export const ANNOUNCEMENT_CHANGE_TYPES: readonly AnnouncementChangeType[] = [
 
 export const launcherAnnouncements: readonly LauncherAnnouncement[] = [
     {
+        id: 'launcher-1.12.3',
+        version: '1.12.3',
+        publishedAt: '2026-12-26',
+        title: {
+            'en-US': 'ChronLink 1.12.3: update install and restart fixed',
+            'zh-CN': '竹络 ChronLink 1.12.3：更新安装与重启链路修复',
+        },
+        changes: {
+            fixed: [
+                {
+                    'en-US':
+                        'Fixed the update flow where the launcher did not come back after "restart to install" and a manual restart still ran the old version. The launcher now runs the installer itself and waits for it to finish, then restarts through the normal exit path once the install reports success, so the new version comes up by itself.',
+                    'zh-CN':
+                        '修复「重启安装后不自动重启、手动重开还是旧版本」的更新问题。现在由启动器自己拉起安装器并等它装完，安装成功后沿正常退出流程自动重启，重新打开的就是新版本。',
+                },
+                {
+                    'en-US':
+                        'Failed installs are no longer silent. If the installer is blocked, the files are locked or the install aborts, the reason and the last progress the installer reported are kept and shown on the next start instead of the window simply vanishing.',
+                    'zh-CN':
+                        '安装失败不再无声无息。安装器被拦、文件被占用或中途中止时，原因和安装器最后报告的进度会被记录下来，下次启动直接说明，不再只是窗口一关什么都不说。',
+                },
+                {
+                    'en-US':
+                        'Fixed the built-in fallback update sources returning the wrong page, which made update checks fail whenever the primary endpoint was slow. The mirrored endpoints and the GitHub accelerated mirrors were verified against the current release and are usable again.',
+                    'zh-CN':
+                        '修复内置备用更新源返回错误页面、导致主线路一慢就整体检查失败的问题。镜像端点与 GitHub 加速镜像已按当前版本实测恢复可用。',
+                },
+            ],
+            changed: [
+                {
+                    'en-US':
+                        'The update installer now runs from a folder next to the launcher instead of the system temp folder, so a failed attempt leaves its files behind for diagnosis; a successful install removes them.',
+                    'zh-CN':
+                        '更新安装包的落脚点由系统临时目录改为启动器同级的更新目录：失败时文件留着可查，装好后自动清理。',
+                },
+            ],
+        },
+        notes: {
+            'en-US':
+                'If a previous attempt already left an installer behind, the next start reports it. Updating from 1.11.5 or 1.12.2 is supported; the 1.12.3 installer can also be downloaded and run directly.',
+            'zh-CN':
+                '之前失败留下的安装包会在下次启动时给出说明。支持从 1.11.5 或 1.12.2 直接更新，也可以直接下载 1.12.3 安装包覆盖安装。',
+        },
+    },
+    {
         id: 'launcher-1.12.2',
         version: '1.12.2',
         publishedAt: '2026-12-12',
