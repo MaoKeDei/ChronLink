@@ -10,17 +10,21 @@ interface Env {
     RELEASES: R2Bucket
     PUBLIC_HOST?: string
     UPLOAD_TOKEN?: string
-    /// Update metadata origin (Serv00). Mirrored here because the EdgeOne edge
-    /// node in front of user.camzy.tech is unreachable from some networks.
+    /// Update metadata origin. Mirrored here because the EdgeOne edge node in
+    /// front of user.camzy.tech is unreachable from some networks.
     UPDATE_ORIGIN?: string
 }
 
-const DEFAULT_UPDATE_ORIGIN = 'https://user.camzy.tech'
+/// The update worker (`camzy-update-server`) answers `/latest` and
+/// `/api/versions`. Serving the manifest from user.camzy.tech directly is not
+/// an option: Cloudflare-to-Serv00 requests are answered with the host's own
+/// 403 page, which is what made this mirror useless in the field.
+const DEFAULT_UPDATE_ORIGIN = 'https://chronlink-update.camzy.uno'
 
 /** Same-origin mirror of the launcher metadata endpoints. */
 async function proxyMetadata(request: Request, env: Env, url: URL): Promise<Response> {
     const origin = (env.UPDATE_ORIGIN ?? DEFAULT_UPDATE_ORIGIN).replace(/\/+$/, '')
-    const suffix = url.pathname === '/api/versions' ? '/launcher/v2/api/versions' : '/launcher/v2/latest'
+    const suffix = url.pathname === '/api/versions' ? '/api/versions' : '/latest'
     const headers = new Headers()
     for (const name of ['accept', 'x-chronlink-channel', 'x-chronlink-platform', 'x-chronlink-version']) {
         const value = request.headers.get(name)
