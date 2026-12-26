@@ -2,6 +2,7 @@
 import type { Labrinth } from '@modrinth/api-client'
 import {
     BoxesIcon,
+    BugIcon,
     ChevronRightIcon,
     CodeIcon,
     CoffeeIcon,
@@ -29,6 +30,7 @@ import HooksSettings from '@/components/ui/instance_settings/HooksSettings.vue'
 import InstallationSettings from '@/components/ui/instance_settings/InstallationSettings.vue'
 import JavaSettings from '@/components/ui/instance_settings/JavaSettings.vue'
 import SyncSettings from '@/components/ui/instance_settings/SyncSettings.vue'
+import TroubleshootingSettings from '@/components/ui/instance_settings/TroubleshootingSettings.vue'
 import WindowSettings from '@/components/ui/instance_settings/WindowSettings.vue'
 import InstanceIcon from '@/components/ui/InstanceIcon.vue'
 import { get_project_v3 } from '@/helpers/cache'
@@ -160,6 +162,14 @@ const tabs = computed<TabbedModalTab[]>(() => [
         }),
         icon: CodeIcon,
         content: HooksSettings,
+    },
+    {
+        name: defineMessage({
+            id: 'instance.settings.tabs.troubleshooting',
+            defaultMessage: 'Troubleshooting',
+        }),
+        icon: BugIcon,
+        content: TroubleshootingSettings,
     },
 ])
 
