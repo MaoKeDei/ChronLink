@@ -1165,6 +1165,7 @@ fn main() {
         .plugin(api::world_explorer::init())
         .plugin(api::terracotta::init())
         .plugin(api::multiplayer::init())
+        .plugin(api::ipv6_direct::init())
         .plugin(api::theme_pack::init())
         .manage(api::miaoke::MiaokeState::default())
         .manage(api::files::StudioWatchers::default())

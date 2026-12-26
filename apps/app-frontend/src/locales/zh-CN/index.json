@@ -12929,6 +12929,48 @@
     "app.multiplayer.installing": {
         "message": "正在安装..."
     },
+    "app.multiplayer.ipv6.title": {
+        "message": "公网 IPv6 直连"
+    },
+    "app.multiplayer.ipv6.subtitle": {
+        "message": "不走中继，双方都需要运营商给到的公网 IPv6 地址。"
+    },
+    "app.multiplayer.ipv6.host-heading": {
+        "message": "分享我的地址"
+    },
+    "app.multiplayer.ipv6.port-label": {
+        "message": "游戏端口"
+    },
+    "app.multiplayer.ipv6.no-ipv6": {
+        "message": "这台电脑没有公网 IPv6，开不了房。可以找运营商开通 IPv6，或者改用中继。"
+    },
+    "app.multiplayer.ipv6.share-hint": {
+        "message": "把这个地址发给朋友，他在「添加服务器」里粘贴就行。"
+    },
+    "app.multiplayer.ipv6.port-free": {
+        "message": "端口 {port} 现在没有程序在监听——先把游戏开起来，再把世界对局域网开放。"
+    },
+    "app.multiplayer.ipv6.port-busy": {
+        "message": "端口 {port} 已被占用。确认 Windows 防火墙和路由器放行了这个端口的入站。"
+    },
+    "app.multiplayer.ipv6.join-heading": {
+        "message": "加入朋友的房间"
+    },
+    "app.multiplayer.ipv6.address-label": {
+        "message": "地址"
+    },
+    "app.multiplayer.ipv6.test": {
+        "message": "测试连接"
+    },
+    "app.multiplayer.ipv6.refresh": {
+        "message": "刷新"
+    },
+    "app.multiplayer.ipv6.test-ok": {
+        "message": "通了，在游戏里添加这个服务器就能进。"
+    },
+    "app.multiplayer.ipv6.test-failed": {
+        "message": "连不上"
+    },
     "app.multiplayer.join": {
         "message": "加入房间"
     },
