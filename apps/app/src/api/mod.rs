@@ -9,6 +9,7 @@ pub mod background;
 pub mod import;
 pub mod install;
 pub mod instance;
+pub mod ipv6_direct;
 pub mod jre;
 pub mod logs;
 pub mod mcarchive;

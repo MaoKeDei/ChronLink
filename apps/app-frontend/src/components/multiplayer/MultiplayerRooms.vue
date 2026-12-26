@@ -34,6 +34,7 @@ import { useRoute } from 'vue-router'
 
 import hongshiIcon from '@/assets/multiplayer/hongshi.png'
 import terracottaIcon from '@/assets/multiplayer/terracotta.webp'
+import Ipv6DirectCard from '@/components/multiplayer/Ipv6DirectCard.vue'
 import { useMultiplayerSession } from '@/composables/useMultiplayerSession'
 import { hongshiErrorMessage } from '@/helpers/hongshi-messages'
 import {
@@ -1414,5 +1415,7 @@ function submitJoin() {
                 {{ formatMessage(messages.hongshiProvider) }}
             </div>
         </template>
+
+        <Ipv6DirectCard class="mt-4" />
     </div>
 </template>
