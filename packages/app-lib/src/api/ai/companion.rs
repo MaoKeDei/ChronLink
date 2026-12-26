@@ -60,10 +60,11 @@ pub async fn availability() -> crate::Result<Option<CompanionModel>> {
             .custom_name
             .clone()
             .unwrap_or_else(|| provider.provider_id.clone());
-        if let Some(model) = provider.models.iter().find(|model| model.enabled) {
+        if let Some(model) = provider.models.iter().find(|model| model.enabled)
+        {
             return Ok(Some(CompanionModel {
-                provider_id: provider.provider_id,
-                provider_name,
+                provider_id: provider.provider_id.clone(),
+                provider_name: provider_name.clone(),
                 model_id: model.id.clone(),
                 model_name: model.name.clone(),
             }));
