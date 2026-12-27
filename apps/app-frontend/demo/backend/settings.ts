@@ -64,7 +64,7 @@ const settings: AppSettings = {
     hidden_nav_items: [],
     custom_window_title_enabled: false,
     default_window_title: 'Minecraft',
-    terracotta_public_nodes: ['wss://center.node.1tmc.top'],
+    terracotta_public_nodes: ['https://etnode.zkitefly.eu.org/node1'],
 
     telemetry: false,
     telemetry_consent_version: 1,

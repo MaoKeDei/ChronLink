@@ -66,7 +66,7 @@ fn is_public_ipv6(address: Ipv6Addr) -> bool {
     (address.segments()[0] & 0xe000) == 0x2000 && !address.is_loopback()
 }
 
-#[tracing::instrument(level = "info")]
+#[tracing::instrument(skip_all, level = "info")]
 #[tauri::command]
 pub async fn ipv6_direct_local(port: Option<u16>) -> Result<Ipv6LocalInfo> {
     let port = port.unwrap_or(25565);
@@ -115,7 +115,7 @@ fn parse_endpoint(input: &str) -> Option<(Ipv6Addr, u16)> {
     Some((address, port))
 }
 
-#[tracing::instrument(level = "info")]
+#[tracing::instrument(skip_all, level = "info")]
 #[tauri::command]
 pub async fn ipv6_direct_probe(address: String) -> Result<Ipv6ProbeResult> {
     let Some((host, port)) = parse_endpoint(&address) else {

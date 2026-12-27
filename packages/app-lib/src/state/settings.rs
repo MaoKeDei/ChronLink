@@ -1115,8 +1115,11 @@ impl Settings {
     }
 }
 
+/// 陶瓦自带的公共中继里有三个域名已经没有 A 记录（`public.easytier.top`、
+/// `public2.easytier.cn`、`center.node.1tmc.top`），只剩 zkitefly 这一组还能解析。
+/// 默认值给一个真能连上的节点，比给一个听上去官方的死地址有用。
 pub fn default_terracotta_public_nodes() -> Vec<String> {
-    vec!["wss://center.node.1tmc.top".to_string()]
+    vec!["https://etnode.zkitefly.eu.org/node1".to_string()]
 }
 
 fn locale_prefers_mirror(value: &str) -> bool {

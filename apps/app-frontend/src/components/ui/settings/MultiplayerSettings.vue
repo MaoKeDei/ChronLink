@@ -29,7 +29,7 @@ const messages = defineMessages({
     },
     publicNodesPlaceholder: {
         id: 'app.multiplayer.terracotta.public-nodes-placeholder',
-        defaultMessage: 'wss://center.node.1tmc.top',
+        defaultMessage: 'https://etnode.zkitefly.eu.org/node1',
     },
     publicNodeInvalid: {
         id: 'app.multiplayer.terracotta.public-node-invalid',
