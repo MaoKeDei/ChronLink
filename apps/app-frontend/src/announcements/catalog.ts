@@ -30,6 +30,58 @@ export const ANNOUNCEMENT_CHANGE_TYPES: readonly AnnouncementChangeType[] = [
 
 export const launcherAnnouncements: readonly LauncherAnnouncement[] = [
     {
+        id: 'launcher-1.12.5',
+        version: '1.12.5',
+        publishedAt: '2026-12-27',
+        title: {
+            'en-US':
+                'ChronLink 1.12.5: multiplayer over public IPv6, and a companion that stops guessing',
+            'zh-CN': '竹络 ChronLink 1.12.5：公网 IPv6 直连联机，联机失败不再靠猜',
+        },
+        changes: {
+            added: [
+                {
+                    'en-US':
+                        "Multiplayer gained a third path: public IPv6 direct connection. The host reads the machine's outbound global unicast IPv6 address (2000::/3 only; loopback, link-local and ULA are rejected), builds a copyable [address]:port, and reports whether anything is currently listening on that port. The guest pastes [address]:port and the launcher runs a four-second TCP probe, then says plainly whether the port is reachable. Bracketed and bare addresses both parse, and a bare address defaults to port 25565.",
+                    'zh-CN':
+                        '多人游戏新增第三条路：公网 IPv6 直连。房主侧读出本机对外的全球单播 IPv6 地址（只认 2000::/3，回环、链路本地和 ULA 一律排除），拼出可直接复制的 [地址]:端口，并提示该端口当前有没有程序在监听；房客侧粘贴 [地址]:端口 后做四秒 TCP 探测，直接告诉你端口通不通。带方括号和裸地址都能解析，裸地址默认 25565。',
+                },
+                {
+                    'en-US':
+                        'The relay path no longer guesses either. Before starting Terracotta and again when the panel opens, the launcher probes every configured relay plus the four relays built into Terracotta, using DNS resolution and a TCP reachability check with a four-second timeout. The card shows "N of M relay lines reachable", and marks the line red when nothing answers.',
+                    'zh-CN':
+                        '中继这条路也不再靠猜。进入面板时和点击「启动陶瓦联机」前，启动器会探一遍当前设置里的中继节点加上陶瓦自带的四个节点：先做 DNS 解析，再做四秒超时的 TCP 可达性判断。卡片上直接显示「联机线路 N/M 可达」，一条都不通时标红。',
+                },
+                {
+                    'en-US':
+                        'Instance settings gained a Troubleshooting tab. It copies the installed content list to the clipboard, and exports a debug bundle as a zip containing launcher logs, the installed content list, the detected Java setup and crash analysis. Log text is censored twice: the backend already strips account credentials, and the frontend removes home directory paths, IPv4 addresses and password, token, api_key and session key-value pairs.',
+                    'zh-CN':
+                        '实例设置新增「排查」页。可以把已装内容清单复制到剪贴板，也可以导出一份调试信息 zip，里面有启动器日志、已装内容清单、探测到的 Java 环境和崩溃分析。日志做了两层脱敏：后端本来就抹掉账号凭据，前端再抹掉用户目录路径、IPv4 地址，以及 password、token、api_key、session 这类键值对。',
+                },
+            ],
+            fixed: [
+                {
+                    'en-US':
+                        'A failed Terracotta connection used to show nothing but a red cross and "check your network", because the state poller only read the reason Terracotta reports for fatal states and skipped error states entirely, leaving both error_type and error_message empty. Both states are read now, so the panel shows the actual cause.',
+                    'zh-CN':
+                        '陶瓦联机失败以前只会给一个红叉加一句「检查网络」。原因是状态轮询只对 fatal 状态读取陶瓦返回的原因，error 状态被整个跳过，于是 error_type 和 error_message 一直是空的。现在两种状态都会读，界面能直接显示真实原因。',
+                },
+                {
+                    'en-US':
+                        'The exported error report now includes Terracotta\'s own application.log, and the path is taken from the "Logs will be saved to ..." line in its output. Without it a report only carried a sequence of state changes, which is why a real failure looked unexplainable.',
+                    'zh-CN':
+                        '导出的错误报告现在会带上陶瓦自己的 application.log，路径从它输出里那行「Logs will be saved to ...」解析得到。之前报告里只有一串状态变化，真实的失败原因根本没被收进来，看上去就像无法解释。',
+                },
+            ],
+        },
+        notes: {
+            'en-US':
+                'Public IPv6 needs the ISP to hand out an address on both sides, and the host still has to allow inbound traffic on the port in the system firewall and the router. The launcher can only report reachability, not change those two. Terracotta itself needs no update for any of this. Updating from 1.12.4 is supported.',
+            'zh-CN':
+                '公网 IPv6 需要双方运营商都下发地址，房主还要在系统防火墙和路由器上放行入站端口——这两处启动器只能提示，改不了。陶瓦本身不需要任何更新。支持从 1.12.4 直接更新。',
+        },
+    },
+    {
         id: 'launcher-1.12.4',
         version: '1.12.4',
         publishedAt: '2026-12-26',
