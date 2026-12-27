@@ -13020,7 +13020,7 @@
     "message": "Enter one node URI per line. Changes apply the next time you host or join a room. Leave empty to use only Terracotta defaults."
   },
   "app.multiplayer.terracotta.public-nodes-placeholder": {
-    "message": "wss://center.node.1tmc.top"
+    "message": "https://etnode.zkitefly.eu.org/node1"
   },
   "app.multiplayer.terracotta.public-nodes-saved": {
     "message": "Terracotta public nodes saved"

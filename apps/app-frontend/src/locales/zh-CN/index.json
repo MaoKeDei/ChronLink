@@ -13107,7 +13107,7 @@
         "message": "每行输入一个节点 URI。更改将在下次创建或加入房间时生效。留空则仅使用陶瓦内置节点。"
     },
     "app.multiplayer.terracotta.public-nodes-placeholder": {
-        "message": "示例：wss://center.node.1tmc.top"
+        "message": "示例：https://etnode.zkitefly.eu.org/node1"
     },
     "app.multiplayer.terracotta.public-nodes-saved": {
         "message": "陶瓦公共节点已保存"

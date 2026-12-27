@@ -370,6 +370,7 @@ async fn an_older_build_refuses_the_scheduler_schema_as_a_downgrade() {
 }
 
 const TERRACOTTA_PUBLIC_NODES_MIGRATION_VERSION: i64 = 20260812120000;
+const TERRACOTTA_DEFAULT_RELAY_MIGRATION_VERSION: i64 = 20261227120000;
 const INSTANCE_LOADER_COMPONENTS_MIGRATION_VERSION: i64 = 20260819120000;
 const INSTANCE_POST_UPGRADE_NOTICES_MIGRATION_VERSION: i64 = 20260824000000;
 const MCARCHIVE_PROVIDER_FILE_ID_MIGRATION_VERSION: i64 = 20260823020000;
@@ -797,13 +798,63 @@ async fn terracotta_public_nodes_migration_preserves_existing_settings() {
         .await
         .unwrap();
     assert_eq!(locale, "zh-TW");
-    assert_eq!(nodes, "[\"wss://center.node.1tmc.top\"]");
+    // The stored default pointed at a relay that no longer resolves; the follow-up
+    // migration rewrites exactly that value and nothing else.
+    assert_eq!(nodes, "[\"https://etnode.zkitefly.eu.org/node1\"]");
     let foreign_key_errors: Vec<(String, i64, String, i64)> =
         sqlx::query_as("PRAGMA foreign_key_check")
             .fetch_all(&pool)
             .await
             .unwrap();
     assert!(foreign_key_errors.is_empty());
+}
+
+#[tokio::test]
+async fn terracotta_default_relay_migration_keeps_custom_nodes() {
+    let pool = SqlitePoolOptions::new()
+        .max_connections(1)
+        .connect("sqlite::memory:")
+        .await
+        .unwrap();
+    sqlx::query("PRAGMA foreign_keys = ON")
+        .execute(&pool)
+        .await
+        .unwrap();
+    let previous_migrator = Migrator {
+        migrations: std::borrow::Cow::Owned(
+            MIGRATOR
+                .iter()
+                .filter(|migration| {
+                    migration.version
+                        < TERRACOTTA_DEFAULT_RELAY_MIGRATION_VERSION
+                })
+                .cloned()
+                .collect(),
+        ),
+        ..Migrator::DEFAULT
+    };
+    previous_migrator.run(&pool).await.unwrap();
+    sqlx::query(
+        "UPDATE settings SET terracotta_public_nodes = ? WHERE id = 0",
+    )
+    .bind(r#"["https://relay.example.com/node","tcp://relay.example.com:11010"]"#)
+    .execute(&pool)
+    .await
+    .unwrap();
+
+    MIGRATOR.run(&pool).await.unwrap();
+
+    let nodes: String = sqlx::query_scalar(
+        "SELECT json(terracotta_public_nodes) FROM settings WHERE id = 0",
+    )
+    .fetch_one(&pool)
+    .await
+    .unwrap();
+    assert_eq!(
+        nodes,
+        r#"["https://relay.example.com/node","tcp://relay.example.com:11010"]"#
+    );
+    pool.close().await;
 }
 
 #[tokio::test]

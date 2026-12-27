@@ -273,7 +273,7 @@ function normalizeDownloadSettings(settings: AppSettings & LegacyMirrorSettings)
     settings.resource_preserve_filenames ??= true
     settings.ignore_ssl_errors ??= false
     settings.mojang_auth_source ??= 'auto'
-    settings.terracotta_public_nodes ??= ['wss://center.node.1tmc.top']
+    settings.terracotta_public_nodes ??= ['https://etnode.zkitefly.eu.org/node1']
     settings.hidden_nav_items ??= []
     settings.oobe_completed_steps ??= []
     settings.allow_external_scheme ??= true

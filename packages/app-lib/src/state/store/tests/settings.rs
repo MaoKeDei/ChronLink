@@ -129,7 +129,7 @@ async fn the_migrated_row_reads_as_the_settings_it_holds() {
     assert_eq!(stored.feature_flags, "{}");
     assert_eq!(
         stored.terracotta_public_nodes,
-        "[\"wss://center.node.1tmc.top\"]"
+        "[\"https://etnode.zkitefly.eu.org/node1\"]"
     );
     assert!(!stored.nametag_uses_app_font);
     assert_eq!(stored.minecraft_file_source, DownloadSource::Auto);
