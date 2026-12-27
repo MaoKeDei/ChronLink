@@ -30,6 +30,43 @@ export const ANNOUNCEMENT_CHANGE_TYPES: readonly AnnouncementChangeType[] = [
 
 export const launcherAnnouncements: readonly LauncherAnnouncement[] = [
     {
+        id: 'launcher-1.12.6',
+        version: '1.12.6',
+        publishedAt: '2026-12-27',
+        title: {
+            'en-US': 'ChronLink 1.12.6: the default relay points at a node that still exists',
+            'zh-CN': '竹络 ChronLink 1.12.6：默认联机中继换成还能连上的节点',
+        },
+        changes: {
+            fixed: [
+                {
+                    'en-US':
+                        'The default Terracotta relay was `wss://center.node.1tmc.top`, a hostname that no longer resolves to any address. Anyone who never opened the multiplayer settings was therefore standing on a dead relay and only found out after a room failed. The default is now `https://etnode.zkitefly.eu.org/node1`, one of the relays Terracotta itself ships and the only group still answering.',
+                    'zh-CN':
+                        '默认的陶瓦公共中继一直是 `wss://center.node.1tmc.top`，而这个域名已经解析不到任何地址。从没打开过多人数设置的人，等于默认站在一个死中继上，而且只有等开房失败之后才会发现。现在默认值换成 `https://etnode.zkitefly.eu.org/node1`，它是陶瓦自带节点里唯一还有响应的一组。',
+                },
+                {
+                    'en-US':
+                        'Existing installations are migrated too, without touching real choices. A stored value is rewritten only when it is still exactly the old single-node default. A custom node list, several nodes mixed together, or a deliberately emptied list are left exactly as they are.',
+                    'zh-CN':
+                        '老安装也会被迁移，但不会覆盖你自己的选择：只有当存下来的值仍然正好是旧的单节点默认值时才会被替换；自己填过的节点、多个节点混着写的列表、以及特意清空的列表，一律原样保留。',
+                },
+                {
+                    'en-US':
+                        'Both public IPv6 commands now carry `skip_all` on their tracing attribute. Without it the pasted address and port were written into the log, and the command instrumentation parity test the desktop CI runs was red.',
+                    'zh-CN':
+                        '公网 IPv6 直连的两个命令补上了 `skip_all`。之前没加，粘贴进去的地址和端口会被写进日志；桌面 CI 里的命令埋点一致性测试也因此一直是红的。',
+                },
+            ],
+        },
+        notes: {
+            'en-US':
+                'Relays stay editable under Settings, multiplayer. If you typed the old hostname in by hand at some point, delete that line yourself, since a deliberate value is never overwritten. Updating from 1.12.5 is supported.',
+            'zh-CN':
+                '中继节点仍然可以在「设置 → 多人游戏」里自己改。如果你曾经手动填过那个旧域名，需要自己把那行删掉——迁移只处理原封未动的默认值，不会覆盖你亲手写的东西。支持从 1.12.5 直接更新。',
+        },
+    },
+    {
         id: 'launcher-1.12.5',
         version: '1.12.5',
         publishedAt: '2026-12-27',
