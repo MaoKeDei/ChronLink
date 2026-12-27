@@ -1,7 +1,68 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-27T01:17:35.560Z",
+  "generated_at": "2026-12-27T06:08:11.667Z",
   "versions": [
+    {
+      "version": "1.12.6",
+      "channel": "release",
+      "pub_date": "2026-12-27T06:08:11.667Z",
+      "notes": "# 竹络 ChronLink 1.12.6：默认联机中继换成还能连上的节点\n\n发布日期 / Published: 2026-12-27\n\n## 中文\n\n### Bug 修复\n\n- 默认的陶瓦公共中继一直是 `wss://center.node.1tmc.top`，而这个域名已经解析不到任何地址。从没打开过多人数设置的人，等于默认站在一个死中继上，而且只有等开房失败之后才会发现。现在默认值换成 `https://etnode.zkitefly.eu.org/node1`，它是陶瓦自带节点里唯一还有响应的一组。\n- 老安装也会被迁移，但不会覆盖你自己的选择：只有当存下来的值仍然正好是旧的单节点默认值时才会被替换；自己填过的节点、多个节点混着写的列表、以及特意清空的列表，一律原样保留。\n- 公网 IPv6 直连的两个命令补上了 `skip_all`。之前没加，粘贴进去的地址和端口会被写进日志；桌面 CI 里的命令埋点一致性测试也因此一直是红的。\n\n### 说明\n\n中继节点仍然可以在「设置 → 多人游戏」里自己改。如果你曾经手动填过那个旧域名，需要自己把那行删掉——迁移只处理原封未动的默认值，不会覆盖你亲手写的东西。支持从 1.12.5 直接更新。\n\n## English\n\n### Fixed\n\n- The default Terracotta relay was `wss://center.node.1tmc.top`, a hostname that no longer resolves to any address. Anyone who never opened the multiplayer settings was therefore standing on a dead relay and only found out after a room failed. The default is now `https://etnode.zkitefly.eu.org/node1`, one of the relays Terracotta itself ships and the only group still answering.\n- Existing installations are migrated too, without touching real choices. A stored value is rewritten only when it is still exactly the old single-node default. A custom node list, several nodes mixed together, or a deliberately emptied list are left exactly as they are.\n- Both public IPv6 commands now carry `skip_all` on their tracing attribute. Without it the pasted address and port were written into the log, and the command instrumentation parity test the desktop CI runs was red.\n\n### Notes\n\nRelays stay editable under Settings, multiplayer. If you typed the old hostname in by hand at some point, delete that line yourself, since a deliberate value is never overwritten. Updating from 1.12.5 is supported.\n\n",
+      "force_update": false,
+      "platforms": {
+        "windows-x86_64": {
+          "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUR0U3WjFzbXBUbFE2cTFmRjhOakF0ZDBBazdmZnByM21vcHcvUFFzR1FDOUFFdm16WEhCUXZGK2NMbkNLRFJFdTVsWmY2bGtGbmVwMVJUc05LQnNnVTdpSTFkVFExWUFBPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4MzUxMzM0CWZpbGU6Q2hyb25MaW5rXzEuMTIuNl94NjQtc2V0dXAubnNpcy56aXAKUTByTFcwUXpBRkdPL3BDSys1RUw4VWVnRTE2VldQaWZKaTJnOHdReVErQXZ6aHA0c0JQZmJHZVJFRFQxcm9wRGlNWk4xU0ZNbjFpRVpMak9FSHFDQXc9PQo=",
+          "url": "https://github.com/MaoKeDei/ChronLink/releases/download/v1.12.6/ChronLink_1.12.6_x64-setup.nsis.zip",
+          "sha256": "288789da67452570d8f6f9b2b6ea41e0727e053763540960a7a288b2b7045b19",
+          "size": 127351745
+        }
+      },
+      "artifacts": [
+        {
+          "kind": "updater",
+          "variant": "tauri",
+          "platform": "windows-x86_64",
+          "architecture": "x86_64",
+          "relative_path": "dist/1.12.6/ChronLink_1.12.6_x64-setup.nsis.zip",
+          "download_url": "https://github.com/MaoKeDei/ChronLink/releases/download/v1.12.6/ChronLink_1.12.6_x64-setup.nsis.zip",
+          "sha256": "288789da67452570d8f6f9b2b6ea41e0727e053763540960a7a288b2b7045b19",
+          "size": 127351745,
+          "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUR0U3WjFzbXBUbFE2cTFmRjhOakF0ZDBBazdmZnByM21vcHcvUFFzR1FDOUFFdm16WEhCUXZGK2NMbkNLRFJFdTVsWmY2bGtGbmVwMVJUc05LQnNnVTdpSTFkVFExWUFBPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4MzUxMzM0CWZpbGU6Q2hyb25MaW5rXzEuMTIuNl94NjQtc2V0dXAubnNpcy56aXAKUTByTFcwUXpBRkdPL3BDSys1RUw4VWVnRTE2VldQaWZKaTJnOHdReVErQXZ6aHA0c0JQZmJHZVJFRFQxcm9wRGlNWk4xU0ZNbjFpRVpMak9FSHFDQXc9PQo="
+        },
+        {
+          "kind": "installer",
+          "variant": "modern",
+          "platform": "windows",
+          "architecture": "x86_64",
+          "relative_path": "dist/1.12.6/ChronLink_1.12.6_x64_modern-setup.exe",
+          "download_url": "https://github.com/MaoKeDei/ChronLink/releases/download/v1.12.6/ChronLink_1.12.6_x64_modern-setup.exe",
+          "sha256": "9dc006641af2aeea5d9ca0714cae5f2c8c58b9a9ed209886b66d4b8c4206b8d0",
+          "size": 127351587,
+          "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUR0U3WjFzbXBUbGRhVjM1RUFrUWtGRXRZZytSZG1Va2RPcERVemdqUTdkOC9YSU04ZkJ4bWptUXJMUmgxSDA4YUYrcjdRcFRzOTZITUdVQ2ZoOHA5QS9CWkpqQ0ptZ2dzPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4MzUxMzM0CWZpbGU6Q2hyb25MaW5rXzEuMTIuNl94NjQtc2V0dXAuZXhlCjhDbjRFNXRWRDhUVU1UQUl5VlhYRTBoak1nNW9RT1ErUmJQOHRRY01Tdm05ZUF5QWp1RU9Zb3JEWDJ6SzlYMU92Z2E1ZnlsTERJL0MzZzdyOTE2T0NRPT0K"
+        },
+        {
+          "kind": "installer",
+          "variant": "native",
+          "platform": "windows",
+          "architecture": "x86_64",
+          "relative_path": "dist/1.12.6/ChronLink_1.12.6_x64_nsis-setup.exe",
+          "download_url": "https://github.com/MaoKeDei/ChronLink/releases/download/v1.12.6/ChronLink_1.12.6_x64_nsis-setup.exe",
+          "sha256": "592fb7ef2c673273dd578eb2305b6cd3d463c7df89a24f47a76518b7726adc72",
+          "size": 126358692,
+          "signature": null
+        },
+        {
+          "kind": "portable",
+          "variant": "portable",
+          "platform": "windows",
+          "architecture": "x86_64",
+          "relative_path": "dist/1.12.6/ChronLink_1.12.6_x64_portable.zip",
+          "download_url": "https://github.com/MaoKeDei/ChronLink/releases/download/v1.12.6/ChronLink_1.12.6_x64_portable.zip",
+          "sha256": "3b0ffcd3f3d475c943f9a85728af6543f1c8544056a6100d21016658da57e2f7",
+          "size": 111253467,
+          "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUR0U3WjFzbXBUbFU4NDFCS3M0Mk42bDZZN2VxRlZYbTNzK0JPZFp6S01KNXBoVTJsZ1JVSDRMdXQ1NkdzdnlObVdpSzB0YnJNM2tacVN5RUJUcXRTNHlxZk84azhsdVFRPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4MzUxNDc5CWZpbGU6Q2hyb25MaW5rXzEuMTIuNl94NjRfcG9ydGFibGUuemlwCkZUaGdsSWh5b3ozUU5XN09FY28vanpCTDVxSUNnUjN2d1RZTkYzandDVW5ObWl5dU1HTGtQZ2ZGSkl1blU2MWVqUXNDRnVuWVo4Z0grT0o3Y3RwM0RRPT0K"
+        }
+      ]
+    },
     {
       "version": "1.12.5",
       "channel": "release",
