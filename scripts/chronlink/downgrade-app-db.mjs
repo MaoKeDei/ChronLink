@@ -56,6 +56,8 @@ const CHANNELS = ['release', 'beta']
 // Only recent migrations are listed. Dropping to a threshold before them is
 // refused rather than guessed at; --allow-unmapped accepts the risk explicitly.
 const REVERTIBLE_SCHEMA = {
+    // The dead default relay is replaced by an UPDATE; no schema moves.
+    20261227120000: {},
     // settings.theme moves to the shipped light default; only data changes.
     20261127120000: {},
     20261113120000: {},
