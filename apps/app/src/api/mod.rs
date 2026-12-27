@@ -11,6 +11,7 @@ pub mod install;
 pub mod instance;
 pub mod ipv6_direct;
 pub mod jre;
+pub mod log_platform;
 pub mod logs;
 pub mod mcarchive;
 pub mod mcp;

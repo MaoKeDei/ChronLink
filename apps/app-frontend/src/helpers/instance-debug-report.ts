@@ -96,12 +96,12 @@ async function collectCrashAnalysis(instanceId: string): Promise<string | null> 
     }
 }
 
-/// 组装调试包：report.txt + 全部日志 + 崩溃分析（如果有）。
-export async function buildDebugReportArchive(
+/// 组装调试内容：report.txt + 全部日志 + 崩溃分析（如果有）。zip 和日志平台
+/// 上传共用同一份文本，避免两处各拼一遍导致内容不一致。
+export async function buildDebugReportFiles(
     instance: DebugReportInstance,
-): Promise<DebugReportArchive> {
-    const files: Record<string, Uint8Array> = {}
-    const entryNames: string[] = []
+): Promise<Record<string, string>> {
+    const files: Record<string, string> = {}
 
     const contentList = await buildContentList(instance.id, instance)
     const version = await getVersion().catch(() => 'unknown')
@@ -113,8 +113,7 @@ export async function buildDebugReportArchive(
         contentList,
     ].join('\n')
 
-    files['report.txt'] = strToU8(redactDebugText(report))
-    entryNames.push('report.txt')
+    files['report.txt'] = redactDebugText(report)
 
     let logs: Array<{ filename: string; output?: string | null }> = []
     try {
@@ -125,20 +124,30 @@ export async function buildDebugReportArchive(
 
     for (const log of logs) {
         if (!log?.filename || !log.output) continue
-        const name = `logs/${safeEntryName(log.filename)}`
-        files[name] = strToU8(redactDebugText(log.output))
-        entryNames.push(name)
+        files[`logs/${safeEntryName(log.filename)}`] = redactDebugText(log.output)
     }
 
     const analysis = await collectCrashAnalysis(instance.id)
     if (analysis) {
-        files['crash-analysis.json'] = strToU8(analysis)
-        entryNames.push('crash-analysis.json')
+        files['crash-analysis.json'] = analysis
+    }
+
+    return files
+}
+
+/// 组装调试包：把上面的文本打成 zip。
+export async function buildDebugReportArchive(
+    instance: DebugReportInstance,
+): Promise<DebugReportArchive> {
+    const texts = await buildDebugReportFiles(instance)
+    const files: Record<string, Uint8Array> = {}
+    for (const [name, text] of Object.entries(texts)) {
+        files[name] = strToU8(text)
     }
 
     return {
         bytes: zipSync(files, { level: 6 }),
-        entryNames,
+        entryNames: Object.keys(texts),
     }
 }
 

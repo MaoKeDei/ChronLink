@@ -22283,5 +22283,15 @@
     "instance.settings.troubleshooting.export-report": "导出调试信息",
     "instance.settings.troubleshooting.export-report-hint": "保存一个 zip，包含启动器版本、内容清单、全部实例日志和崩溃分析。",
     "instance.settings.troubleshooting.export-saved": "调试信息已保存到 {path}。",
-    "instance.settings.troubleshooting.export-failed": "导出调试信息失败。"
+    "instance.settings.troubleshooting.export-failed": "导出调试信息失败。",
+    "instance.settings.troubleshooting.share": "上传到日志平台",
+    "instance.settings.troubleshooting.share-hint": "把同样的日志传到猫慧云日志平台，换一个可以直接贴进群里的链接。链接 7 天后过期，内容脱敏方式和导出一样。",
+    "instance.settings.troubleshooting.share-uploading": "正在上传…",
+    "instance.settings.troubleshooting.share-done": "链接已生成：",
+    "instance.settings.troubleshooting.share-copy": "复制链接",
+    "instance.settings.troubleshooting.share-copied": "链接已复制到剪贴板。",
+    "instance.settings.troubleshooting.share-duplicate": "内容之前已经传过，这里是原来那条链接。",
+    "instance.settings.troubleshooting.share-expiry": "链接 7 天后自动过期。想提前删除，请保存下面的删除凭证。",
+    "instance.settings.troubleshooting.share-token": "删除凭证：{token}",
+    "instance.settings.troubleshooting.share-failed": "上传到日志平台失败。"
 }
