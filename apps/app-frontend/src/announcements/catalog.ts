@@ -30,6 +30,53 @@ export const ANNOUNCEMENT_CHANGE_TYPES: readonly AnnouncementChangeType[] = [
 
 export const launcherAnnouncements: readonly LauncherAnnouncement[] = [
     {
+        id: 'launcher-1.12.7',
+        version: '1.12.7',
+        publishedAt: '2026-12-27',
+        title: {
+            'en-US': 'ChronLink 1.12.7: logs go up to the log platform in one click',
+            'zh-CN': '竹络 ChronLink 1.12.7：日志一键传到日志平台换分享链接',
+        },
+        changes: {
+            added: [
+                {
+                    'en-US':
+                        'Instance settings → Troubleshooting has a third action: **Upload to the log platform**. It sends the same material as the export (`report.txt`, every instance log, the crash analysis) to `log.camzy.tech`, which answers with a link you can paste straight into a group chat. The platform keeps logs for seven days, so the link stops working after that without anyone having to clean up.',
+                    'zh-CN':
+                        '实例设置 → 排查 页多了第三个动作：**上传到日志平台**。它把和导出调试信息完全一样的内容（`report.txt`、每个实例的日志、崩溃分析）发到 `log.camzy.tech`，换回一个可以直接贴进群里的链接。平台只保留 7 天，到期链接自动失效，不用谁去手动清理。',
+                },
+                {
+                    'en-US':
+                        'Two things sit next to the link: a copy button, and the delete token the platform only ever returns once. Keep the token if you want to remove the upload before the seven days are up; without it the link simply expires on schedule. When the content is byte-identical to an earlier upload the platform hands back the original link instead of storing a duplicate, and the page says so.',
+                    'zh-CN':
+                        '链接下面还有两样东西：一个复制按钮，以及平台只会返回一次的删除凭证。想提前撤掉这次上传就留着这个凭证；不留也没事，到期一样会消失。如果内容和之前传过的完全一致，平台不会再存一份，而是直接把原来那条链接还回来，页面上也会写清楚这一点。',
+                },
+            ],
+            changed: [
+                {
+                    'en-US':
+                        'The export and the upload now read the same in-memory set of files instead of each assembling the report on its own. Redaction is unchanged: account tokens, local folder paths and IPv4 addresses are still stripped before anything leaves the machine, so the upload is no more revealing than the zip.',
+                    'zh-CN':
+                        '导出 zip 和上传日志平台现在读的是同一份内容，不再各拼一遍报告。脱敏规则没有变化：账号令牌、本机目录路径和 IPv4 地址在离开本机之前依然会被抹掉，所以上传出去的不会比 zip 更多。',
+                },
+            ],
+            fixed: [
+                {
+                    'en-US':
+                        'The upload checks the request size locally first (28 MiB, under the platform limit of 32 MiB per request and 20 MiB of content) and refuses with a readable reason, instead of letting a giant log die on an opaque error. Rate limiting (HTTP 429) and a rejection with a platform `error` field are both turned into ordinary sentences.',
+                    'zh-CN':
+                        '上传前先在本地校验体积（28 MiB，低于平台单请求 32 MiB、正文合计 20 MiB 的上限），超了就直接说清楚原因，而不是让一份巨大的日志死在一个看不懂的报错上。平台限流（HTTP 429）和带 `error` 字段的拒绝，也都会翻译成一句人话。',
+                },
+            ],
+        },
+        notes: {
+            'en-US':
+                'The upload runs through the launcher itself, so it honours the proxy the launcher is configured to use. If your network cannot reach `log.camzy.tech`, the export button still gives you a zip you can send by any other route.',
+            'zh-CN':
+                '上传走的是启动器自己的网络设置，所以会跟随你配置的代理。如果当前网络到不了 `log.camzy.tech`，导出按钮依然能给你一份 zip，换别的途径发出去即可。',
+        },
+    },
+    {
         id: 'launcher-1.12.6',
         version: '1.12.6',
         publishedAt: '2026-12-27',
