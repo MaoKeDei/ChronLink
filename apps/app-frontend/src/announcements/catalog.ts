@@ -30,6 +30,59 @@ export const ANNOUNCEMENT_CHANGE_TYPES: readonly AnnouncementChangeType[] = [
 
 export const launcherAnnouncements: readonly LauncherAnnouncement[] = [
     {
+        id: 'launcher-1.12.8',
+        version: '1.12.8',
+        publishedAt: '2027-01-02',
+        title: {
+            'en-US': 'ChronLink 1.12.8: distribution builds are unlocked by a card key',
+            'zh-CN': '竹络 ChronLink 1.12.8：分发版加卡密授权',
+        },
+        changes: {
+            added: [
+                {
+                    'en-US':
+                        'Distribution builds now ask for a **card key** before the main window appears. The key is issued on the service site; the launcher validates it against the authorisation centre with an `md5` signature over the plain JSON payload (timestamp plus a one-shot nonce, so a captured request cannot be replayed). On success the card, the device code and the expiry are cached locally, and a heartbeat re-validates every 90 seconds.',
+                    'zh-CN':
+                        '分发版在进入主界面之前会要求一张**卡密**。卡密由服务站签发，启动器把明文 JSON 连同时间戳和一次性随机串用 `md5` 签名后发给授权中心校验，所以抓到的请求没法重放。校验通过后，卡密、设备码和到期时间会缓存在本地，之后每 90 秒心跳复验一次。',
+                },
+                {
+                    'en-US':
+                        'The gate shows what you actually need: the card you are using (masked to the first and last four characters), the expiry date with the remaining days, and this machine’s device code with a copy button — that code is what a seller binds when a key is limited to one machine. “Release this machine” clears the local binding, for the case where you are moving to a new computer.',
+                    'zh-CN':
+                        '授权门只显示真正要用的东西：正在用的卡密（只露头尾各四位）、到期日期与剩余天数，以及本机设备码和复制按钮——卖家给卡密限一台机器时绑的就是它。「解除本机绑定」用来换电脑，清掉本地那份记录。',
+                },
+            ],
+            changed: [
+                {
+                    'en-US':
+                        'Offline behaviour is deliberate: once a key has been accepted, the cached result keeps the launcher usable without a network. A heartbeat that merely fails to connect never locks you out; only a real answer from the server — expired, frozen, disabled, signed in elsewhere — sends you back to the gate.',
+                    'zh-CN':
+                        '断网行为是刻意这样设计的：卡密一旦通过，本地缓存就足以让启动器离线继续用。心跳只是连不上服务器时不会把人锁在外面；只有服务器真的给了结论——到期、冻结、停用、在别处登录——才会退回授权门。',
+                },
+                {
+                    'en-US':
+                        'Every server error code is translated into a sentence instead of being shown as a number: a missing key, a key bound to another device, a frozen account, too many attempts. The attempt limit is 5 tries per 15 minutes on the server side, so a wrong paste is reported plainly rather than as a generic failure.',
+                    'zh-CN':
+                        '服务端的错误码都翻译成了一句人话，而不是丢一个数字给用户：卡密不存在、卡密绑了别的设备、账号冻结、尝试过于频繁。服务端限制是 15 分钟内 5 次，所以粘贴错了会直接说清楚，而不是笼统地“失败”。',
+                },
+            ],
+            fixed: [
+                {
+                    'en-US':
+                        'The launcher no longer writes the raw device code or the card into any log; only a masked card ever reaches the screen. The authorisation token lives in the launcher data directory and never leaves it.',
+                    'zh-CN':
+                        '启动器不再把设备码或卡密原文写进任何日志，屏幕上出现的只有打过码的卡密。授权 token 只存在启动器数据目录里，不会再往外发。',
+                },
+            ],
+        },
+        notes: {
+            'en-US':
+                'Builds that ship without the authorisation backend — the browser preview and the end-to-end test harness — skip the gate entirely instead of locking themselves out. Updating from 1.12.7 is supported.',
+            'zh-CN':
+                '没有后端的环境（浏览器预览、端到端测试）会直接跳过授权门，而不是把自己锁死。支持从 1.12.7 直接更新。',
+        },
+    },
+    {
         id: 'launcher-1.12.7',
         version: '1.12.7',
         publishedAt: '2026-12-27',
