@@ -1,6 +1,6 @@
 # 竹络 ChronLink Monorepo
 
-竹络 ChronLink contains a Vue 3 desktop frontend and a Rust / Tauri shell. Turborepo (`turbo.jsonc`) and pnpm workspaces (`pnpm-workspace.yaml`) coordinate the packages. Frontend styling uses Tailwind CSS v3. The official website lives in the separate `maoxinhe/chronlink-launcher-site` repository.
+竹络 ChronLink contains a Vue 3 desktop frontend and a Rust / Tauri shell. Turborepo (`turbo.jsonc`) and pnpm workspaces (`pnpm-workspace.yaml`) coordinate the packages. Frontend styling uses Tailwind CSS v3. The official website lives in the separate `maoxinhe/chronlink-launcher-web` repository.
 
 ## Instruction Routing
 
