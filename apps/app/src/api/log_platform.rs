@@ -432,8 +432,8 @@ mod tests {
         assert!(output.contains("<ip>"));
     }
 
-    #[test]
-    fn read_tail_keeps_the_end_of_a_large_file() {
+    #[tokio::test]
+    async fn read_tail_keeps_the_end_of_a_large_file() {
         let dir = std::env::temp_dir()
             .join(format!("chronlink-log-tail-test-{}", std::process::id()));
         std::fs::create_dir_all(&dir).unwrap();
@@ -443,7 +443,7 @@ mod tests {
         file.write_all(b"TAIL-MARK").unwrap();
         drop(file);
 
-        let text = read_tail(&path, 16).unwrap();
+        let text = read_tail(&path, 16).await.unwrap();
         assert!(text.contains("TAIL-MARK"));
         assert!(text.contains("已省略"));
         std::fs::remove_dir_all(&dir).ok();
