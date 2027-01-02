@@ -368,7 +368,7 @@ fn redactor() -> &'static Redactor {
     static REDACTOR: OnceLock<Redactor> = OnceLock::new();
     REDACTOR.get_or_init(|| Redactor {
         secret: Regex::new(
-            r#"(?i)\b(password|passwd|token|secret|api[_-]?key|session|access[_-]?token|refresh[_-]?token|authorization)(\s*[:=]\s*)("[^"]{0,256}"|\S+)"#,
+            r#"(?i)\b(password|passwd|token|secret|api[_-]?key|session|access[_-]?token|refresh[_-]?token|authorization[_-]?code)(\s*[:=]\s*)("[^"]{0,256}"|\S+)"#,
         )
         .expect("valid secret regex"),
         windows_user: Regex::new(r#"(?i)([A-Za-z]:\\Users\\)[^\\\s"']+"#)
@@ -388,9 +388,14 @@ fn redactor() -> &'static Redactor {
 /// 就抹掉。
 fn redact(text: &str) -> String {
     let redactor = redactor();
+    // 先收走 `Bearer <token>`，避免后面的通用键值规则只截到 `Bearer` 这个词。
+    let text = redactor
+        .bearer
+        .replace_all(text, "${1}[已隐藏]")
+        .into_owned();
     let text = redactor
         .secret
-        .replace_all(text, "${1}${2}<已隐藏>")
+        .replace_all(&text, "${1}${2}<已隐藏>")
         .into_owned();
     let text = redactor
         .windows_user
@@ -400,11 +405,7 @@ fn redact(text: &str) -> String {
         .unix_user
         .replace_all(&text, "${1}<user>")
         .into_owned();
-    let text = redactor.ipv4.replace_all(&text, "<ip>").into_owned();
-    redactor
-        .bearer
-        .replace_all(&text, "${1}[已隐藏]")
-        .into_owned()
+    redactor.ipv4.replace_all(&text, "<ip>").into_owned()
 }
 
 #[cfg(test)]
