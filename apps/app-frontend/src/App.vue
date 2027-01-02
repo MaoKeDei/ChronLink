@@ -77,6 +77,7 @@ import ErrorModal from '@/components/ui/ErrorModal.vue'
 import AddServerToInstanceModal from '@/components/ui/install_flow/AddServerToInstanceModal.vue'
 import UnknownPackWarningModal from '@/components/ui/install_flow/UnknownPackWarningModal.vue'
 import LaunchPreflightModal from '@/components/ui/LaunchPreflightModal.vue'
+import LicenseGate from '@/components/ui/LicenseGate.vue'
 import MinecraftAuthErrorModal from '@/components/ui/minecraft-auth-error-modal/MinecraftAuthErrorModal.vue'
 import MinecraftCrashModal from '@/components/ui/MinecraftCrashModal.vue'
 import CurseForgeManualDownloadsModal from '@/components/ui/modal/CurseForgeManualDownloadsModal.vue'
@@ -150,6 +151,7 @@ import { type DirectLinkSyncReport, get as getInstance, run } from '@/helpers/in
 import { type BackupOperation, cancelBackup, listBackupOperations } from '@/helpers/instance-backup'
 import { invoke } from '@/helpers/invoke'
 import { registerPreflightPrompt } from '@/helpers/launch-preflight'
+import { fetchLicenseState, heartbeatLicense, type LicenseState } from '@/helpers/license'
 import { isModpackFileName } from '@/helpers/modpack-file'
 import { installNativeEditMenuBoundary } from '@/helpers/native-edit-menu'
 import { getNavShortcutEnabled } from '@/helpers/nav-shortcut-state'
@@ -3104,10 +3106,67 @@ function handleAuxClick(e: MouseEvent) {
     }
 }
 
+// ---- 卡密授权 ------------------------------------------------------------
+const licenseState = ref<LicenseState>({ activated: false, permanent: false })
+const licenseChecked = ref(false)
+const licenseError = ref('')
+let licenseTimer: ReturnType<typeof setInterval> | undefined
+
+async function refreshLicense() {
+    licenseState.value = await fetchLicenseState()
+    licenseChecked.value = true
+    if (licenseState.value.last_error) {
+        licenseError.value = licenseState.value.last_error
+    }
+}
+
+async function checkLicenseHeartbeat() {
+    if (!licenseState.value.activated) {
+        return
+    }
+    try {
+        licenseState.value = await heartbeatLicense()
+        licenseError.value = ''
+    } catch (error) {
+        licenseError.value = String(error ?? '授权校验失败')
+        // 到期、停用、在别处登录都要退回授权门，其它错误（断网）先放行。
+        const fatal = ['到期', '停用', '冻结', '别处登录', '已失效', '不存在', '解绑']
+        if (fatal.some((word) => licenseError.value.includes(word))) {
+            licenseState.value = { activated: false, permanent: false }
+        }
+    }
+}
+
+function onLicenseActivated(next: LicenseState) {
+    licenseState.value = next
+    licenseError.value = ''
+    licenseChecked.value = true
+}
+
+function onLicenseDeactivated() {
+    licenseState.value = { activated: false, permanent: false }
+}
+
+onMounted(async () => {
+    await refreshLicense()
+    licenseTimer = setInterval(checkLicenseHeartbeat, 90_000)
+})
+
+onUnmounted(() => {
+    if (licenseTimer) {
+        clearInterval(licenseTimer)
+    }
+})
+
 provideAppUpdateDownloadProgress(appUpdateDownload)
 </script>
 
 <template>
+    <LicenseGate
+        v-if="licenseChecked && !licenseState.activated"
+        @activated="onLicenseActivated"
+        @deactivated="onLicenseDeactivated"
+    />
     <SplashScreen
         v-if="!stateFailed"
         ref="splashScreen"

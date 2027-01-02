@@ -1166,6 +1166,7 @@ fn main() {
         .plugin(api::terracotta::init())
         .plugin(api::multiplayer::init())
         .plugin(api::ipv6_direct::init())
+        .plugin(api::license::init())
         .plugin(api::log_platform::init())
         .plugin(api::theme_pack::init())
         .manage(api::miaoke::MiaokeState::default())
