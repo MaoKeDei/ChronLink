@@ -81,15 +81,14 @@ _(注：本项目是调用 Modrinth 公开 API 的独立客户端，与 Rinth, I
 
 ## 同线仓库
 
-- [`ChronLink-releases`](https://github.com/MaoKeDei/chronlink-launcher-releases) — 竹络 ChronLink 公开发布元数据与版本目录
+- [`ChronLink-releases`](https://github.com/MaoKeDei/ChronLink-releases) — 竹络 ChronLink 公开发布元数据与版本目录
 - [`chronlink-monitor`](https://github.com/MaoKeDei/chronlink-monitor) — 竹络 ChronLink 构建看板 · 只读
 - [`maokedei.github.io`](https://github.com/MaoKeDei/maokedei.github.io) — 竹络构建看板 CDN 源站
-- [`chronlink-backup`](https://github.com/maoxinhe/chronlink-backup) — Private backup mirror of ChronLink (竹络 ChronLink)
+- [`chronlink-backup`](https://github.com/maoxinhe/chronlink-backup) — Private backup mirror of ChronLink (竹络 ChronLi…
 - [`chronlink-docs`](https://github.com/maoxinhe/chronlink-docs) — ChronLink 使用手册（VuePress + Plume）
 - [`chronlink-launcher-web`](https://github.com/maoxinhe/chronlink-launcher-web) — 竹络 ChronLink 启动器官网（GitHub Pages）
 - [`chronlink-legacy`](https://github.com/maoxinhe/chronlink-legacy) — 竹络 ChronLink · 跨平台的 Minecraft 启动器（GPL-3.0）
 
----
 
 - 分类索引：[`MaoKeDei/repo-map`](https://github.com/MaoKeDei/repo-map)
 - 命名约定：`<产品线>-<角色>`；第三方项目保留上游名称并打 `third-party-fork`
