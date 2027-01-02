@@ -26,6 +26,10 @@ const testWindow = window as unknown as {
 const invoke = testWindow.__TAURI_INTERNALS__.invoke
 testWindow.__TAURI_INTERNALS__.invoke = async (command, args) => {
     if (command === 'plugin:system-accent|system_accent_color') return { hex: null }
+    if (command === 'plugin:license|license_state') {
+        // 卡密授权门在浏览器 E2E 里没有后端，直接放行，否则它会盖住整个界面。
+        return { activated: true, permanent: true }
+    }
     if (command === 'plugin:observability|observability_status') {
         return { enabled: false, signals: [], session_id: null }
     }
