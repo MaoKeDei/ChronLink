@@ -34,6 +34,7 @@ launcher-observability = { workspace = true }
 launcher-observability-mcp = { workspace = true }
 launcher-tools = { workspace = true }
 libc = { workspace = true }
+md5 = { workspace = true }
 minisign-verify = { workspace = true }
 native-dialog = { workspace = true }
 notify = { workspace = true }
