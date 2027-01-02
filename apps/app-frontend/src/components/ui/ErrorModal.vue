@@ -21,6 +21,7 @@ import {
     useVIntl,
 } from '@modrinth/ui'
 import { useClipboard } from '@vueuse/core'
+import QrcodeVue from 'qrcode.vue'
 import { computed, ref } from 'vue'
 
 import { ChatIcon } from '@/assets/icons'
@@ -28,6 +29,8 @@ import { ChronLinkBrandConfig } from '@/config'
 import { trackEvent } from '@/helpers/analytics'
 import { login as login_flow, set_default_user } from '@/helpers/auth.js'
 import { install_existing_instance } from '@/helpers/install'
+import { uploadLauncherError } from '@/helpers/log-platform'
+import { get_log_share_settings } from '@/helpers/logs'
 import { cancel_directory_change } from '@/helpers/settings.ts'
 import { exportErrorLogs } from '@/helpers/utils'
 import { handleSevereError } from '@/store/error.js'
@@ -36,6 +39,43 @@ const { handleError } = injectNotificationManager()
 const { formatMessage } = useVIntl()
 
 const messages = defineMessages({
+    shareUploading: {
+        id: 'app.error.share-uploading',
+        defaultMessage: 'Sending the logs to the log platform…',
+    },
+    shareTitle: {
+        id: 'app.error.share-title',
+        defaultMessage: 'Scan with your phone to read these logs',
+    },
+    shareCopy: { id: 'app.error.share-copy', defaultMessage: 'Copy link' },
+    shareCopied: {
+        id: 'app.error.share-copied',
+        defaultMessage: 'Link copied to the clipboard',
+    },
+    shareExpiry: {
+        id: 'app.error.share-expiry',
+        defaultMessage:
+            'The link expires after 7 days. Keep the delete token if you want to remove it earlier.',
+    },
+    shareToken: {
+        id: 'app.error.share-token',
+        defaultMessage: 'Delete token: {token}',
+    },
+    shareFailed: {
+        id: 'app.error.share-failed',
+        defaultMessage: 'The logs could not be uploaded: {message}',
+    },
+    shareRetry: { id: 'app.error.share-retry', defaultMessage: 'Try uploading again' },
+    shareManual: {
+        id: 'app.error.share-manual',
+        defaultMessage: 'Upload logs and create a share link',
+    },
+    shareOff: {
+        id: 'app.error.share-off',
+        defaultMessage:
+            'Automatic log upload is turned off. Upload this report by hand if you want to share it.',
+    },
+
     genericTitle: { id: 'app.error.generic-title', defaultMessage: 'An error occurred' },
     minecraftAuthTitle: {
         id: 'app.error.minecraft-auth-title',
@@ -212,6 +252,10 @@ defineExpose({
     async show(errorVal, context, canClose = true, source = null) {
         console.log(errorVal, context, canClose, source)
         closable.value = canClose
+        shareState.value = 'idle'
+        shareTicket.value = null
+        shareErrorText.value = ''
+        shareCopied.value = false
 
         if (errorVal.message && errorVal.message.includes('Minecraft authentication error:')) {
             title.value = formatMessage(messages.minecraftAuthTitle)
@@ -271,6 +315,7 @@ defineExpose({
 
         error.value = errorVal
         errorModal.value.show()
+        void startErrorShare(debugInfo.value)
     },
 })
 
@@ -336,6 +381,53 @@ const debugInfo = computed(
 )
 
 const { copy: copyToClipboard, copied } = useClipboard({ copiedDuring: 3000 })
+
+const shareState = ref('idle')
+const shareTicket = ref(null)
+const shareErrorText = ref('')
+const shareCopied = ref(false)
+let shareRun = 0
+
+/// 每弹一次窗都重新传：平台对相同内容会直接还回原来的链接，不会堆重复记录。
+async function startErrorShare(message) {
+    const run = ++shareRun
+    shareState.value = 'uploading'
+    shareErrorText.value = ''
+    shareTicket.value = null
+    shareCopied.value = false
+    try {
+        const settings = await get_log_share_settings().catch(() => ({ auto_upload: true }))
+        if (settings?.auto_upload === false) {
+            shareState.value = 'off'
+            return
+        }
+        const ticket = await uploadLauncherError(message)
+        if (run !== shareRun) return
+        shareTicket.value = ticket
+        shareState.value = 'done'
+    } catch (err) {
+        if (run !== shareRun) return
+        shareErrorText.value = err?.message ?? String(err)
+        shareState.value = 'failed'
+    }
+}
+
+function retryErrorShare() {
+    void startErrorShare(debugInfo.value)
+}
+
+async function copyShareUrl() {
+    if (!shareTicket.value) return
+    try {
+        await navigator.clipboard.writeText(shareTicket.value.url)
+        shareCopied.value = true
+        setTimeout(() => {
+            shareCopied.value = false
+        }, 2500)
+    } catch (err) {
+        handleError(err)
+    }
+}
 
 const exportingLogs = ref(false)
 
@@ -502,6 +594,102 @@ async function exportLogs() {
                 <Button v-if="closable" @click="errorModal.hide()"
                     ><XIcon /> {{ formatMessage(commonMessages.closeButton) }}
                 </Button>
+            </div>
+
+            <div
+                v-if="shareState === 'uploading'"
+                role="status"
+                class="flex items-center gap-2 rounded-lg bg-surface-2 p-3 text-sm text-[var(--color-text-tertiary)]"
+            >
+                <UpdatedIcon class="size-4 shrink-0 animate-spin" aria-hidden="true" />
+                {{ formatMessage(messages.shareUploading) }}
+            </div>
+
+            <div
+                v-else-if="shareState === 'done' && shareTicket"
+                class="flex items-center gap-3 rounded-lg bg-surface-2 p-3"
+            >
+                <div
+                    role="img"
+                    :aria-label="formatMessage(messages.shareTitle)"
+                    class="shrink-0 overflow-hidden rounded-md"
+                >
+                    <QrcodeVue
+                        :value="shareTicket.url"
+                        :size="120"
+                        :margin="4"
+                        level="M"
+                        render-as="svg"
+                        class="block size-[120px]"
+                        aria-hidden="true"
+                    />
+                </div>
+                <div class="flex min-w-0 flex-1 flex-col items-start gap-2">
+                    <span class="text-sm font-semibold">{{
+                        formatMessage(messages.shareTitle)
+                    }}</span>
+                    <a
+                        :href="shareTicket.url"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="break-all text-xs text-[var(--color-text-default)] underline"
+                        >{{ shareTicket.url }}</a
+                    >
+                    <div class="flex flex-wrap items-center gap-2">
+                        <Button type="quiet" @click="copyShareUrl">
+                            <CopyIcon aria-hidden="true" />{{
+                                shareCopied
+                                    ? formatMessage(messages.shareCopied)
+                                    : formatMessage(messages.shareCopy)
+                            }}
+                        </Button>
+                    </div>
+                    <p class="m-0 text-xs text-[var(--color-text-tertiary)]">
+                        {{ formatMessage(messages.shareExpiry) }}
+                    </p>
+                    <p
+                        v-if="shareTicket.token"
+                        class="m-0 break-all font-mono text-xs text-[var(--color-text-tertiary)]"
+                    >
+                        {{
+                            formatMessage(messages.shareToken, {
+                                token: shareTicket.token,
+                            })
+                        }}
+                    </p>
+                </div>
+            </div>
+
+            <div
+                v-else-if="shareState === 'failed'"
+                class="flex flex-col gap-2 rounded-lg bg-surface-2 p-3 text-sm"
+            >
+                <span class="text-[var(--color-text-tertiary)]">
+                    {{
+                        formatMessage(messages.shareFailed, {
+                            message: shareErrorText,
+                        })
+                    }}
+                </span>
+                <div class="flex flex-wrap items-center gap-2">
+                    <Button @click="retryErrorShare">
+                        <UpdatedIcon aria-hidden="true" />{{ formatMessage(messages.shareRetry) }}
+                    </Button>
+                </div>
+            </div>
+
+            <div
+                v-else-if="shareState === 'off'"
+                class="flex flex-col gap-2 rounded-lg bg-surface-2 p-3 text-sm"
+            >
+                <span class="text-[var(--color-text-tertiary)]">
+                    {{ formatMessage(messages.shareOff) }}
+                </span>
+                <div class="flex flex-wrap items-center gap-2">
+                    <Button @click="retryErrorShare">
+                        <UpdatedIcon aria-hidden="true" />{{ formatMessage(messages.shareManual) }}
+                    </Button>
+                </div>
             </div>
             <template v-if="hasDebugInfo">
                 <div class="flex flex-col gap-2">

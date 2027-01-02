@@ -2411,6 +2411,36 @@
     "app.error.retry-directory": {
         "message": "重试目录更改"
     },
+    "app.error.share-uploading": {
+        "message": "正在把日志传到日志平台…"
+    },
+    "app.error.share-title": {
+        "message": "手机扫一扫就能看这份日志"
+    },
+    "app.error.share-copy": {
+        "message": "复制链接"
+    },
+    "app.error.share-copied": {
+        "message": "链接已复制到剪贴板"
+    },
+    "app.error.share-expiry": {
+        "message": "链接 7 天后自动过期。想提前删除，请把下面的删除凭证留好。"
+    },
+    "app.error.share-token": {
+        "message": "删除凭证：{token}"
+    },
+    "app.error.share-failed": {
+        "message": "日志没能自动传上去：{message}"
+    },
+    "app.error.share-retry": {
+        "message": "重试上传"
+    },
+    "app.error.share-manual": {
+        "message": "上传日志并生成分享链接"
+    },
+    "app.error.share-off": {
+        "message": "你关掉了日志自动上传。想分享这次的报告，可以手动上传。"
+    },
     "app.error.space-description": {
         "message": "所选目录所在磁盘的可用空间不足。请释放空间后重试，或取消目录更改。"
     },
