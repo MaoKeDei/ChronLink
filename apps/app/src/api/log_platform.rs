@@ -12,13 +12,14 @@
 //! 两个入口：`log_platform_upload` 由排查页调用（内容由前端准备好），
 //! `log_platform_upload_error` 由错误弹窗调用（启动器自己收日志、脱敏）。
 
-use std::io::{Read, Seek, SeekFrom};
+use std::io::SeekFrom;
 use std::path::{Path, PathBuf};
 use std::sync::OnceLock;
 use std::time::SystemTime;
 
 use regex::Regex;
 use serde::{Deserialize, Serialize};
+use tokio::io::{AsyncReadExt, AsyncSeekExt};
 
 pub const LOG_PLATFORM_ENDPOINT: &str = "https://log.camzy.tech/v1/log";
 
@@ -210,11 +211,7 @@ pub async fn log_platform_upload(
 pub async fn log_platform_upload_error(
     error_message: String,
 ) -> Result<LogPlatformSubmission, String> {
-    let message = error_message.clone();
-    let files =
-        tokio::task::spawn_blocking(move || collect_error_files(&message))
-            .await
-            .map_err(|error| format!("收集日志失败：{error}"))?;
+    let files = collect_error_files(&error_message).await;
 
     let metadata = vec![
         LogPlatformMetadata {
@@ -237,7 +234,7 @@ pub async fn log_platform_upload_error(
     .await
 }
 
-fn collect_error_files(error_message: &str) -> Vec<LogPlatformFile> {
+async fn collect_error_files(error_message: &str) -> Vec<LogPlatformFile> {
     let mut files: Vec<LogPlatformFile> = Vec::new();
     let mut budget = MAX_BODY_BYTES / 2;
 
@@ -255,11 +252,11 @@ fn collect_error_files(error_message: &str) -> Vec<LogPlatformFile> {
         content: header,
     });
 
-    for (name, path) in launcher_log_paths() {
+    for (name, path) in launcher_log_paths().await {
         if budget < 64 * 1024 {
             break;
         }
-        let Some(text) = read_tail(&path, ERROR_LOG_TAIL_BYTES) else {
+        let Some(text) = read_tail(&path, ERROR_LOG_TAIL_BYTES).await else {
             continue;
         };
         let content = redact(&text);
@@ -273,7 +270,7 @@ fn collect_error_files(error_message: &str) -> Vec<LogPlatformFile> {
     // 陶瓦把真正的失败原因写在自己的 application.log 里，只带它才能看出是
     // 信令连不上还是房号失效。
     if let Some(path) = terracotta_log_path(error_message)
-        && let Some(text) = read_tail(&path, TERRACOTTA_LOG_TAIL_BYTES)
+        && let Some(text) = read_tail(&path, TERRACOTTA_LOG_TAIL_BYTES).await
     {
         files.push(LogPlatformFile {
             name: "terracotta/application.log".to_string(),
@@ -284,7 +281,7 @@ fn collect_error_files(error_message: &str) -> Vec<LogPlatformFile> {
     files
 }
 
-fn launcher_log_paths() -> Vec<(String, PathBuf)> {
+async fn launcher_log_paths() -> Vec<(String, PathBuf)> {
     let Some(dirs) = theseus::prelude::DirectoryInfo::global_handle_if_ready()
     else {
         return Vec::new();
@@ -293,30 +290,35 @@ fn launcher_log_paths() -> Vec<(String, PathBuf)> {
         return Vec::new();
     };
 
-    let Ok(entries) = std::fs::read_dir(&logs_dir) else {
+    let Ok(mut entries) = tokio::fs::read_dir(&logs_dir).await else {
         return Vec::new();
     };
 
-    let mut candidates: Vec<(SystemTime, PathBuf)> = entries
-        .flatten()
-        .filter_map(|entry| {
-            let metadata = entry.metadata().ok()?;
-            if !metadata.is_file() {
-                return None;
-            }
-            let path = entry.path();
-            let name = path.file_name()?.to_string_lossy().to_string();
-            // 日志重写中断时留下的临时文件不是日志。
-            if name.ends_with(".log.pruning") {
-                return None;
-            }
-            let modified = metadata
-                .modified()
-                .or_else(|_| metadata.created())
-                .unwrap_or(SystemTime::UNIX_EPOCH);
-            Some((modified, path))
-        })
-        .collect();
+    let mut candidates: Vec<(SystemTime, PathBuf)> = Vec::new();
+    while let Ok(Some(entry)) = entries.next_entry().await {
+        let Ok(metadata) = entry.metadata().await else {
+            continue;
+        };
+        if !metadata.is_file() {
+            continue;
+        }
+        let path = entry.path();
+        let Some(name) = path
+            .file_name()
+            .map(|value| value.to_string_lossy().to_string())
+        else {
+            continue;
+        };
+        // 日志重写中断时留下的临时文件不是日志。
+        if name.ends_with(".log.pruning") {
+            continue;
+        }
+        let modified = metadata
+            .modified()
+            .or_else(|_| metadata.created())
+            .unwrap_or(SystemTime::UNIX_EPOCH);
+        candidates.push((modified, path));
+    }
 
     candidates.sort_by_key(|candidate| std::cmp::Reverse(candidate.0));
     candidates
@@ -332,13 +334,13 @@ fn launcher_log_paths() -> Vec<(String, PathBuf)> {
         .collect()
 }
 
-fn read_tail(path: &Path, max_bytes: u64) -> Option<String> {
-    let mut file = std::fs::File::open(path).ok()?;
-    let len = file.metadata().ok()?.len();
+async fn read_tail(path: &Path, max_bytes: u64) -> Option<String> {
+    let mut file = tokio::fs::File::open(path).await.ok()?;
+    let len = file.metadata().await.ok()?.len();
     let start = len.saturating_sub(max_bytes);
-    file.seek(SeekFrom::Start(start)).ok()?;
+    file.seek(SeekFrom::Start(start)).await.ok()?;
     let mut buffer = Vec::with_capacity((len - start) as usize);
-    file.read_to_end(&mut buffer).ok()?;
+    file.read_to_end(&mut buffer).await.ok()?;
     let mut text = String::from_utf8_lossy(&buffer).into_owned();
     if start > 0 {
         text = format!("[日志前 {start} 字节已省略]\n{text}");
