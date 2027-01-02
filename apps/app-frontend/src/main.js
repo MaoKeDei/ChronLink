@@ -14,6 +14,7 @@ import { initializeLocale } from '@/i18n.config'
 import i18nPlugin from '@/plugins/i18n'
 import i18nDebugPlugin from '@/plugins/i18n-debug'
 import router from '@/routes'
+import { handleSevereError } from '@/store/error.js'
 
 performance.mark('chronlink:entry-evaluated')
 
@@ -24,17 +25,36 @@ const app = createApp(App)
 installTelemetryHandlers()
 void initObservability()
 
+// 没人接住的异常是真正「报错」的情况：除了计数，直接把错误弹窗打开，
+// 弹窗里会带上日志、分享链接和二维码。同一个错误只弹一次，避免 Promise
+// 链一次失败把窗口刷满。
+let lastAutoErrorAt = 0
+function showAutoErrorPanel(error) {
+    const now = Date.now()
+    if (now - lastAutoErrorAt < 15_000) return
+    lastAutoErrorAt = now
+    try {
+        handleSevereError(error instanceof Error ? error : new Error(String(error)))
+    } catch (panelError) {
+        console.error(panelError)
+    }
+}
+
 app.config.errorHandler = (error) => {
     recordError('vue_error')
     console.error(error)
+    showAutoErrorPanel(error)
 }
 
-window.addEventListener('error', () => {
+window.addEventListener('error', (event) => {
     recordError('window_error')
+    if (event.error) showAutoErrorPanel(event.error)
 })
 
-window.addEventListener('unhandledrejection', () => {
+window.addEventListener('unhandledrejection', (event) => {
     recordError('unhandled_rejection')
+    const reason = event.reason
+    if (reason instanceof Error) showAutoErrorPanel(reason)
 })
 
 router.afterEach((to, _from, failure) => {

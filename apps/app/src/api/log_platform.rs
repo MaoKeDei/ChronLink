@@ -8,7 +8,16 @@
 //! 限额由平台下发（`GET /v1/limits`）：最多 200 个文件、正文合计 20 MiB、
 //! 单请求 32 MiB、日志保留 7 天。这里只做本地预检，真正的判定仍然听平台
 //! 返回的 4xx 说明。
+//!
+//! 两个入口：`log_platform_upload` 由排查页调用（内容由前端准备好），
+//! `log_platform_upload_error` 由错误弹窗调用（启动器自己收日志、脱敏）。
 
+use std::io::{Read, Seek, SeekFrom};
+use std::path::{Path, PathBuf};
+use std::sync::OnceLock;
+use std::time::SystemTime;
+
+use regex::Regex;
 use serde::{Deserialize, Serialize};
 
 pub const LOG_PLATFORM_ENDPOINT: &str = "https://log.camzy.tech/v1/log";
@@ -18,9 +27,18 @@ const MAX_BODY_BYTES: usize = 28 * 1024 * 1024;
 const REQUEST_TIMEOUT: std::time::Duration =
     std::time::Duration::from_secs(120);
 
+/// 错误报告里每份日志只带尾部这么多字节，完整日志用户仍可自己导出。
+const ERROR_LOG_TAIL_BYTES: u64 = 1_500_000;
+const TERRACOTTA_LOG_TAIL_BYTES: u64 = 512_000;
+/// 错误报告最多带几份启动器日志。
+const MAX_LAUNCHER_LOGS: usize = 2;
+
 pub fn init<R: tauri::Runtime>() -> tauri::plugin::TauriPlugin<R> {
     tauri::plugin::Builder::new("log_platform")
-        .invoke_handler(tauri::generate_handler![log_platform_upload])
+        .invoke_handler(tauri::generate_handler![
+            log_platform_upload,
+            log_platform_upload_error,
+        ])
         .build()
 }
 
@@ -99,13 +117,11 @@ fn client() -> tauri_plugin_http::reqwest::Client {
         .unwrap_or_default()
 }
 
-/// 上传一批文本日志，返回分享链接与删除凭证。
-#[tracing::instrument(skip_all, level = "info")]
-#[tauri::command]
-pub async fn log_platform_upload(
+/// 真正发一次上传，两个命令共用。
+async fn submit(
     files: Vec<LogPlatformFile>,
     metadata: Vec<LogPlatformMetadata>,
-    source: String,
+    source: &str,
 ) -> Result<LogPlatformSubmission, String> {
     if files.is_empty() {
         return Err("没有可以上传的日志文件".to_string());
@@ -119,7 +135,7 @@ pub async fn log_platform_upload(
                 content: file.content.as_str(),
             })
             .collect(),
-        source: source.as_str(),
+        source,
         metadata: metadata
             .iter()
             .map(|entry| UploadMetadata {
@@ -177,12 +193,257 @@ pub async fn log_platform_upload(
     Err(format!("日志平台返回 HTTP {status}：{snippet}"))
 }
 
+/// 上传一批文本日志，返回分享链接与删除凭证。
+#[tracing::instrument(skip_all, level = "info")]
+#[tauri::command]
+pub async fn log_platform_upload(
+    files: Vec<LogPlatformFile>,
+    metadata: Vec<LogPlatformMetadata>,
+    source: String,
+) -> Result<LogPlatformSubmission, String> {
+    submit(files, metadata, &source).await
+}
+
+/// 错误弹窗用：收集启动器自己的日志，脱敏后上传，返回能发给别人看的链接。
+#[tracing::instrument(skip_all, level = "info")]
+#[tauri::command]
+pub async fn log_platform_upload_error(
+    error_message: String,
+) -> Result<LogPlatformSubmission, String> {
+    let message = error_message.clone();
+    let files =
+        tokio::task::spawn_blocking(move || collect_error_files(&message))
+            .await
+            .map_err(|error| format!("收集日志失败：{error}"))?;
+
+    let metadata = vec![
+        LogPlatformMetadata {
+            key: "kind".to_string(),
+            value: "launcher-error".to_string(),
+            label: Some("报告类型".to_string()),
+        },
+        LogPlatformMetadata {
+            key: "os".to_string(),
+            value: std::env::consts::OS.to_string(),
+            label: Some("操作系统".to_string()),
+        },
+    ];
+
+    submit(
+        files,
+        metadata,
+        &format!("chronlink-error/{}", env!("CARGO_PKG_VERSION")),
+    )
+    .await
+}
+
+fn collect_error_files(error_message: &str) -> Vec<LogPlatformFile> {
+    let mut files: Vec<LogPlatformFile> = Vec::new();
+    let mut budget = MAX_BODY_BYTES / 2;
+
+    let header = redact(&format!(
+        "竹络 ChronLink 错误报告\n时间：{}\n版本：{}\n系统：{} {}\n\n错误：\n{}\n",
+        timestamp(),
+        env!("CARGO_PKG_VERSION"),
+        std::env::consts::OS,
+        std::env::consts::ARCH,
+        error_message,
+    ));
+    budget = budget.saturating_sub(header.len());
+    files.push(LogPlatformFile {
+        name: "error.txt".to_string(),
+        content: header,
+    });
+
+    for (name, path) in launcher_log_paths() {
+        if budget < 64 * 1024 {
+            break;
+        }
+        let Some(text) = read_tail(&path, ERROR_LOG_TAIL_BYTES) else {
+            continue;
+        };
+        let content = redact(&text);
+        if content.len() > budget {
+            continue;
+        }
+        budget -= content.len();
+        files.push(LogPlatformFile { name, content });
+    }
+
+    // 陶瓦把真正的失败原因写在自己的 application.log 里，只带它才能看出是
+    // 信令连不上还是房号失效。
+    if let Some(path) = terracotta_log_path(error_message)
+        && let Some(text) = read_tail(&path, TERRACOTTA_LOG_TAIL_BYTES)
+    {
+        files.push(LogPlatformFile {
+            name: "terracotta/application.log".to_string(),
+            content: redact(&text),
+        });
+    }
+
+    files
+}
+
+fn launcher_log_paths() -> Vec<(String, PathBuf)> {
+    let Some(dirs) = theseus::prelude::DirectoryInfo::global_handle_if_ready()
+    else {
+        return Vec::new();
+    };
+    let Some(logs_dir) = dirs.launcher_logs_dir() else {
+        return Vec::new();
+    };
+
+    let Ok(entries) = std::fs::read_dir(&logs_dir) else {
+        return Vec::new();
+    };
+
+    let mut candidates: Vec<(SystemTime, PathBuf)> = entries
+        .flatten()
+        .filter_map(|entry| {
+            let metadata = entry.metadata().ok()?;
+            if !metadata.is_file() {
+                return None;
+            }
+            let path = entry.path();
+            let name = path.file_name()?.to_string_lossy().to_string();
+            // 日志重写中断时留下的临时文件不是日志。
+            if name.ends_with(".log.pruning") {
+                return None;
+            }
+            let modified = metadata
+                .modified()
+                .or_else(|_| metadata.created())
+                .unwrap_or(SystemTime::UNIX_EPOCH);
+            Some((modified, path))
+        })
+        .collect();
+
+    candidates.sort_by_key(|candidate| std::cmp::Reverse(candidate.0));
+    candidates
+        .into_iter()
+        .take(MAX_LAUNCHER_LOGS)
+        .map(|(_, path)| {
+            let name = path
+                .file_name()
+                .map(|value| value.to_string_lossy().to_string())
+                .unwrap_or_else(|| "launcher.log".to_string());
+            (format!("launcher_logs/{name}"), path)
+        })
+        .collect()
+}
+
+fn read_tail(path: &Path, max_bytes: u64) -> Option<String> {
+    let mut file = std::fs::File::open(path).ok()?;
+    let len = file.metadata().ok()?.len();
+    let start = len.saturating_sub(max_bytes);
+    file.seek(SeekFrom::Start(start)).ok()?;
+    let mut buffer = Vec::with_capacity((len - start) as usize);
+    file.read_to_end(&mut buffer).ok()?;
+    let mut text = String::from_utf8_lossy(&buffer).into_owned();
+    if start > 0 {
+        text = format!("[日志前 {start} 字节已省略]\n{text}");
+    }
+    Some(text)
+}
+
+fn timestamp() -> String {
+    chrono::Local::now().to_rfc3339()
+}
+
+fn terracotta_log_path(error_message: &str) -> Option<PathBuf> {
+    crate::api::utils::terracotta_log_path(error_message)
+}
+
+struct Redactor {
+    secret: Regex,
+    windows_user: Regex,
+    unix_user: Regex,
+    ipv4: Regex,
+    bearer: Regex,
+}
+
+fn redactor() -> &'static Redactor {
+    static REDACTOR: OnceLock<Redactor> = OnceLock::new();
+    REDACTOR.get_or_init(|| Redactor {
+        secret: Regex::new(
+            r#"(?i)\b(password|passwd|token|secret|api[_-]?key|session|access[_-]?token|refresh[_-]?token|authorization)(\s*[:=]\s*)("[^"]{0,256}"|\S+)"#,
+        )
+        .expect("valid secret regex"),
+        windows_user: Regex::new(r#"(?i)([A-Za-z]:\\Users\\)[^\\\s"']+"#)
+            .expect("valid windows user regex"),
+        unix_user: Regex::new(r#"(/home/|/Users/)[^/\s"']+"#)
+            .expect("valid unix user regex"),
+        ipv4: Regex::new(
+            r"\b(?:(?:25[0-5]|2[0-4]\d|1?\d?\d)\.){3}(?:25[0-5]|2[0-4]\d|1?\d?\d)\b",
+        )
+        .expect("valid IPv4 regex"),
+        bearer: Regex::new(r"(?i)(bearer\s+)[A-Za-z0-9._~+/=-]{8,}")
+            .expect("valid bearer regex"),
+    })
+}
+
+/// 与前端 `redactDebugText` 同一套思路：令牌、本机用户名、IP 在离开本机前
+/// 就抹掉。
+fn redact(text: &str) -> String {
+    let redactor = redactor();
+    let text = redactor
+        .secret
+        .replace_all(text, "${1}${2}<已隐藏>")
+        .into_owned();
+    let text = redactor
+        .windows_user
+        .replace_all(&text, "${1}<user>")
+        .into_owned();
+    let text = redactor
+        .unix_user
+        .replace_all(&text, "${1}<user>")
+        .into_owned();
+    let text = redactor.ipv4.replace_all(&text, "<ip>").into_owned();
+    redactor
+        .bearer
+        .replace_all(&text, "${1}[已隐藏]")
+        .into_owned()
+}
+
 #[cfg(test)]
 mod tests {
-    use super::LOG_PLATFORM_ENDPOINT;
+    use super::{LOG_PLATFORM_ENDPOINT, read_tail, redact};
+    use std::io::Write;
 
     #[test]
     fn endpoint_is_the_platform_submit_route() {
         assert_eq!(LOG_PLATFORM_ENDPOINT, "https://log.camzy.tech/v1/log");
+    }
+
+    #[test]
+    fn redact_hides_secrets_and_paths() {
+        let text = "access_token=abc123secret\npath=C:\\Users\\alice\\AppData\n\
+                    home=/home/bob/.local\nip=192.168.1.10\nAuthorization: Bearer eyJhbGciOiJIUzI1NiJ9.payload\n";
+        let output = redact(text);
+        assert!(!output.contains("abc123secret"));
+        assert!(!output.contains("alice"));
+        assert!(!output.contains("bob"));
+        assert!(!output.contains("192.168.1.10"));
+        assert!(!output.contains("eyJhbGciOiJIUzI1NiJ9"));
+        assert!(output.contains("access_token"));
+        assert!(output.contains("<user>"));
+        assert!(output.contains("<ip>"));
+    }
+
+    #[test]
+    fn read_tail_keeps_the_end_of_a_large_file() {
+        let dir = std::env::temp_dir()
+            .join(format!("chronlink-log-tail-test-{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let path = dir.join("launcher.log");
+        let mut file = std::fs::File::create(&path).unwrap();
+        file.write_all(&vec![b'a'; 4096]).unwrap();
+        file.write_all(b"TAIL-MARK").unwrap();
+        drop(file);
+
+        let text = read_tail(&path, 16).unwrap();
+        assert!(text.contains("TAIL-MARK"));
+        assert!(text.contains("已省略"));
+        std::fs::remove_dir_all(&dir).ok();
     }
 }

@@ -355,7 +355,7 @@ pub async fn export_error_logs(
 }
 
 /// 从陶瓦的标准输出里取出日志目录；Windows 路径原样带反斜杠。
-fn terracotta_log_path(error_message: &str) -> Option<PathBuf> {
+pub(crate) fn terracotta_log_path(error_message: &str) -> Option<PathBuf> {
     const MARKER: &str = "Logs will be saved to ";
     let rest = error_message.split(MARKER).nth(1)?;
     let path = rest.lines().next()?.trim();
