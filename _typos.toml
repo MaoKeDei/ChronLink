@@ -52,7 +52,10 @@ paly = "paly"
 # Wrong spelling in third-party package `tauri-plugin-http`
 shoudln = "shoudln"
 
-[default.extend-identifiers]
+# QuanAuth 协议字段名：`Initialization` 的版本字段就叫 `ddition`，照站点文档传，
+# 改成 `addition` 服务端会当未知字段忽略。
+ddition = "ddition"
+
 # Fixed image crate APIs: numer abbreviates the frame-delay numerator.
 numer_denom_ms = "numer_denom_ms"
 from_numer_denom_ms = "from_numer_denom_ms"

@@ -15,7 +15,6 @@
 //! Initialization → Login 一次，前提是本地存着卡密。
 
 use std::path::PathBuf;
-use std::sync::Mutex;
 use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
 use serde::{Deserialize, Serialize};
@@ -31,14 +30,25 @@ const DECRYPT_KEY: &str =
     "DKMKzv1B3zyy9u7XP1kXVCpRFjElalFIQRNmUa7CRKSaiZ7jF06f39ZkwgBIvtqh";
 
 const REQUEST_TIMEOUT: Duration = Duration::from_secs(15);
+/// token 超过这个年龄就当它过期，直接重新登录（服务端也会自己回 -201）。
+const TOKEN_MAX_AGE_SECS: i64 = 20 * 60;
 
 /// 本地存的东西：卡密本身 + 上次拿到的授权快照。
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 struct StoredLicense {
     card: String,
     device: String,
+    /// `Initialization` 下发的 token，心跳直接用它，避免每 90 秒重新登录。
+    #[serde(default)]
+    token: String,
+    /// token 拿到的时间（Unix 秒）。
+    #[serde(default)]
+    token_at: i64,
     #[serde(default)]
     last: Option<LicenseInfo>,
+    /// 上次失败的原因，界面直接显示，不再放全局状态。
+    #[serde(default)]
+    last_error: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
@@ -67,9 +77,6 @@ pub struct LicenseState {
     /// 上次失败的原因，界面上直接显示。
     pub last_error: Option<String>,
 }
-
-static TOKEN: Mutex<Option<String>> = Mutex::new(None);
-static LAST_ERROR: Mutex<Option<String>> = Mutex::new(None);
 
 pub fn init<R: tauri::Runtime>() -> tauri::plugin::TauriPlugin<R> {
     tauri::plugin::Builder::new("license")
@@ -344,22 +351,6 @@ fn build_info(card: &str, inner: &Inner) -> LicenseInfo {
     }
 }
 
-fn set_token(token: String) {
-    if let Ok(mut guard) = TOKEN.lock() {
-        *guard = if token.is_empty() { None } else { Some(token) };
-    }
-}
-
-fn current_token() -> Option<String> {
-    TOKEN.lock().ok().and_then(|guard| guard.clone())
-}
-
-fn set_error(text: Option<String>) {
-    if let Ok(mut guard) = LAST_ERROR.lock() {
-        *guard = text;
-    }
-}
-
 /// Initialization + Login（卡密模式），成功后把 token 留在内存里。
 async fn bootstrap(
     card: &str,
@@ -374,7 +365,6 @@ async fn bootstrap(
         return Err(describe(init.code, &init.msg));
     }
     let token = init.token.clone();
-    set_token(token.clone());
 
     let login = call(serde_json::json!({
         "mod": "Login",
@@ -389,9 +379,6 @@ async fn bootstrap(
     if login.code != 1 {
         return Err(describe(login.code, &login.msg));
     }
-    if !login.token.is_empty() {
-        set_token(login.token.clone());
-    }
     Ok((build_info(card, &login), token))
 }
 
@@ -401,7 +388,7 @@ async fn bootstrap(
 #[tauri::command]
 pub async fn license_state() -> Result<LicenseState, String> {
     let store = read_store().await;
-    let last_error = LAST_ERROR.lock().ok().and_then(|guard| guard.clone());
+    let last_error = store.last_error.clone();
     let last = store.last.clone().unwrap_or_default();
     let has_card = !store.card.is_empty();
     Ok(LicenseState {
@@ -442,20 +429,25 @@ pub async fn license_activate(card: String) -> Result<LicenseState, String> {
     }
 
     match bootstrap(&card, &store.device).await {
-        Ok((info, _)) => {
+        Ok((info, token)) => {
             store.card = card;
             store.last = Some(info);
+            store.token = token;
+            store.token_at = now_secs();
+            store.last_error = None;
             write_store(&store).await?;
-            set_error(None);
             license_state().await
         }
         Err(error) => {
-            set_error(Some(error.clone()));
+            store.last_error = Some(error.clone());
+            let _ = write_store(&store).await;
             Err(error)
         }
     }
 }
 
+/// 心跳。`token` 还有效就直接 `OnlineHeart`，过期（`-201/-401/-402`）就
+/// 用本地卡密重新 `Initialization → Login` 一次。
 #[tracing::instrument(skip_all, level = "info")]
 #[tauri::command]
 pub async fn license_heartbeat() -> Result<LicenseState, String> {
@@ -464,39 +456,36 @@ pub async fn license_heartbeat() -> Result<LicenseState, String> {
         return Err("还没有绑定卡密".to_string());
     }
 
-    let token = current_token().unwrap_or_default();
-    if !token.is_empty() {
+    let token_fresh = !store.token.is_empty()
+        && now_secs().saturating_sub(store.token_at) < TOKEN_MAX_AGE_SECS;
+
+    if token_fresh {
         let heat = call(serde_json::json!({
             "mod": "OnlineHeart",
-            "token": token,
+            "token": store.token,
         }))
         .await?;
         match heat.code {
             1 => {
-                let info = build_info(&store.card, &heat);
-                store.last = Some(LicenseInfo {
+                if let Some(previous) = store.last.take() {
                     // 心跳只回状态，别把本地已知的到期时间冲成 0。
-                    expire_at: store
-                        .last
-                        .as_ref()
-                        .map(|l| l.expire_at)
-                        .unwrap_or(0),
-                    remaining_days: store
-                        .last
-                        .as_ref()
-                        .and_then(|l| l.remaining_days),
-                    ..info
-                });
+                    store.last = Some(LicenseInfo {
+                        expire_at: previous.expire_at,
+                        remaining_days: previous.remaining_days,
+                        ..build_info(&store.card, &heat)
+                    });
+                }
+                store.last_error = None;
                 write_store(&store).await?;
-                set_error(None);
                 return license_state().await;
             }
             -201 | -401 | -402 => {
-                // token 过期，卡密还在，直接重走一次初始化。
+                // 落到下面重新登录。
             }
             other => {
                 let message = describe(other, &heat.msg);
-                set_error(Some(message.clone()));
+                store.last_error = Some(message.clone());
+                let _ = write_store(&store).await;
                 return Err(message);
             }
         }
@@ -504,15 +493,18 @@ pub async fn license_heartbeat() -> Result<LicenseState, String> {
 
     let device = device_code(&store);
     store.device = device.clone();
-    match bootstrap(&store.card, &device).await {
-        Ok((info, _)) => {
+    match bootstrap(&store.card.clone(), &device).await {
+        Ok((info, token)) => {
             store.last = Some(info);
+            store.token = token;
+            store.token_at = now_secs();
+            store.last_error = None;
             write_store(&store).await?;
-            set_error(None);
             license_state().await
         }
         Err(error) => {
-            set_error(Some(error.clone()));
+            store.last_error = Some(error.clone());
+            let _ = write_store(&store).await;
             Err(error)
         }
     }
@@ -521,21 +513,21 @@ pub async fn license_heartbeat() -> Result<LicenseState, String> {
 #[tracing::instrument(skip_all, level = "info")]
 #[tauri::command]
 pub async fn license_deactivate() -> Result<LicenseState, String> {
-    let token = current_token();
-    if let Some(token) = token.filter(|value| !value.is_empty()) {
+    let mut store = read_store().await;
+    if !store.token.is_empty() {
         let _ = call(serde_json::json!({
             "mod": "OffLine",
-            "token": token,
+            "token": store.token,
         }))
         .await;
     }
-    set_token(String::new());
 
-    let mut store = read_store().await;
     store.card = String::new();
+    store.token = String::new();
+    store.token_at = 0;
     store.last = None;
+    store.last_error = None;
     write_store(&store).await?;
-    set_error(None);
     license_state().await
 }
 

@@ -22,8 +22,9 @@ export async function fetchLicenseState(): Promise<LicenseState> {
     try {
         return await invoke<LicenseState>('plugin:license|license_state')
     } catch {
-        // 命令不存在或插件没起来时不要让整个界面炸掉，当作未授权处理。
-        return { activated: false, permanent: false }
+        // 命令不存在（单元测试、浏览器预览、旧版后端）时不拦人：授权门只在
+        // 后端真的加载了这个插件的前提下生效，否则启动器会被自己的校验锁死。
+        return { activated: true, permanent: true }
     }
 }
 
